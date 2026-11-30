@@ -1,0 +1,20 @@
+"use strict";
+const menu=document.querySelector(".mobile-nav");
+document.addEventListener("click",e=>{if(menu?.open&&(!menu.contains(e.target)||e.target.closest("nav a")))menu.open=false});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu?.open){menu.open=false;menu.querySelector("summary").focus()}});
+const carousel=document.querySelector(".carousel"),slides=[...carousel.querySelectorAll(".feature-slide")],tabs=carousel.querySelector(".feature-tabs"),nav=carousel.querySelector(".feature-nav"),count=carousel.querySelector(".feature-count");
+let current=0,start=null;
+const buttons=slides.map((slide,i)=>{const b=document.createElement("button");b.type="button";b.id="feature-tab-"+i;b.textContent=slide.dataset.label;b.setAttribute("role","tab");b.setAttribute("aria-controls",slide.id);slide.setAttribute("role","tabpanel");slide.setAttribute("aria-labelledby",b.id);b.addEventListener("click",()=>show(i));tabs.append(b);return b});
+function show(i){current=(i+slides.length)%slides.length;slides.forEach((s,j)=>{s.hidden=j!==current;buttons[j].tabIndex=j===current?0:-1;buttons[j].setAttribute("aria-selected",String(j===current))});count.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0")+" · "+slides[current].dataset.label}
+tabs.addEventListener("keydown",e=>{const dest={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:slides.length-1};if(!(e.key in dest))return;e.preventDefault();show(dest[e.key]);buttons[current].focus()});
+nav.querySelector(".prev").addEventListener("click",()=>show(current-1));nav.querySelector(".next").addEventListener("click",()=>show(current+1));
+carousel.addEventListener("pointerdown",e=>{start=e.pointerType!=="mouse"&&!e.target.closest("a,button")?{id:e.pointerId,x:e.clientX,y:e.clientY}:null});
+carousel.addEventListener("pointerup",e=>{if(!start||start.id!==e.pointerId)return;const x=e.clientX-start.x,y=e.clientY-start.y;start=null;if(Math.abs(x)>45&&Math.abs(x)>1.5*Math.abs(y))show(current+(x<0?1:-1))});carousel.addEventListener("pointercancel",()=>{start=null});
+show(0);tabs.hidden=false;nav.hidden=false;carousel.classList.add("is-ready");
+const entries=[...document.querySelectorAll(".guide-entry")],guideArt=document.getElementById("guide-art"),guidePicture=document.getElementById("guide-picture");
+entries.forEach(entry=>entry.addEventListener("toggle",()=>{if(!entry.open)return;entries.forEach(other=>{if(other!==entry)other.open=false});const link=entry.querySelector("a");guideArt.href=link.href;guideArt.dataset.zoom=link.dataset.zoom;guidePicture.src=link.href;guidePicture.alt="Capture du tutoriel SIGA : "+link.dataset.zoom}));
+const dialog=document.getElementById("media-dialog"),media=document.getElementById("media-image"),title=document.getElementById("media-title");let trigger=null;
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-zoom]");if(!a||!dialog.showModal||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;e.preventDefault();trigger=a;title.textContent=a.dataset.zoom;media.src=a.href;media.alt=a.dataset.zoom;dialog.showModal()});
+dialog.querySelector("[data-close]").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
+dialog.addEventListener("close",()=>{media.removeAttribute("src");trigger?.focus();trigger=null});
