@@ -11,7 +11,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Game OverTime">
   <meta property="og:title" content="Game OverTime · Passe-moi la manette !">
-  <meta property="og:description" content="Huit consoles rétro sur Android. Retrouve ta collection et fais découvrir tes jeux de cœur à la génération suivante.">
+  <meta property="og:description" content="Nintendo 64 et GameCube rejoignent la collection. Retrouve huit consoles rétro sur Android, hors connexion et sans publicité.">
   <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/game-overtime/">
   <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/game-overtime/assets/partage.jpg">
   <meta property="og:image:alt" content="L’OVNI de Game OverTime survole une galaxie de consoles rétro.">
@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/jersey.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/cartouche-bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="site.js?v=3" defer></script>
 </head>
 <body>
@@ -82,9 +82,27 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="shelf-title">Choisis ta <span class="pixel accent-lilac">console.</span></h2>
-          <p>Ouvre une fiche pour retrouver ses boutons<br class="wide-only"> et ses formats de jeu.</p>
+          <p>La Nintendo 64 et la GameCube rejoignent la collection. Ouvre une fiche pour retrouver ses commandes et ses formats de jeu.</p>
         </div>
         <div class="console-shelf">
+          <details class="console-card coral" data-system="n64">
+            <summary aria-label="Ouvrir la fiche Nintendo 64">
+              <span class="cart-ridges" aria-hidden="true"></span>
+              <span class="console-art"><img src="assets/n64.webp" width="180" height="110" loading="lazy" alt=""></span>
+              <span class="console-label"><span class="console-family">Salon</span><strong>Nintendo 64</strong></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+            </summary>
+            <div class="hardware-data"><p>Un pas au bord du vide ou une course à fond dans le virage&nbsp;? Incline le stick pour doser ton mouvement.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.z64</code>, <code>.v64</code>, <code>.n64</code></dd></div><div><dt>Commandes</dt><dd>Stick analogique, croix, A, B, quatre directions C, L, R, Z et Start.</dd></div></dl></div>
+          </details>
+          <details class="console-card violet" data-system="gcm">
+            <summary aria-label="Ouvrir la fiche GameCube">
+              <span class="cart-ridges" aria-hidden="true"></span>
+              <span class="console-art"><img src="assets/gcm.webp" width="180" height="110" loading="lazy" alt=""></span>
+              <span class="console-label"><span class="console-family">Salon</span><strong>GameCube</strong></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+            </summary>
+            <div class="hardware-data"><p>Retrouve tes jeux sur disque et leur deuxième stick, le stick C. Depuis la version 1.11.1, Dolphin utilise OpenGL ES pour afficher les jeux à leur résolution native sur les téléphones compatibles.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gcm</code>, <code>.iso</code></dd></div><div><dt>Commandes</dt><dd>Deux sticks, croix, A, B, X, Y, L, R, Z et Start.</dd></div></dl></div>
+          </details>
           <details class="console-card coral" data-system="nes">
             <summary aria-label="Ouvrir la fiche NES">
               <span class="cart-ridges" aria-hidden="true"></span>
@@ -138,24 +156,6 @@
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
             </summary>
             <div class="hardware-data"><p>Un indice en haut, une action en bas. Retrouve les jeux qui te faisaient jongler entre deux écrans.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.nds</code></dd></div><div><dt>Commandes</dt><dd>Deux écrans, zone tactile, croix directionnelle, A, B, X, Y, L, R, Start et Select.</dd></div></dl></div>
-          </details>
-          <details class="console-card coral" data-system="n64">
-            <summary aria-label="Ouvrir la fiche Nintendo 64">
-              <span class="cart-ridges" aria-hidden="true"></span>
-              <span class="console-art"><img src="assets/n64.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Salon</span><strong>Nintendo 64</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
-            </summary>
-            <div class="hardware-data"><p>À partir de la version 1.11.0, reprends le stick pour explorer les décors en 3D.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.z64</code>, <code>.v64</code>, <code>.n64</code></dd></div><div><dt>Commandes</dt><dd>Stick analogique, croix, A, B, quatre directions C, L, R, Z et Start.</dd></div></dl></div>
-          </details>
-          <details class="console-card violet" data-system="gcm">
-            <summary aria-label="Ouvrir la fiche GameCube">
-              <span class="cart-ridges" aria-hidden="true"></span>
-              <span class="console-art"><img src="assets/gcm.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Salon</span><strong>GameCube</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
-            </summary>
-            <div class="hardware-data"><p>À partir de la version 1.11.0, retrouve tes jeux sur disque et utilise le stick C pour déplacer la caméra.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gcm</code>, <code>.iso</code></dd></div><div><dt>Commandes</dt><dd>Deux sticks, croix, A, B, X, Y, L, R, Z et Start.</dd></div></dl></div>
           </details>
         </div>
       </div>
@@ -244,7 +244,7 @@
           <div class="guide-choices">
             <details name="guide" class="guide-entry" data-guide="importer" open>
               <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Retrouve tes jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Touche «&nbsp;Rechercher mes jeux&nbsp;» ou choisis un dossier. Game OverTime classe tes fichiers par console et regroupe les copies identiques. Quelques lettres suffisent pour retrouver un titre.</p><a href="assets/importer-affiche.webp" data-lightbox="Rechercher et importer tes jeux">Agrandir la fiche illustrée</a></div>
+              <div class="guide-text"><p>Touche «&nbsp;Rechercher mes jeux&nbsp;» ou choisis un dossier. Game OverTime classe tes fichiers par console et regroupe les copies identiques. Quelques lettres suffisent pour retrouver un titre.</p><p>Pour la Nintendo 64, choisis un fichier <code>.z64</code>, <code>.v64</code> ou <code>.n64</code>. Pour la GameCube, choisis une image de disque <code>.gcm</code> ou <code>.iso</code>. Si ton jeu est dans une archive ZIP, extrais-le d’abord.</p><a href="assets/importer-affiche.webp" data-lightbox="Rechercher et importer tes jeux">Agrandir la fiche illustrée</a></div>
             </details>
             <details name="guide" class="guide-entry" data-guide="jaquettes">
               <summary><i class="ico box-icon" aria-hidden="true"></i><span>Choisis ta jaquette</span><i class="fold-sign" aria-hidden="true"></i></summary>

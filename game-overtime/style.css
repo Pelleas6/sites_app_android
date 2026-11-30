@@ -79,7 +79,7 @@ h1{margin:1.2rem 0 1.35rem;font-size:clamp(4rem,6.9vw,7.15rem);letter-spacing:-.
 .section-head h2 .pixel,.living h2 .pixel,.android-panel h2 .pixel{font-size:1.26em;line-height:.73;letter-spacing:-.005em}
 .section-head p{font-size:1rem;color:var(--muted);line-height:1.45;max-width:29rem}
 .shelf{background:radial-gradient(ellipse at 96% 35%,#26133666,transparent 65%),var(--ink)}
-.console-shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.6rem,1.05vw,1rem);align-items:start}
+.console-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.6rem,1.05vw,1rem);align-items:start}
 .coral{--accent:#ff977d;--ctop:#42252e;--cbot:#231823;--edge:#7d4d55}
 .violet{--accent:#c7a6ff;--ctop:#37274c;--cbot:#221b32;--edge:#66527d}
 .leaf{--accent:#b4e681;--ctop:#29382d;--cbot:#1b2522;--edge:#4e6c51}
@@ -279,7 +279,7 @@ code{display:inline-block;padding:.04rem .38rem;font:1rem/1.4 ui-monospace,monos
   :root{--gutter:clamp(1.25rem,4vw,3rem)}
   .hero-inner{min-height:29.5rem}.hero-copy{width:51%}
   .hero-veil{background:linear-gradient(90deg,#0d081c 4%,#0f091fef 26%,#100920b8 41%,transparent 60%)}
-  .console-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+  .console-shelf{gap:.8rem}
   .console-card summary{min-height:10rem}.console-art img{height:5.3rem}
   .console-label{min-height:2.6rem}
   .feature-picker{column-gap:.6rem}
@@ -307,7 +307,7 @@ code{display:inline-block;padding:.04rem .38rem;font:1rem/1.4 ui-monospace,monos
   .ribbon ul{display:grid;grid-template-columns:1fr 1fr;min-height:4.6rem;padding:.65rem 0;gap:.65rem .8rem}
   .ribbon li{font-size:1.18rem;justify-content:flex-start;gap:.55rem}.ribbon li .ico{width:.94rem;height:.94rem}
   .section{padding-block:1.65rem}.section-head{display:block;margin-bottom:.95rem}.section-head p{margin-top:.4rem;max-width:30rem;font-size:1rem}.wide-only{display:none}
-  .console-shelf{gap:.62rem}.console-card summary{padding:.9rem .78rem .9rem;min-height:9.25rem}.console-art img{height:4.8rem}
+  .console-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:.62rem}.console-card summary{padding:.9rem .78rem .9rem;min-height:9.25rem}.console-art img{height:4.8rem}
   .console-family{font-size:.75rem}.console-label strong{font-size:1.12rem}.card-plus{right:.55rem;bottom:.9rem}
   .feature-slide{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy" "link";row-gap:.35rem}
   .play-carousel.is-ready{
