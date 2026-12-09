@@ -44,16 +44,25 @@
   let started = false, token, visibleAt = 0, visibleMs = 0, viewPromise;
   const sent = new Set();
   const params = new URLSearchParams(location.search);
-  let source = params.get('utm_source') || '';
+  let source = (params.get('utm_source') || '').toLowerCase().trim();
+  if (['googleads', 'google_ads', 'google-ads', 'adwords'].includes(source)) source = 'google';
+  if (['youtubeads', 'youtube_ads', 'youtube-ads'].includes(source)) source = 'youtube';
   if (!['instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook'].includes(source)) {
     let ref = ''; try { ref = new URL(document.referrer).hostname; } catch (_) {}
     source = /(^|\.)instagram\.com$/.test(ref) ? 'instagram' : /(^|\.)(youtube\.com|youtu\.be)$/.test(ref) ? 'youtube' : /(^|\.)google\.[a-z.]+$/.test(ref) ? 'google' : /(^|\.)bing\.com$/.test(ref) ? 'bing' : ref === location.hostname ? 'internal' : ref ? 'other' : 'direct';
   }
   const campaign = /^ovnis-[a-z0-9-]{1,40}$/.test(params.get('utm_campaign') || '') ? params.get('utm_campaign') : '';
+  // Send only a category. Click identifiers and arbitrary medium values stay in the browser.
+  const mediumTag = (params.get('utm_medium') || '').toLowerCase().trim();
+  const googleAd = ['gclid', 'gbraid', 'wbraid'].some(name => Boolean(params.get(name)));
+  const paidTag = /^(cpc|ppc|cpm|cpv|paid|display|paid[-_ ]?(search|social|video|display)|sponsored)$/.test(mediumTag);
+  const organicTag = /^(organic|organic[-_ ]?(search|social|video))$/.test(mediumTag);
+  const medium = googleAd || paidTag ? 'paid' : organicTag ? 'organic' : 'unknown';
+  if (googleAd && !params.get('utm_source') && ['direct', 'internal', 'other'].includes(source)) source = 'google';
   const post = event => fetch(endpoint + '/collect', {
     method: 'POST', credentials: 'omit', keepalive: true,
     headers: {'Content-Type': 'text/plain'},
-    body: JSON.stringify({page: key, event, token, source, campaign})
+    body: JSON.stringify({page: key, event, token, source, campaign, medium})
   });
   const send = event => {
     if (!started || disabled || sent.has(event)) return;
