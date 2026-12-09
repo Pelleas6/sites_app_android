@@ -31,6 +31,7 @@ DB.executescript('''
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS totals (page TEXT PRIMARY KEY, views INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS daily (day TEXT, page TEXT, event TEXT, source TEXT, campaign TEXT, count INTEGER NOT NULL, PRIMARY KEY(day,page,event,source,campaign));
+CREATE TABLE IF NOT EXISTS daily_medium (day TEXT, page TEXT, event TEXT, source TEXT, campaign TEXT, medium TEXT, count INTEGER NOT NULL, PRIMARY KEY(day,page,event,source,campaign,medium));
 CREATE TABLE IF NOT EXISTS seen (token TEXT, page TEXT, event TEXT, expires INTEGER NOT NULL, PRIMARY KEY(token,page,event));
 ''')
 DB.execute('INSERT OR IGNORE INTO meta VALUES (?,?)', ('since', dt.datetime.now(TZ).date().isoformat()))
@@ -50,7 +51,23 @@ def atomic(path, value):
 def snapshot():
     now = dt.datetime.now(TZ)
     with LOCK:
-        rows = [dict(zip(('day', 'page', 'event', 'source', 'campaign', 'count'), r)) for r in DB.execute('SELECT day,page,event,source,campaign,count FROM daily ORDER BY day,page,event,source,campaign')]
+        # Keep all existing daily totals authoritative, including writes from older collectors.
+        # Only explicitly classified events have a companion row. Unmarked history stays unknown.
+        fields = ('day', 'page', 'event', 'source', 'campaign')
+        by_key = collections.defaultdict(list)
+        for *key, medium, count in DB.execute(
+                'SELECT day,page,event,source,campaign,medium,count FROM daily_medium ORDER BY medium'):
+            by_key[tuple(key)].append((medium, count))
+        rows = []
+        for *key, total in DB.execute(
+                'SELECT day,page,event,source,campaign,count FROM daily ORDER BY day,page,event,source,campaign'):
+            base = dict(zip(fields, key))
+            remainder = total
+            for medium, count in by_key.get(tuple(key), ()):
+                rows.append({**base, 'medium': medium, 'count': count})
+                remainder -= count
+            if remainder > 0:
+                rows.append({**base, 'medium': 'unknown', 'count': remainder})
         totals = dict(DB.execute('SELECT page,views FROM totals'))
     windows = {}
     for days in (1, 7, 28):
@@ -65,7 +82,7 @@ def snapshot():
             old_views = sum(r['count'] for r in previous if r['page'] == page and r['event'] == 'view')
             window['pages'][page] = {**counts, 'previous_views': old_views, 'google_play_ctr_percent': round(100 * counts['google_play_click'] / counts['view'], 2) if counts['view'] else None}
         windows[str(days)] = window
-    result = {'schema': 1, 'updated_at': now.isoformat(), 'since': SINCE, 'timezone': 'Europe/Paris', 'definitions': {'views': 'Measured document loads, not unique visitors or sessions. Refreshes count. Tests, opted-out browsers and recognized bots excluded.', 'google_play_click': 'At most one Google Play click per measured document load. This is not an installation or sale.', 'engaged_10s': 'Document visible for at least 10 seconds.', 'scroll': 'At most one event per threshold and document, on pages taller than 1.2 screens.', 'previous_period': 'Previous calendar days; current period includes today, which is incomplete.', 'retention': 'Daily aggregate rows 395 days; lifetime views retained; per-document deduplication tokens 24 hours; no IP or user agent persisted.', 'privacy': 'No cookies, no cross-page identifier, no fingerprint. Opt-out preference only in localStorage. DNT and GPC respected.', 'quality': 'Approximate audience. Browser blockers, unrecognized bots and forged requests can affect counts.'}, 'lifetime_views': {p: totals.get(p, 0) for p in PAGES}, 'windows': windows, 'daily': rows}
+    result = {'schema': 1, 'updated_at': now.isoformat(), 'since': SINCE, 'timezone': 'Europe/Paris', 'definitions': {'medium': 'paid or organic only when explicitly identified; all other and historical traffic is unknown. The source and campaign are preserved. No raw click identifiers stored.', 'views': 'Measured document loads, not unique visitors or sessions. Refreshes count. Tests, opted-out browsers and recognized bots excluded.', 'google_play_click': 'At most one Google Play click per measured document load. This is not an installation or sale.', 'engaged_10s': 'Document visible for at least 10 seconds.', 'scroll': 'At most one event per threshold and document, on pages taller than 1.2 screens.', 'previous_period': 'Previous calendar days; current period includes today, which is incomplete.', 'retention': 'Daily aggregate rows 395 days; lifetime views retained; per-document deduplication tokens 24 hours; no IP or user agent persisted.', 'privacy': 'No cookies, no cross-page identifier, no fingerprint. Opt-out preference only in localStorage. DNT and GPC respected.', 'quality': 'Approximate audience. Browser blockers, unrecognized bots and forged requests can affect counts.'}, 'lifetime_views': {p: totals.get(p, 0) for p in PAGES}, 'windows': windows, 'daily': rows}
     atomic(REPORT / 'latest.json', json.dumps(result, ensure_ascii=False, indent=2))
     lines = ['# Audience des sites Game OverTime', '', 'Mis à jour : ' + now.isoformat(), 'Début de mesure : ' + SINCE, '', 'Les vues ne sont pas des visiteurs uniques. Les clics Google Play ne sont pas des installations.', '', '| Page | Vues cumulées | Vues 7 jours | Clics Google Play 7 jours | Taux de clic |', '|---|---:|---:|---:|---:|']
     for page in PAGES:
@@ -85,6 +102,7 @@ def maintenance():
             with LOCK:
                 DB.execute('DELETE FROM seen WHERE expires < ?', (int(time.time()),))
                 DB.execute('DELETE FROM daily WHERE day < ?', ((now.date() - dt.timedelta(days=395)).isoformat(),))
+                DB.execute('DELETE FROM daily_medium WHERE day < ?', ((now.date() - dt.timedelta(days=395)).isoformat(),))
                 DB.commit()
                 if last_backup != now.date():
                     backup_dir = DATA / 'backups'
@@ -188,6 +206,11 @@ class Handler(BaseHTTPRequestHandler):
                 day = dt.datetime.now(TZ).date().isoformat()
                 # Attribute later events to the same public campaign supplied by the page.
                 DB.execute('INSERT INTO daily VALUES (?,?,?,?,?,1) ON CONFLICT(day,page,event,source,campaign) DO UPDATE SET count=count+1', (day, page, event, source, campaign))
+                medium = body.get('medium')
+                if medium in ('paid', 'organic'):
+                    DB.execute('INSERT INTO daily_medium VALUES (?,?,?,?,?,?,1) '
+                               'ON CONFLICT(day,page,event,source,campaign,medium) DO UPDATE SET count=count+1',
+                               (day, page, event, source, campaign, medium))
                 if event == 'view':
                     DB.execute('INSERT INTO totals VALUES (?,1) ON CONFLICT(page) DO UPDATE SET views=views+1', (page,))
             DB.commit()

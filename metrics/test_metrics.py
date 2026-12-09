@@ -57,6 +57,21 @@ class MetricsTest(unittest.TestCase):
         self.assertTrue(pathlib.Path(self.temp.name + '/reports/latest.json').exists())
         self.assertEqual(self.request(path='/latest.json')[0], 404)
 
+    def test_medium_preserves_history_and_counts_each_event_once(self):
+        campaign = 'ovnis-medium-test'
+        base = {'page': 'sega', 'event': 'view', 'source': 'youtube', 'campaign': campaign}
+        for medium in (None, 'organic', 'paid', 'unexpected'):
+            body = {**base, 'token': str(uuid.uuid4())}
+            if medium is not None:
+                body['medium'] = medium
+            for event in ('view', 'view', 'google_play_click', 'google_play_click'):
+                self.assertEqual(self.request({**body, 'event': event})[0], 204)
+        snapshot = self.module.snapshot()
+        for event in ('view', 'google_play_click'):
+            rows = [r for r in snapshot['daily'] if r['campaign'] == campaign and r['event'] == event]
+            self.assertEqual({r['medium']: r['count'] for r in rows}, {'unknown': 2, 'organic': 1, 'paid': 1})
+            self.assertEqual(snapshot['windows']['7']['pages']['sega'][event], 4)
+
     def test_rejects_bad_payloads(self):
         body = {'page': 'sega', 'event': 'view', 'token': str(uuid.uuid4())}
         for invalid in ({**body, 'page': 'unknown'}, {**body, 'event': 'purchase'}, {**body, 'token': 'bad'}, ['list'], {'x': 'y'}):
