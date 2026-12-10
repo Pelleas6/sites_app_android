@@ -59,6 +59,20 @@
   const organicTag = /^(organic|organic[-_ ]?(search|social|video))$/.test(mediumTag);
   const medium = googleAd || paidTag ? 'paid' : organicTag ? 'organic' : 'unknown';
   if (googleAd && !params.get('utm_source') && ['direct', 'internal', 'other'].includes(source)) source = 'google';
+  // Only pass campaign categories to Google Play. Keep identifiers and other query values local.
+  if (!disabled) {
+    for (const link of document.querySelectorAll('a[data-play-store]')) {
+      const url = new URL(link.href);
+      const tags = new URLSearchParams();
+      const channel = ['instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook'].includes(source) ? source : 'ovnis-site';
+      tags.set('utm_source', channel);
+      tags.set('utm_campaign', campaign || url.searchParams.get('utm_campaign'));
+      if (medium !== 'unknown') tags.set('utm_medium', medium);
+      for (const [name, value] of tags) url.searchParams.set(name, value);
+      url.searchParams.set('referrer', tags.toString());
+      link.href = url.href;
+    }
+  }
   const post = event => fetch(endpoint + '/collect', {
     method: 'POST', credentials: 'omit', keepalive: true,
     headers: {'Content-Type': 'text/plain'},
@@ -74,8 +88,8 @@
     started = true;
     token = crypto.randomUUID(); // Lives in memory for this document only, never reused across pages.
     visibleAt = performance.now();
-    viewPromise = post('view').then(r => { if (!r.ok) throw new Error('Collection unavailable'); return refresh(); });
-    viewPromise.catch(() => {});
+    viewPromise = post('view').then(r => { if (!r.ok) throw new Error('Collection unavailable'); });
+    viewPromise.then(refresh).catch(() => {});
   }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') { start(); visibleAt = performance.now(); }
