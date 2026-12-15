@@ -11,8 +11,8 @@
   button[aria-pressed=true]{background:#65efd6}
   iframe{border:0;display:block;margin:auto;transform-origin:top center}
 </style>
-<div><output>Chargement</output></div>
-<iframe title="Aperçu de la vitrine" height="844" width="390" src="../"></iframe>
+<div><output>Chargement</output> <span id="summary"></span></div>
+<iframe title="Aperçu de la vitrine" height="844" width="390"></iframe>
 <script>
   const frame = document.querySelector('iframe');
   const statusText = document.querySelector('output');
@@ -38,12 +38,15 @@
     frame.height = width < 761 ? 844 : 950;
     options.forEach(button => button.setAttribute('aria-pressed',String(+button.textContent === width)));
     frame.style.transform = 'none';
-    frame.style.marginLeft = (document.documentElement.clientWidth-width)/2+'px';
+    frame.style.marginLeft = (document.documentElement.clientWidth-frame.clientWidth)/2+'px';
     frame.style.transform = 'scale('+Math.min(1,document.documentElement.clientWidth/width)+')';
     const [w,...issues] = measure();
+    if (w !== width) issues.push("largeur incorrecte");
     statusText.textContent = w+' px · '+(issues.join(', ') || 'OK');
+    return issues;
   }
   frame.addEventListener('load',async () => {
+    if (options.length || !frame.contentDocument.querySelector('main')) return;
     await frame.contentDocument.fonts.ready;
     widths.forEach(w => {
       const button = document.createElement('button');
@@ -52,7 +55,13 @@
       button.onclick=()=>show(w);
       statusText.before(button);
     });
+    const failed = widths.filter(width => show(width).length);
+    document.querySelector('#summary').textContent = failed.length
+      ? 'À vérifier · ' + failed.join(', ')
+      : widths.length + ' largeurs vérifiées';
     show(390);
   });
+  // The preview should always use the current deployment, even after a cached test.
+  frame.src = '../?apercu=' + Date.now();
 </script>
 </html>
