@@ -257,7 +257,7 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .organ {aspect-ratio:1/1.26}
   .organ span {padding:18% 7% 9%; font-size:clamp(16px,4.55vw,24px)}
   .app,.quiz-layout {grid-template-columns:1fr; gap:0}
-  .vessel {position:relative; inset:auto; width:min(100vw,760px); justify-self:center; left:50%; transform:translateX(-50%); aspect-ratio:1.74; mask-image:linear-gradient(#000 75%,transparent); grid-column:1; min-width:0}
+  .vessel {position:relative; inset:auto; width:min(100vw,760px); justify-self:start; left:50%; transform:translateX(-50%); aspect-ratio:1.74; mask-image:linear-gradient(#000 75%,transparent); grid-column:1; min-width:0}
   .quiz-layout {display:block}
   .motion {left:8%; bottom:22%; font-size:12px}
   .game {position:relative; padding:0 0 44px; margin-top:-1vw}

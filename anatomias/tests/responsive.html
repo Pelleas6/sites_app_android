@@ -16,17 +16,20 @@
 <script>
   const frame = document.querySelector('iframe');
   const statusText = document.querySelector('output');
-  const widths = [320,360,390,412,480,600,760,761,768,820,940,941,1024,1121,1280,1440,1920];
+  const widths = [320,360,390,412,480,600,740,760,761,768,820,940,941,1024,1121,1280,1440,1920];
   const options = [];
   function measure() {
     const doc = frame.contentDocument;
     const root = doc.documentElement;
     const failures = [];
     if (root.scrollWidth > root.clientWidth) failures.push('débordement horizontal');
-    for (const element of doc.querySelectorAll('h1, .actions, .pin, .perks, .organ, .answers button, nav a, .button')) {
+    for (const element of doc.querySelectorAll('h1, .actions, .pin, .perks, .organ, .answers button, .motion, nav a, .button')) {
       const r = element.getBoundingClientRect();
       if (r.width && (r.left < -1 || r.right > root.clientWidth+1)) failures.push(element.innerText);
     }
+    const scene = doc.querySelector('.vessel').getBoundingClientRect();
+    const isMobile = frame.contentWindow.matchMedia('(max-width:760px)').matches;
+    if (isMobile && Math.abs(scene.left + scene.right - root.clientWidth) > 2) failures.push('centrage du vaisseau');
     const label = doc.querySelector('.neck').getBoundingClientRect();
     const actions = doc.querySelector('.actions').getBoundingClientRect();
     const last = doc.querySelector('.actions a:last-child').getBoundingClientRect();
