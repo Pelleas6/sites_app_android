@@ -60,7 +60,7 @@ nav a:hover,.source:hover {color:var(--aqua)}
 .more:hover {color:white}
 .more svg:last-child {stroke-width:2}
 
-.hero {position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 68% 47%,#064454 0%,#031826 42%,transparent 68%),linear-gradient(115deg,#030f1a,#031320 74%,#02121b)}
+.hero {position:relative; isolation:isolate; overflow:hidden; overflow:clip; background:radial-gradient(ellipse at 68% 47%,#064454 0%,#031826 42%,transparent 68%),linear-gradient(115deg,#030f1a,#031320 74%,#02121b)}
 .stage {position:relative; display:flex; flex-direction:column; justify-content:center; min-height:clamp(590px,46vw,700px); padding:64px 0 74px}
 .intro,.pitch {width:53%; position:relative; z-index:1; pointer-events:none}
 .actions a,.pitch p,h1,.kicker,.perks {pointer-events:auto}
@@ -123,13 +123,13 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .organ:hover img {transform:scale(1.07)}
 .organ:hover i,.poster:hover i {color:var(--ink); background:var(--aqua)}
 
-.quiz {position:relative; overflow:hidden; border-block:1px solid var(--rule); background:#041422}
+.quiz {position:relative; overflow:hidden; overflow:clip; border-block:1px solid var(--rule); background:#041422}
 .quiz-layout,.app {display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7%}
 .quiz-layout {min-height:clamp(550px,46vw,650px); position:relative; align-content:center; row-gap:0}
 .quiz-heading {grid-column:2; z-index:1; padding-top:54px}
 .quiz-heading h2 {margin:12px 0 24px}
 .modes {margin:0 0 23px; width:100%; border-color:#325564; background:#02101b}
-.modes button {flex:1 0 auto; padding:0 8px; gap:7px; font-size:clamp(13px,1.02vw,15px); min-height:42px}
+.modes button {flex:1 1 auto; padding:0 8px; gap:7px; font-size:clamp(13px,1.02vw,15px); min-height:42px}
 .modes svg {width:1.3em; height:1.3em}
 .vessel.still .motion {display:none}
 .vessel {position:absolute; inset:0 auto 0 -12%; width:69%; background:center/cover url(assets/circulation.webp); mask-image:linear-gradient(to right,transparent,#000 10%,#000 72%,transparent)}
@@ -306,7 +306,10 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .vessel.mystery .lens,.vessel .medal {height:81%}
   .medal {padding:5px}
   .hint {left:auto; right:6%; bottom:11%; transform:none; padding:10px 13px; font-size:13px}
-  .game-actions {gap:6px 14px}
+  .game-actions {gap:10px 14px}
+  .game-actions:has(#review:not([hidden])) {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px}
+  .game-actions:has(#review:not([hidden])) .button {white-space:normal; padding:6px 9px; gap:5px; font-size:clamp(12px,3.3vw,14px)}
+  .game-actions:has(#review:not([hidden])) svg {display:none}
   #question {margin:13px 0 16px}
   #feedback {margin:15px 0; font-size:15px}
   #picker {padding:28px 20px 20px}
@@ -377,7 +380,8 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .illustration.face {height:auto; max-height:none}
   .notes {padding:22px 24px}
   .notes h2 {font-size:30px}
-  .source,#next-view {margin:12px 0 0}
+  .source {margin:12px 0 18px}
+  #next-view {margin:10px 0 0}
   .dismiss {right:10px; top:10px; width:38px; height:38px}
 }
 @media (max-width:459px) {
@@ -390,7 +394,7 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   footer nav {gap:16px}
 }
 @media (max-width:380px) {
-  .modes button {font-size:11px; padding:0 3px}
+  .modes button {font-size:clamp(11.5px,3.38vw,12.5px); padding:0 3px}
   .layers button {padding-inline:13px}
   .portrait[data-active=squelette] .cheek {--lead:8vw}
   .to-zoom {font-size:13px}

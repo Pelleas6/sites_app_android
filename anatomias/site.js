@@ -110,7 +110,7 @@
     },
     frontal: {
       title: 'L’os frontal', group: 'Crâne', point: [48, 12.5],
-      text: 'Ce que tu sens sous la peau de ton front, c’est un seul grand os. Sa courbe protège l’avant du cerveau. Plus bas, il forme aussi une partie du toit des deux orbites.',
+      text: 'Cet os protège l’avant du cerveau et forme une partie du toit des deux orbites. Sur le dessus du crâne, les lignes en zigzag sont les sutures qui unissent les os entre eux.',
       source: 'Cleveland Clinic', url: 'https://my.clevelandclinic.org/health/body/skull-anatomy'
     },
     mandibule: {
@@ -316,7 +316,8 @@
         if (daily?.day === day && Array.isArray(daily.picks) && daily.picks.length <= round.length &&
             daily.picks.every((value, i) => round[i].choices.includes(value))) {
           picks = daily.picks.slice();
-          position = daily.done && picks.length === round.length ? round.length : Math.max(0, picks.length - 1);
+          position = daily.done && picks.length === round.length ? round.length :
+            daily.position === picks.length && picks.length < round.length ? picks.length : Math.max(0, picks.length - 1);
         }
       } else if (key === 'zoom') round = engine.zoom(zoomed);
       else if (key === 'mixed') round = engine.mixed(played);
@@ -378,9 +379,8 @@
     const errors = round.filter((item, i) => item.correct !== picks[i]);
     const score = round.length - errors.length;
     const perfect = errors.length === 0;
-    const previous = records[key];
     if (key !== 'review' && key !== 'daily') {
-      records[key] = Math.max(score, previous || 0);
+      records[key] = Math.max(score, records[key] || 0);
       save();
     }
     medal.querySelector('span').textContent = score + ' / ' + round.length;
@@ -388,15 +388,24 @@
     $('#counter').textContent = 'Résultat';
     question.textContent = score + ' / ' + round.length + (perfect ? ' · Sans faute !' : ' · Série terminée');
     const count = errors.length;
-    const prompt = count > 1 ? 'Reprends tes ' + count + ' erreurs pour les retenir.' : 'Reprends la question qui t’a échappé.';
+    const prompt = count > 1 ? 'Tu peux retenter les ' + count + ' questions qui t’ont échappé.' : 'Tu peux retenter la question qui t’a échappé.';
     const note = key === 'daily' ? 'Un nouveau défi t’attend demain.' :
       key === 'review' ? (perfect ? 'Tu as corrigé toutes tes erreurs.' : '') :
-      'Meilleur score · ' + records[key] + ' / 5';
+      'Ton record est de ' + records[key] + ' sur 5.';
     feedback.textContent = [note, perfect ? (key === 'zoom' ? 'Essaie maintenant une autre série d’images.' : 'Essaie une série qui mélange les thèmes.') : prompt].filter(Boolean).join(' ');
     review.hidden = perfect;
     review.onclick = () => start('review', true, errors);
     review.textContent = count > 1 ? 'Revoir mes erreurs' : 'Revoir mon erreur';
     advance.querySelector('span').textContent = key === 'zoom' ? 'Encore 5 zooms' : '5 autres questions';
+  }
+  // Match a correction to the most relevant landmark in each view.
+  function relatedView(item) {
+    const landmark = {
+      muscles0:'masseter', muscles1:'temporal', muscles2:'temporal', muscles3:'cou', muscles4:'masseter',
+      squelette0:'frontal', squelette1:'mandibule', squelette2:'vertebres', squelette3:'vertebres', squelette4:'frontal',
+      nerfs0:'cortex', nerfs1:'fibres', nerfs2:'fibres', nerfs3:'moelle', nerfs4:'cortex'
+    };
+    return landmark[item.id] || item.key;
   }
   function render(focus) {
     const {round, position, picks} = game;
@@ -442,7 +451,7 @@
         feedback.append(prefix, item.why);
         advance.querySelector('span').textContent = position === round.length - 1 ? 'Voir mon score' : 'Question suivante';
         explain.hidden = false;
-        explain.onclick = () => openView(layers[item.key]?.[0] || item.key, true);
+        explain.onclick = () => openView(relatedView(item), true);
       }
     }
     if (focus) {
@@ -453,7 +462,7 @@
   }
   function rememberDay() {
     if (game.key !== 'daily') return;
-    daily = {day: game.day, picks: game.picks.slice(), done: game.position === game.round.length};
+    daily = {day: game.day, picks: game.picks.slice(), position: game.position, done: game.position === game.round.length};
     save();
   }
   function choose(item, choice) {
