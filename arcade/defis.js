@@ -1,0 +1,446 @@
+/* Game OverTime — web challenges. No accounts, network calls or persistent player data. */
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const room = byId('playroom');
+  if (!room.showModal) return;
+  const section = byId('defis');
+  const mode = section.dataset.edition;
+  const title = byId('arcade-title');
+  const gameTitle = title.textContent;
+  const canvas = byId('scene');
+  const gameButton = section.querySelector('[data-launch="' + mode + '"]');
+  const quizButton = section.querySelector('[data-launch="quiz"]');
+  const caption = button => button.querySelector('.launch-action span');
+  const audioBtn = byId('arc-audio');
+  const pause = byId('pause');
+  const overlay = byId('pause-overlay');
+  const resume = byId('unpause');
+  const pauseLabel = byId('ready');
+  // The daily selection rolls over at midnight in Paris, including summer time.
+  const parisDate = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris'}).format(new Date());
+  const [day,month,year] = parisDate.split('/').map(Number);
+  const startOfDay = Number.isFinite(year) ? Math.floor(Date.UTC(year, month - 1, day) / 86400000) : Math.floor(Date.now() / 86400000);
+  const medals = {game: null, quiz: null};
+  const actionButtons = Array.from(room.querySelectorAll('[data-do]'));
+  const progress = Array.from(room.querySelectorAll('.round-track i'));
+  const options = byId('options');
+  const next = byId('advance');
+  const question = byId('prompt');
+  const explanation = byId('explanation');
+  const share = byId('challenge');
+  const best = byId('best');
+  const review = byId('review');
+  const mistakes = byId('mistakes');
+  let scoreType, shareLink, shareText;
+  let audio, soundOn = false;
+
+  // Audio is synthesized only after an explicit opt-in.
+  const signals = {
+    star: [880,1320], jump: [320,480], lane: [250], hit: [160,95],
+    correct: [524,660,784], wrong: [280,210], win: [524,660,784,1048], start: [440,880]
+  };
+  function sound(id) {
+    if (!soundOn || !audio) return;
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    signals[id].forEach((frequency,i) => {
+      const t = audio.currentTime + i * .075;
+      const note = audio.createOscillator(), gain = audio.createGain();
+      note.type = 'triangle';
+      note.frequency.value = frequency;
+      gain.gain.setValueAtTime(.0001,t);
+      gain.gain.linearRampToValueAtTime(.085,t+.009);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+.14);
+      note.connect(gain); gain.connect(audio.destination);
+      note.start(t); note.stop(t+.15);
+    });
+  }
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  audioBtn.hidden = !Audio;
+  audioBtn.onclick = () => {
+    try {
+      if (!audio) audio = new Audio();
+      soundOn = !soundOn;
+      audioBtn.setAttribute('aria-pressed',String(soundOn));
+      audioBtn.querySelector('span').textContent = soundOn ? 'ON' : 'OFF';
+      sound('star');
+    } catch { soundOn = false; audioBtn.hidden = true; }
+  };
+  function changeView(view, name) {
+    room.dataset.view = view;
+    title.textContent = name;
+    byId('play-quiz').hidden = view !== 'quiz';
+    byId('play-game').hidden = view !== 'game';
+    byId('scorecard').hidden = view !== 'result';
+    pause.hidden = view !== 'game';
+    if (!room.open) room.showModal();
+    room.scrollTop = 0;
+  }
+  function focusOn(element) {
+    element.focus({preventScroll:true});
+  }
+  // Same public round for all players arriving that day. Five disjoint
+  // rounds per pack with one card from each of five categories.
+  function shuffled(items, seed) {
+    const list = items.slice();
+    let x = Math.imul(seed+17, 0x9e3779b1) >>> 0;
+    for (let i=list.length-1;i>0;i--) {
+      x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+      const j = (x >>> 0) % (i+1);
+      [list[i],list[j]]=[list[j],list[i]];
+    }
+    return list;
+  }
+  let pack = startOfDay, index = 0, correct = 0, round = 0;
+  let cards, inQuiz = false, answered = false;
+  function launchQuiz() {
+    changeView('quiz', 'Quiz rétro');
+    if (!inQuiz) {
+      cards = window.retroQuestions.map((group, i) => {
+        const choices = shuffled(group,Math.floor(pack/5)+i*991);
+        return choices[(pack+round)%5];
+      });
+      correct = 0;
+      index = 0;
+      progress.forEach(e=>e.className='');
+      inQuiz = true;
+      showQuestion();
+    } else {
+      focusOn(answered ? explanation : question);
+      if (answered) next.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+  }
+  function showQuestion() {
+    const [clue, text, choices, , alternative] = cards[index];
+    answered = false;
+    caption(quizButton).textContent = 'Continuer · ' + (index+1) + '/5';
+    byId('round-no').textContent = 'Question ' + (index+1) + ' sur 5';
+    byId('total-correct').textContent = correct + ' / 5';
+    progress[index].className = 'active';
+    const img = byId('clue-image'), symbol = byId('clue-sign');
+    const hasImage = !clue.startsWith('@');
+    img.hidden = !hasImage;
+    img.parentElement.classList.toggle('mystery', !!alternative);
+    symbol.setAttribute('aria-hidden','true');
+    symbol.textContent = alternative ? '?' : hasImage ? '' : clue.slice(1);
+    question.textContent = text;
+    if (hasImage) {
+      img.alt = alternative || '';
+      img.onerror = () => {
+        img.hidden = true;
+        symbol.textContent = '?';
+        if (alternative) question.textContent = alternative + ' ' + text;
+      };
+      img.src = 'assets/' + clue + '.webp';
+    }
+    if (!hasImage) {
+      symbol.removeAttribute('aria-hidden');
+      question.setAttribute('aria-describedby', 'clue-sign');
+    } else if (alternative) question.setAttribute('aria-describedby', 'clue-image');
+    else question.removeAttribute('aria-describedby');
+    options.replaceChildren();
+    byId('solution').hidden = true;
+    const order = shuffled(choices, pack*13+round*5+index);
+    order.forEach((value,i) => {
+      const btn = document.createElement('button'), letter = document.createElement('span');
+      btn.type = 'button';
+      btn.className = 'option';
+      letter.textContent = 'ABC'[i];
+      letter.setAttribute('aria-hidden','true');
+      btn.append(letter,document.createTextNode(value));
+      btn.onclick = () => choose(btn, value===choices[0], order.indexOf(choices[0]));
+      options.append(btn);
+    });
+    room.scrollTop = 0;
+    focusOn(question);
+  }
+  function choose(button, hit, answerIndex) {
+    if (answered) return;
+    answered = true;
+    const [, , answers, reason, mystery] = cards[index];
+    if (mystery) {
+      const img = byId('clue-image');
+      img.parentElement.classList.remove('mystery');
+      img.alt = answers[0];
+      byId('clue-sign').textContent = '';
+    }
+    for (const b of options.children) {
+      b.setAttribute('aria-disabled','true');
+      b.tabIndex = -1;
+    }
+    const answer = options.children[answerIndex];
+    answer.classList.add('correct');
+    answer.firstChild.textContent = '✓';
+    if (hit) correct++;
+    else {
+      button.classList.add('wrong');
+      button.firstChild.textContent = '×';
+    }
+    sound(hit ? 'correct' : 'wrong');
+    byId('total-correct').textContent = correct + ' / 5';
+    progress[index].className = hit ? 'hit' : 'miss';
+    const verdict = document.createElement('strong');
+    verdict.textContent = hit ? 'Bien vu ! ' : 'La bonne réponse était « ' + answers[0] + ' ». ';
+    if (!hit) verdict.className = 'retry';
+    explanation.replaceChildren(verdict,document.createTextNode(reason));
+    byId('solution').hidden = false;
+    next.textContent = index === 4 ? 'Voir mon score' : 'Question suivante →';
+    focusOn(explanation);
+    if (next.getBoundingClientRect().bottom > room.getBoundingClientRect().bottom - 8)
+      room.scrollTop = room.scrollHeight;
+  }
+  next.onclick = () => {
+    if (!answered) return;
+    if (index < 4) { index++; showQuestion(); return; }
+    inQuiz = false;
+    caption(quizButton).textContent = 'Rejouer · ' + correct + '/5';
+    const award = ['Premier essai','En route','Sur la bonne piste','Bon réflexe','Presque parfait','Sans faute !'][correct];
+    showScore('quiz',correct,award,'#quiz-'+pack+'-'+round);
+    if (++round === 5) { round = 0; pack = (pack + 5) % 100000; }
+  };
+
+  let game, state = 'idle', frame = 0, previous = 0, countdown = 0;
+  let track = startOfDay;
+  const lives = byId('lives');
+  function report(points, hearts, seconds) {
+    byId('points').textContent = points + (points===1 ? ' pt':' pts');
+    byId('remaining').textContent = seconds + ' s';
+    lives.setAttribute('aria-label',hearts+(hearts>1 ? ' vies' : ' vie'));
+    Array.from(lives.children).forEach((e,i)=>e.classList.toggle('lost',i>=hearts));
+  }
+  function stopFrame() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  function tick(now) {
+    const elapsed = Math.min(.09,Math.max(0,(now-previous)/1000));
+    previous = now;
+    if (state === 'count') {
+      countdown -= elapsed;
+      pauseLabel.textContent = String(Math.max(1,Math.ceil(countdown/.73)));
+      if (countdown <= 0) {
+        overlay.hidden = true;
+        state = 'running';
+        sound('start');
+      }
+    } else if (state === 'running') {
+      const result = game.advance(elapsed);
+      if (result) {
+        state = 'end';
+        caption(gameButton).textContent = 'Rejouer';
+        showScore('game',result.points,result.finished?'Arrivée !':'Fin de partie','#arcade-'+track);
+        return;
+      }
+    } else return;
+    frame = requestAnimationFrame(tick);
+  }
+  function countIn(seconds) {
+    stopFrame();
+    state = 'count';
+    resume.textContent = 'Reprendre';
+    pause.hidden = false;
+    overlay.hidden = false;
+    overlay.classList.add('countdown');
+    resume.hidden = true;
+    countdown = seconds;
+    previous = performance.now();
+    pauseLabel.textContent = String(Math.ceil(countdown/.73));
+    focusOn(title);
+    frame = requestAnimationFrame(tick);
+  }
+  function suspend() {
+    if (state !== 'running' && state !== 'count') return;
+    stopFrame();
+    state = 'paused';
+    overlay.hidden = false;
+    overlay.classList.remove('countdown');
+    pauseLabel.textContent = 'En pause';
+    pause.hidden = true;
+    resume.hidden = false;
+    if (room.open) focusOn(resume);
+  }
+  function launchGame(readyOnly=false) {
+    changeView('game',gameTitle);
+    caption(gameButton).textContent = 'Reprendre';
+    if (state === 'paused') {
+      if (readyOnly) { pause.hidden = true; focusOn(resume); }
+      else countIn(1.46);
+      return;
+    }
+    game = window.makeRetroGame(canvas,mode,track,report,sound);
+    if (readyOnly) {
+      state = 'count';
+      suspend();
+      pauseLabel.textContent = 'Prêt à jouer ?';
+      resume.textContent = 'Jouer';
+    } else countIn(2.19);
+  }
+  const unpause = () => {
+    if (state !== 'paused') return;
+    pause.hidden = false;
+    resume.textContent = 'Reprendre';
+    countIn(1.46);
+  };
+  pause.onclick = suspend;
+  resume.onclick = unpause;
+  document.addEventListener('visibilitychange',() => { if (document.hidden) suspend(); });
+  window.addEventListener('blur',suspend);
+  window.addEventListener('pagehide',suspend);
+  room.addEventListener('close',() => {
+    suspend();
+    if (location.hash.match(/^#(?:quiz|arcade)(?:-|$)/)) {
+      history.replaceState(history.state,'','#defis');
+    }
+  });
+  function act(command) {
+    if (state !== 'running') return;
+    game.action(command);
+    const button = actionButtons.find(e=>e.dataset.do===command);
+    if (!button) return;
+    button.classList.add('pressed');
+    setTimeout(()=>button.classList.remove('pressed'),105);
+  }
+  for (const button of actionButtons) {
+    button.addEventListener('pointerdown',e=>{
+      if (e.isPrimary && e.button===0) act(button.dataset.do);
+    });
+    button.addEventListener('click',e=>{ if (!e.detail || !window.PointerEvent) act(button.dataset.do); });
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    if (!e.isPrimary || e.button !== 0) return;
+    const box = canvas.getBoundingClientRect();
+    act(mode==='saut'?'jump':e.clientX<box.left+box.width/2?'left':'right');
+    focusOn(title);
+  });
+  room.addEventListener('keydown',e=>{
+    if (room.dataset.view!=='game' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.toLowerCase()==='p') {
+      e.preventDefault();
+      if (!e.repeat) state==='paused'?unpause():suspend();
+      return;
+    }
+    if (state === 'paused' || (e.code==='Space' && e.target.tagName==='BUTTON' && !e.target.dataset.do)) return;
+    const command = mode==='saut' ? ({Space:'jump',ArrowUp:'jump'})[e.code] :
+      ({ArrowLeft:'left',ArrowRight:'right'})[e.code];
+    if (command) {
+      e.preventDefault();
+      if (!e.repeat) act(command);
+    }
+  });
+  // Only a public puzzle / track number travels in a shared URL, never a score or visitor token.
+  review.onclick = () => {
+    mistakes.hidden = !mistakes.hidden;
+    review.setAttribute('aria-expanded',String(!mistakes.hidden));
+    review.textContent = mistakes.hidden ? 'Mes erreurs (' + (5-correct) + ')' : 'Masquer le détail';
+    if (!mistakes.hidden) review.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  function showScore(type, score, award, hash) {
+    scoreType = type;
+    const quiz = type==='quiz';
+    const name = quiz ? 'Quiz rétro' : gameTitle;
+    const unit = quiz ? ' / 5' : ' pts';
+    const previousBest = medals[type];
+    medals[type] = Math.max(score,previousBest||0);
+    const record = previousBest !== null && score > previousBest;
+    const cover = (quiz ? quizButton : gameButton).querySelector('img');
+    byId('results-art').src = cover.currentSrc || cover.src;
+    review.hidden = !quiz || correct===5;
+    share.classList.toggle('solo',review.hidden);
+    review.setAttribute('aria-expanded','false');
+    mistakes.hidden = true;
+    mistakes.replaceChildren();
+    if (!review.hidden) {
+      review.textContent = 'Mes erreurs (' + (5-correct) + ')';
+      cards.forEach(([art, prompt, answers, reason],i)=>{
+        if (!progress[i].classList.contains('miss')) return;
+        const item = document.createElement('article');
+        const q = document.createElement('h4'), a = document.createElement('strong');
+        q.textContent = (i+1) + '. ' + (art.startsWith('@') ? art.slice(1)+' · ' : '') + prompt;
+        a.textContent = answers[0];
+        item.append(q);
+        if (!art.startsWith('@')) {
+          const image = new Image();
+          image.alt = '';
+          image.src = 'assets/' + art + '.webp';
+          item.append(image);
+        }
+        item.append(a,document.createTextNode(reason));
+        mistakes.append(item);
+      });
+    }
+    byId('award').textContent = award;
+    byId('final-score').textContent = score + unit;
+    best.textContent = record ? 'Nouveau record sur cette page !' :
+      previousBest !== null ? 'Meilleur score ici · ' + medals[type] + unit :
+      quiz ? 'Une autre série de cinq questions ?' : 'Rejoue le même parcours pour battre ton score.';
+    byId('replay').textContent = quiz ? 'Autre série' : 'Rejouer';
+    byId('switch-mode').textContent = quiz ? (state==='paused'?'Reprendre le jeu':gameTitle) : (inQuiz?'Continuer le quiz':'Quiz rétro');
+    byId('switch-mode').hidden = (quiz ? gameButton : quizButton).hidden;
+    shareLink = document.querySelector('link[rel=canonical]').href + hash;
+    shareText = 'J’ai fait ' + score + unit + ' sur ' + name + ' dans Game OverTime. À toi de jouer !';
+    byId('sent').textContent = '';
+    byId('share-copy').hidden = true;
+    changeView('result',name);
+    focusOn(byId('final-score'));
+    if (score>0) sound('win');
+  }
+  byId('replay').onclick = () => scoreType==='quiz' ? launchQuiz() : launchGame();
+  byId('switch-mode').onclick = () => scoreType==='quiz' ? launchGame() : launchQuiz();
+  share.onclick = async () => {
+    const link = shareLink;
+    const message = shareText;
+    if (navigator.share) {
+      try {
+        await navigator.share({text:message,url:link});
+        return;
+      } catch (e) { if (e.name==='AbortError') return; }
+    }
+    const value = message + ' ' + link;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (shareLink===link) byId('sent').textContent='Score et lien du défi copiés.';
+    } catch {
+      const field = byId('share-copy');
+      field.hidden = false;
+      field.value = value;
+      field.select();
+      byId('sent').textContent='Copie le texte pour envoyer le défi.';
+    }
+  };
+
+  gameButton.hidden = !window.makeRetroGame || !canvas.getContext('2d');
+  quizButton.hidden = !window.retroQuestions;
+  if (gameButton.hidden && quizButton.hidden) return;
+  section.hidden = false;
+  document.querySelectorAll('.to-challenges,.defis-shortcut').forEach(e=>e.hidden=false);
+  gameButton.onclick = () => launchGame();
+  quizButton.onclick = launchQuiz;
+  if (new URLSearchParams(location.search).get('audience_test')==='1') {
+    byId('other-game').search='?audience_test=1';
+  }
+  function directChallenge() {
+    if (room.open) return;
+    const quiz = /^#quiz(?:-(\d{1,5})-([0-4]))?$/.exec(location.hash);
+    const race = /^#arcade(?:-(\d{1,5}))?$/.exec(location.hash);
+    if (!quiz && !race) return;
+    section.scrollIntoView({block:'start',behavior:'instant'});
+    if (quiz && !quizButton.hidden) {
+      if (quiz[1]) {
+        pack = Number(quiz[1]);
+        round = Number(quiz[2]);
+        inQuiz = false;
+      }
+      focusOn(quizButton);
+      launchQuiz();
+    } else if (race && !gameButton.hidden) {
+      if (race[1] && track !== Number(race[1])) {
+        track = Number(race[1]);
+        state = 'idle';
+      }
+      focusOn(gameButton);
+      launchGame(true);
+    }
+  }
+  window.addEventListener('hashchange',directChallenge);
+  directChallenge();
+})();

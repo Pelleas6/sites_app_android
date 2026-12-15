@@ -25,8 +25,12 @@
   <link rel="stylesheet" href="../arcade/base.css?v=1">
   <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="../metrics/audience.css?v=1">
+  <link rel="stylesheet" href="../arcade/defis.css?v=1">
   <script src="../arcade/ui.js?v=1" defer></script>
   <script src="site.js?v=8" defer></script>
+  <script src="questions.js?v=1" defer></script>
+  <script src="../arcade/jeux.js?v=1" defer></script>
+  <script src="../arcade/defis.js?v=1" defer></script>
   <script src="../metrics/audience.js?v=2" defer></script>
 </head>
 <body>
@@ -34,12 +38,12 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
-      <nav class="nav-main" aria-label="Navigation principale"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
+      <nav class="nav-main" aria-label="Navigation principale"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
       <div class="nav-actions">
         <a class="android-link" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Accès au test</a>
         <details class="mobile-nav">
           <summary aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
-          <nav aria-label="Menu mobile"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android">Accès Android</a></nav>
+          <nav aria-label="Menu mobile"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android">Accès Android</a></nav>
         </details>
       </div>
     </div>
@@ -52,6 +56,7 @@
           sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
           width="1536" height="1024" alt="Le pilote bleu de Game OverTime présente une course rétro sur un téléphone, au coucher du soleil." fetchpriority="high">
       </div>
+      <a class="defis-shortcut" href="#defis" hidden><i class="ico alien-icon" aria-hidden="true"></i>Mini-jeu et quiz<span aria-hidden="true">↓</span></a>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i> Émulateur <span aria-hidden="true">/</span> 5 consoles</p>
@@ -73,6 +78,28 @@
         <li><i class="ico flag-icon" aria-hidden="true"></i>Sauvegardes</li>
       </ul>
     </div>
+    <section class="defis wrap" id="defis" data-edition="turbo" aria-labelledby="defis-title" hidden>
+      <div class="section-head">
+        <h2 id="defis-title">À toi de <span class="pixel">jouer.</span></h2>
+        <p>Un nouveau défi chaque jour, sans installation.</p>
+      </div>
+      <div class="cartridges">
+          <button type="button" class="cartridge" data-launch="turbo" aria-haspopup="dialog">
+            <img src="../arcade/turbo-680.webp" srcset="../arcade/turbo-680.webp 680w, ../arcade/turbo-1120.webp 1120w"
+              sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
+            <span class="game-tag">Mini-jeu · 40 s</span>
+            <strong class="pixel">Turbo Azur</strong>
+            <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Jouer</span></span>
+          </button>
+          <button type="button" class="cartridge" data-launch="quiz" aria-haspopup="dialog">
+            <img src="../arcade/quiz-680.webp" srcset="../arcade/quiz-680.webp 680w, ../arcade/quiz-1120.webp 1120w"
+              sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
+            <span class="game-tag">5 questions</span>
+            <strong class="pixel">Quiz rétro</strong>
+            <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Lancer le quiz</span></span>
+          </button>
+      </div>
+    </section>
     <section class="shelf section" id="consoles" aria-labelledby="shelf-title">
       <div class="wrap">
         <div class="section-head">
@@ -225,7 +252,7 @@
           </details>
           <details id="jeux">
             <summary>Est-ce que les jeux sont inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
-            <div><p>Aucun jeu n’est fourni. Importe tes propres fichiers de jeu compatibles, obtenus légalement. La <a href="#consoles">liste des consoles</a> indique les formats acceptés.</p></div>
+            <div><p>Le mini-jeu et le quiz se jouent sur ce site. Pour jouer dans l’application, importe tes propres fichiers de jeu compatibles, obtenus légalement. La <a href="#consoles">liste des consoles</a> indique les formats acceptés.</p></div>
           </details>
           <details id="telephone">
             <summary>Mon téléphone est-il compatible ?<i class="fold-sign" aria-hidden="true"></i></summary>
@@ -263,7 +290,7 @@
         <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
         <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/game-overtime-siga/">Confidentialité</a><a href="credits.html">Crédits visuels</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime/">Autre édition</a></nav>
       </div>
-      <p>Game OverTime est un émulateur indépendant, non affilié à SEGA ni approuvé par SEGA. Les scènes de jeu sont illustratives. Aucun jeu n’est fourni. Utilise tes propres fichiers compatibles obtenus légalement.</p>
+      <p>Game OverTime est un émulateur indépendant, non affilié à SEGA ni approuvé par SEGA. Les scènes de jeu sont illustratives. Les défis sont propres au site. Dans l’application, utilise tes propres fichiers compatibles obtenus légalement.</p>
     </div>
   </footer>
 
@@ -279,6 +306,64 @@
     </div>
   </dialog>
 
+
+  <dialog class="modal arcade-window" id="playroom" aria-labelledby="arcade-title">
+    <div class="machine-head">
+      <h2 id="arcade-title" tabindex="-1">Turbo Azur</h2>
+      <button type="button" class="arc-key" id="arc-audio" aria-pressed="false">Son <span>OFF</span></button>
+      <button type="button" class="arc-key" id="pause" hidden>Pause</button>
+      <button type="button" class="close-modal" aria-label="Fermer le défi" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button>
+    </div>
+    <div id="play-game" hidden>
+      <div class="hud">
+        <span id="lives" role="img" aria-label="3 vies"><i></i><i></i><i></i></span>
+        <strong class="pixel" id="points">0 pts</strong>
+        <span id="remaining">40 s</span>
+      </div>
+      <div class="machine-screen">
+        <canvas id="scene" width="384" height="208" aria-label="Mini-jeu Turbo Azur" aria-describedby="rules"></canvas>
+        <div id="pause-overlay" hidden>
+          <strong class="pixel" id="ready">En pause</strong>
+          <button type="button" class="btn btn-primary" id="unpause">Reprendre</button>
+        </div>
+      </div>
+      <div class="game-controls"><button type="button" data-do="left"><span aria-hidden="true">←</span> Gauche</button><button type="button" data-do="right">Droite <span aria-hidden="true">→</span></button></div>
+      <p id="rules">Évite les voitures et ramasse les étoiles. Chaque pression te décale d’une voie.<small>Flèches gauche et droite · P pour la pause</small></p>
+    </div>
+    <div id="play-quiz" hidden>
+      <div class="round-info"><span id="round-no"></span><span id="total-correct"></span></div>
+      <div class="round-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="clue"><img id="clue-image" alt=""><span class="pixel" id="clue-sign" aria-hidden="true"></span></div>
+      <h3 id="prompt" tabindex="-1"></h3>
+      <div id="options" role="group" aria-labelledby="prompt"></div>
+      <div id="solution" hidden>
+        <p tabindex="-1" id="explanation"></p>
+        <button type="button" class="btn btn-primary" id="advance"></button>
+      </div>
+    </div>
+    <div id="scorecard" hidden>
+      <div class="results-banner">
+        <img id="results-art" alt="" width="680" height="340">
+        <p class="game-tag" id="award"></p>
+        <h3 class="pixel" tabindex="-1" id="final-score"></h3>
+      </div>
+      <p id="best"></p>
+      <div class="result-actions">
+        <button type="button" class="btn btn-outline" id="replay">Rejouer</button>
+        <button type="button" class="btn btn-outline" id="switch-mode"></button>
+        <button type="button" class="linkish" id="challenge">Défier un ami</button>
+        <button type="button" class="linkish" id="review" aria-controls="mistakes" aria-expanded="false" hidden>Mes erreurs</button>
+        <div id="mistakes" hidden></div>
+        <span id="sent" role="status"></span>
+        <input id="share-copy" readonly hidden aria-label="Copier le défi">
+      </div>
+      <div class="result-android">
+        <p>Teste Game OverTime sur Android</p>
+        <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Demander un accès</a>
+        <a href="../game-overtime/#defis" id="other-game">Découvrir Saut orbital <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="console-dialog" class="modal hardware-dialog" aria-labelledby="console-title">
     <div class="modal-tools"><button class="close-modal" type="button" aria-label="Fermer la fiche console" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button></div>
