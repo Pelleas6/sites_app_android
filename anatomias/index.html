@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#03121e">
   <meta name="color-scheme" content="dark">
   <title>Anatomias · Atlas d’anatomie 3D et quiz sur Android</title>
-  <meta name="description" content="Explore les organes, teste tes connaissances en trois questions et découvre Anatomias, l’atlas 3D pour Android. 13 chapitres, 8 langues, hors ligne et sans publicité.">
+  <meta name="description" content="Explore huit organes, relève le défi du jour et découvre Anatomias, l’atlas 3D pour Android. 13 chapitres, 8 langues, hors ligne et sans publicité.">
   <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/anatomias/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -23,8 +23,9 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="preload" href="fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/Fraunces_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="quiz.js?v=1"></script>
+  <script defer src="site.js?v=3"></script>
   <script defer src="circulation.js"></script>
 </head>
 <body id="accueil">
@@ -34,7 +35,17 @@
       <path d="M2 .9Q2.9.4 4.1 1L17.6 8.6 14 12.15ZM1 1.8Q.65 2.2.65 3V23Q.65 23.8 1 24.2L12.6 13ZM2 25.1Q2.9 25.6 4.1 25L17.6 17.4 14 13.85ZM18.8 9.25L22.5 11.35Q24.7 13 22.5 14.65L18.8 16.75 15 13Z" stroke="none" fill="currentColor"/>
     </symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8q0-1.6 1.5-.8L21 11.3q1.2.7 0 1.4L8.5 20q-1.5.8-1.5-.8Z" stroke="none" fill="currentColor"/></symbol>
-    <symbol id="youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M12 3.8c-2 0-7.5.1-9 .7a3 3 0 0 0-2 2c-.7 2.1-.7 8.9 0 11a3 3 0 0 0 2 2c1.5.6 7 .7 9 .7s7.5-.1 9-.7a3 3 0 0 0 2-2c.7-2.1.7-8.9 0-11a3 3 0 0 0-2-2c-1.5-.6-7-.7-9-.7ZM10 8.3l6.3 3.7-6.3 3.7Z"/></symbol>
+    <symbol id="youtube" viewBox="0 0 24 24">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" stroke="none" fill="#ff0033" fill-rule="evenodd"/>
+      <path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#fff" stroke="none"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4.1 5 3.6 2 4.4v14q5-1.3 10 1.6 5-2.9 10-1.6v-14Q17 3 12 6Zm0 0v14M5.2 8q1.6 0 3.5.8m-3.5 3q1.6 0 3.5.8"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><path d="M5.5 19.3 3 21l.8-4.1a9.5 9.5 0 1 1 3.6 3.4Z"/><path d="M9.2 9a2.9 2.9 0 1 1 4.4 2.5q-1.6.8-1.6 2.3M12 17h.01" stroke-width="2"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="5.4" y="1.8" width="13.2" height="20.4" rx="3"/><path d="M10 5h4m-3 13.9h2"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" stroke-width="2.4"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
@@ -51,10 +62,10 @@
     <div class="wrap bar">
       <a class="brand" href="#accueil" aria-label="Anatomias, accueil"><span aria-hidden="true">A</span>Anatomias</a>
       <nav id="navigation" aria-label="Navigation principale">
-        <a href="#atlas">L’atlas</a>
-        <a href="#quiz">Le quiz</a>
-        <a href="#application">L’application</a>
-        <a href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener">YouTube <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        <a href="#atlas"><svg class="nav-icon" aria-hidden="true"><use href="#book"/></svg>L’atlas</a>
+        <a href="#quiz"><svg class="nav-icon" aria-hidden="true"><use href="#help"/></svg>Les quiz</a>
+        <a href="#application"><svg class="nav-icon" aria-hidden="true"><use href="#phone"/></svg>L’application</a>
+        <a href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>YouTube <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </nav>
       <a class="button store-top" data-store="menu" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg>Google Play</a>
       <button class="toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
@@ -70,17 +81,24 @@
           <p class="kicker"><svg aria-hidden="true"><use href="#pulse"/></svg>Atlas 3D &amp; quiz sur Android</p>
           <h1 id="titre">Explore le<br><em>corps humain.</em></h1>
         </div>
-        <div class="portrait" role="group" aria-label="Trois repères du visage et du cou">
+        <div class="portrait" role="group" aria-label="Repères anatomiques du visage et du cou">
           <img fetchpriority="high" src="assets/portrait.webp" srcset="assets/portrait-m.webp 860w, assets/portrait.webp 1402w" sizes="(max-width:760px) 107vw, (max-width:1540px) 61vw, 940px" alt="Portrait anatomique illustré de trois quarts, muscles du visage et du cou apparents." width="1402" height="1122">
+          <img class="layer-image" data-layer-name="squelette" src="assets/squelette.webp" alt="Crâne et vertèbres cervicales en vue de trois quarts." width="992" height="793" fetchpriority="low" hidden>
+          <img class="layer-image" data-layer-name="nerfs" src="assets/nerfs.webp" alt="Cerveau, moelle épinière et ramifications nerveuses illustrés en lumière dorée." width="992" height="793" fetchpriority="low" hidden>
           <button class="pin temple" data-view="temporal" aria-haspopup="dialog"><i></i><span>Temporal</span></button>
           <button class="pin cheek" data-view="masseter" aria-haspopup="dialog"><i></i><span>Masséter</span></button>
           <button class="pin neck" data-view="cou" aria-haspopup="dialog"><i></i><span>Muscle du cou</span></button>
         </div>
+        <div class="layers" role="group" aria-label="Vue anatomique">
+          <button data-layer="muscles" aria-pressed="true">Muscles</button>
+          <button data-layer="squelette" aria-pressed="false">Squelette</button>
+          <button data-layer="nerfs" aria-pressed="false">Nerfs</button>
+        </div>
         <div class="pitch">
-          <p>Fais tourner le corps en 3D, isole un muscle ou un organe et teste tes connaissances avec les quiz d’Anatomias.</p>
+          <p>Passe des muscles aux nerfs, touche un repère pour découvrir son rôle et relève le défi du jour.</p>
           <div class="actions">
             <a class="button primary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="accueil"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
-            <a class="button secondary" href="#quiz"><svg aria-hidden="true"><use href="#play"/></svg>Faire le quiz</a>
+            <a class="button secondary" href="#quiz"><svg aria-hidden="true"><use href="#play"/></svg>Jouer au quiz</a>
           </div>
           <ul class="perks">
             <li><svg aria-hidden="true"><use href="#offline"/></svg>Hors ligne</li>
@@ -94,7 +112,10 @@
     <section class="atlas wrap" id="atlas" aria-labelledby="atlas-title">
       <div class="section-head">
         <h2 id="atlas-title">L’atlas <em>interactif</em></h2>
-        <p>Sélectionne un organe pour découvrir son rôle.</p>
+        <div class="discovery">
+          <p>Choisis un organe pour découvrir son rôle et jouer.</p>
+          <div class="progress"><span id="visited-count">0 / 8 explorés</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        </div>
       </div>
       <div class="gallery">
         <button class="organ" data-view="coeur" aria-haspopup="dialog">
@@ -113,27 +134,59 @@
           <img src="assets/oeil.webp" width="627" height="627" alt="">
           <span>L’œil <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
         </button>
+        <button class="organ" data-view="rein" aria-haspopup="dialog">
+          <img src="assets/rein.webp" width="627" height="627" loading="lazy" alt="">
+          <span>Le rein <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
+        </button>
+        <button class="organ" data-view="estomac" aria-haspopup="dialog">
+          <img src="assets/estomac.webp" width="627" height="627" loading="lazy" alt="">
+          <span>L’estomac <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
+        </button>
+        <button class="organ" data-view="foie" aria-haspopup="dialog">
+          <img src="assets/foie.webp" width="627" height="627" loading="lazy" alt="">
+          <span>Le foie <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
+        </button>
+        <button class="organ" data-view="oreille" aria-haspopup="dialog">
+          <img src="assets/oreille.webp" width="627" height="627" loading="lazy" alt="">
+          <span>L’oreille interne <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
+        </button>
       </div>
+      <a class="more to-zoom" href="#quiz" data-start="zoom"><svg aria-hidden="true"><use href="#zoom"/></svg>Reconnais ces organes en gros plan <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
 
     <section class="quiz" id="quiz" aria-labelledby="quiz-title">
       <div class="wrap quiz-layout">
+        <div class="quiz-heading">
+          <p class="kicker"><svg aria-hidden="true"><use href="#pulse"/></svg><span id="quiz-kicker">Les quiz d’Anatomias</span></p>
+          <h2 id="quiz-title">À toi <em>de jouer</em></h2>
+          <div class="modes" role="group" aria-label="Mode de jeu">
+            <button data-start="daily" aria-pressed="true"><svg aria-hidden="true"><use href="#calendar"/></svg>Défi du jour</button>
+            <button data-start="zoom" aria-pressed="false"><svg aria-hidden="true"><use href="#zoom"/></svg>Zoom mystère</button>
+            <button id="themes" aria-haspopup="dialog" aria-controls="picker"><svg aria-hidden="true"><use href="#grid"/></svg>Thèmes</button>
+          </div>
+        </div>
         <div class="vessel">
           <canvas width="720" height="540" aria-label="Illustration en mouvement de globules rouges dans un vaisseau"></canvas>
           <button class="motion" type="button" hidden><svg aria-hidden="true"><use href="#pause"/></svg><span>Pause</span></button>
+          <div class="lens" hidden><img alt="" width="627" height="627"></div>
+          <button class="hint" type="button" hidden><svg aria-hidden="true"><use href="#zoom"/></svg>Un indice</button>
+          <div class="medal" hidden aria-hidden="true"><span></span></div>
         </div>
         <div class="game">
-          <p class="kicker"><svg aria-hidden="true"><use href="#pulse"/></svg>Quiz express</p>
-          <h2 id="quiz-title">Au fil <em>du sang</em></h2>
           <div id="exercise" hidden>
-            <div class="progress"><span id="counter"></span><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="progress"><span id="counter"></span><span class="meter" aria-hidden="true"></span></div>
             <h3 id="question" tabindex="-1"></h3>
             <div class="answers" role="group" aria-labelledby="question"></div>
+            <p id="clue" role="status" hidden></p>
             <p id="feedback" role="status"></p>
-            <button type="button" class="button primary" id="continue" hidden><span>Question suivante</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <div class="game-actions">
+              <button type="button" class="button primary" id="continue" hidden><span>Question suivante</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button id="review" class="button secondary" hidden>Revoir mes erreurs</button>
+              <button id="explain" class="more" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#book"/></svg>Voir la fiche</button>
+            </div>
             <a class="more" data-store="quiz" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" hidden>Continuer sur Android <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
           </div>
-          <noscript>Active JavaScript pour répondre aux trois questions du quiz.</noscript>
+          <noscript>Active JavaScript pour jouer aux quiz et parcourir les fiches.</noscript>
         </div>
       </div>
     </section>
@@ -150,9 +203,9 @@
       <div class="watch">
         <a href="https://www.youtube.com/watch?v=1qgzvUMkQW4" target="_blank" rel="noopener" class="poster" aria-label="Voir sur YouTube la vidéo Sous la peau, que voit-on ?">
           <img src="assets/neurones.webp" loading="lazy" width="1152" height="648" alt="Réseau de neurones illustrés, éclairés de turquoise et d’or.">
-          <i><svg aria-hidden="true"><use href="#play"/></svg></i><span>Sous la peau, que voit-on&thinsp;? <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+           <i><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg></i><span>Sous la peau, que voit-on&thinsp;? <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
         </a>
-        <a class="more" href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#youtube"/></svg>La chaîne YouTube d’Anatomias <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        <a class="more" href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>La chaîne YouTube d’Anatomias <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
     </section>
   </main>
@@ -162,7 +215,7 @@
       <div class="foot">
         <a href="#accueil" class="brand" aria-label="Anatomias, retour en haut"><span aria-hidden="true">A</span>Anatomias</a>
         <nav aria-label="Liens utiles">
-          <a href="https://www.youtube.com/@Anatomias-3D-Quiz">YouTube</a>
+          <a href="https://www.youtube.com/@Anatomias-3D-Quiz"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>YouTube</a>
           <a href="https://pelleas6.github.io/Confidentialite/anatomias/">Confidentialité</a>
           <a href="mailto:ovnis.app@gmail.com">Assistance</a>
         </nav>
@@ -180,9 +233,17 @@
         <h2 id="name"></h2>
         <p id="story"></p>
         <a class="source" href="https://www.nih.gov/" target="_blank" rel="noopener noreferrer"></a>
+        <button class="button primary" id="start-view"><svg aria-hidden="true"><use href="#help"/></svg><span>Jouer au quiz</span></button>
         <button class="more" id="next-view"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
+  </dialog>
+  <dialog id="picker" aria-labelledby="picker-name">
+    <button class="dismiss" aria-label="Fermer les thèmes" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <p class="kicker">12 thèmes · 5 questions par série</p>
+    <h2 id="picker-name">Choisis <em>ton thème</em></h2>
+    <div id="choices"></div>
+    <p id="storage-note">Tes meilleurs scores restent sur cet appareil.</p>
   </dialog>
 </body>
 </html>

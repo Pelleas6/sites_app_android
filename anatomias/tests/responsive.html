@@ -23,10 +23,11 @@
     const root = doc.documentElement;
     const failures = [];
     if (root.scrollWidth > root.clientWidth) failures.push('débordement horizontal');
-    for (const element of doc.querySelectorAll('h1, .actions, .pin, .perks, .organ, .answers button, .motion, nav a, .button')) {
+    for (const element of doc.querySelectorAll('h1, .actions, .pin, .perks, .organ, .answers button, .motion, nav a, .button, .layers, .modes, .to-zoom')) {
       const r = element.getBoundingClientRect();
       if (r.width && (r.left < -1 || r.right > root.clientWidth+1)) failures.push(element.innerText);
     }
+    if (doc.querySelectorAll('.answers button').length !== 4) failures.push('réponses absentes');
     const scene = doc.querySelector('.vessel').getBoundingClientRect();
     const isMobile = frame.contentWindow.matchMedia('(max-width:760px)').matches;
     if (isMobile && Math.abs(scene.left + scene.right - root.clientWidth) > 2) failures.push('centrage du vaisseau');
@@ -34,6 +35,14 @@
     const actions = doc.querySelector('.actions').getBoundingClientRect();
     const last = doc.querySelector('.actions a:last-child').getBoundingClientRect();
     if (label.bottom > actions.top && label.top < actions.bottom && label.left < last.right) failures.push('repère au-dessus du bouton de quiz');
+    const layers = doc.querySelector('.layers').getBoundingClientRect();
+    if (layers.left < actions.right && layers.top < actions.bottom && actions.top < layers.bottom) failures.push('contrôles et boutons superposés');
+    const top = doc.querySelectorAll('.bar > :not(.toggle)');
+    if (!isMobile) {
+      const [brand, nav, play] = Array.from(top, node => node.getBoundingClientRect());
+      if (brand.right > nav.left + 1 || nav.right > play.left + 1 || nav.height > 70) failures.push('menu trop large');
+    }
+    if (doc.querySelector('.modes').scrollWidth > doc.querySelector('.modes').clientWidth + 1) failures.push('modes de jeu');
     return [root.clientWidth, ...failures];
   }
   function show(width) {
@@ -58,10 +67,21 @@
       button.onclick=()=>show(w);
       statusText.before(button);
     });
-    const failed = widths.filter(width => show(width).length);
+    const failed = [];
+    const views = Array.from(frame.contentDocument.querySelectorAll('[data-layer]'));
+    const issues = new Map();
+    for (const layer of [...views].reverse()) {
+      layer.click();
+      for (const w of widths) {
+        const errs = show(w);
+        if (!errs.length) continue;
+        if (!failed.includes(w)) failed.push(w);
+        issues.set(layer.innerText + ' ' + w, errs.join(' · '));
+      }
+    }
     document.querySelector('#summary').textContent = failed.length
-      ? 'À vérifier · ' + failed.join(', ')
-      : widths.length + ' largeurs vérifiées';
+      ? 'À vérifier · ' + Array.from(issues).join(' / ')
+      : widths.length + ' largeurs vérifiées · 3 vues';
     show(390);
   });
   // The preview should always use the current deployment, even after a cached test.

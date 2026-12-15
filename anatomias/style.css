@@ -40,8 +40,10 @@ header {position:relative; z-index:4; background:#03101c; border-bottom:1px soli
 .brand {gap:.39em; font:700 29px/1 var(--serif); letter-spacing:-.045em}
 .brand span {display:grid; place-items:center; width:1.24em; aspect-ratio:1; border:1.6px solid; border-radius:.31em; color:var(--aqua); font-size:1.05em; font-style:italic; padding-right:.075em; padding-bottom:.02em}
 nav {gap:clamp(24px,3vw,48px); font-size:15px; color:#d5e0e6}
-nav a {gap:5px; padding:10px 0}
+nav a {gap:8px; padding:10px 0}
 nav svg,.more svg:last-child {width:1em; height:1em}
+nav svg.nav-icon {width:1.28em; height:1.28em; color:var(--aqua)}
+nav .youtube,.watch .more .youtube {width:1.68em; height:1.68em}
 nav a:hover,.source:hover {color:var(--aqua)}
 .toggle {display:none}
 .button {display:inline-flex; justify-content:center; gap:11px; border-radius:999px; font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.15; padding:0 25px; min-height:56px; white-space:nowrap; border:1px solid transparent}
@@ -89,6 +91,18 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .neck {flex-direction:row-reverse; padding:0 12px 0 0; right:calc(42% - 22px); top:76%; --lead:clamp(76px,10vw,142px)}
 .neck i::after {animation-delay:.8s}
 .hero::after {content:""; position:absolute; inset:auto 0 0; height:13%; pointer-events:none; background:linear-gradient(transparent,var(--ink))}
+.portrait img:not([hidden]) {animation:scan-in .44s ease-out}
+@keyframes scan-in {from {opacity:.55; filter:brightness(1.48) saturate(.68)}}
+.portrait .pin {--pin-pad:22px; top:var(--pin-y)}
+.portrait .pin:not(.neck) {left:calc(var(--pin-x) - var(--pin-pad))}
+.portrait .neck {right:calc(100% - var(--pin-x) - var(--pin-pad))}
+.portrait[data-active=squelette] .temple {--lead:min(14vw,200px)}
+.portrait[data-active=nerfs] .cheek {--lead:min(15vw,208px)}
+.layers,.modes {display:flex; align-items:stretch; border-radius:99px; padding:4px; background:#03141ff2; gap:3px; border:1px solid #68c8bf76}
+.layers {position:absolute; z-index:2; bottom:5%; left:76%; transform:translateX(-50%); box-shadow:0 5px 25px #001017b3; backdrop-filter:blur(16px)}
+.layers button,.modes button {display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#e7f2f6; padding:0 20px; min-height:40px; border-radius:60px; line-height:1.25}
+.layers button:hover,.modes button:hover {background:#13313d; color:var(--aqua)}
+.layers button[aria-pressed=true],.modes button[aria-pressed=true],.modes button.active {background:var(--aqua); color:#042427; box-shadow:0 2px 12px #65efd624}
 
 .atlas {padding:48px 0 90px; border-top:1px solid var(--rule)}
 .section-head {display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:30px}
@@ -100,26 +114,56 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .organ i,.dismiss,.poster i {display:grid; place-items:center; border-radius:50%; border:1px solid #6abfb969; background:rgba(10,32,42,.72); color:var(--aqua)}
 .organ i {flex:none; width:1.45em; height:1.45em}
 .organ svg {width:.82em; height:.82em}
+.discovery .progress {margin-top:5px; font-size:13px; color:var(--aqua); font-weight:700}
+.discovery .meter i {height:4px}
+.organ.visited i {color:var(--ink); background:var(--aqua)}
+.organ.visited {border-color:#65efd65c}
+.to-zoom {margin:25px auto 0}
 .organ:hover,.organ:focus-visible {border-color:#5cd9cb9c}
 .organ:hover img {transform:scale(1.07)}
 .organ:hover i,.poster:hover i {color:var(--ink); background:var(--aqua)}
 
 .quiz {position:relative; overflow:hidden; border-block:1px solid var(--rule); background:#041422}
 .quiz-layout,.app {display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7%}
-.quiz-layout {min-height:clamp(510px,44vw,610px); position:relative}
+.quiz-layout {min-height:clamp(550px,46vw,650px); position:relative; align-content:center; row-gap:0}
+.quiz-heading {grid-column:2; z-index:1; padding-top:54px}
+.quiz-heading h2 {margin:12px 0 24px}
+.modes {margin:0 0 23px; width:100%; border-color:#325564; background:#02101b}
+.modes button {flex:1 0 auto; padding:0 8px; gap:7px; font-size:clamp(13px,1.02vw,15px); min-height:42px}
+.modes svg {width:1.3em; height:1.3em}
+.vessel.still .motion {display:none}
 .vessel {position:absolute; inset:0 auto 0 -12%; width:69%; background:center/cover url(assets/circulation.webp); mask-image:linear-gradient(to right,transparent,#000 10%,#000 72%,transparent)}
 .vessel canvas {display:block; width:100%; height:100%}
 .motion {position:absolute; left:17.5%; bottom:6%; border-radius:30px; gap:8px; font-size:13px; font-weight:700; padding:10px 15px; border:1px solid #a3d8d766; color:#fff; background:#001421bf}
 .motion svg {width:15px; height:15px}
-.game {grid-column:2; padding:58px 0; z-index:1}
-.game h2,.app h2 {margin:14px 0 22px}
+.vessel.still {background:radial-gradient(closest-side,#0b3e4b7a 40%,transparent)}
+.lens,.medal {position:absolute; left:50%; top:50%; width:min(80%,520px); aspect-ratio:1; transform:translate(-50%,-50%); overflow:hidden; border-radius:50%}
+.lens {mask-image:radial-gradient(closest-side,black 73%,transparent)}
+.lens img {width:100%; height:100%; object-fit:contain; transition:transform .65s cubic-bezier(.15,.7,.25,1)}
+.mystery .lens {width:min(65%,409px); mask-image:none; outline:1px solid #5ecfb3a8; outline-offset:8px; border:2px solid #b5fff082; box-shadow:0 0 45px #16c2c436}
+.mystery .lens::after {content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(145deg,#c1fff824,transparent 35%); box-shadow:inset 0 0 24px #000b}
+.mystery .lens img {transition:none}
+.hint {position:absolute; bottom:max(6%,22px); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:8px; font-weight:700; font-size:14px; background:#0b2735ef; border:1px solid #8ad8cd; border-radius:50px; padding:10px 18px; color:var(--aqua); white-space:nowrap}
+.hint:hover {background:#134351}
+#clue {line-height:1.45; color:#ffe0a6; font-size:15px; margin-top:14px}
+.medal {width:min(58%,348px); padding:7px; display:grid; background:conic-gradient(var(--aqua) var(--score),#284451 var(--score)); box-shadow:0 0 64px #14b1a733}
+.medal span {border-radius:50%; display:grid; place-items:center; background:radial-gradient(at 50% 70%,#0b3944,var(--ink)); font:italic 700 clamp(46px,6.8vw,98px)/1 var(--serif); color:var(--aqua)}
+.game {grid-column:2; min-width:0; padding:0 0 54px; z-index:1}
+.app h2 {margin:14px 0 22px}
 .progress {gap:18px; color:var(--mist); font-size:14px}
 .meter {display:flex; flex:1; gap:5px}
 .meter i {flex:1; height:3px; border-radius:3px; background:#284651}
 .meter .lit {background:var(--aqua)}
+.meter .now {background:#c9e2ed}
+.meter .miss {background:#ffa88e}
+#feedback .miss {color:#ffb69e}
+#feedback .hit {color:var(--aqua)}
+.game-actions {display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; scroll-margin-bottom:18px}
+.game-actions:has(button:not([hidden])) {margin-top:14px}
 #question {font:700 clamp(20px,1.58vw,24px)/1.3 var(--sans); letter-spacing:-.03em; margin:18px 0 22px; outline:0}
-.answers {display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.answers {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
 .answers button {border-radius:13px; border:1px solid #315364; padding:14px; display:flex; align-items:center; gap:11px; font-size:16px; line-height:1.2; text-align:left; background:#071e2b}
+.answers button {overflow-wrap:anywhere; hyphens:auto}
 .answers b {color:#9fe0d9; font-size:13px; padding:5px 0; width:26px; text-align:center; border-radius:6px; background:#153240; flex:none}
 .answers button:is(.correct,:hover:enabled) {border-color:var(--aqua); background:#0a373c}
 .answers button.wrong {border-color:#feb097; background:#3d232a}
@@ -127,9 +171,10 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .answers button.correct b {color:var(--ink); background:var(--aqua)}
 #feedback {margin:18px 0; font-size:16px; color:#e0eaef}
 #feedback:empty,.answers:empty {display:none}
-#continue {min-height:46px; font-size:15px; padding:0 20px; margin-top:4px}
+#continue,#review,#start-view {min-height:46px; font-size:15px; padding:0 20px}
+#review {color:var(--aqua)}
 #continue svg {width:19px}
-.game .more {margin-top:12px}
+.game > div > .more {margin-top:12px}
 
 .app {padding:100px 0}
 .about .kicker img {width:36px; border-radius:10px}
@@ -140,8 +185,9 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .poster {position:relative; display:grid; border-radius:24px; overflow:hidden; border:1px solid var(--rule); aspect-ratio:1.55}
 .poster img,.poster::after {position:absolute; width:100%; height:100%; object-fit:cover}
 .poster::after {content:""; inset:0; background:linear-gradient(transparent 55%,#010d1af2)}
-.poster i {align-self:center; justify-self:center; z-index:1; width:72px; aspect-ratio:1; border:1px solid #a7fff5; backdrop-filter:blur(10px); color:#fff}
-.poster i svg {width:31px; height:31px}
+.poster i {align-self:center; justify-self:center; z-index:1; width:82px; aspect-ratio:1.42; background:none; border:none; filter:drop-shadow(0 6px 12px #000a)}
+.poster i .youtube {width:100%; height:100%}
+.poster:hover i {background:none; transform:scale(1.08)}
 .poster span svg {display:inline-block; width:1.04em; height:1.04em; margin-left:.3em; vertical-align:-.16em}
 .poster span {position:absolute; z-index:1; bottom:7%; left:6%; font:700 clamp(18px,1.8vw,26px) var(--serif); letter-spacing:-.02em}
 .watch .more {margin:13px auto 0}
@@ -162,12 +208,25 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
 .notes h2 {font-size:clamp(29px,3.6vw,42px); margin:13px 0 19px; overflow-wrap:anywhere}
 #story {font-size:17px; color:var(--soft)}
 .source {display:block; color:var(--mist); font-size:13px; margin:18px 0; text-decoration:underline; text-underline-offset:3px}
-#next-view {margin-top:22px}
+#next-view {margin-top:10px}
+#picker {width:min(800px,92vw); padding:36px 32px 28px}
+#picker h2 {margin:10px 0 24px; font-size:clamp(30px,3.8vw,44px)}
+#choices {display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+#choices button {display:grid; grid-template-columns:52px 1fr; grid-template-rows:auto auto; column-gap:12px; align-items:end; padding:12px; border:1px solid #294655; border-radius:15px; background:#071e2b; font-size:16px; font-weight:700; line-height:1.18; text-align:left}
+#choices button:is(:hover,:focus-visible) {background:#0b343b; border-color:var(--aqua)}
+#choices img {grid-row:span 2; align-self:center; aspect-ratio:1; border-radius:50%; object-fit:cover}
+#choices small {align-self:start; margin-top:3px; color:var(--mist); font-size:13px; font-weight:400}
+#choices .perfect small {color:var(--aqua)}
+#storage-note {margin-top:22px; font-size:13px; color:var(--mist)}
 #next-view svg {width:21px; height:21px}
 @media (min-width:1450px) {
   .portrait {left:75%; width:74%}
 }
 @media (max-width:1120px) {
+  .layers {left:75%; bottom:6%}
+  .layers button {padding:0 16px}
+  .modes button {padding:0 6px; gap:5px}
+  #choices button {font-size:15px}
   .stage {min-height:clamp(530px,54vw,590px); padding:54px 0}
   .portrait {width:75%; top:51%; left:75%}
   h1 {font-size:6.8vw}
@@ -184,12 +243,23 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .neck {--lead:8vw}
   .answers button {padding:12px; font-size:15px; gap:8px}
   .organ span {padding:20% 6% 8%; font-size:2vw}
-  .quiz-layout,.app {gap:4%}
+  .quiz-layout,.app {column-gap:4%}
   .app {padding:76px 0}
 }
 @media (max-width:940px) {
+  .layers {left:74%; bottom:6%}
+  .layers button {font-size:13px; padding:0 13px; min-height:36px}
+  .modes button {padding:0 5px; font-size:12px}
+  .modes svg {display:none}
+  .portrait[data-active=squelette] .temple {--lead:9vw}
+  .portrait[data-active=nerfs] .cheek {--lead:9vw}
+  .portrait[data-active=squelette] .cheek {--lead:4vw}
+  .portrait[data-active=squelette] .neck {--lead:6vw}
+  #choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #continue,#review,#start-view {font-size:14px; padding:0 16px}
   .wrap {width:91%}
-  .bar nav {gap:21px; font-size:14px}
+  .bar nav {gap:clamp(11px,1.8vw,20px); font-size:clamp(13px,1.5vw,14px)}
+  .bar nav a {gap:6px}
   .store-top {padding:0 16px}
   .bar .brand {font-size:24px}
   .hero {background:radial-gradient(ellipse at 68% 47%,#064454 0%,#031826 42%,transparent 68%),var(--ink)}
@@ -216,6 +286,35 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   #story,.about>p:not(.kicker) {font-size:16px}
 }
 @media (max-width:760px) {
+  .portrait .pin {--pin-pad:20px}
+  .portrait[data-active=squelette] .temple {--lead:min(17vw,90px)}
+  .portrait[data-active=squelette] .cheek {--lead:min(12vw,66px)}
+  .portrait[data-active=squelette] .neck {--lead:min(14vw,84px)}
+  .portrait[data-active=nerfs] .cheek {--lead:min(24vw,110px)}
+  .layers {position:relative; inset:auto; transform:none; margin:0 auto 17px}
+  .layers button {min-height:38px; padding-inline:clamp(14px,4.7vw,22px)}
+  .discovery .progress {max-width:310px; margin:10px auto 0}
+  .to-zoom {font-size:14px; margin-top:18px; gap:7px}
+  .quiz-heading {padding-top:32px; text-align:center}
+  .quiz-heading .kicker {justify-content:center}
+  .quiz-heading h2 {margin:5px 0 16px}
+  .modes {margin:0 auto 6px; max-width:475px}
+  .modes button {gap:6px; font-size:clamp(12px,3.3vw,14px); min-height:37px}
+  .modes svg {display:block}
+  .vessel.still {height:clamp(178px,55vw,265px); mask-image:none; aspect-ratio:auto}
+  .vessel .lens,.vessel .medal {width:auto; height:100%}
+  .vessel.mystery .lens,.vessel .medal {height:81%}
+  .medal {padding:5px}
+  .hint {left:auto; right:6%; bottom:11%; transform:none; padding:10px 13px; font-size:13px}
+  .game-actions {gap:6px 14px}
+  #question {margin:13px 0 16px}
+  #feedback {margin:15px 0; font-size:15px}
+  #picker {padding:28px 20px 20px}
+  #picker h2 {margin:10px 0 18px}
+  #picker .kicker {margin-right:34px}
+  #choices button {padding:9px; font-size:14px; column-gap:8px; grid-template-columns:40px 1fr}
+  #choices small {font-size:12px}
+  #storage-note {font-size:12px; margin-top:16px}
   .wrap {width:min(90%,560px)}
   .bar {height:67px; gap:14px; width:90%}
   .bar .brand {font-size:22px}
@@ -225,7 +324,7 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .toggle svg {width:24px; height:24px}
   .bar nav {display:none; position:absolute; inset:100% 0 auto; padding:10px 5% 19px; background:#051723; border-block:1px solid var(--rule); box-shadow:0 18px 22px #0005}
   .bar nav.open {display:block}
-  .bar nav a {font-size:17px; padding:12px 2px}
+  .bar nav a {font-size:17px; gap:13px; padding:12px 2px}
   .hero {background:radial-gradient(ellipse at 53% 43%,#064754 0,transparent 58%),var(--ink)}
   .stage {padding:35px 0 42px; align-items:center; text-align:center}
   .intro,.pitch {width:100%}
@@ -233,7 +332,7 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .kicker {font-size:10px}
   .kicker svg {height:19px; width:34px}
   h1 {font-size:clamp(40px,11.9vw,70px); margin:14px 0 0; line-height:1.02}
-  .portrait {position:relative; width:min(113vw,578px); inset:auto; margin:4px 0 max(-56px,-11vw); transform:none; font-size:11px}
+  .portrait {position:relative; width:min(113vw,578px); inset:auto; margin:4px 0 max(-54px,-10vw); transform:none; font-size:11px}
   .portrait img {mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 73%,transparent 97%),linear-gradient(to right,transparent,#000 22%,#000 83%,transparent); mask-composite:intersect}
   .pin {font-size:clamp(10px,2.7vw,12px)}
   .pin span {gap:5px; padding:7px 8px}
@@ -260,14 +359,14 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .vessel {position:relative; inset:auto; width:min(100vw,760px); justify-self:start; left:50%; transform:translateX(-50%); aspect-ratio:1.74; mask-image:linear-gradient(#000 75%,transparent); grid-column:1; min-width:0}
   .quiz-layout {display:block}
   .motion {left:8%; bottom:22%; font-size:12px}
-  .game {position:relative; padding:0 0 44px; margin-top:-1vw}
-  .game h2,.app h2 {margin-top:11px}
+  .game {position:relative; padding:0 0 44px; margin-top:5px}
+  .app h2 {margin-top:11px}
   .answers button {padding:12px 9px}
   .app {padding:54px 0; gap:34px}
   .about small {font-size:12px}
   .poster {border-radius:17px}
   .poster i {width:56px}
-  .poster i svg {width:26px}
+  .poster i .youtube {width:100%}
   .watch .more {font-size:14px}
   .foot {flex-direction:column; gap:16px}
   footer nav {gap:20px; font-size:13px}
@@ -281,7 +380,25 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .source,#next-view {margin:12px 0 0}
   .dismiss {right:10px; top:10px; width:38px; height:38px}
 }
+@media (max-width:459px) {
+  .modes svg {display:none}
+  #picker {padding-inline:14px}
+  #choices {gap:7px}
+  #choices button {grid-template-columns:33px 1fr; column-gap:6px; font-size:13px; padding:8px 6px; min-height:65px}
+  #choices small {font-size:11px}
+  #start-view {padding:0 12px}
+  footer nav {gap:16px}
+}
 @media (max-width:380px) {
+  .modes button {font-size:11px; padding:0 3px}
+  .layers button {padding-inline:13px}
+  .portrait[data-active=squelette] .cheek {--lead:8vw}
+  .to-zoom {font-size:13px}
+  .game-actions {gap:6px 12px}
+  #explain {font-size:13px; gap:6px}
+  #continue,#review,#start-view {padding-inline:13px; font-size:13px}
+  footer nav {gap:11px; font-size:12px}
+  .notes {padding-inline:18px}
   .bar {gap:7px}
   .bar .brand {font-size:20px}
   .store-top {padding-inline:10px; font-size:12px}
@@ -307,4 +424,3 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   html {scroll-behavior:auto}
   *,*::before,*::after {transition:none!important; animation:none!important}
 }
-
