@@ -72,6 +72,46 @@ class MetricsTest(unittest.TestCase):
             self.assertEqual({r['medium']: r['count'] for r in rows}, {'unknown': 2, 'organic': 1, 'paid': 1})
             self.assertEqual(snapshot['windows']['7']['pages']['sega'][event], 4)
 
+    def test_quiz_rounds_clicks_and_replays(self):
+        body = {'page': 'anatomias', 'token': str(uuid.uuid4()), 'medium': 'share',
+                'source': 'android', 'campaign': 'ovnis-anatomias-defi-partage'}
+        self.assertEqual(self.request({**body, 'event': 'view'})[0], 204)
+        for seq, event in enumerate(['quiz_result', 'quiz_store_click', 'store_click',
+                                     'quiz_result', 'quiz_store_click'], 1):
+            # Two identical requests for the same interaction must count only once.
+            for _ in range(2):
+                self.assertEqual(self.request({**body, 'event': event, 'seq': seq})[0], 204)
+        report = self.module.snapshot()
+        stats = report['windows']['7']['pages']['anatomias']
+        self.assertEqual(stats['view'], 1)
+        self.assertEqual(stats['quiz_result'], 2)
+        self.assertEqual(stats['quiz_store_click'], 2)
+        self.assertEqual(stats['store_click'], 3)
+        self.assertEqual(stats['google_play_click'], 1)
+        self.assertEqual(stats['google_play_ctr_percent'], 100)
+        self.assertEqual({row['medium'] for row in report['daily'] if row['page'] == 'anatomias'}, {'share'})
+        self.assertEqual(json.loads(self.request(path='/counter/anatomias')[1]),
+                         {'views': 1, 'since': report['split_since']})
+        self.assertEqual(json.loads(self.request(path='/health')[1]), {'ok': True, 'schema': 2})
+
+    def test_separate_test_access_and_email_without_inventing_store_clicks(self):
+        body = {'page': 'sega', 'token': str(uuid.uuid4()), 'medium': 'qr',
+                'source': 'ovnis-site', 'campaign': 'ovnis-s-qr'}
+        self.assertEqual(self.request({**body, 'event': 'view'})[0], 204)
+        for seq, event in enumerate(['test_click', 'email_prepare', 'test_click', 'contact_click'], 1):
+            self.assertEqual(self.request({**body, 'event': event, 'seq': seq})[0], 204)
+        rows = [r for r in self.module.snapshot()['daily'] if r['campaign'] == body['campaign']]
+        self.assertEqual({r['medium'] for r in rows}, {'qr'})
+        self.assertEqual({r['event']: r['count'] for r in rows},
+                         {'view': 1, 'test_click': 2, 'email_prepare': 1, 'contact_click': 1})
+
+    def test_sequence_and_page_are_checked(self):
+        body = {'page': 'nintendo', 'token': str(uuid.uuid4()), 'event': 'store_click'}
+        for value in (0, -1, 100001, True, 1.5, 'abc'):
+            self.assertEqual(self.request({**body, 'seq': value})[0], 400)
+        for event in ('quiz_result', 'quiz_store_click', 'email_prepare', 'view'):
+            self.assertEqual(self.request({**body, 'seq': 1, 'event': event})[0], 400)
+
     def test_rejects_bad_payloads(self):
         body = {'page': 'sega', 'event': 'view', 'token': str(uuid.uuid4())}
         for invalid in ({**body, 'page': 'unknown'}, {**body, 'event': 'purchase'}, {**body, 'token': 'bad'}, ['list'], {'x': 'y'}):

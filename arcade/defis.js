@@ -421,7 +421,8 @@
   byId('replay').onclick = () => scoreType==='quiz' ? launchQuiz() : launchGame();
   byId('switch-mode').onclick = () => scoreType==='quiz' ? launchGame() : launchQuiz();
   share.onclick = async () => {
-    const link = shareLink;
+    const canonical = shareLink;
+    const link = window.ovnisAudience?.challenge(canonical) ?? canonical;
     const message = shareText;
     if (navigator.share) {
       try {
@@ -432,7 +433,7 @@
     const value = message + ' ' + link;
     try {
       await navigator.clipboard.writeText(value);
-      if (shareLink===link) byId('sent').textContent='Score et lien du défi copiés.';
+      if (shareLink===canonical) byId('sent').textContent='Score et lien du défi copiés.';
     } catch {
       const field = byId('share-copy');
       field.hidden = false;

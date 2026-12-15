@@ -148,43 +148,88 @@ guides.forEach((guide) => {
 });
 
 
-// Match only a console name, a familiar abbreviation or a supported extension.
-// No file access, server request or storage is needed.
-const aliases = {
-  n64: "nintendo64", sfc: "snes super nintendo super famicom", gcm: "gc game cube",
-  gb: "gameboy", gbc: "gameboycolor", gba: "gameboyadvance", nds: "ds",
-  sms: "sega master system", md: "sega genesis megadrive", gg: "sega gamegear",
-  sat: "sega saturn", dc: "sega dreamcast"
-};
+// Lookup across both editions, without requesting another page until the visitor
+// follows a link. Only a known console id can leave the search field.
 const normalize = (s) => s.trim().toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/[\s_-]+/g, "");
-const searchData = consoles.map(card => {
-  const id = card.dataset.system;
-  const keys = [id, card.querySelector("strong").textContent, aliases[id] || ""];
-  const extensions = Array.from(card.querySelectorAll("code"), node => node.textContent.split(" ")[0].toLowerCase());
-  return { card, keys: keys.map(normalize), extensions };
-});
+const catalogue = [
+  // id, name, other names and abbreviations, file extensions
+  ["n64", "Nintendo 64", ["64"], ["z64", "v64", "n64"]],
+  ["gcm", "GameCube", ["GC", "NGC", "Nintendo GameCube"], ["gcm", "iso"]],
+  ["nes", "NES", ["Famicom", "Nintendo NES", "Nintendo Entertainment System"], ["nes"]],
+  ["sfc", "Super NES", ["SNES", "Super Nintendo", "Super Nintendo Entertainment System", "Super Famicom"], ["sfc", "smc"]],
+  ["gb", "Game Boy", ["Nintendo Game Boy"], ["gb"]],
+  ["gbc", "Game Boy Color", ["Game Boy Colour", "Nintendo Game Boy Color"], ["gbc"]],
+  ["gba", "Game Boy Advance", ["Nintendo Game Boy Advance"], ["gba"]],
+  ["nds", "Nintendo DS", ["DS"], ["nds"]],
+  ["sms", "Master System", ["MS", "Sega Master System"], ["sms"]],
+  ["md", "Mega Drive", ["Genesis", "Sega Genesis", "Sega Mega Drive"], ["md", "gen", "smd", "bin"]],
+  ["gg", "Game Gear", ["Sega Game Gear"], ["gg"]],
+  ["sat", "Saturn", ["Sega Saturn"], ["iso", "cue", "chd"]],
+  ["dc", "Dreamcast", ["Sega Dreamcast"], ["gdi", "cdi", "cue", "chd"]]
+].map(([id, name, aliases, formats]) => ({
+  id, name, formats, keys: [id, name, ...aliases].map(normalize),
+  card: consoles.find(card => card.dataset.system === id)
+}));
+function findSystems(q) {
+  // An exact name or acronym always wins. NES must never match Genesis or SNES.
+  const exact = catalogue.filter(system => system.keys.includes(q));
+  if (exact.length) return exact;
+  const dot = q.lastIndexOf(".");
+  const format = q.slice(dot + 1);
+  const files = catalogue.filter(system => system.formats.includes(format));
+  if (files.length) return files;
+  if (dot >= 0) return dot === 0 && format ?
+    catalogue.filter(system => system.formats.some(ext => ext.startsWith(format))) : [];
+  return catalogue.filter(system => system.keys.some(key => key.startsWith(q)));
+}
 const finder = document.getElementById("finder");
 const field = document.getElementById("filter");
 const reset = finder.querySelector("button");
 const matches = document.getElementById("matches");
+const otherEdition = document.querySelector(".other-edition");
+const otherPage = otherEdition.querySelector("a").href;
+const otherCount = catalogue.length - consoles.length;
 function filterConsoles() {
   const q = normalize(field.value);
+  const results = q ? findSystems(q) : catalogue;
+  const here = results.filter(system => system.card);
+  const elsewhere = results.filter(system => !system.card);
   reset.hidden = !field.value;
-  let count = 0;
-  for (const {card, keys, extensions} of searchData) {
-    const visible = keys.some(key => key.includes(q)) ||
-      extensions.some(ext => q.startsWith(".") ? ext.startsWith(q) : ext === "." + q);
-    card.hidden = !visible;
-    if (visible) count++;
+  for (const card of consoles) card.hidden = !here.some(system => system.card === card);
+  matches.replaceChildren();
+  otherEdition.hidden = false;
+  if (!q) return;
+  if (!results.length) {
+    matches.textContent = "Aucune correspondance. Vérifie le nom de la console ou l’extension du fichier.";
+    return;
   }
-  matches.textContent = !q ? "" : !count ? "Aucune correspondance. Vérifie le nom de la console ou l’extension du fichier." :
-    count === 1 ? "1 console trouvée" : count + " consoles trouvées";
+  if (here.length) matches.append(here.length === 1 ? "1 console trouvée" : here.length + " consoles trouvées");
+  if (!elsewhere.length) return;
+  otherEdition.hidden = true;
+  const notice = document.createElement("span");
+  notice.className = "console-transfer";
+  notice.append(elsewhere.length === 1 ?
+    "La " + elsewhere[0].name + " fait partie des " + otherCount + " consoles." :
+    "Dans l’édition " + otherCount + " consoles");
+  for (const system of elsewhere) {
+    const link = document.createElement("a");
+    const url = new URL(otherPage);
+    url.searchParams.set("console", system.id);
+    link.href = window.ovnisAudience?.edition(url.href) ?? url.href;
+    link.textContent = "Voir la " + system.name;
+    notice.append(link);
+  }
+  matches.append(notice);
 }
+const requestedId = new URLSearchParams(location.search).get("console");
+const selected = catalogue.find(system => system.card && system.id === requestedId);
+if (selected) field.value = selected.name;
 finder.hidden = false;
 field.addEventListener("input", filterConsoles);
 reset.addEventListener("click", () => { field.value = ""; filterConsoles(); field.focus(); });
 window.addEventListener("pageshow", filterConsoles);
+filterConsoles();
 
 function revealQuestion() {
   const target = document.getElementById(location.hash.slice(1));

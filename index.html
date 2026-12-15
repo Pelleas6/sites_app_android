@@ -3,11 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=./game-overtime/">
-  <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/game-overtime/">
-  <title>Game OverTime</title>
+  <meta name="referrer" content="no-referrer">
+  <title>Game OverTime et Anatomias sur Android</title>
+  <script>
+    // Keep the historical default for bookmarks. Never take a URL from a query parameter.
+    (() => {
+      const incoming = new URLSearchParams(location.search);
+      const campaign = incoming.get('utm_campaign') || '';
+      const valid = /^ovnis-[a-z0-9-]{1,40}$/.test(campaign);
+      const path = valid && campaign.startsWith('ovnis-anatomias-') ? 'anatomias'
+        : valid && campaign.startsWith('ovnis-s-') ? 'game-overtime-siga' : 'game-overtime';
+      const target = new URL('./' + path + '/', location.href);
+      let off = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+      try { off ||= localStorage.getItem('ovnisAudienceOff') === '1'; } catch (_) { off = true; }
+      if (!off) {
+        const rules = {
+          utm_source: /^(youtube|youtubeads|youtube_ads|youtube-ads|google|googleads|google_ads|google-ads|adwords|telegram|facebook|instagram|bing|qr|android|share|partage|ovnis-site)$/i,
+          utm_medium: /^(organic|paid|social|video|cpc|referral|ppc|cpm|cpv|display|sponsored|qr|app|share|(?:paid|organic)[-_ ]?(?:search|social|video|display))$/i,
+          utm_campaign: /^ovnis-[a-z0-9-]{1,40}$/,
+          utm_content: /^[a-z0-9_-]{1,64}$/i
+        };
+        for (const [name, rule] of Object.entries(rules)) {
+          const value = incoming.get(name);
+          if (value && rule.test(value)) target.searchParams.set(name, value);
+        }
+      }
+      if (incoming.get('audience_test') === '1') target.searchParams.set('audience_test', '1');
+      if (/^#[a-z0-9_-]{1,75}$/i.test(location.hash)) target.hash = location.hash;
+      location.replace(target.href);
+    })();
+  </script>
 </head>
 <body>
-  <p><a href="./game-overtime/">Ouvrir le site de Game OverTime</a></p>
+  <main>
+    <h1>Nos applications Android</h1>
+    <ul>
+      <li><a href="./game-overtime/">Game OverTime · 8 consoles</a></li>
+      <li><a href="./game-overtime-siga/">Game OverTime · Pixel Rétro · 5 consoles</a></li>
+      <li><a href="./anatomias/">Anatomias · Atlas 3D et quiz</a></li>
+    </ul>
+  </main>
 </body>
 </html>

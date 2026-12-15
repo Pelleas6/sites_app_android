@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#03121e">
   <meta name="color-scheme" content="dark">
   <title>Anatomias · Atlas d’anatomie 3D et quiz sur Android</title>
-  <meta name="description" content="Explore huit organes, relève le défi du jour et découvre Anatomias, l’atlas 3D pour Android. 13 chapitres, 8 langues, hors ligne et sans publicité.">
+  <meta name="description" content="Essaie le quiz gratuit de 5 questions. Découvre Anatomias, l’appli Android payante avec un atlas 3D, 124 fiches et 487 questions hors ligne, sans publicité.">
   <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/anatomias/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -23,9 +23,11 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="preload" href="fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/Fraunces_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="../metrics/audience.css?v=2">
   <script defer src="quiz.js?v=1"></script>
-  <script defer src="site.js?v=4"></script>
+  <script defer src="../metrics/audience.js?v=3"></script>
+  <script defer src="site.js?v=5"></script>
   <script defer src="circulation.js"></script>
 </head>
 <body id="accueil">
@@ -51,7 +53,6 @@
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
     <symbol id="offline" viewBox="0 0 24 24"><path d="M2 3l20 18M2 8a17 17 0 0 1 3-1.6M9 5a17.2 17.2 0 0 1 13 3M5 12a12 12 0 0 1 4.5-2.1M14 9.9a12 12 0 0 1 5 2.1M8.2 15.6a6.1 6.1 0 0 1 7.6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
-    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5.3v6C4 16.9 8.4 20 12 22c3.6-2 8-5.1 8.2-10.7v-6ZM8.1 11.6l2.7 2.8 5.3-5.5"/></symbol>
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
     <symbol id="pulse" viewBox="0 0 48 24"><path d="M1 12h12l3.5-6 5 16L27 2l4.3 13 3-6 2 3H47"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
@@ -67,7 +68,7 @@
         <a href="#application"><svg class="nav-icon" aria-hidden="true"><use href="#phone"/></svg>L’application</a>
         <a href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>YouTube <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </nav>
-      <a class="button store-top" data-store="menu" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg>Google Play</a>
+      <a class="button store-top" data-store="menu" aria-describedby="pricing" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg>Google Play</a>
       <button class="toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
         <svg aria-hidden="true"><use href="#menu"/></svg>
       </button>
@@ -97,12 +98,13 @@
         <div class="pitch">
           <p>Passe des muscles aux nerfs, touche un repère pour découvrir son rôle et relève le défi du jour.</p>
           <div class="actions">
-            <a class="button primary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="accueil"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
-            <a class="button secondary" href="#quiz"><svg aria-hidden="true"><use href="#play"/></svg>Jouer au quiz</a>
+            <a class="button primary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="accueil" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
+            <a class="button secondary" href="#quiz" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play"/></svg>Jouer au quiz</a>
           </div>
+          <small id="pricing"><strong>Quiz web gratuit</strong> · <span>Appli Android payante,</span> sans pub et sans compte</small>
           <ul class="perks">
             <li><svg aria-hidden="true"><use href="#offline"/></svg>Hors ligne</li>
-            <li><svg aria-hidden="true"><use href="#shield"/></svg>Sans publicité</li>
+            <li><svg aria-hidden="true"><use href="#help"/></svg>487 questions</li>
             <li><svg aria-hidden="true"><use href="#globe"/></svg>8 langues</li>
           </ul>
         </div>
@@ -152,6 +154,18 @@
         </button>
       </div>
       <a class="more to-zoom" href="#quiz" data-start="zoom"><svg aria-hidden="true"><use href="#zoom"/></svg>Reconnais ces organes en gros plan <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="atlas-examples">
+        <article>
+          <h3>Où va le sang qui revient des organes&thinsp;?</h3>
+          <p>Il entre dans l’oreillette droite du cœur. Le ventricule droit l’envoie ensuite vers les poumons pour qu’il se charge en oxygène.</p>
+          <a class="more" href="#quiz" data-start="coeur">5 questions sur le cœur <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <h3>Comment l’oxygène passe-t-il dans le sang&thinsp;?</h3>
+          <p>Dans les poumons, l’air arrive dans de minuscules sacs, les alvéoles. L’oxygène traverse leur fine paroi et rejoint le sang des capillaires qui les entourent.</p>
+          <a class="more" href="#quiz" data-start="poumons">5 questions sur les poumons <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+      </div>
     </section>
 
     <section class="quiz" id="quiz" aria-labelledby="quiz-title">
@@ -179,12 +193,17 @@
             <div class="answers" role="group" aria-labelledby="question"></div>
             <p id="clue" role="status" hidden></p>
             <p id="feedback" role="status"></p>
+            <div id="quiz-invite" hidden>
+              <p>Tu as hésité ? Dans Anatomias, la correction peut te montrer où se trouve la structure en 3D.</p>
+              <a class="button primary" data-store="quiz-result" aria-describedby="quiz-note" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg><span>Découvrir les 487 questions <span>sur Google Play</span></span></a>
+              <small id="quiz-note">Appli Android payante. <span>Ton score reste dans ce navigateur.</span></small>
+            </div>
             <div class="game-actions">
               <button type="button" class="button primary" id="continue" hidden><span>Question suivante</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
               <button id="review" class="button secondary" hidden>Revoir mes erreurs</button>
+              <button id="replay" class="button secondary" hidden>Rejouer</button>
               <button id="explain" class="more" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#book"/></svg>Voir la fiche</button>
             </div>
-            <a class="more" data-store="quiz" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" hidden>Continuer sur Android <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
           </div>
           <noscript>Active JavaScript pour jouer aux quiz et parcourir les fiches.</noscript>
         </div>
@@ -196,13 +215,13 @@
         <p class="kicker"><img src="assets/anatomias.webp" width="36" height="36" loading="lazy" alt="">Anatomias sur Android</p>
         <h2 id="app-title">Sous <em>la peau</em></h2>
         <p>Comment une coupure se referme-t-elle&thinsp;? Suis la cicatrisation en 3D, puis retrouve les couches de la peau dans l’atlas.</p>
-        <p>Explore les 13 chapitres à ton rythme. Du niveau novice au niveau expert, chaque quiz t’explique la réponse et enregistre ta progression sur ton téléphone.</p>
+        <p>Explore 124 fiches en 13 chapitres et révise avec 487 questions. Quand un modèle est disponible, touche « Situer en 3D » après ta réponse. Pour les autres questions, ouvre la fiche correspondante.</p>
         <a class="button primary" data-store="application" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
         <small>Application payante · Sans publicité ni compte à créer</small>
       </div>
       <div class="watch">
-        <a href="https://www.youtube.com/watch?v=M2oLJ8aq3jY" target="_blank" rel="noopener" class="poster" aria-label="Voir sur YouTube la vidéo Sous la peau, que voit-on ?">
-          <img src="assets/neurones.webp" loading="lazy" width="1152" height="648" alt="Réseau de neurones illustrés, éclairés de turquoise et d’or.">
+        <a href="https://www.youtube.com/watch?v=M2oLJ8aq3jY" target="_blank" rel="noopener" class="poster" data-film aria-label="Voir sur YouTube la vidéo Sous la peau, que voit-on ?">
+          <img src="assets/coupe-peau.webp" loading="lazy" width="1024" height="650" alt="Coupe de peau en 3D dans Anatomias, de l’épiderme au derme.">
            <i><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg></i><span>Sous la peau, que voit-on&thinsp;? <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
         </a>
         <a class="more" href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>La chaîne YouTube d’Anatomias <svg aria-hidden="true"><use href="#diagonal"/></svg></a>

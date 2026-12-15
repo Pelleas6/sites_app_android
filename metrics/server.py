@@ -14,9 +14,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-PAGES = {'nintendo': '/sites_app_android/game-overtime/', 'sega': '/sites_app_android/game-overtime-siga/', 'sega-credits': '/sites_app_android/game-overtime-siga/credits.html'}
-EVENTS = {'view', 'google_play_click', 'engaged_10s', 'scroll_50', 'scroll_90', 'video_open'}
-SOURCES = {'instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook', 'direct', 'internal', 'other'}
+PAGES = ('nintendo', 'sega', 'sega-credits', 'anatomias')
+REPEAT = {'store_click', 'test_click', 'email_prepare', 'contact_click', 'quiz_result', 'quiz_store_click', 'video_open'}
+EVENTS = {'view', 'google_play_click', 'engaged_10s', 'scroll_50', 'scroll_90'} | REPEAT
+SOURCES = {'instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook', 'direct', 'internal', 'other', 'android', 'ovnis-site'}
+MEDIA = ('paid', 'organic', 'share', 'qr', 'referral', 'video', 'social')
 ORIGIN = 'https://pelleas6.github.io'
 TZ = ZoneInfo('Europe/Paris')
 DATA = pathlib.Path(os.environ.get('METRICS_DATA', '/data'))
@@ -34,9 +36,10 @@ CREATE TABLE IF NOT EXISTS daily (day TEXT, page TEXT, event TEXT, source TEXT, 
 CREATE TABLE IF NOT EXISTS daily_medium (day TEXT, page TEXT, event TEXT, source TEXT, campaign TEXT, medium TEXT, count INTEGER NOT NULL, PRIMARY KEY(day,page,event,source,campaign,medium));
 CREATE TABLE IF NOT EXISTS seen (token TEXT, page TEXT, event TEXT, expires INTEGER NOT NULL, PRIMARY KEY(token,page,event));
 ''')
-DB.execute('INSERT OR IGNORE INTO meta VALUES (?,?)', ('since', dt.datetime.now(TZ).date().isoformat()))
+for label in ('since', 'split_since'):
+    DB.execute('INSERT OR IGNORE INTO meta VALUES (?,?)', (label, dt.datetime.now(TZ).date().isoformat()))
 DB.commit()
-SINCE = DB.execute("SELECT value FROM meta WHERE key='since'").fetchone()[0]
+META = dict(DB.execute('SELECT key,value FROM meta'))
 RATES = collections.Counter()
 RATE_MINUTE = 0
 RATE_SECRET = secrets.token_bytes(32)
@@ -82,14 +85,40 @@ def snapshot():
             old_views = sum(r['count'] for r in previous if r['page'] == page and r['event'] == 'view')
             window['pages'][page] = {**counts, 'previous_views': old_views, 'google_play_ctr_percent': round(100 * counts['google_play_click'] / counts['view'], 2) if counts['view'] else None}
         windows[str(days)] = window
-    result = {'schema': 1, 'updated_at': now.isoformat(), 'since': SINCE, 'timezone': 'Europe/Paris', 'definitions': {'medium': 'paid or organic only when explicitly identified; all other and historical traffic is unknown. The source and campaign are preserved. No raw click identifiers stored.', 'views': 'Measured document loads, not unique visitors or sessions. Refreshes count. Tests, opted-out browsers and recognized bots excluded.', 'google_play_click': 'At most one Google Play click per measured document load. This is not an installation or sale.', 'engaged_10s': 'Document visible for at least 10 seconds.', 'scroll': 'At most one event per threshold and document, on pages taller than 1.2 screens.', 'previous_period': 'Previous calendar days; current period includes today, which is incomplete.', 'retention': 'Daily aggregate rows 395 days; lifetime views retained; per-document deduplication tokens 24 hours; no IP or user agent persisted.', 'privacy': 'No cookies, no cross-page identifier, no fingerprint. Opt-out preference only in localStorage. DNT and GPC respected.', 'quality': 'Approximate audience. Browser blockers, unrecognized bots and forged requests can affect counts.'}, 'lifetime_views': {p: totals.get(p, 0) for p in PAGES}, 'windows': windows, 'daily': rows}
+    result = {
+        'schema': 2, 'updated_at': now.isoformat(), 'timezone': 'Europe/Paris',
+        'since': META['since'], 'split_since': META['split_since'],
+        'definitions': {
+            'views': 'Measured document loads. Refreshes count. Not unique visitors.',
+            'engaged_10s': 'At least 10 seconds visible.',
+            'scroll': 'One event per threshold on pages over 1.2 screens.',
+            'retention': '395 days for aggregates. Lifetime views. Document tokens expire after 24 hours.',
+            'privacy': 'No scores, form fields, IPs, cookies or persistent IDs. DNT, GPC and opt-out respected.',
+            'quality': 'Approximate. Affected by robots and blockers.',
+            'medium': 'Explicit categories only. No raw click IDs. Unclassified history stays unknown.',
+            'google_play_click': 'Documents with a store click. Older clients also included test links.',
+            'store_click': 'All listing clicks, including quiz_store_click. No installs or sales inferred.',
+            'test_click': 'Google Play test links only.',
+            'email_prepare': 'Test email link clicked, not dialog opens, copies or confirmed sends.',
+            'contact_click': 'Other email links.',
+            'quiz_result': 'Anatomias quiz summaries displayed, once per round.',
+            'quiz_store_click': 'Listing clicks on quiz summaries. Included in store_click.',
+            'previous_period': 'Previous calendar days. Today is incomplete.'
+        },
+        'lifetime_views': {p: totals.get(p, 0) for p in PAGES}, 'windows': windows, 'daily': rows
+    }
     atomic(REPORT / 'latest.json', json.dumps(result, ensure_ascii=False, indent=2))
-    lines = ['# Audience des sites Game OverTime', '', 'Mis à jour : ' + now.isoformat(), 'Début de mesure : ' + SINCE, '', 'Les vues ne sont pas des visiteurs uniques. Les clics Google Play ne sont pas des installations.', '', '| Page | Vues cumulées | Vues 7 jours | Clics Google Play 7 jours | Taux de clic |', '|---|---:|---:|---:|---:|']
+    lines = ['# Audience Game OverTime et Anatomias', '', 'Mis à jour le ' + now.isoformat(),
+             'Mesure distincte et Anatomias depuis le ' + META['split_since'] + '.',
+             'Sept jours calendaires de Paris, journée courante incomplète. Les clics du bilan sont inclus dans la fiche.',
+             'Un clic ne confirme ni installation, ni achat, ni envoi de message.', '',
+             '| Page | Vues cumulées | Vues | Clics fiche | Test | Clic e-mail de test | Contact | Bilans | Fiche depuis bilan |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for page in PAGES:
         stat = windows['7']['pages'][page]
-        ctr = '—' if stat['google_play_ctr_percent'] is None else str(stat['google_play_ctr_percent']) + ' %'
-        lines.append(f"| {page} | {totals.get(page, 0)} | {stat['view']} | {stat['google_play_click']} | {ctr} |")
-    lines += ['', 'Détail par jour, source et campagne : latest.json. Fenêtres 1/7/28 jours en jours calendaires de Paris, journée courante incomplète.', 'Le compteur public porte uniquement sur la page affichée. Les consultations audience_test=1 ne sont pas collectées.']
+        values = [page, totals.get(page, 0), stat['view'], stat['store_click'], stat['test_click'],
+                  stat['email_prepare'], stat['contact_click'], stat['quiz_result'], stat['quiz_store_click']]
+        lines.append('| ' + ' | '.join(map(str, values)) + ' |')
     atomic(REPORT / 'latest.md', '\n'.join(lines) + '\n')
     return result
 
@@ -119,7 +148,7 @@ def maintenance():
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = 'OVNISMetrics/1'
+    server_version = 'OVNISMetrics/2'
 
     def log_message(self, *_):
         pass  # Never persist raw request paths, IPs, referers or user agents.
@@ -142,11 +171,11 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/health':
             with LOCK:
                 DB.execute('SELECT 1').fetchone()
-            return self.respond(200, {'ok': True, 'schema': 1})
+            return self.respond(200, {'ok': True, 'schema': 2})
         if path.startswith('/counter/') and path[9:] in PAGES:
             with LOCK:
                 row = DB.execute('SELECT views FROM totals WHERE page=?', (path[9:],)).fetchone()
-            return self.respond(200, {'views': row[0] if row else 0, 'since': SINCE})
+            return self.respond(200, {'views': row[0] if row else 0, 'since': META['split_since' if path[9:] == 'anatomias' else 'since']})
         self.respond(404)
 
     def do_OPTIONS(self):
@@ -179,6 +208,11 @@ class Handler(BaseHTTPRequestHandler):
             source, campaign = body.get('source', 'direct'), body.get('campaign', '')
             if page not in PAGES or event not in EVENTS or not isinstance(token, str) or not re.fullmatch(r'[a-f0-9-]{36}', token):
                 return self.respond(400)
+            seq = body.get('seq')
+            if seq is not None and (event not in REPEAT or type(seq) is not int or not 1 <= seq <= 100000):
+                return self.respond(400)
+            if (event.startswith('quiz_') and page != 'anatomias') or (event == 'email_prepare' and page != 'sega'):
+                return self.respond(400)
             if source not in SOURCES:
                 source = 'other'
             if not isinstance(campaign, str) or not re.fullmatch(r'ovnis-[a-z0-9-]{1,40}', campaign):
@@ -201,17 +235,25 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(429)
             if event != 'view' and not DB.execute("SELECT 1 FROM seen WHERE token=? AND page=? AND event='view'", (token, page)).fetchone():
                 return self.respond(409)
-            inserted = DB.execute('INSERT OR IGNORE INTO seen VALUES (?,?,?,?)', (token, page, event, now + 86400)).rowcount
-            if inserted:
-                day = dt.datetime.now(TZ).date().isoformat()
-                # Attribute later events to the same public campaign supplied by the page.
-                DB.execute('INSERT INTO daily VALUES (?,?,?,?,?,1) ON CONFLICT(day,page,event,source,campaign) DO UPDATE SET count=count+1', (day, page, event, source, campaign))
+            # A sequence distinguishes repeated user actions from replayed requests.
+            # The legacy indicator stays capped at one document with a store click.
+            events = [event]
+            if event == 'quiz_store_click':
+                events.append('store_click')
+            if 'store_click' in events:
+                events.append('google_play_click')
+            day = dt.datetime.now(TZ).date().isoformat()
+            for item in events:
+                stamp = f'{item}:{seq}' if item in REPEAT and seq else item
+                if not DB.execute('INSERT OR IGNORE INTO seen VALUES (?,?,?,?)', (token, page, stamp, now + 86400)).rowcount:
+                    continue
+                args = (day, page, item, source, campaign)
+                DB.execute('INSERT INTO daily VALUES (?,?,?,?,?,1) ON CONFLICT DO UPDATE SET count=count+1', args)
                 medium = body.get('medium')
-                if medium in ('paid', 'organic'):
-                    DB.execute('INSERT INTO daily_medium VALUES (?,?,?,?,?,?,1) '
-                               'ON CONFLICT(day,page,event,source,campaign,medium) DO UPDATE SET count=count+1',
-                               (day, page, event, source, campaign, medium))
-                if event == 'view':
+                if medium in MEDIA:
+                    DB.execute('INSERT INTO daily_medium VALUES (?,?,?,?,?,?,1) ON CONFLICT DO UPDATE SET count=count+1',
+                               (*args, medium))
+                if item == 'view':
                     DB.execute('INSERT INTO totals VALUES (?,1) ON CONFLICT(page) DO UPDATE SET views=views+1', (page,))
             DB.commit()
         self.respond(204)

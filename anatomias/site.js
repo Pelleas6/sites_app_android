@@ -3,33 +3,6 @@
   const $ = selector => document.querySelector(selector);
   const all = selector => Array.from(document.querySelectorAll(selector));
 
-  // Keep the campaign on the way to Play, without forwarding visitor identifiers.
-  const privacy = navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1';
-  let optOut = privacy;
-  try { optOut ||= localStorage.getItem('ovnisAudienceOff') === '1'; } catch { /* Optional preference */ }
-  if (!optOut) {
-    const params = new URLSearchParams(location.search);
-    const allowed = (key, values, fallback) => {
-      const value = params.get(key)?.toLowerCase();
-      return values.includes(value) ? value : fallback;
-    };
-    const source = allowed('utm_source', ['youtube', 'google', 'telegram', 'bing', 'facebook', 'instagram'], 'ovnis-site');
-    const medium = allowed('utm_medium', ['organic', 'paid', 'social', 'video', 'cpc', 'referral'], 'referral');
-    const campaign = params.get('utm_campaign') || '';
-    all('[data-store]').forEach(link => {
-      const url = new URL(link.href);
-      const tags = new URLSearchParams({
-        utm_source: source,
-        utm_medium: medium,
-        utm_campaign: /^ovnis-anatomias-[a-z0-9-]{1,36}$/.test(campaign) ? campaign : 'ovnis-anatomias-vitrine',
-        utm_content: link.dataset.store
-      });
-      tags.forEach((value, key) => url.searchParams.set(key, value));
-      url.searchParams.set('referrer', tags.toString());
-      link.href = url.href;
-    });
-  }
-
   const nav = $('#navigation');
   const menu = $('.toggle');
   const setMenu = open => {
@@ -266,6 +239,8 @@
   const feedback = $('#feedback');
   const advance = $('#continue');
   const review = $('#review');
+  const replay = $('#replay');
+  const invite = $('#quiz-invite');
   const explain = $('#explain');
   const vessel = $('.vessel');
   const lens = $('.lens');
@@ -388,15 +363,12 @@
     $('#counter').textContent = 'Résultat';
     question.textContent = score + ' / ' + round.length + (perfect ? ' · Sans faute !' : ' · Série terminée');
     const count = errors.length;
-    const prompt = count > 1 ? 'Tu peux retenter les ' + count + ' questions qui t’ont échappé.' : 'Tu peux retenter la question qui t’a échappé.';
-    const note = key === 'daily' ? 'Un nouveau défi t’attend demain.' :
+    feedback.textContent = key === 'daily' ? 'Un nouveau défi t’attend demain.' :
       key === 'review' ? (perfect ? 'Tu as corrigé toutes tes erreurs.' : '') :
       'Ton record est de ' + records[key] + ' sur 5.';
-    feedback.textContent = [note, perfect ? (key === 'zoom' ? 'Essaie maintenant une autre série d’images.' : 'Essaie une série qui mélange les thèmes.') : prompt].filter(Boolean).join(' ');
     review.hidden = perfect;
     review.onclick = () => start('review', true, errors);
     review.textContent = count > 1 ? 'Revoir mes erreurs' : 'Revoir mon erreur';
-    advance.querySelector('span').textContent = key === 'zoom' ? 'Encore 5 zooms' : '5 autres questions';
   }
   // Match a correction to the most relevant landmark in each view.
   function relatedView(item) {
@@ -415,10 +387,10 @@
     showScene(item, answered);
     answers.replaceChildren();
     feedback.textContent = '';
-    advance.hidden = !!item && !answered;
+    advance.hidden = !item || !answered;
     review.hidden = true;
     explain.hidden = true;
-    $('#exercise [data-store]').hidden = !!item;
+    replay.hidden = invite.hidden = !!item;
     const meter = $('#exercise .meter');
     meter.replaceChildren();
     round.forEach((card, i) => {
@@ -456,7 +428,7 @@
     }
     if (focus) {
       question.focus({preventScroll:true});
-      const target = matchMedia('(max-width:760px)').matches && innerHeight < 630 && item ? vessel : quiz;
+      const target = matchMedia('(max-width:760px)').matches && innerHeight < (item ? 630 : 710) ? vessel : quiz;
       target.scrollIntoView({block:'start'});
     }
   }
@@ -480,14 +452,16 @@
     question.focus({preventScroll:true});
     clue.scrollIntoView({block:'nearest'});
   });
+  replay.addEventListener('click', () => {
+    start(game.key === 'zoom' || engine.themes.includes(game.key) ? game.key : 'mixed');
+  });
   advance.addEventListener('click', () => {
-    if (game.position === game.round.length) {
-      start(game.key === 'zoom' ? 'zoom' : 'mixed');
-    } else if (game.picks[game.position]) {
-      game.position++;
-      rememberDay();
-      render(true);
-    }
+    if (!game.picks[game.position]) return;
+    game.position++;
+    rememberDay();
+    render(true);
+    // Count only a newly completed round. Restoring a saved score is not a new game.
+    if (game.position === game.round.length) window.ovnisAudience?.quizResult?.();
   });
   all('[data-start]').forEach(button => button.addEventListener('click', event => {
     event.preventDefault();

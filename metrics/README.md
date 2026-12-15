@@ -1,94 +1,104 @@
 # Audience OVNIS.APP
 
-Mesure démarrée le 6 décembre 2026, sans reprise de chiffres historiques inventés.
+Le compteur couvre les deux éditions Game OverTime, la page de crédits de Pixel Rétro
+et Anatomias. La racine redirige sans enregistrer une deuxième vue. Le premier relevé
+Game OverTime date du 6 décembre 2026. Le champ `split_since` indique le début du
+comptage séparé et de la mesure d’Anatomias.
 
-Les trois pages publiques des sites Nintendo et SEGA chargent `audience.js` et
-`audience.css`. Le compteur dans le pied de page indique les **vues de cette page**.
-Le point d’entrée racine redirige vers le site Nintendo et n’est pas compté deux fois.
-
-## Mesures et limites
+## Lecture des rapports
 
 | Indicateur | Définition |
 |---|---|
-| Vues | Une ouverture mesurée du document ; un rechargement compte à nouveau |
-| Clic Google Play | Au plus un clic par document, y compris les liens de test Google Play |
-| Taux de clic | Documents avec clic Google Play / vues ; ce ne sont pas des installations |
-| Lecture 10 s | Au moins dix secondes de visibilité cumulée du document |
-| Défilement 50 % / 90 % | Seuil atteint sur les pages de plus de 1,2 écran |
-| Vidéo ouverte | Ouverture du lecteur par un lien portant `data-film` |
-| Source | Catégorie : Instagram, YouTube, Telegram, Google, Bing, Facebook, interne, autre, direct |
-| Campagne | Seulement les libellés publics `ovnis-[a-z0-9-]{1,40}` |
+| `view` | Un chargement visible du document. Un rechargement compte à nouveau. |
+| `store_click` | Chaque clic vers une fiche Google Play, y compris depuis le bilan du quiz. |
+| `test_click` | Chaque clic sur un lien Google Play d’accès au test. |
+| `email_prepare` | Clic sur le lien de préparation du message de candidature. Ouvrir la fenêtre ou copier l’adresse ne compte pas. |
+| `contact_click` | Autre lien e-mail, par exemple l’assistance. |
+| `quiz_result` | Bilan affiché à la fin d’une série Anatomias. Restaurer un score enregistré ne déclenche aucun nouveau bilan. |
+| `quiz_store_click` | Clic depuis le bilan Anatomias, déjà inclus dans `store_click`. |
+| `google_play_click` | Ancien indicateur limité à une fois par document. Les anciens scripts y incluaient les tests. Les nouveaux y comptent la fiche seule. |
+| `google_play_ctr_percent` | Ancien indicateur divisé par les vues, en pourcentage. Prudence sur les périodes qui recouvrent le changement de script. |
+| `engaged_10s` | Au moins dix secondes de visibilité cumulée. |
+| `scroll_50`, `scroll_90` | Seuil de lecture franchi sur une page plus haute que 1,2 écran. |
+| `video_open` | Activation d’un lien portant `data-film`. |
 
-Pas de visiteurs uniques, sessions, chiffre d’affaires, téléchargements ou ventes
-déduits de ces mesures. Le trafic est approximatif : bloqueurs, refus de mesure,
-robots non reconnus et requêtes forgées peuvent affecter les chiffres. La source
-directe peut aussi désigner une visite dont le référent a été masqué.
+Comparer les clics d’un emplacement entre périodes de même durée. Ne pas additionner
+le sous-ensemble des clics du bilan aux clics fiche. Plusieurs clics sont possibles
+sur un même écran. Ces indicateurs ne confirment ni envoi d’un e-mail, ni inscription,
+ni installation, ni achat. Les vues ne représentent pas des visiteurs uniques.
+Les bloqueurs, les refus et les robots peuvent influencer les résultats.
 
-Les fenêtres 1/7/28 jours suivent les jours calendaires de Paris, journée courante
-incomplète comprise. La période précédente porte sur autant de jours précédents :
-ne pas comparer une journée incomplète à une journée entière comme des durées égales.
+Les fenêtres de 1, 7 et 28 jours suivent le calendrier de Paris et incluent la
+journée en cours, incomplète. Les chiffres précédents couvrent autant de jours.
+Utiliser les données quotidiennes pour comparer deux semaines terminées. Les
+anciens clics groupés ne sont jamais réaffectés aux nouvelles catégories.
 
-## Confidentialité
+## Campagnes et confidentialité
 
-Pas de cookie de suivi ni identifiant persistant ou partagé entre pages. Un UUID
-en mémoire, propre à un seul document, assure uniquement la déduplication des
-événements ; il expire côté serveur après 24 h. Les URL complètes, recherches,
-fragments, IP et agents utilisateurs ne sont pas enregistrés par le service.
-L’IP sert seulement à un plafond anti-abus en mémoire pendant une minute, avec
-une clé aléatoire renouvelée. Aucun profil ni empreinte du navigateur.
+Les paramètres validés de la campagne entrante restent sur le lien d’une édition
+à l’autre et vers Play. Sans campagne entrante, le lien reçoit un nom lié à son
+emplacement. Les liens de test et les messages ne reçoivent aucun marquage.
+Le collecteur conserve une source, un support et le nom de campagne public
+`ovnis-[a-z0-9-]{1,40}`. Un libellé public de contenu peut être transmis à Play.
+Il reste absent des rapports. Ne pas placer de données personnelles dans les UTM.
 
-Le refus local, DNT et Global Privacy Control désactivent la collecte. Le refus
-est une préférence locale, pas un identifiant. Le compteur public reste lisible.
-La notice et le bouton de refus sont accessibles sur chaque page.
-Agrégats détaillés : 395 jours maximum. Totaux par page : conservés dans le temps.
+Exemples pour deux chemins YouTube organiques distincts vers Anatomias
 
-## Exploitation
+- [Fiche directe](https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&utm_source=youtube&utm_medium=organic&utm_campaign=ovnis-anatomias-profil-direct&referrer=utm_source%3Dyoutube%26utm_medium%3Dorganic%26utm_campaign%3Dovnis-anatomias-profil-direct)
+- [Quiz sur le site](https://pelleas6.github.io/sites_app_android/anatomias/?utm_source=youtube&utm_medium=organic&utm_campaign=ovnis-anatomias-profil-quiz#quiz)
 
-Service `ovnis-web-metrics` sur le VPS existant, Python standard + SQLite, 128 Mo
-et 0,5 CPU maximum, utilisateur 1000, racine du conteneur en lecture seule,
-aucune capacité Linux. Redémarrage automatique. TLS fourni par le Traefik existant.
-Aucun abonnement analytique, compte tiers, jeton temporaire ou renouvellement
-manuel supplémentaire. Le VPS existant reste nécessaire.
+Un lien direct vers Play ne traverse pas le compteur web. Examiner les campagnes
+dans Play Console pour retrouver les visites de la fiche. Les QR et défis partagés
+utilisent leurs propres campagnes, par exemple `ovnis-n-qr` et
+`ovnis-s-defi-partage`. Ils gardent l’ancre utile et retirent les paramètres du
+premier visiteur. Les images `mobile.png` sans campagne servent de repli.
+Les versions `mobile-qr.png` comportent uniquement la source `ovnis-site`, le
+support `qr` et la campagne propre à chaque édition.
 
-Routes publiques : `GET /health`, `GET /counter/{nintendo,sega,sega-credits}` et
-`POST /collect`. Collecte limitée à l’origine du site et aux pages/événements
-autorisés, corps de 1 Ko au maximum. Aucun accès public aux rapports détaillés.
-Les refus et robots reconnus ne sont pas comptés. Les contrôles automatiques des
-pages doivent employer `?audience_test=1`.
+Un jeton en mémoire est renouvelé par document. Son numéro de séquence distingue
+deux actions volontaires d’une retransmission de la même action. Ces marqueurs
+de déduplication expirent après 24 h. Le service ne conserve aucun score, réponse,
+contenu d’e-mail, URL, recherche, adresse IP ou agent utilisateur. L’IP contribue
+uniquement à une limite en mémoire, avec une clé aléatoire renouvelée chaque minute.
+Aucun cookie de suivi ou identifiant partagé entre pages.
 
-Volume durable : `ovnis-web-metrics-data`. Sauvegarde SQLite cohérente au démarrage
-puis chaque jour, sept sauvegardes conservées sur ce même VPS ; ce n’est pas une
-sauvegarde hors machine. Le rapport est régénéré chaque minute, sans requête IA.
+La notice et le bouton de refus sont accessibles en bas de page. Le refus
+`ovnisAudienceOff`, DNT et Global Privacy Control désactivent la collecte et
+les campagnes sortantes. Le choix vaut pour les trois vitrines dans ce navigateur.
+Le fonctionnement du quiz reste indépendant de cette préférence. Les agrégats
+détaillés sont conservés environ 13 mois et le total des vues par page est durable.
 
-## Accès Nod
+## Exploitation et lecture par Nod
 
-Nod lit directement `shared/web-metrics/latest.json` et `latest.md` dans son espace
-de travail existant. Ce chemin est mis à jour automatiquement ; pas de secret
-d’API ou de connexion OAuth à renouveler. Seul ce sous-dossier est monté en écriture
-dans le conteneur analytique. Un rapport âgé de plus de cinq minutes est périmé ;
-une panne n’est pas une audience nulle.
+Le service Python et SQLite `ovnis-web-metrics` utilise le VPS existant, avec 128 Mo
+et 0,5 CPU maximum, utilisateur 1000, racine du conteneur en lecture seule et aucune
+capacité Linux. Traefik fournit le TLS. Les routes publiques sont `GET /health`,
+`GET /counter/{nintendo,sega,sega-credits,anatomias}` et `POST /collect`.
+La collecte accepte l’origine du site et les événements prévus, dans une limite de
+1 Ko. Les rapports détaillés restent privés.
 
-Le JSON fournit les définitions, la date de démarrage, les totaux, les fenêtres
-1/7/28 jours et les agrégats journaliers par page/source/campagne. Garder Nintendo
-et SEGA séparés, consulter les données dans les bilans marketing existants et
-éviter une conclusion sur un faible volume ou une attribution non démontrée.
+Le volume `ovnis-web-metrics-data` conserve SQLite et les sept dernières sauvegardes
+quotidiennes sur le même VPS. Une sauvegarde est aussi réalisée au démarrage.
+Le service régénère `shared/web-metrics/latest.json` et `latest.md` chaque minute
+pour Nod. Seul ce sous-dossier du répertoire de Nod est monté en écriture. Un
+rapport de plus de cinq minutes est périmé. Une panne ne vaut pas audience nulle.
 
-Liens à utiliser pour les futures campagnes, en gardant un nom public sans donnée
-personnelle et distinct pour chaque contenu :
+Pour une mise à jour, tester le serveur puis compresser les octets de `server.py`
+avec zlib au niveau 9, encodés en base64. Remplacer le contenu encodé du point
+d’entrée Python du seul service de mesure, sans changer le reste du projet
+Compose. Conserver les volumes, le routage et les variables existantes.
+Vérifier la santé du conteneur, le schéma 2 de `/health`, le compteur Anatomias
+et l’actualisation des rapports avant de diffuser le nouveau script web.
 
+## Contrôles hors production
+
+```sh
+python -m unittest discover -s metrics -p 'test_*.py'
+node --check metrics/audience.js
 ```
-https://pelleas6.github.io/sites_app_android/game-overtime/?utm_source=instagram&utm_campaign=ovnis-n-20261206
-https://pelleas6.github.io/sites_app_android/game-overtime-siga/?utm_source=youtube&utm_campaign=ovnis-s-20261206
-```
 
-Le service déployé embarque le `server.py` de ce dépôt, compressé dans la commande
-Compose pour respecter la taille maximale de l’API Hostinger. Pour une évolution,
-tester la source, la compresser avec zlib/base64 et remplacer uniquement la commande
-du service existant, en préservant les deux volumes et le routage.
-
-## Vérification
-
-`python -m unittest discover -s metrics -p 'test_*.py'` ;
-`node --check metrics/audience.js`. Les tests emploient une base temporaire, sans
-augmenter les compteurs publics. Vérifier également l’affichage mobile et bureau,
-le refus, le mode de test, la disponibilité HTTPS et la lecture effective par Nod.
+La suite serveur utilise une base temporaire. Ajouter `?audience_test=1` à
+l’adresse des pages pour les essais manuels sans collecte. Vérifier la navigation
+entre éditions, les deux QR et les liens de défi, deux bilans successifs, les
+liens Play et la désactivation dans deux onglets. Ne transmettre aucun message
+lors du contrôle des liens e-mail.

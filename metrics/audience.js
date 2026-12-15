@@ -1,113 +1,232 @@
-/* OVNIS.APP — anonymous, aggregate audience measurement. No visitor identifier. */
+/* OVNIS.APP — aggregate page metrics, with no visitor ID or persistent campaign. */
 (() => {
   'use strict';
   const endpoint = 'https://metrics.srv1768682.hstgr.cloud';
-  const page = location.pathname.replace(/index\.html$/, '');
-  const labels = {
-    '/sites_app_android/game-overtime/': 'nintendo',
-    '/sites_app_android/game-overtime-siga/': 'sega',
-    '/sites_app_android/game-overtime-siga/credits.html': 'sega-credits'
-  };
-  const key = labels[page];
-  if (!key) return;
-  const host = document.querySelector('footer .wrap') || document.querySelector('main');
-  if (!host) return;
+  const pages = new Map([
+    ['/sites_app_android/game-overtime/', 'nintendo'],
+    ['/sites_app_android/game-overtime-siga/', 'sega'],
+    ['/sites_app_android/game-overtime-siga/credits.html', 'sega-credits'],
+    ['/sites_app_android/anatomias/', 'anatomias']
+  ]);
+  const path = url => url.pathname.replace(/index\.html$/, '');
+  const key = pages.get(path(location));
+  const host = document.querySelector('footer .wrap') || document.querySelector('footer') || document.querySelector('main');
+  if (!key || !host) return;
+  const prefix = key === 'anatomias' ? 'ovnis-anatomias-' : key === 'nintendo' ? 'ovnis-n-' : 'ovnis-s-';
+  const params = new URLSearchParams(location.search);
+  const testing = params.get('audience_test') === '1' || location.hostname !== 'pelleas6.github.io';
+  const signal = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  const preference = 'ovnisAudienceOff';
+  let disabled = signal, localChoice = false;
+  try { disabled ||= localStorage.getItem(preference) === '1'; } catch { disabled = true; }
+
+  // Never transmit the query string, the referring URL or an advertising click ID.
+  const channels = ['instagram','youtube','telegram','google','bing','facebook','android','ovnis-site'];
+  const sourceTag = (params.get('utm_source') || '').toLowerCase().trim();
+  let source = sourceTag;
+  if (['googleads','google_ads','google-ads','adwords'].includes(source)) source = 'google';
+  if (['youtubeads','youtube_ads','youtube-ads'].includes(source)) source = 'youtube';
+  if (['qr','share','partage'].includes(source)) source = 'ovnis-site';
+  if (!channels.includes(source)) {
+    let ref = '';
+    try { ref = new URL(document.referrer).hostname; } catch { /* No referrer. */ }
+    source = /(^|\.)instagram\.com$/.test(ref) ? 'instagram'
+      : /(^|\.)(youtube\.com|youtu\.be)$/.test(ref) ? 'youtube'
+      : /(^|\.)google\.[a-z.]+$/.test(ref) ? 'google'
+      : /(^|\.)bing\.com$/.test(ref) ? 'bing'
+      : ref === location.hostname ? 'internal' : ref ? 'other' : 'direct';
+  }
+  const campaign = /^ovnis-[a-z0-9-]{1,40}$/.test(params.get('utm_campaign')) ? params.get('utm_campaign') : '';
+  const ad = ['gclid','gbraid','wbraid'].some(name => params.get(name));
+  if (ad && !sourceTag && ['direct','internal','other'].includes(source)) source = 'google';
+  const tag = (params.get('utm_medium') || '').toLowerCase().trim();
+  const paid = ad || /^(cpc|ppc|cpm|cpv|paid|display|paid[-_ ]?(search|social|video|display)|sponsored)$/.test(tag);
+  const organic = /^(organic|organic[-_ ]?(search|social|video))$/.test(tag);
+  const medium = paid ? 'paid' : organic ? 'organic'
+    : ['share','qr','referral','video','social'].includes(tag) ? tag : 'unknown';
+  const mediumOut = paid && ['cpc','ppc','cpm','cpv','display'].includes(tag) ? tag : medium;
+  const content = params.get('utm_content') || '';
+  // The public placement or video slug can go to Play, never to the collector.
+  const publicContent = /^(?=.*[a-z])[a-z0-9_-]{1,64}$/i.test(content)
+    && !/^(?:[a-f0-9-]{24,}|(?:user|uid|token|email|device|visitor)[_-].*)$/i.test(content);
+  const inbound = new URLSearchParams();
+  if (channels.includes(source)) inbound.set('utm_source', source);
+  if (mediumOut !== 'unknown') inbound.set('utm_medium', mediumOut);
+  if (campaign) inbound.set('utm_campaign', campaign);
+  if (publicContent) inbound.set('utm_content', content);
+
+  // The target selects the console or the public challenge. Do not copy any
+  // other search parameters from this document or a previous visitor.
+  function campaignTags(place) {
+    const tags = new URLSearchParams(inbound);
+    if (!tags.has('utm_source')) tags.set('utm_source', 'ovnis-site');
+    if (!tags.has('utm_medium')) tags.set('utm_medium', 'referral');
+    if (!tags.has('utm_campaign')) tags.set('utm_campaign', prefix + 'vitrine-' + place);
+    return tags;
+  }
+  function edition(href) {
+    const url = new URL(href, location.href);
+    if (url.origin !== location.origin || !pages.has(path(url))) return url.href;
+    const consoleName = url.searchParams.get('console');
+    url.search = '';
+    if (consoleName) url.searchParams.set('console', consoleName);
+    if (params.get('audience_test') === '1') url.searchParams.set('audience_test', '1');
+    if (!disabled) {
+      const place = consoleName ? 'recherche' : url.hash === '#defis' ? 'defis'
+        : url.hash === '#consoles' ? 'consoles' : 'edition';
+      campaignTags(place).forEach((value, name) => url.searchParams.set(name, value));
+    }
+    return url.href;
+  }
+  function challenge(href) {
+    const url = new URL(href, location.href);
+    url.search = '';
+    if (!disabled) {
+      url.searchParams.set('utm_source', 'ovnis-site');
+      url.searchParams.set('utm_medium', 'share');
+      url.searchParams.set('utm_campaign', prefix + 'defi-partage');
+    }
+    return url.href;
+  }
+  function storeLink(link, url) {
+    const clean = new URLSearchParams();
+    for (const name of ['id','hl','gl']) {
+      if (url.searchParams.has(name)) clean.set(name, url.searchParams.get(name));
+    }
+    url.search = clean.toString();
+    if (!disabled) {
+      const place = link.dataset.store || (link.closest('header') ? 'menu' : link.closest('#scorecard') ? 'defi'
+        : link.closest('#console-dialog') ? 'console' : link.closest('#media-dialog') ? 'demo'
+        : link.closest('#android') ? 'android' : 'accueil');
+      const tags = campaignTags(place);
+      tags.forEach((value, name) => url.searchParams.set(name, value));
+      url.searchParams.set('referrer', tags.toString());
+    }
+    return url.href;
+  }
+  const qr = [...document.querySelectorAll('img[data-qr]')].map(img => [img, img.getAttribute('src')]);
+  function updateLinks() {
+    for (const link of document.querySelectorAll('a[href]')) {
+      let url;
+      try { url = new URL(link.href); } catch { continue; }
+      if (url.origin === 'https://play.google.com' && url.pathname === '/store/apps/details') {
+        link.referrerPolicy = 'no-referrer';
+        link.href = storeLink(link, url);
+      } else if (url.origin === location.origin && path(url) !== path(location) && pages.has(path(url))) {
+        link.referrerPolicy = 'no-referrer';
+        link.href = edition(url);
+      }
+    }
+    for (const [img, plain] of qr) img.src = disabled ? plain : img.dataset.qr;
+  }
+
   const box = document.createElement('div');
   box.className = 'audience';
-  box.innerHTML = '<p class="audience-count"><span aria-hidden="true">◉</span> <span data-count>Vues : —</span></p>' +
-    '<details><summary>Mesure d’audience</summary><p>OVNIS.APP mesure les vues de cette page, les sources de trafic (catégories et campagnes OVNIS), les clics vers Google Play et la lecture de la page. Aucun cookie de suivi, aucune adresse IP enregistrée, aucun profil visiteur. Les statistiques agrégées sont conservées 13 mois sur notre serveur ; seul le total des vues est conservé au-delà. Les vues ne représentent pas des visiteurs uniques. Le suivi respecte les signaux « Ne pas me suivre » et Global Privacy Control.</p><button type="button" data-audience-toggle></button><p>Seule votre préférence de refus est enregistrée dans ce navigateur. <a href="mailto:ovnis.app@gmail.com">Nous contacter</a></p></details>';
+  box.innerHTML = '<p class="audience-count"><span aria-hidden="true">◉</span> <span data-count>Vues indisponibles</span></p>' +
+    '<details><summary>Mesure d’audience</summary><p>OVNIS.APP compte les pages vues, la lecture, les sources et campagnes, les clics vers la fiche Google Play ou le test et les demandes de préparation d’un e-mail. Pour le quiz Anatomias, seuls l’affichage du bilan et les clics vers Play sont comptés. Ni scores, ni réponses, ni contenu des e-mails ne sont transmis au compteur. Les liens peuvent transmettre le nom de la campagne à Google Play.</p>' +
+    '<p>Aucun cookie de suivi, aucune adresse IP enregistrée par le compteur, aucun profil visiteur. Les statistiques agrégées sont conservées 13 mois sur notre serveur. Seul le total des vues est conservé au-delà. Les vues ne représentent pas des visiteurs uniques.</p>' +
+    '<button type="button" data-audience-toggle></button><p>Le choix de refus reste dans ce navigateur pour les trois vitrines. La mesure respecte « Ne pas me suivre » et Global Privacy Control. <a href="mailto:ovnis.app@gmail.com">Nous contacter</a></p></details>';
   host.append(box);
-  let disabled = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
-  try { disabled = disabled || localStorage.getItem('ovnisAudienceOff') === '1'; } catch (_) { /* Optional preference storage. */ }
-  const privacySignal = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
   const button = box.querySelector('[data-audience-toggle]');
-  const updateButton = () => {
-    button.textContent = privacySignal ? 'Mesure désactivée par votre navigateur' : disabled ? 'Autoriser la mesure d’audience' : 'Désactiver la mesure d’audience';
-    button.disabled = privacySignal;
-  };
-  updateButton();
-  button.addEventListener('click', () => {
-    disabled = !disabled;
-    try { if (disabled) localStorage.setItem('ovnisAudienceOff', '1'); else localStorage.removeItem('ovnisAudienceOff'); } catch (_) { /* Still applies to this page. */ }
-    updateButton();
-    if (!disabled) start();
-  });
-  const refresh = () => fetch(endpoint + '/counter/' + key, {credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(6000)})
-    .then(r => { if (!r.ok) throw new Error('Counter unavailable'); return r.json(); })
-    .then(data => {
-      const count = box.querySelector('[data-count]');
-      count.textContent = new Intl.NumberFormat('fr-FR').format(data.views) + (data.views === 1 ? ' vue' : ' vues');
-      count.title = 'Vues mesurées de cette page depuis le ' + data.since + '. Les consultations de test sont exclues.';
-    }).catch(() => { box.querySelector('[data-count]').textContent = 'Vues : indisponible'; });
-  // This parameter bypasses collection for automated QA; it never creates production views.
-  const testing = new URLSearchParams(location.search).get('audience_test') === '1' || location.hostname !== 'pelleas6.github.io';
-  let started = false, token, visibleAt = 0, visibleMs = 0, viewPromise;
+  const count = box.querySelector('[data-count]');
+  const refresh = () => fetch(endpoint + '/counter/' + key, {
+    credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'
+  }).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    count.textContent = new Intl.NumberFormat('fr-FR').format(data.views) + (data.views === 1 ? ' vue' : ' vues');
+    count.title = 'Vues mesurées depuis le ' + data.since + '. Les consultations de test sont exclues.';
+  }).catch(() => { /* Keep the fallback while the counter is unavailable. */ });
+
+  let token, viewPromise, visibleAt = 0, visibleMs = 0, seq = 0;
   const sent = new Set();
-  const params = new URLSearchParams(location.search);
-  let source = (params.get('utm_source') || '').toLowerCase().trim();
-  if (['googleads', 'google_ads', 'google-ads', 'adwords'].includes(source)) source = 'google';
-  if (['youtubeads', 'youtube_ads', 'youtube-ads'].includes(source)) source = 'youtube';
-  if (!['instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook'].includes(source)) {
-    let ref = ''; try { ref = new URL(document.referrer).hostname; } catch (_) {}
-    source = /(^|\.)instagram\.com$/.test(ref) ? 'instagram' : /(^|\.)(youtube\.com|youtu\.be)$/.test(ref) ? 'youtube' : /(^|\.)google\.[a-z.]+$/.test(ref) ? 'google' : /(^|\.)bing\.com$/.test(ref) ? 'bing' : ref === location.hostname ? 'internal' : ref ? 'other' : 'direct';
-  }
-  const campaign = /^ovnis-[a-z0-9-]{1,40}$/.test(params.get('utm_campaign') || '') ? params.get('utm_campaign') : '';
-  // Send only a category. Click identifiers and arbitrary medium values stay in the browser.
-  const mediumTag = (params.get('utm_medium') || '').toLowerCase().trim();
-  const googleAd = ['gclid', 'gbraid', 'wbraid'].some(name => Boolean(params.get(name)));
-  const paidTag = /^(cpc|ppc|cpm|cpv|paid|display|paid[-_ ]?(search|social|video|display)|sponsored)$/.test(mediumTag);
-  const organicTag = /^(organic|organic[-_ ]?(search|social|video))$/.test(mediumTag);
-  const medium = googleAd || paidTag ? 'paid' : organicTag ? 'organic' : 'unknown';
-  if (googleAd && !params.get('utm_source') && ['direct', 'internal', 'other'].includes(source)) source = 'google';
-  // Only pass campaign categories to Google Play. Keep identifiers and other query values local.
-  if (!disabled) {
-    for (const link of document.querySelectorAll('a[data-play-store]')) {
-      const url = new URL(link.href);
-      const tags = new URLSearchParams();
-      const channel = ['instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook'].includes(source) ? source : 'ovnis-site';
-      tags.set('utm_source', channel);
-      tags.set('utm_campaign', campaign || url.searchParams.get('utm_campaign'));
-      if (medium !== 'unknown') tags.set('utm_medium', medium);
-      for (const [name, value] of tags) url.searchParams.set(name, value);
-      url.searchParams.set('referrer', tags.toString());
-      link.href = url.href;
-    }
-  }
-  const post = event => fetch(endpoint + '/collect', {
-    method: 'POST', credentials: 'omit', keepalive: true,
+  const post = (event, sequence) => fetch(endpoint + '/collect', {
+    method: 'POST', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer',
     headers: {'Content-Type': 'text/plain'},
-    body: JSON.stringify({page: key, event, token, source, campaign, medium})
+    body: JSON.stringify({page: key, event, token, source, campaign, medium, seq: sequence})
   });
-  const send = event => {
-    if (!started || disabled || sent.has(event)) return;
-    sent.add(event);
-    viewPromise.then(() => post(event)).catch(() => {});
-  };
-  function start() {
-    if (started || disabled || testing || document.visibilityState !== 'visible') return;
-    started = true;
-    token = crypto.randomUUID(); // Lives in memory for this document only, never reused across pages.
-    visibleAt = performance.now();
-    viewPromise = post('view').then(r => { if (!r.ok) throw new Error('Collection unavailable'); });
-    viewPromise.then(refresh).catch(() => {});
+  function send(event, repeat = false) {
+    if (!viewPromise || disabled || (!repeat && sent.has(event))) return;
+    if (!repeat) sent.add(event);
+    const sequence = repeat ? ++seq : undefined;
+    viewPromise.then(() => {
+      if (!disabled) return post(event, sequence);
+    }).catch(() => {});
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') { start(); visibleAt = performance.now(); }
-    else { if (visibleAt) visibleMs += performance.now() - visibleAt; visibleAt = 0; if (visibleMs >= 10000) send('engaged_10s'); }
+  function start() {
+    if (disabled || document.visibilityState !== 'visible') return;
+    visibleAt = performance.now();
+    if (viewPromise || testing || !window.crypto?.randomUUID) return;
+    token = crypto.randomUUID(); // Memory only, new for every document.
+    viewPromise = post('view').then(r => { if (!r.ok) throw new Error('Collection unavailable'); });
+    viewPromise.then(() => { if (!disabled) refresh(); }).catch(() => {});
+  }
+  function applyChoice() {
+    updateLinks();
+    button.textContent = signal ? 'Mesure désactivée par votre navigateur'
+      : disabled ? 'Autoriser la mesure d’audience' : 'Désactiver la mesure d’audience';
+    button.disabled = signal;
+    box.querySelector('.audience-count').hidden = disabled || testing;
+    if (disabled) { visibleAt = 0; visibleMs = 0; }
+    else start();
+  }
+  button.addEventListener('click', () => {
+    if (signal) return;
+    disabled = !disabled;
+    try {
+      if (disabled) localStorage.setItem(preference, '1');
+      else localStorage.removeItem(preference);
+      localChoice = false;
+    } catch { localChoice = true; }
+    applyChoice();
   });
-  setInterval(() => { if (!disabled && visibleAt && visibleMs + performance.now() - visibleAt >= 10000) send('engaged_10s'); }, 2000);
+  function syncChoice() {
+    if (localChoice) return;
+    try {
+      const off = signal || localStorage.getItem(preference) === '1';
+      if (off !== disabled) { disabled = off; applyChoice(); }
+    } catch { /* Optional preference storage. */ }
+  }
+  addEventListener('storage', e => { if (!e.key || e.key === preference) syncChoice(); });
+  addEventListener('pageshow', e => { if (e.persisted) syncChoice(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { syncChoice(); start(); }
+    else {
+      if (visibleAt) visibleMs += performance.now() - visibleAt;
+      visibleAt = 0;
+      if (visibleMs >= 10000) send('engaged_10s');
+    }
+  });
+  setInterval(() => {
+    if (visibleAt && visibleMs + performance.now() - visibleAt >= 10000) send('engaged_10s');
+  }, 2000);
   addEventListener('scroll', () => {
     const height = document.documentElement.scrollHeight;
     const ratio = (scrollY + innerHeight) / height;
     if (height > innerHeight * 1.2 && ratio >= 0.5) send('scroll_50');
     if (height > innerHeight * 1.2 && ratio >= 0.9) send('scroll_90');
   }, {passive: true});
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a) return;
-    let url; try { url = new URL(a.href); } catch (_) { return; }
-    if (url.hostname === 'play.google.com') send('google_play_click');
-    if (a.hasAttribute('data-film')) send('video_open');
-  });
-  refresh(); start();
+
+  function record(event) {
+    const link = event.target.closest('a[href]');
+    if (!link || box.contains(link)) return;
+    if (link.hasAttribute('data-film')) send('video_open', true);
+    // Opening the invitation dialog is not a request to prepare an email.
+    if (event.defaultPrevented) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if (url.protocol === 'mailto:') {
+      const invitation = key === 'sega' && (link.closest('#invitation,[data-request]') ||
+        url.searchParams.get('subject')?.startsWith('Demande de test'));
+      send(invitation ? 'email_prepare' : 'contact_click', true);
+    } else if (url.origin === 'https://play.google.com') {
+      if (url.pathname === '/store/apps/details') {
+        send(link.dataset.store === 'quiz-result' ? 'quiz_store_click' : 'store_click', true);
+      } else if (url.pathname.startsWith('/apps/testing/')) send('test_click', true);
+    }
+  }
+  document.addEventListener('click', record);
+  document.addEventListener('auxclick', e => { if (e.button === 1) record(e); });
+  window.ovnisAudience = Object.freeze({edition, challenge, quizResult() {
+    if (key === 'anatomias') send('quiz_result', true);
+  }});
+  applyChoice();
 })();
