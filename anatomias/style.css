@@ -63,7 +63,7 @@ nav a:hover,.source:hover {color:var(--aqua)}
 .intro,.pitch {width:53%; position:relative; z-index:1; pointer-events:none}
 .actions a,.pitch p,h1,.kicker,.perks {pointer-events:auto}
 h1 {font-size:clamp(64px,6.65vw,96px); line-height:1.01; letter-spacing:-.055em; margin:23px 0 24px; text-wrap:nowrap}
-h1 em {letter-spacing:-.062em}
+h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .pitch>p {font-size:clamp(17px,1.36vw,20px); color:var(--soft); line-height:1.55; max-width:min(91%,25.5em); text-wrap:pretty}
 .actions {gap:14px; margin-top:32px}
 .perks {list-style:none; padding:0; margin-top:33px; color:#c8d8e0; font-size:14px; width:fit-content}
@@ -83,7 +83,7 @@ h1 em {letter-spacing:-.062em}
 .pin span {order:1}
 .pin:is(:hover,:focus-visible) span {background:#0c474e; border-color:var(--aqua)}
 .pin:is(:hover,:focus-visible) i {background:var(--aqua)}
-.temple {left:calc(63% - 22px); top:20.8%; --lead:clamp(50px,8.35vw,119px)}
+.temple {left:calc(63% - 22px); top:20.8%; --lead:clamp(50px,7.9vw,113px)}
 .cheek {left:calc(56.5% - 22px); top:51%; --lead:clamp(60px,10.8vw,153px)}
 .cheek i::after {animation-delay:.4s}
 .neck {flex-direction:row-reverse; padding:0 12px 0 0; right:calc(42% - 22px); top:76%; --lead:clamp(76px,10vw,142px)}
@@ -142,6 +142,7 @@ h1 em {letter-spacing:-.062em}
 .poster::after {content:""; inset:0; background:linear-gradient(transparent 55%,#010d1af2)}
 .poster i {align-self:center; justify-self:center; z-index:1; width:72px; aspect-ratio:1; border:1px solid #a7fff5; backdrop-filter:blur(10px); color:#fff}
 .poster i svg {width:31px; height:31px}
+.poster span svg {display:inline-block; width:1.04em; height:1.04em; margin-left:.3em; vertical-align:-.16em}
 .poster span {position:absolute; z-index:1; bottom:7%; left:6%; font:700 clamp(18px,1.8vw,26px) var(--serif); letter-spacing:-.02em}
 .watch .more {margin:13px auto 0}
 footer {padding:38px 0; border-top:1px solid var(--rule); background:var(--deep)}
@@ -158,24 +159,17 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
 .illustration.face {aspect-ratio:1402/1122; min-height:0; align-self:center}
 .illustration i {position:absolute; transform:translate(-50%,-50%)}
 .notes {padding:54px 38px 34px}
-.notes h2,#film h2 {font-size:clamp(29px,3.6vw,42px); margin:13px 0 19px; overflow-wrap:anywhere}
+.notes h2 {font-size:clamp(29px,3.6vw,42px); margin:13px 0 19px; overflow-wrap:anywhere}
 #story {font-size:17px; color:var(--soft)}
 .source {display:block; color:var(--mist); font-size:13px; margin:18px 0; text-decoration:underline; text-underline-offset:3px}
 #next-view {margin-top:22px}
 #next-view svg {width:21px; height:21px}
-#film {width:min(92vw,920px); max-width:none}
-#film h2 {font-size:clamp(21px,2.1vw,30px); margin:22px 70px 20px 24px}
-#player {aspect-ratio:16/9; width:100%; background:#010810}
-iframe {border:0; width:100%; height:100%; display:block}
-#film .more {margin:8px 24px}
-
-
 @media (min-width:1450px) {
   .portrait {left:75%; width:74%}
 }
 @media (max-width:1120px) {
   .stage {min-height:clamp(530px,54vw,590px); padding:54px 0}
-  .portrait {width:75%; top:51%}
+  .portrait {width:75%; top:51%; left:75%}
   h1 {font-size:6.8vw}
   .bar {height:74px}
   .brand {font-size:26px}
@@ -185,6 +179,8 @@ iframe {border:0; width:100%; height:100%; display:block}
   .perks li+li {margin-left:15px; padding-left:15px}
   .perks {font-size:13px}
   .pin span {padding:8px 10px}
+  .temple {--lead:clamp(38px,16vw - 100px,84px)}
+  .cheek {--lead:clamp(62px,20vw - 108px,110px)}
   .neck {--lead:8vw}
   .answers button {padding:12px; font-size:15px; gap:8px}
   .organ span {padding:20% 6% 8%; font-size:2vw}
@@ -206,10 +202,10 @@ iframe {border:0; width:100%; height:100%; display:block}
   .perks li {gap:7px}
   .perks li+li {margin-left:12px; padding-left:12px}
   .perks svg {width:17px; height:17px}
-  .portrait {width:78%}
+  .portrait {width:78%; left:74%}
   .pin {font-size:11px}
-  .temple {--lead:6.4vw}
-  .cheek {--lead:8vw}
+  .temple {--lead:clamp(10px,16vw - 108px,44px)}
+  .cheek {--lead:clamp(22px,19vw - 108px,68px)}
   .neck {--lead:7vw}
   .atlas {padding:38px 0 64px}
   .section-head p {font-size:14px}
@@ -236,7 +232,7 @@ iframe {border:0; width:100%; height:100%; display:block}
   .intro .kicker,.actions,.perks {justify-content:center}
   .kicker {font-size:10px}
   .kicker svg {height:19px; width:34px}
-  h1 {font-size:clamp(45px,11.9vw,70px); margin:14px 0 0; line-height:1.02}
+  h1 {font-size:clamp(40px,11.9vw,70px); margin:14px 0 0; line-height:1.02}
   .portrait {position:relative; width:min(113vw,578px); inset:auto; margin:4px 0 max(-56px,-11vw); transform:none; font-size:11px}
   .portrait img {mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 73%,transparent 97%),linear-gradient(to right,transparent,#000 22%,#000 83%,transparent); mask-composite:intersect}
   .pin {font-size:clamp(10px,2.7vw,12px)}
@@ -261,9 +257,9 @@ iframe {border:0; width:100%; height:100%; display:block}
   .organ {aspect-ratio:1/1.26}
   .organ span {padding:18% 7% 9%; font-size:clamp(16px,4.55vw,24px)}
   .app,.quiz-layout {grid-template-columns:1fr; gap:0}
-  .vessel {position:relative; inset:auto; width:100vw; max-width:700px; justify-self:center; left:50%; transform:translateX(-50%); aspect-ratio:1.74; mask-image:linear-gradient(#000 75%,transparent); grid-column:1; min-width:0}
+  .vessel {position:relative; inset:auto; width:min(100vw,760px); justify-self:center; left:50%; transform:translateX(-50%); aspect-ratio:1.74; mask-image:linear-gradient(#000 75%,transparent); grid-column:1; min-width:0}
   .quiz-layout {display:block}
-  .motion {left:6%; bottom:22%; font-size:12px}
+  .motion {left:8%; bottom:22%; font-size:12px}
   .game {position:relative; padding:0 0 44px; margin-top:-1vw}
   .game h2,.app h2 {margin-top:11px}
   .answers button {padding:12px 9px}
@@ -284,7 +280,6 @@ iframe {border:0; width:100%; height:100%; display:block}
   .notes h2 {font-size:30px}
   .source,#next-view {margin:12px 0 0}
   .dismiss {right:10px; top:10px; width:38px; height:38px}
-  #film h2 {margin:18px 50px 18px 16px}
 }
 @media (max-width:380px) {
   .bar {gap:7px}
@@ -302,6 +297,7 @@ iframe {border:0; width:100%; height:100%; display:block}
   .answers button {font-size:13px; gap:6px; padding:11px 6px}
 }
 @media (max-width:330px) {
+  .store-top {gap:5px; font-size:11px}
   .actions {flex-direction:column}
   .actions .button {width:90%; font-size:14px}
   .answers {grid-template-columns:1fr}

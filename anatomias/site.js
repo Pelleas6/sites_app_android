@@ -117,24 +117,6 @@
   }
   all('[data-view]').forEach(button => button.addEventListener('click', () => openView(button.dataset.view)));
 
-  // Contact YouTube only when the visitor asks to watch the film.
-  const film = $('#film');
-  all('[data-video]').forEach(link => {
-    if (!film.showModal) return;
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', e => {
-      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || location.protocol === 'file:') return;
-      e.preventDefault();
-      const frame = document.createElement('iframe');
-      frame.title = $('#film-title').textContent;
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.src = 'https://www.youtube-nocookie.com/embed/1qgzvUMkQW4?autoplay=1&rel=0&playsinline=1';
-      $('#player').replaceChildren(frame);
-      film.showModal();
-    });
-  });
-  film.addEventListener('close', () => $('#player').replaceChildren());
   all('dialog').forEach(dialog => {
     dialog.querySelector('.dismiss').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => {

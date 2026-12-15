@@ -15,14 +15,16 @@
   <meta property="og:description" content="De la surface de la peau à l’intérieur d’un vaisseau, découvre l’anatomie en 3D et essaie le quiz.">
   <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/anatomias/">
   <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/anatomias/assets/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
   <meta property="og:image:alt" content="Visage anatomique illustré de profil, muscles et vaisseaux éclairés de turquoise.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="preload" href="fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/Fraunces_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="site.js?v=2"></script>
   <script defer src="circulation.js"></script>
 </head>
 <body id="accueil">
@@ -78,7 +80,7 @@
           <p>Fais tourner le corps en 3D, isole un muscle ou un organe et teste tes connaissances avec les quiz d’Anatomias.</p>
           <div class="actions">
             <a class="button primary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="accueil"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
-            <a class="button secondary" href="https://www.youtube.com/watch?v=1qgzvUMkQW4" data-video><svg aria-hidden="true"><use href="#play"/></svg>Voir la vidéo</a>
+            <a class="button secondary" href="#quiz"><svg aria-hidden="true"><use href="#play"/></svg>Faire le quiz</a>
           </div>
           <ul class="perks">
             <li><svg aria-hidden="true"><use href="#offline"/></svg>Hors ligne</li>
@@ -146,9 +148,9 @@
         <small>Application payante · Sans publicité ni compte à créer</small>
       </div>
       <div class="watch">
-        <a href="https://www.youtube.com/watch?v=1qgzvUMkQW4" data-video class="poster" aria-label="Voir la vidéo Sous la peau, que voit-on ?">
+        <a href="https://www.youtube.com/watch?v=1qgzvUMkQW4" target="_blank" rel="noopener" class="poster" aria-label="Voir sur YouTube la vidéo Sous la peau, que voit-on ?">
           <img src="assets/neurones.webp" loading="lazy" width="1152" height="648" alt="Réseau de neurones illustrés, éclairés de turquoise et d’or.">
-          <i><svg aria-hidden="true"><use href="#play"/></svg></i><span>Sous la peau, que voit-on&thinsp;?</span>
+          <i><svg aria-hidden="true"><use href="#play"/></svg></i><span>Sous la peau, que voit-on&thinsp;? <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
         </a>
         <a class="more" href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#youtube"/></svg>La chaîne YouTube d’Anatomias <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
@@ -181,12 +183,6 @@
         <button class="more" id="next-view"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
-  </dialog>
-  <dialog id="film" aria-labelledby="film-title">
-    <button class="dismiss" aria-label="Fermer la vidéo" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <h2 id="film-title">Sous la peau, que voit-on&thinsp;?</h2>
-    <div id="player"></div>
-    <a class="more" href="https://www.youtube.com/watch?v=1qgzvUMkQW4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#youtube"/></svg>Ouvrir sur YouTube <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </dialog>
 </body>
 </html>

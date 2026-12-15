@@ -16,7 +16,7 @@
 <script>
   const frame = document.querySelector('iframe');
   const statusText = document.querySelector('output');
-  const widths = [320,360,390,412,480,600,760,768,820,940,1024,1280,1440,1920];
+  const widths = [320,360,390,412,480,600,760,761,768,820,940,941,1024,1121,1280,1440,1920];
   const options = [];
   function measure() {
     const doc = frame.contentDocument;
@@ -30,11 +30,11 @@
     const label = doc.querySelector('.neck').getBoundingClientRect();
     const actions = doc.querySelector('.actions').getBoundingClientRect();
     const last = doc.querySelector('.actions a:last-child').getBoundingClientRect();
-    if (label.bottom > actions.top && label.top < actions.bottom && label.left < last.right) failures.push('repère au-dessus de la vidéo');
+    if (label.bottom > actions.top && label.top < actions.bottom && label.left < last.right) failures.push('repère au-dessus du bouton de quiz');
     return [root.clientWidth, ...failures];
   }
   function show(width) {
-    frame.width = width;
+    frame.width = width + frame.clientWidth - frame.contentDocument.documentElement.clientWidth;
     frame.height = width < 761 ? 844 : 950;
     options.forEach(button => button.setAttribute('aria-pressed',String(+button.textContent === width)));
     frame.style.transform = 'none';
