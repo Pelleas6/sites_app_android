@@ -200,9 +200,22 @@
   };
 
   let game, state = 'idle', frame = 0, previous = 0, countdown = 0;
-  let track = startOfDay;
-  const lives = byId('lives');
-  function report(points, hearts, seconds) {
+  let track = null;
+  const lives = byId('lives'), speedometer = byId('pace');
+  function freshTrack() {
+    // Change the opening move too. Sharing and rematches keep the same seed.
+    const options = mode==='saut' ? 3 : 2;
+    const seed = Math.floor(Math.random()*99996);
+    return track!==null && seed%options===track%options ? (seed+1)%99996 : seed;
+  }
+  function report(points, hearts, seconds, speed) {
+    const pace = speed.toFixed(1);
+    const gear = String(1 + Math.min(3,Math.floor((40-seconds)/10)));
+    if (speedometer.dataset.gear!==gear) speedometer.dataset.gear = gear;
+    if (speedometer.getAttribute('aria-valuenow') !== pace) {
+      speedometer.setAttribute('aria-valuenow',pace);
+      speedometer.textContent = '×' + pace.replace('.',',');
+    }
     byId('points').textContent = points + (points===1 ? ' pt':' pts');
     byId('remaining').textContent = seconds + ' s';
     lives.setAttribute('aria-label',hearts+(hearts>1 ? ' vies' : ' vie'));
@@ -259,7 +272,7 @@
     resume.hidden = false;
     if (room.open) focusOn(resume);
   }
-  function launchGame(readyOnly=false) {
+  function launchGame(readyOnly=false, courseId=null) {
     changeView('game',gameTitle);
     caption(gameButton).textContent = 'Reprendre';
     if (state === 'paused') {
@@ -267,6 +280,9 @@
       else countIn(1.46);
       return;
     }
+    track = courseId===null ? freshTrack() : courseId;
+    if (location.hash.startsWith('#arcade-') && !readyOnly)
+      history.replaceState(history.state,'','#arcade-'+track);
     game = window.makeRetroGame(canvas,mode,track,report,sound);
     if (readyOnly) {
       state = 'count';
@@ -345,7 +361,9 @@
     const cover = (quiz ? quizButton : gameButton).querySelector('img');
     byId('results-art').src = cover.currentSrc || cover.src;
     review.hidden = !quiz || correct===5;
-    share.classList.toggle('solo',review.hidden);
+    byId('same-track').hidden = quiz;
+    room.dataset.result = type;
+    share.classList.toggle('solo',quiz && review.hidden);
     review.setAttribute('aria-expanded','false');
     mistakes.hidden = true;
     mistakes.replaceChildren();
@@ -372,8 +390,8 @@
     byId('final-score').textContent = score + unit;
     best.textContent = record ? 'Nouveau record sur cette page !' :
       previousBest !== null ? 'Meilleur score ici · ' + medals[type] + unit :
-      quiz ? 'Une autre série de cinq questions ?' : 'Rejoue le même parcours pour battre ton score.';
-    byId('replay').textContent = quiz ? 'Autre série' : 'Rejouer';
+      quiz ? 'Une autre série de cinq questions ?' : 'Une revanche ou un autre parcours ?';
+    byId('replay').textContent = quiz ? 'Autre série' : 'Autre parcours';
     byId('switch-mode').textContent = quiz ? (state==='paused'?'Reprendre le jeu':gameTitle) : (inQuiz?'Continuer le quiz':'Quiz rétro');
     byId('switch-mode').hidden = (quiz ? gameButton : quizButton).hidden;
     shareLink = document.querySelector('link[rel=canonical]').href + hash;
@@ -384,6 +402,7 @@
     focusOn(byId('final-score'));
     if (score>0) sound('win');
   }
+  byId('same-track').onclick = () => launchGame(false,track);
   byId('replay').onclick = () => scoreType==='quiz' ? launchQuiz() : launchGame();
   byId('switch-mode').onclick = () => scoreType==='quiz' ? launchGame() : launchQuiz();
   share.onclick = async () => {
@@ -433,12 +452,10 @@
       focusOn(quizButton);
       launchQuiz();
     } else if (race && !gameButton.hidden) {
-      if (race[1] && track !== Number(race[1])) {
-        track = Number(race[1]);
-        state = 'idle';
-      }
+      const requested = race[1]===undefined ? null : Number(race[1]);
+      if (requested!==null && requested!==track) state = 'idle';
       focusOn(gameButton);
-      launchGame(true);
+      launchGame(true,requested);
     }
   }
   window.addEventListener('hashchange',directChallenge);

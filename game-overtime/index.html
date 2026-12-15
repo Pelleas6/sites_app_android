@@ -25,12 +25,12 @@
   <link rel="stylesheet" href="../arcade/base.css?v=1">
   <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="../metrics/audience.css?v=1">
-  <link rel="stylesheet" href="../arcade/defis.css?v=1">
+  <link rel="stylesheet" href="../arcade/defis.css?v=2">
   <script src="../arcade/ui.js?v=1" defer></script>
   <script src="site.js?v=8" defer></script>
   <script src="questions.js?v=1" defer></script>
-  <script src="../arcade/jeux.js?v=1" defer></script>
-  <script src="../arcade/defis.js?v=1" defer></script>
+  <script src="../arcade/jeux.js?v=2" defer></script>
+  <script src="../arcade/defis.js?v=2" defer></script>
   <script src="../metrics/audience.js?v=2" defer></script>
 </head>
 <body>
@@ -81,7 +81,7 @@
     <section class="defis wrap" id="defis" data-edition="saut" aria-labelledby="defis-title" hidden>
       <div class="section-head">
         <h2 id="defis-title">À toi de <span class="pixel">jouer.</span></h2>
-        <p>Un nouveau défi chaque jour, sans installation.</p>
+        <p>Parcours variés et quiz du jour, sans installation.</p>
       </div>
       <div class="cartridges">
           <button type="button" class="cartridge" data-launch="saut" aria-haspopup="dialog">
@@ -357,6 +357,7 @@
     <div id="play-game" hidden>
       <div class="hud">
         <span id="lives" role="img" aria-label="3 vies"><i></i><i></i><i></i></span>
+        <span id="pace" role="meter" aria-label="Vitesse" aria-valuemin="1" aria-valuemax="2.2" aria-valuenow="1.0" data-gear="1">×1,0</span>
         <strong class="pixel" id="points">0 pts</strong>
         <span id="remaining">40 s</span>
       </div>
@@ -368,7 +369,7 @@
         </div>
       </div>
       <div class="game-controls"><button type="button" data-do="jump"><span aria-hidden="true">↑</span> Sauter</button></div>
-      <p id="rules">Évite les cristaux rouges et attrape les étoiles. Touche deux fois pour faire un double saut.<small>Espace pour sauter · P pour la pause</small></p>
+      <p id="rules">Saute par-dessus les cristaux. Deux appuis pour les tours. Reste au sol sous les soucoupes.<small>Espace pour sauter · P pour la pause</small></p>
     </div>
     <div id="play-quiz" hidden>
       <div class="round-info"><span id="round-no"></span><span id="total-correct"></span></div>
@@ -393,6 +394,7 @@
         <button type="button" class="btn btn-outline" id="switch-mode"></button>
         <button type="button" class="linkish" id="challenge">Défier un ami</button>
         <button type="button" class="linkish" id="review" aria-controls="mistakes" aria-expanded="false" hidden>Mes erreurs</button>
+        <button type="button" class="linkish" id="same-track" hidden>Même parcours</button>
         <div id="mistakes" hidden></div>
         <span id="sent" role="status"></span>
         <input id="share-copy" readonly hidden aria-label="Copier le défi">

@@ -1,4 +1,4 @@
-/* Two original little games. A logical 384×208 screen, a reproducible daily
+/* Two original little games. A logical 384×208 screen, a shareable, varied
    course, small pre-rendered layers and no work while paused or closed. */
 (() => {
   'use strict';
@@ -150,6 +150,7 @@
     });
     return (c,d,t)=>{
       c.drawImage(sky,0,0);
+      twilight(c,t,true);
       for(let i=0;i<4;i++) sparkle(c,27+i*81,18+(i*29)%44,round(1+sin(t*3+i)), '#a6faff');
       for(const [img,rate] of [[distant,.052],[near,.19]]) {
         const x=-floor(d*rate)%img.width;
@@ -278,20 +279,25 @@
         }
       }
     });
-    const curve=t=>sin(t*.72)*36+sin(t*.35+1)*16;
+    const curve=t=>sin(distance(t)*.0046)*35+sin(distance(t)*.002+1)*16;
     const center=(z,t)=>192+curve(t)*(1-z)**2;
     const position=(lane,z,t)=>center(z,t)+laneWidth*lane*z;
     function draw(c,d,t) {
       c.drawImage(background,0,0);
+      twilight(c,t,false);
       for(let i=0;i<12;i++)sparkle(c,12+(i*43)%138,86+(i*19)%45,max(0,round(sin(t*4+i))), '#f9ffd9');
       for(let y=horizon;y<H;y++) {
         const z=max(.032,(y-horizon)/(base-horizon)), mid=center(z,t), radius=laneWidth*z*1.5;
-        const m=d*.029+6/z, line=floor(m)%2, w=max(1,z*4);
+        const m=d*.022+4/z, line=floor(m)%2, w=max(1,z*4);
         box(c,line?'#44194a':'#552958',mid-radius*1.4,y,radius*2.8,1);
         box(c,line?'#fc5c75':'#ffe6b0',mid-radius-w*2,y,2*radius+w*4,1);
         box(c,line?'#2a2348':'#2e274f',mid-radius,y,2*radius,1);
         box(c,'#ffbd50',mid-radius+w,y,w*.55,1);
         box(c,'#ffbd50',mid+radius-w,y,w*.55,1);
+        if(t>18) {
+          const glow=t>30?'#75faff':'#f977ff';
+          for (const dir of [-1,1]) box(c,glow,mid+dir*(radius+w*3),y,max(1,w*.6),1);
+        }
         if(line)for(const dir of [-1,1])box(c,'#fff0c8',mid+dir*radius/3-w*.4,y,w*.88,1);
       }
       for(let i=15;i>=0;i--){
@@ -304,7 +310,7 @@
           if((i+floor(d*.015))%3===0)c.drawImage(palm,round(x-40*z),round(y-112*z),round(86*z),round(114*z));
           else {
             box(c,'#191a3a',x,y-16*z,max(2,4*z),16*z);
-            box(c,'#ffdd72',x,y-16*z,max(2,4*z),5*z);
+            box(c,t<20?'#ffdd72':'#69f4ff',x,y-16*z,max(2,4*z),5*z);
           }
         }
       }
@@ -346,35 +352,204 @@
       }
     });
   }
+  // Distances, scenery, traffic and collisions use the same clock. A 40 s run
+  // grows continuously from ×1.0 to ×2.2, independently of the display rate.
+  const pace = t => 1 + 1.2*t/END;
+  const distance = t => 146*t*(1 + .6*t/END);
+  const roadScale = 168;
+  const drone = sprite([
+    '       bbbbb       ',
+    '     bbpppppbb     ',
+    '    bprrrrrrrpb    ',
+    '   bprdddddddrpb   ',
+    '   brdyydddyydrb   ',
+    ' bbbrrdddddddrrbbb ',
+    'bppprrrrrrrrrrrpppb',
+    'bryyrryyrrryyrryyrb',
+    ' bddrrrrrrrrrrrddb ',
+    '   bbbdddddddbbb   ',
+    '      bbbbbbb      '
+  ],{b:'#2c113f',p:'#fff1d2',d:'#571754',r:'#ff345e',y:'#ffed60'});
+  const roadCone = sprite([
+    '     bbb     ',
+    '    byyyb    ',
+    '    byrob    ',
+    '    bwwwb    ',
+    '   bwwwwwb   ',
+    '   byrrrob   ',
+    '   byrrrob   ',
+    '  bwwwwwwwb  ',
+    '  bwwwwwwwb  ',
+    '  byrrrrrob  ',
+    ' brrrrrrooob ',
+    'byyyyyyyyyoob',
+    'bbbbbbbbbbbbb'
+  ],{b:'#26103c',w:'#fffde6',r:'#ff4d17',y:'#ffc74b',o:'#bb1a34'});
+
   function course(runner,seed) {
     const rng=random(seed*8121+317);
     const list=[];
-    function item(at,hazard,position) {
-      list.push({at,hazard,position,done:false});
+    function item(at,kind,position,extra={}) {
+      list.push({at,world:distance(at),kind,position,hazard:kind!=='star',done:false,...extra});
     }
-    if (runner) {
-      item(1.05,false,20);
-      for(let t=2.7,i=0;t<END-.75;t+=2.42-t*.022,i++) {
-        const double=i>3 && rng()<.42;
-        item(t,true,double?2:1);
-        item(t-.18,false,66);
-        item(t+.075,false,82);
-        if(double) item(t+.37,false,107);
-        else if(rng()<.73) item(t+.72,false,20);
+    function stars(at,level,offsets) {
+      for (const offset of offsets) item(at+offset,'star',level);
+    }
+    const jumpSets = [
+      ['rock','drone','row','arc'],
+      ['tower','drone','rock','arc','row'],
+      ['tower','pair','row','drone','rock','tower'],
+      ['pair','tower','rock','row','drone','tower','row','drone']
+    ];
+    const driveSets = [
+      ['pass','cones','hold','pass'],
+      ['gate','cones','merge','hold','pass'],
+      ['gate','pass','merge','weave','hold','cones','gate'],
+      ['weave','gate','hold','merge','pass','gate','cones','weave','gate']
+    ];
+    let lane=0, last='';
+    const family = kind => kind==='pair' ? 'drone' : kind;
+    function canPick(deck,kind) {
+      // Keep space between two towers or two low passes, even at the end.
+      if(family(kind)===family(last)) return false;
+      const rest=deck.map(family);
+      rest.splice(rest.indexOf(family(kind)),1);
+      return rest.every(k=>rest.filter(x=>x===k).length <=
+        (k===family(kind)?floor(rest.length/2):Math.ceil(rest.length/2)));
+    }
+    function jump(at,kind) {
+      if (kind==='arc') {
+        // A safe break. Jump again in the air for the high star trail.
+        for (const [offset,height] of [[-.40,48],[-.20,85],[0,116],[.20,116],[.40,90],[.60,49]])
+          item(at+offset,'star',height);
+      } else if (kind==='drone' || kind==='pair') {
+        const pair=kind==='pair';
+        item(at,'drone',0,{pair});
+        stars(at,19,pair?[-.25,0,.25]:[-.17,.03,.22]);
+      } else if (kind==='tower') {
+        item(at,'tower',0);
+        for (const [offset,height] of [[-.34,76],[-.15,112],[.03,122],[.22,107]])
+          item(at+offset,'star',height);
+      } else {
+        const width=kind==='row'?3:1;
+        item(at,'rock',0,{width});
+        const lift=kind==='row'?0:floor(rng()*8);
+        item(at-.18,'star',68-lift);
+        item(at,'star',82-lift);
+        if(width===3) item(at+.19,'star',69);
       }
-    } else {
-      let lane=0;
-      item(1,false,0);
-      for(let t=2.85,i=0;t<END-.5;t+=2.1-.022*t,i++) {
-        const prev=lane;
-        lane=lane===0 ? (rng()<.5 ? 1 : -1) : i>=4 && rng()<.42 ? -lane : 0;
-        item(t,true,prev);
-        if(i>3 && rng()<.52) item(t,true,-lane-prev);
-        item(t,false,lane);
-        if(t<25 && i%3===0) item(t+.48,false,lane);
+    }
+    function drive(at,kind,index,phase) {
+      const prev=lane;
+      if (kind!=='hold') {
+        if(prev===0) lane=index===0 ? (seed%2===0 ? -1 : 1) : rng()<.5 ? -1 : 1;
+        else lane=kind==='weave' || (phase>1 && rng()<.27) ? -prev : 0;
+      }
+      const avoid=kind==='hold' ? (lane===0 ? (rng()<.5?-1:1) : 0) : prev;
+      const other=-lane-avoid;
+      const color=rng()<.5 ? 0 : 1;
+      if (kind==='merge') {
+        // The turning car signals, moves once, then holds its final lane.
+        item(at,'merge',avoid,{from:avoid===0?lane:0,color});
+      } else if (kind==='cones' || kind==='weave') {
+        item(at,'cones',avoid);
+      } else {
+        item(at,'car',avoid,{color});
+      }
+      if(kind==='gate' || kind==='hold' || (kind==='weave' && phase===3))
+        item(at,kind==='hold'?'car':'cones',other,{color:1-color});
+      item(at,'star',lane);
+      if(kind==='hold' || (phase<2 && kind==='cones')) stars(at,lane,[-.28,.30]);
+    }
+
+    item(.84,'star',runner?20:0);
+    for(let phase=0;phase<4;phase++) {
+      const deck=(runner?jumpSets:driveSets)[phase].slice();
+      const count=deck.length;
+      const first=phase===0 ? 2.05 : phase*10+.68;
+      const lastAt=(phase+1)*10-.66;
+      for(let i=0;i<count;i++){
+        const at=first+(lastAt-first)*i/(count-1)+(rng()-.5)*(phase<2 ? .36 : .14);
+        let choices=deck.filter(k=>canPick(deck,k));
+        if(!choices.length) choices=deck;
+        let kind=choices[floor(rng()*choices.length)];
+        if(!phase && !i) kind=runner ? ['rock','drone','row'][seed%3] : (seed%4<2?'pass':'cones');
+        // Guarantee a real first jump and an early, readable ground passage.
+        if(runner && !phase && i===1) kind=last==='drone' ? (rng()<.5?'rock':'row') : 'drone';
+        deck.splice(deck.indexOf(kind),1);
+        if(runner) jump(at,kind);
+        else drive(at,kind,i,phase);
+        last=kind;
       }
     }
     return list.sort((a,b)=>a.at-b.at);
+  }
+
+  function drawObstacle(c,item,x,t) {
+    if(item.kind==='drone') {
+      const y=round(89+sin(t*5+item.at)*2);
+      for(const dx of item.pair?[-23,23]:[0]) {
+        box(c,'#f9587a',x+dx+10,y+12,17,2);
+        box(c,'#ffb3aa',x+dx+12,y+15,9,1);
+        c.drawImage(drone,x+dx-19,y,38,22);
+        box(c,'#ffb940',x+dx-4,y+22,8,2);
+      }
+    } else if(item.kind==='tower') {
+      c.drawImage(crystal,x-18,124,36,45);
+      c.drawImage(crystal,x-14,96,28,69);
+      box(c,'#8e153a',x-11,126,22,32);
+      for (const y of [130,142]) for(let dx=-7;dx<=7;dx++)
+        box(c,'#fff180',x+dx,y+abs(dx),1,4);
+    } else {
+      for(let i=0;i<item.width;i++){
+        const high=i===1 ? 34 : 26;
+        c.drawImage(crystal,x-13+19*(i-(item.width-1)/2),169-high,26,high);
+      }
+    }
+  }
+
+  // The guidance sits in the sky, clear of the player and the next obstacle.
+  function cue(c,label,color) {
+    c.font='17px Jersey,monospace';
+    c.textAlign='center';
+    const width=round(c.measureText(label).width)+19;
+    box(c,'#0e092de6',(W-width)/2,18,width,23);
+    box(c,color,(W-width)/2,40,width,2);
+    c.fillStyle=color;
+    c.fillText(label,W/2,34);
+  }
+  function chequer(c,x,y,width,height) {
+    const across=round(width/height*2);
+    for(let j=0;j<2;j++)for(let i=0;i<across;i++)
+      box(c,(i+j)%2?'#130f29':'#fffad3',x+i*width/across,y+j*height/2,Math.ceil(width/across),Math.ceil(height/2));
+  }
+  function twilight(c,t,runner) {
+    const night=clamp((t-6)/28,0,1);
+    if(!night) return;
+    c.globalAlpha=night*(runner ? .53 : .68);
+    box(c,runner?'#130b56':'#191361',0,0,W,170);
+    c.globalAlpha=night;
+    for(let i=0;i<34;i++){
+      const x=(85*i+57)%W,y=(19*i+7)%(runner?63:36);
+      if(!runner && abs(x-129)<30 && y>25) continue;
+      sparkle(c,x,y,Number(sin(i+t*2)>.86),'#77e7ff');
+    }
+    if(runner) {
+      // Keep the orbit luminous as the sky changes.
+      for(let i=1;i<80;i++) {
+        const a=i/80*PI;
+        box(c,'#86fcff',299+35*cos(a),40-10*cos(a)+6*sin(a),2,2);
+      }
+    } else {
+      for(let i=-29;i<=19;i++){
+        if(i>0 && i%5===1) continue;
+        const r=round(sqrt(29*29-i*i));
+        box(c,i< -10?'#95eeff':i<2?'#7dbaff':i<12?'#9375fc':'#ac54df',129-r,55+i,2*r+1,1);
+      }
+      for(let i=0;i<44;i++)box(c,i%3?'#57eaff':'#ffc669',212+(i*53)%168,68+(i*7)%13,2,1);
+      box(c,'#f77aff',209,81,175,1);
+    }
+    c.globalAlpha=1;
   }
 
   window.makeRetroGame = (canvas,mode,seed,report,sound) => {
@@ -387,7 +562,8 @@
     let t=0, h=0, velocity=0, jumps=0, immunity=0, target=0, lane=0, lives=3, bonus=0, displayed=-1;
     let streak=0, popup=null;
     const score=()=>floor(t*10)+bonus+(t>=END?lives*100:0);
-    const distance=time=>time*(154+1.24*time);
+    const finish=distance(END);
+    const remaining = item => item.world-distance(t);
     function burst(x,y,good) {
       for(let i=0;i<10;i++){
         const angle=i*PI/5;
@@ -415,7 +591,8 @@
     function action(command) {
       if(runner) {
         if(command!=='jump'||jumps===2) return;
-        velocity=jumps++===0 ? 287 : 245;
+        // A quick double tap and a late second tap can both clear a tower.
+        velocity=jumps++===0 ? 287 : sqrt(max(0,2*670*(103-h)));
         sound('jump');
       } else {
         target=clamp(target+(command==='left'?-1:1),-1,1);
@@ -431,16 +608,22 @@
         if(h<=0){h=0;velocity=0;jumps=0;}
       } else lane+=clamp(target-lane,-7*dt,7*dt);
       for(const item of items) {
-        if (item.done || item.at<t-.5 || item.at>t+.45) continue;
-        if (runner) {
-          const delta=distance(item.at)-distance(t);
-          if(item.hazard) {
-            if(abs(delta)<(item.position===2?24:16) && h<21) interact(item,72,151);
-          } else if(abs(delta)<17 && abs(item.position-h-21)<23) interact(item,72+delta,169-item.position);
-        } else if (t>=item.at-(item.hazard ? .20 : .10)) {
-          if (abs(lane-item.position)<(item.hazard ? .57 : .48))
+        if(item.done || item.at<t-.5 || item.at>t+.45) continue;
+        const delta=remaining(item);
+        if(runner) {
+          if(item.kind==='drone') {
+            if(abs(delta)<(item.pair?44:21) && h>16 && h<76) interact(item,72,103);
+          } else if(item.kind==='tower') {
+            if(abs(delta)<17 && h<67) interact(item,72,121);
+          } else if(item.kind==='rock') {
+            if(abs(delta)<(item.width===3?32:17) && h<(item.width===3?24:21)) interact(item,72,151);
+          } else if(abs(delta)<18 && abs(item.position-h-21)<23) interact(item,72+delta,169-item.position);
+        } else {
+          // A lane change is allowed until contact. Match the drawn perspective
+          // instead of testing a fixed number of milliseconds before each car.
+          const front=item.kind==='cones'?20:item.hazard?32:22;
+          if (delta<=front && delta>=-8 && abs(lane-item.position)<(item.hazard ? .55 : .49))
             interact(item,192+item.position*laneWidth,163);
-          else item.done=true;
         }
       }
       for(let i=particles.length-1;i>=0;i--){
@@ -452,38 +635,80 @@
     }
     function drawRunner(d) {
       scenery(c,d,t);
+      const flag=round(finish-d)+72;
+      if(flag<W+40){
+        box(c,'#1c153c',flag-2,66,5,103);
+        box(c,'#ffecac',flag,66,2,103);
+        chequer(c,flag+2,66,48,20);
+        box(c,'#fff37c',flag-2,61,6,6);
+      }
+      let next=null;
       for(const item of items) {
-        const x=round(72+distance(item.at)-d);
-        if (x<-30||x>W+30) continue;
-        if(item.hazard){
-          const offset=item.position===2?8:0;
-          c.drawImage(crystal,x-13-offset,143,26,26);
-          if(offset)c.drawImage(crystal,x-4,148,23,21);
+        const x=round(72+item.world-d);
+        if (x<-52||x>W+52) continue;
+        if(item.hazard) {
+          drawObstacle(c,item,x,t);
+          if(!next && x>72 && x<W-5) next=item;
         } else if(!item.done) prize(c,x,169-item.position,t,1.14);
       }
+      if(t>10){
+        const trail=round((t-10)*.75);
+        for(let i=0;i<3;i++)
+          box(c,i===1?'#96fcff':'#fff3b7',48-trail-i*4,145-h+i*7,trail,1);
+      }
       robot(c,h,t,velocity,immunity);
+      if(next && next.at-t<1.38 && next.at-t>.12) {
+        if(next.kind==='drone') cue(c,'Au sol !','#9dffde');
+        else if(next.kind==='tower' && next.at-t<.91) cue(c,'Double saut !','#fff09a');
+        else if(next.kind==='rock' && t<8 && next.at-t<.72 && h===0) cue(c,'Saute !','#fff09a');
+      }
     }
     function drawRace(d) {
       scenery.draw(c,d,t);
-      for(let i=items.length-1;i>=0;i--){
-        const item=items[i], delay=item.at-t;
-        if(delay>3.1 || delay<-.29)continue;
-        const z=1/(1+delay*1.12), y=round(horizon+99*z);
-        const x=round(scenery.position(item.position,z,t));
-        if(item.hazard){
-          const image=traffic[i%2];
-          ellipse(c,'#15102d',x,y,round(25*z),round(3*z));
-          c.drawImage(image,x-round(26*z),y-round(30*z),round(52*z),round(30*z));
-        } else if(!item.done) prize(c,x,y-round(15*z),t,z*1.37);
+      if(finish-d<490) {
+        const z=1/(1+(finish-d)/roadScale);
+        chequer(c,scenery.position(-1.5,z,t),horizon+99*z,3*laneWidth*z,round(16*z));
       }
+      let turn=false;
+      for(let i=items.length-1;i>=0;i--){
+        const item=items[i], gap=item.world-d, delay=item.at-t;
+        if(gap>530 || gap< -52) continue;
+        const z=1/(1+gap/roadScale), y=round(horizon+99*z);
+        const merging=item.kind==='merge' && delay>.84;
+        let line=item.position;
+        if(merging){
+          const u=clamp((delay-.84)/.64,0,1);
+          line+=(item.from-line)*u*u*(3-2*u);
+          if(delay<1.65) turn=true;
+        }
+        const x=round(scenery.position(line,z,t));
+        if(item.kind==='cones'){
+          for(const dx of [-20,0,20]) {
+            const size=max(6,round((dx===0?28:23)*z));
+            c.drawImage(roadCone,round(x+dx*z-size/2),y-size,size,size);
+          }
+        } else if(item.hazard) {
+          ellipse(c,'#15102d',x,y,round(25*z),max(1,round(3*z)));
+          c.drawImage(traffic[item.color],x-round(26*z),y-round(30*z),round(52*z),round(30*z));
+          if(merging && delay<1.72) {
+            const side=Math.sign(item.position-item.from);
+            const light=floor(t*6)%2?'#ff8e27':'#fffc90';
+            box(c,light,x+side*17*z-3,y-14*z,6,4);
+            for(let j=-4;j<=4;j++)
+              box(c,light,x+side*(4-abs(j))-2,y-30*z+j-7,4,2);
+          }
+        } else if(!item.done) prize(c,x,y-round(15*z),t,z*1.6);
+      }
+      if(turn) cue(c,'Changement de file !','#ffe782');
+      else if(t>29.45 && t<30.3) cue(c,'Sprint final !','#a5fcff');
       const x=round(192+lane*laneWidth);
       ellipse(c,'#180f34',x,base+4,37,5);
       if(immunity>0)c.globalAlpha=.67;
       c.drawImage(player,x-35,base-35,70,41);
       c.globalAlpha=1;
       for(const dx of [-18,18]){
-        const n=7+round(2*cos(t*25));
-        box(c,'#317cfa',x+dx-3,base,7,n);
+        const n=7+round(t*.29+2*cos(t*25));
+        box(c,t<30?'#317cfa':'#ff47be',x+dx-3,base,7,n);
         box(c,'#49ffff',x+dx-2,base+1,5,n);
         box(c,'#d9ffff',x+dx-1,base+1,3,n-3);
       }
@@ -497,7 +722,7 @@
       }
       c.globalAlpha=1;
       if(popup && t-popup.time<.57) {
-        const y=round(popup.y-29-(t-popup.time)*40);
+        const y=max(56,round(popup.y-25-(t-popup.time)*29));
         c.textAlign='center';
         c.font='18px Jersey,monospace';
         c.lineWidth=3;
@@ -511,10 +736,11 @@
       }
       box(c,'#090527',0,H-4,W,4);
       box(c,runner?'#c5ff53':'#56eeff',0,H-4,W*t/END,4);
+      for(let i=1;i<4;i++) box(c,'#110e2a',W*i/4-1,H-4,2,4);
       const points=score();
       if(points!==displayed) {
         displayed=points;
-        report(points,lives,Math.ceil(END-t));
+        report(points,lives,Math.ceil(END-t),pace(t));
       }
     }
     draw();
