@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomias · Vérification des dimensions</title>
+<style>
+  body{margin:0;background:#333;color:#fff;font:14px system-ui}
+  div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px}
+  button{font:inherit;padding:5px 9px;cursor:pointer}
+  button[aria-pressed=true]{background:#65efd6}
+  iframe{border:0;display:block;margin:auto;transform-origin:top center}
+</style>
+<div><output>Chargement</output></div>
+<iframe title="Aperçu de la vitrine" height="844" width="390" src="../"></iframe>
+<script>
+  const frame = document.querySelector('iframe');
+  const statusText = document.querySelector('output');
+  const widths = [320,360,390,412,480,600,760,768,820,940,1024,1280,1440,1920];
+  const options = [];
+  function measure() {
+    const doc = frame.contentDocument;
+    const root = doc.documentElement;
+    const failures = [];
+    if (root.scrollWidth > root.clientWidth) failures.push('débordement horizontal');
+    for (const element of doc.querySelectorAll('h1, .actions, .pin, .perks, .organ, .answers button, nav a, .button')) {
+      const r = element.getBoundingClientRect();
+      if (r.width && (r.left < -1 || r.right > root.clientWidth+1)) failures.push(element.innerText);
+    }
+    const label = doc.querySelector('.neck').getBoundingClientRect();
+    const actions = doc.querySelector('.actions').getBoundingClientRect();
+    const last = doc.querySelector('.actions a:last-child').getBoundingClientRect();
+    if (label.bottom > actions.top && label.top < actions.bottom && label.left < last.right) failures.push('repère au-dessus de la vidéo');
+    return [root.clientWidth, ...failures];
+  }
+  function show(width) {
+    frame.width = width;
+    frame.height = width < 761 ? 844 : 950;
+    options.forEach(button => button.setAttribute('aria-pressed',String(+button.textContent === width)));
+    frame.style.transform = 'none';
+    frame.style.marginLeft = (document.documentElement.clientWidth-width)/2+'px';
+    frame.style.transform = 'scale('+Math.min(1,document.documentElement.clientWidth/width)+')';
+    const [w,...issues] = measure();
+    statusText.textContent = w+' px · '+(issues.join(', ') || 'OK');
+  }
+  frame.addEventListener('load',async () => {
+    await frame.contentDocument.fonts.ready;
+    widths.forEach(w => {
+      const button = document.createElement('button');
+      button.textContent=w;
+      options.push(button);
+      button.onclick=()=>show(w);
+      statusText.before(button);
+    });
+    show(390);
+  });
+</script>
+</html>
