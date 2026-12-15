@@ -4,163 +4,157 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100c1e">
-  <title>Game OverTime – L’émulateur rétro pour Android</title>
-  <meta name="description" content="Passe-moi la manette ! Retrouve tes jeux NES, Super NES, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Nintendo 64 et GameCube sur Android. Joue hors connexion, au tactile ou à la manette, sans publicité.">
+  <title>Game OverTime – Émulateur rétro sur Android</title>
+  <meta name="description" content="Retrouve tes jeux Game Boy, Game Boy Color, Game Boy Advance, NES, Super NES, Nintendo DS, Nintendo 64 et GameCube sur Android. Sans publicité, même hors ligne.">
   <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/game-overtime/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Game OverTime">
-  <meta property="og:title" content="Game OverTime · Passe-moi la manette !">
-  <meta property="og:description" content="Nintendo 64 et GameCube rejoignent la collection. Retrouve huit consoles rétro sur Android, hors connexion et sans publicité.">
+  <meta property="og:title" content="Game OverTime · Tes jeux rétro sur Android">
+  <meta property="og:description" content="Retrouve tes jeux Game Boy, Game Boy Color, Game Boy Advance, NES, Super NES, Nintendo DS, Nintendo 64 et GameCube sur Android. Sans publicité, même hors ligne.">
   <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/game-overtime/">
-  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/game-overtime/assets/partage.jpg">
-  <meta property="og:image:alt" content="L’OVNI de Game OverTime survole une galaxie de consoles rétro.">
+  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/game-overtime/assets/partage-arcade.jpg">
+  <meta property="og:image:alt" content="Le pilote vert de Game OverTime présente un jeu de plateformes sur un téléphone, au-dessus des montagnes.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/jersey.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/cartouche-bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="site.js?v=3" defer></script>
-<link rel="stylesheet" href="../metrics/audience.css?v=1">
-<script src="../metrics/audience.js?v=2" defer></script>
+  <link rel="preload" href="../game-overtime/assets/jersey.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../game-overtime/assets/cartouche-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../arcade/base.css?v=1">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="../metrics/audience.css?v=1">
+  <script src="../arcade/ui.js?v=1" defer></script>
+  <script src="site.js?v=8" defer></script>
+  <script src="../metrics/audience.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#accueil">Aller au contenu</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#accueil" aria-label="Game OverTime NTDO, accueil">
-        <img src="assets/ovni.png" width="44" height="44" alt="">
-        <span>Game OverTime <b style="color:var(--lime);font-weight:850;font-size:.81em;letter-spacing:0">NTDO</b></span>
-      </a>
-      <nav class="nav-main" aria-label="Navigation principale">
-        <a href="#consoles">Les consoles</a>
-        <a href="#salon">En jeu</a>
-        <a href="#appli">Dans l’appli</a>
-      </nav>
+      <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/ovni.png" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
+      <nav class="nav-main" aria-label="Navigation principale"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
       <div class="nav-actions">
-        <a class="android-link" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Google Play</a>
+        <a class="android-link" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Google Play<span class="arrow" aria-hidden="true"></span></a>
         <details class="mobile-nav">
           <summary aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
-          <nav aria-label="Menu mobile">
-            <a href="#consoles">Les consoles</a><a href="#salon">En jeu</a><a href="#appli">Dans l’appli</a><a href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store>Télécharger sur Google Play</a>
-          </nav>
+          <nav aria-label="Menu mobile"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android">Accès Android</a></nav>
         </details>
       </div>
     </div>
   </header>
-
   <main id="accueil">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-art">
-        <source media="(max-width: 740px)" srcset="assets/ovni-mobile.webp">
-        <source media="(max-width: 1240px)" srcset="assets/ovni-galaxie-1280.webp">
-        <img src="assets/ovni-galaxie.webp" width="1902" height="827" alt="Le pilote OVNI attire une console de poche dans le rayon vert de sa soucoupe." fetchpriority="high">
-      </picture>
-      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="hero-art">
+        <img src="assets/pilote-1080.webp"
+          srcset="assets/pilote-720.webp 720w, assets/pilote-1080.webp 1080w, assets/pilote-1536.webp 1536w"
+          sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
+          width="1536" height="1024" alt="Le pilote vert de Game OverTime présente un jeu de plateformes sur un téléphone, au-dessus des montagnes." fetchpriority="high">
+      </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="hero-tag"><i class="ico alien-icon" aria-hidden="true"></i> Émulateur rétro pour Android</p>
-          <h1 id="hero-title">Passe-moi<span class="pixel hero-pixel">la manette&nbsp;!</span></h1>
-          <p class="hero-lead">Retrouve tes jeux d’enfance. Cette fois, c’est peut-être ton enfant qui te montrera le passage secret.</p>
+          <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i> Émulateur <span aria-hidden="true">/</span> 8 consoles</p>
+          <h1 id="hero-title">Tes jeux rétro <span class="pixel hero-pixel">sur Android.</span></h1>
+          <p class="hero-lead">De la Game Boy à la GameCube, retrouve tes jeux d’enfance. Sauvegarde ta partie et reprends-la où tu veux, même hors ligne.</p>
           <div class="hero-actions">
-            <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Télécharger sur Google Play</a>
-            <a class="btn btn-outline" data-film href="assets/intro-game-overtime.mp4" aria-label="Voir l’intro de Game OverTime, 55 secondes"><i class="ico play-icon" aria-hidden="true"></i>Voir l’intro</a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a>
+            <a class="btn btn-outline" href="assets/intro-game-overtime.mp4" data-film aria-label="Démo · 55 s – voir Game OverTime en action"><i class="ico play-icon" aria-hidden="true"></i>Démo · 55 s</a>
           </div>
+          <p class="hero-note">Jeux à importer · <a href="#aide-play" data-help>Aide à l’installation</a></p>
         </div>
       </div>
     </section>
-
-    <div class="ribbon" aria-label="Game OverTime en bref">
-      <ul class="wrap">
-        <li><i class="ico pad-icon" aria-hidden="true"></i>8 consoles</li>
+    <div class="ribbon">
+      <ul class="wrap" aria-label="Les atouts de Game OverTime">
         <li><i class="ico heart-icon" aria-hidden="true"></i>Sans publicité</li>
         <li><i class="ico offline-icon" aria-hidden="true"></i>Hors connexion</li>
         <li><i class="ico bluetooth-icon" aria-hidden="true"></i>Manette Bluetooth</li>
+        <li><i class="ico flag-icon" aria-hidden="true"></i>Sauvegardes</li>
       </ul>
     </div>
-
     <section class="shelf section" id="consoles" aria-labelledby="shelf-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="shelf-title">Choisis ta <span class="pixel accent-lilac">console.</span></h2>
-          <p>La Nintendo 64 et la GameCube rejoignent la collection. Ouvre une fiche pour retrouver ses commandes et ses formats de jeu.</p>
+          <div>
+            <h2 id="shelf-title">Choisis ta <span class="pixel">console.</span></h2>
+            <p>Ouvre une fiche pour voir les formats et les commandes.</p>
+          </div>
+          <div id="finder" role="search" hidden>
+            <label for="filter">Rechercher une console ou une extension de fichier</label>
+            <input id="filter" type="search" placeholder="Console ou format (.gba)" autocomplete="off" spellcheck="false">
+            <button type="button" class="reset" aria-label="Effacer la recherche" hidden><i class="ico close-icon" aria-hidden="true"></i></button>
+          </div>
         </div>
+        <p id="matches" role="status"></p>
         <div class="console-shelf">
           <details class="console-card coral" data-system="n64">
-            <summary aria-label="Ouvrir la fiche Nintendo 64">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/n64.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Salon</span><strong>Nintendo 64</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Un pas au bord du vide ou une course à fond dans le virage&nbsp;? Incline le stick pour doser ton mouvement.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.z64</code>, <code>.v64</code>, <code>.n64</code></dd></div><div><dt>Commandes</dt><dd>Stick analogique, croix, A, B, quatre directions C, L, R, Z et Start.</dd></div></dl></div>
           </details>
           <details class="console-card violet" data-system="gcm">
-            <summary aria-label="Ouvrir la fiche GameCube">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/gcm.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Salon</span><strong>GameCube</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>Retrouve tes jeux sur disque et leur deuxième stick, le stick C. Depuis la version 1.11.1, Dolphin utilise OpenGL ES pour afficher les jeux à leur résolution native sur les téléphones compatibles.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gcm</code>, <code>.iso</code></dd></div><div><dt>Commandes</dt><dd>Deux sticks, croix, A, B, X, Y, L, R, Z et Start.</dd></div></dl></div>
+            <div class="hardware-data"><p>Retrouve tes jeux sur disque et le stick C pour orienter la caméra. Les performances dépendent de ton téléphone et du jeu.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gcm</code>, <code>.iso</code></dd></div><div><dt>Commandes</dt><dd>Deux sticks, croix, A, B, X, Y, L, R, Z et Start.</dd></div></dl></div>
           </details>
           <details class="console-card coral" data-system="nes">
-            <summary aria-label="Ouvrir la fiche NES">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/nes.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Salon</span><strong>NES</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Un couloir, trois plateformes et un saut au pixel près. Il reste une vie. À qui de jouer ?</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.nes</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, Start et Select.</dd></div></dl></div>
           </details>
           <details class="console-card violet" data-system="sfc">
-            <summary aria-label="Ouvrir la fiche Super NES">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/sfc.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Salon</span><strong>Super NES</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Le canapé du mercredi, les grandes cartes à explorer et cette combinaison de boutons que tes doigts connaissent encore.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.sfc</code> <code>.smc</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, X, Y, L, R, Start et Select.</dd></div></dl></div>
           </details>
           <details class="console-card leaf" data-system="gb">
-            <summary aria-label="Ouvrir la fiche Game Boy">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/gb.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Portable</span><strong>Game Boy</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Un écran vert, deux boutons et un monde entier dans la poche. Qui se rappelle encore le chemin du premier niveau ?</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gb</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, Start et Select.</dd></div></dl></div>
           </details>
           <details class="console-card rose" data-system="gbc">
-            <summary aria-label="Ouvrir la fiche Game Boy Color">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/gbc.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Portable</span><strong>Game Boy Color</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>La couleur change tout. Cette forêt que tu traversais sur un petit écran se remplit soudain de nuances.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gbc</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, Start et Select.</dd></div></dl></div>
           </details>
           <details class="console-card aqua" data-system="gba">
-            <summary aria-label="Ouvrir la fiche Game Boy Advance">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/gba.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Portable</span><strong>Game Boy Advance</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Une console à tenir en largeur, deux gâchettes sous les index et un décor qui défile jusqu’au fond du train.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gba</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, L, R, Start et Select.</dd></div></dl></div>
           </details>
           <details class="console-card gold" data-system="nds">
-            <summary aria-label="Ouvrir la fiche Nintendo DS">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/nds.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Portable</span><strong>Nintendo DS</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Un indice en haut, une action en bas. Retrouve les jeux qui te faisaient jongler entre deux écrans.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.nds</code></dd></div><div><dt>Commandes</dt><dd>Deux écrans, zone tactile, croix directionnelle, A, B, X, Y, L, R, Start et Select.</dd></div></dl></div>
           </details>
         </div>
       </div>
+      <p class="other-edition">Tu cherches une autre console ? <a href="../game-overtime-siga/#consoles">Mega Drive, Dreamcast et 3 autres consoles <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="living section" id="salon" aria-label="Les façons de jouer">
@@ -172,7 +166,7 @@
             <img src="assets/station-nacre.webp" width="1040" height="520" loading="lazy" alt="Le téléphone en paysage, la croix à gauche et les boutons à droite du jeu.">
           </div>
           <div class="feature-copy">
-            <h2>Une partie dans <span class="pixel accent-peach">ta poche.</span></h2>
+            <h2>Joue du bout <span class="pixel accent-peach">des doigts.</span></h2>
             <p>Dans <strong>Pause → Orientation de l’écran</strong>, choisis le portrait ou le paysage pour la console que tu utilises. La croix et les boutons entourent l’image du jeu.</p>
             <p>Sur Nintendo DS, touche directement l’écran inférieur avec ton doigt pour utiliser le stylet.</p>
           </div>
@@ -200,7 +194,7 @@
             <p>Avec <strong>Plein écran automatique</strong>, activé par défaut, les boutons à l’écran s’effacent dès que l’appli détecte ta manette. L’image s’agrandit en gardant les proportions de la console.</p>
             <p>Pour retrouver les boutons, appuie sur Retour puis sur «&nbsp;Afficher les commandes tactiles&nbsp;».</p>
           </div>
-          <a class="text-link" href="assets/vol-canyon.webp" data-lightbox="Le vol au-dessus du canyon en plein écran">Agrandir la capture <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <a class="text-link" href="assets/vol-canyon.webp" data-lightbox="Le vol au-dessus du canyon en plein écran">Agrandir l’illustration <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
 
         <article class="feature-slide" id="editor-panel" data-label="Boutons">
@@ -212,7 +206,7 @@
             <p>Depuis <strong>Thèmes</strong> ou <strong>Pause → Régler les boutons</strong>, fais glisser la croix ou un bouton où ton pouce tombe naturellement. Sélectionne-le puis utilise − et + pour ajuster sa taille de 60 à 180&nbsp;%.</p>
             <p>Enregistre ton réglage. Chaque console garde sa propre disposition, en portrait comme en paysage.</p>
           </div>
-          <a class="text-link" href="assets/editeur-vol-canyon.webp" data-lightbox="L’éditeur des commandes tactiles">Agrandir l’éditeur <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <a class="text-link" href="assets/guide-editor.webp" data-lightbox="L’éditeur · Capture de l’application">Voir l’éditeur dans l’appli <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
 
         <article class="feature-slide" id="tv-panel" data-label="Télé">
@@ -239,25 +233,29 @@
     <section class="manual section" id="appli" aria-labelledby="manual-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="manual-title">Dans <span class="pixel accent-cyan">l’appli.</span></h2>
-          <p>De la boîte à cartouches<br class="wide-only"> à la prochaine sauvegarde.</p>
+          <h2 id="manual-title">Ta première <span class="pixel accent-cyan">partie.</span></h2>
+          <p>Choisis un dossier, lance un jeu et garde ta progression.</p>
         </div>
         <div class="manual-layout">
           <div class="guide-choices">
-            <details name="guide" class="guide-entry" data-guide="importer" open>
+            <details name="guide" class="guide-entry" data-guide="importer" data-art="assets/importer.webp" open>
               <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Retrouve tes jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Touche «&nbsp;Rechercher mes jeux&nbsp;» ou choisis un dossier. Game OverTime classe tes fichiers par console et regroupe les copies identiques. Quelques lettres suffisent pour retrouver un titre.</p><p>Pour la Nintendo 64, choisis un fichier <code>.z64</code>, <code>.v64</code> ou <code>.n64</code>. Pour la GameCube, choisis une image de disque <code>.gcm</code> ou <code>.iso</code>. Si ton jeu est dans une archive ZIP, extrais-le d’abord.</p><a href="assets/importer-affiche.webp" data-lightbox="Rechercher et importer tes jeux">Agrandir la fiche illustrée</a></div>
+              <div class="guide-text"><p>Dans <strong>Ajouter</strong>, touche « Rechercher mes jeux » ou choisis un dossier. L’appli classe tes fichiers par console et regroupe les copies identiques. Extrais les archives ZIP avant l’importation.</p><a href="assets/guide-add.webp" data-lightbox="Ajouter un jeu · Capture de l’application">Voir l’écran d’ajout</a> · <a href="assets/importer-affiche.webp" data-lightbox="Rechercher et importer tes jeux">Agrandir la fiche illustrée</a></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="jaquettes">
+            <details name="guide" class="guide-entry" data-guide="consoles" data-art="assets/guide-consoles.webp">
+              <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Choisis ta console</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p>Ouvre <strong>Consoles</strong> pour retrouver tes jeux par machine. Sélectionne une console, puis touche le titre auquel tu veux jouer.</p><a href="assets/guide-consoles.webp" data-lightbox="Les consoles · Capture de l’application">Voir la capture de l’application</a></div>
+            </details>
+            <details name="guide" class="guide-entry" data-guide="jaquettes" data-art="assets/jaquettes.webp">
               <summary><i class="ico box-icon" aria-hidden="true"></i><span>Choisis ta jaquette</span><i class="fold-sign" aria-hidden="true"></i></summary>
               <div class="guide-text"><p>Le nom t’échappe, mais tu reconnaîtrais la boîte entre mille. Ouvre Jaquettes, agrandis l’aperçu et choisis ton édition. L’image reste sur ton téléphone.</p><a href="assets/jaquettes-affiche.webp" data-lightbox="Associer une jaquette à son jeu">Agrandir la fiche illustrée</a></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="reprendre">
+            <details name="guide" class="guide-entry" data-guide="reprendre" data-art="assets/reprendre.webp">
               <summary><i class="ico flag-icon" aria-hidden="true"></i><span>Reprends ta partie</span><i class="fold-sign" aria-hidden="true"></i></summary>
               <div class="guide-text"><p>Tu t’arrêtes devant le château&nbsp;? Ouvre Pause et choisis «&nbsp;Sauvegarder la partie&nbsp;». Depuis l’accueil, retrouve ton dernier jeu. Pour revenir à l’endroit enregistré, choisis «&nbsp;Charger ma sauvegarde&nbsp;» dans Pause.</p><a href="assets/reprendre-affiche.webp" data-lightbox="Retrouver ta dernière partie">Agrandir la fiche illustrée</a></div>
             </details>
           </div>
-          <a class="guide-art" id="guide-art" href="assets/importer-affiche.webp" data-lightbox="Rechercher et importer tes jeux" aria-label="Agrandir la fiche illustrée sur l’importation des jeux">
+          <a class="guide-art" id="guide-art" href="assets/guide-add.webp" data-lightbox="Ajouter un jeu · Capture de l’application" aria-label="Voir l’écran d’ajout">
             <img id="guide-picture" src="assets/importer.webp" width="900" height="549" loading="lazy" alt="Trois cartouches à étiquette OVNI dans un coffret bleu translucide.">
             <span class="enlarge"><i class="ico zoom-icon" aria-hidden="true"></i></span>
           </a>
@@ -265,19 +263,47 @@
       </div>
     </section>
 
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-title">Avant de <span class="pixel">jouer.</span></h2>
+          <a class="contact-link" href="mailto:ovnis.app@gmail.com"><i class="ico mail-icon" aria-hidden="true"></i>Contacter l’équipe</a>
+        </div>
+        <div class="questions">
+          <details id="aide-play">
+            <summary>La fiche Google Play est introuvable ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Ouvre la fiche depuis ton téléphone Android avec le compte que tu utilises sur Google Play. Si tu participes au test, utilise l’<a href="https://play.google.com/apps/testing/app.cartouche.player">accès testeurs</a> avec le compte invité.</p><p>Si la fiche reste introuvable, <a href="mailto:ovnis.app@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20Game%20OverTime%20%E2%80%93%20Game%20Boy%20et%20GameCube&amp;body=Bonjour%2C%0A%0AJe%20ne%20parviens%20pas%20%C3%A0%20ouvrir%20Game%20OverTime%20sur%20Google%20Play.%20Voici%20le%20message%20affich%C3%A9%20sur%20mon%20t%C3%A9l%C3%A9phone%C2%A0%3A%0A%0A">écris à l’équipe</a> en précisant le message affiché, ou contacte-nous à <strong>ovnis.app@gmail.com</strong>.</p></div>
+          </details>
+          <details id="jeux">
+            <summary>Est-ce que les jeux sont inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Aucun jeu n’est fourni. Importe tes propres fichiers de jeu compatibles, obtenus légalement. La <a href="#consoles">liste des consoles</a> indique les formats acceptés.</p></div>
+          </details>
+          <details id="telephone">
+            <summary>Mon téléphone est-il compatible ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Game OverTime nécessite Android 8 ou une version plus récente. La fluidité dépend du téléphone et du jeu, en particulier pour la Nintendo 64 et la GameCube.</p></div>
+          </details>
+          <details id="manette">
+            <summary>Faut-il une manette ou une connexion ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Tu peux jouer avec les touches à l’écran et les déplacer à ta convenance. Une manette Bluetooth reste facultative. Une fois tes jeux importés, tu peux jouer hors ligne. La recherche de jaquettes en ligne nécessite une connexion.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
     <section class="android-section" id="android" aria-labelledby="android-title">
       <div class="wrap">
         <div class="android-panel">
-          <div class="android-emblem"><img src="assets/icone-android.png" width="126" height="126" loading="lazy" alt="Icône OVNI de Game OverTime"></div>
           <div class="android-copy">
-            <h2 id="android-title">On reprend <span class="pixel">demain&nbsp;?</span></h2>
-            <p>Retrouve tes jeux rétro sur Android avec Game OverTime. Ouvre la fiche Google Play pour choisir ton appareil.</p>
+            <h2 id="android-title">Prêt à rejouer<span class="pixel"> ?</span></h2>
+            <p>Ouvre la fiche de Game OverTime sur Google Play, puis importe tes propres jeux.</p>
             <div class="end-actions">
-              <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Télécharger sur Google Play</a>
-              <a class="contact-link" href="https://play.google.com/apps/testing/app.cartouche.player"><i class="ico android-icon" aria-hidden="true"></i>Accès testeurs Google Play</a>
-              <a class="contact-link" href="mailto:ovnis.app@gmail.com"><i class="ico mail-icon" aria-hidden="true"></i>Contacter l’équipe</a>
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a>
+              <a class="btn btn-outline" href="https://play.google.com/apps/testing/app.cartouche.player" aria-label="Accès testeurs sur Google Play">Accès testeurs<span class="arrow" aria-hidden="true"></span></a>
+              <a class="contact-link" href="#aide-play" data-help>Aide à l’installation</a>
             </div>
           </div>
+          <img class="salon-art" fetchpriority="low" loading="lazy" src="../arcade/salon.webp" width="960" height="640" alt="Les deux pilotes OVNI jouent côte à côte dans le salon.">
+          <figure class="phone-qr"><img loading="lazy" src="assets/mobile.png" width="135" height="135" alt="Code QR vers la section Android de cette page"><figcaption>Continuer sur mobile</figcaption></figure>
         </div>
       </div>
     </section>
@@ -286,23 +312,25 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer-top">
-        <a class="wordmark" href="#accueil"><img src="assets/ovni.png" width="38" height="38" alt=""><span>Game OverTime <b style="color:var(--lime);font-weight:850;font-size:.81em;letter-spacing:0">NTDO</b></span></a>
-        <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/retro-emulator/">Confidentialité</a><a href="mailto:ovnis.app@gmail.com">Assistance</a></nav>
+        <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/ovni.png" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
+        <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/retro-emulator/">Confidentialité</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime-siga/">Autre édition</a></nav>
       </div>
-      <p>Game OverTime est un émulateur indépendant, non affilié à Nintendo ni approuvé par Nintendo. Aucun jeu n’est fourni. Ajoute tes propres fichiers compatibles et extrais les archives avant l’importation.</p>
+      <p>Game OverTime est un émulateur indépendant, non affilié à Nintendo ni approuvé par Nintendo. Les scènes de jeu sont illustratives. Aucun jeu n’est fourni. Utilise tes propres fichiers compatibles obtenus légalement.</p>
     </div>
   </footer>
+
 
   <dialog id="console-dialog" class="modal hardware-dialog" aria-labelledby="console-title">
     <div class="modal-tools"><button class="close-modal" type="button" aria-label="Fermer la fiche console" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div class="hardware-top"><img id="detail-image" alt="" width="260" height="175"><div><p id="detail-family" class="detail-family"></p><h2 id="console-title"></h2></div></div>
     <div id="detail-copy"></div>
-    <div class="console-pagination"><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
+    <div class="console-pagination"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
   </dialog>
 
   <dialog id="media-dialog" class="modal media-dialog" aria-labelledby="media-title">
     <div class="media-head"><h2 id="media-title"></h2><button class="close-modal" data-dismiss type="button" aria-label="Fermer l’aperçu"><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div id="media-content"></div>
+    <p id="video-error" hidden>La vidéo ne se charge pas. <a href="#salon" data-dismiss>Voir les commandes en jeu</a></p>
     <nav id="film-chapters" aria-label="Chapitres de la vidéo" hidden>
       <button type="button" data-start="0" data-phase="ovni">L’OVNI</button>
       <button type="button" data-start="9.433333" data-phase="appli">L’appli</button>

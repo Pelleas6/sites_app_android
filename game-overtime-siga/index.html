@@ -3,136 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#180b13">
-  <title>Game OverTime SIGA – L’émulateur rétro pour Android</title>
-  <meta name="description" content="Cinq consoles, une appli : Master System, Mega Drive, Game Gear, Sega Saturn et Dreamcast. Retrouve tes jeux rétro sur Android, sans publicité, au tactile ou à la manette.">
+  <meta name="theme-color" content="#070e21">
+  <title>Game OverTime – Pixel Rétro sur Android</title>
+  <meta name="description" content="Retrouve tes jeux Master System, Mega Drive, Game Gear, Saturn et Dreamcast sur Android. Sans publicité, hors ligne, au tactile ou à la manette. Test sur invitation.">
   <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Game OverTime SIGA">
-  <meta property="og:title" content="Game OverTime SIGA · Rallume tes souvenirs.">
-  <meta property="og:description" content="Cinq consoles rétro sur Android. Hors connexion, sans publicité, au tactile ou à la manette.">
+  <meta property="og:site_name" content="Game OverTime">
+  <meta property="og:title" content="Game OverTime · L’esprit arcade sur Android">
+  <meta property="og:description" content="Retrouve tes jeux Master System, Mega Drive, Game Gear, Saturn et Dreamcast sur Android. Sans publicité, hors ligne, au tactile ou à la manette. Test sur invitation.">
   <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/game-overtime-siga/">
-  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/game-overtime-siga/assets/icon.png">
-  <meta property="og:image:alt" content="Icône OVNI de Game OverTime SIGA.">
+  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/game-overtime-siga/assets/partage-arcade.jpg">
+  <meta property="og:image:alt" content="Le pilote bleu de Game OverTime présente une course rétro sur un téléphone, au coucher du soleil.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="../game-overtime/assets/jersey.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="../game-overtime/assets/cartouche-bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="site.js?v=6" defer></script>
-<link rel="stylesheet" href="../metrics/audience.css?v=1">
-<script src="../metrics/audience.js?v=1" defer></script>
+  <link rel="stylesheet" href="../arcade/base.css?v=1">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="../metrics/audience.css?v=1">
+  <script src="../arcade/ui.js?v=1" defer></script>
+  <script src="site.js?v=8" defer></script>
+  <script src="../metrics/audience.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#accueil">Aller au contenu</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#accueil" aria-label="Game OverTime SIGA, accueil">
-        <img src="assets/ovni.webp" width="44" height="44" alt="">
-        <span>Game OverTime <b class="edition">SIGA</b></span>
-      </a>
-      <nav class="nav-main" aria-label="Navigation principale">
-        <a href="#consoles">Les consoles</a>
-        <a href="#salon">En jeu</a>
-        <a href="#appli">Dans l’appli</a>
-      </nav>
+      <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
+      <nav class="nav-main" aria-label="Navigation principale"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
       <div class="nav-actions">
-        <a class="android-link" href="#android"><i class="ico android-icon" aria-hidden="true"></i>Accès Android</a>
+        <a class="android-link" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Accès au test</a>
         <details class="mobile-nav">
           <summary aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
-          <nav aria-label="Menu mobile">
-            <a href="#consoles">Les consoles</a><a href="#salon">En jeu</a><a href="#appli">Dans l’appli</a><a href="#android">Accès Android</a>
-          </nav>
+          <nav aria-label="Menu mobile"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android">Accès Android</a></nav>
         </details>
       </div>
     </div>
   </header>
-
   <main id="accueil">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-art">
-        <source media="(max-width: 740px)" srcset="assets/hero-siga-pixel-mobile.webp">
-        <img src="assets/hero-siga-pixel.webp" width="1902" height="827" alt="Un OVNI en pixel art attire cinq consoles rétro dans un faisceau cuivré : Master System, Mega Drive, Game Gear, Saturn et Dreamcast." fetchpriority="high">
-      </picture>
-      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="hero-art">
+        <img src="assets/pilote-1080.webp"
+          srcset="assets/pilote-720.webp 720w, assets/pilote-1080.webp 1080w, assets/pilote-1536.webp 1536w"
+          sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
+          width="1536" height="1024" alt="Le pilote bleu de Game OverTime présente une course rétro sur un téléphone, au coucher du soleil." fetchpriority="high">
+      </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="hero-tag"><i class="ico alien-icon" aria-hidden="true"></i> Émulateur rétro pour Android</p>
-          <h1 id="hero-title">Rallume tes<span class="pixel hero-pixel">souvenirs.</span></h1>
-          <p class="hero-lead">Retrouve tes classiques, console par console. Le plaisir des parties d’autrefois, à partager aujourd’hui.</p>
+          <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i> Émulateur <span aria-hidden="true">/</span> 5 consoles</p>
+          <h1 id="hero-title">L’esprit arcade <span class="pixel hero-pixel">sur Android.</span></h1>
+          <p class="hero-lead">De la Mega Drive à la Dreamcast, retrouve tes classiques. Négocie le dernier virage au tactile ou à la manette, sans pub.</p>
           <div class="hero-actions">
-            <a class="btn btn-lime" href="https://play.google.com/apps/testing/app.gameovertime.sega"><i class="ico android-icon" aria-hidden="true"></i>Accès testeurs Google Play</a>
-            <a class="btn btn-outline" href="#salon"><i class="ico play-icon" aria-hidden="true"></i>Découvrir en jeu</a>
+            <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Demander un accès</a>
+            <a class="btn btn-outline" href="https://play.google.com/apps/testing/app.gameovertime.sega" aria-label="Déjà invité ? Ouvrir le test sur Google Play">Déjà invité ?<span class="arrow" aria-hidden="true"></span></a>
           </div>
+          <p class="hero-note"><span>Test sur invitation</span> · Jeux à importer</p>
         </div>
       </div>
     </section>
-
-    <div class="ribbon" aria-label="Game OverTime en bref">
-      <ul class="wrap">
-        <li><i class="ico pad-icon" aria-hidden="true"></i>5 consoles</li>
+    <div class="ribbon">
+      <ul class="wrap" aria-label="Les atouts de Game OverTime">
         <li><i class="ico heart-icon" aria-hidden="true"></i>Sans publicité</li>
         <li><i class="ico offline-icon" aria-hidden="true"></i>Hors connexion</li>
         <li><i class="ico bluetooth-icon" aria-hidden="true"></i>Manette Bluetooth</li>
+        <li><i class="ico flag-icon" aria-hidden="true"></i>Sauvegardes</li>
       </ul>
     </div>
-
     <section class="shelf section" id="consoles" aria-labelledby="shelf-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="shelf-title">Choisis ta <span class="pixel accent-lilac">console.</span></h2>
-          <p>Du 8 bits aux premières aventures en 3D. Ouvre une fiche pour retrouver ses commandes et ses formats de jeu.</p>
+          <div>
+            <h2 id="shelf-title">Choisis ta <span class="pixel">console.</span></h2>
+            <p>Ouvre une fiche pour voir les formats et les commandes.</p>
+          </div>
+          <div id="finder" role="search" hidden>
+            <label for="filter">Rechercher une console ou une extension de fichier</label>
+            <input id="filter" type="search" placeholder="Console ou format (.chd)" autocomplete="off" spellcheck="false">
+            <button type="button" class="reset" aria-label="Effacer la recherche" hidden><i class="ico close-icon" aria-hidden="true"></i></button>
+          </div>
         </div>
+        <p id="matches" role="status"></p>
         <div class="console-shelf">
           <details class="console-card coral" data-system="sms">
-            <summary aria-label="Ouvrir la fiche Master System">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/sms.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Salon</span><strong>Master System</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Les premières grandes aventures en 8 bits, des sauts précis et cette dernière vie qui change tout.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.sms</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, 1, 2 et Start.</dd></div></dl></div>
           </details>
           <details class="console-card gold" data-system="md">
-            <summary aria-label="Ouvrir la fiche Mega Drive">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/md.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Salon</span><strong>Mega Drive</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Du rythme, de la vitesse et des parties que l’on n’oublie pas. Retrouve l’ambiance 16 bits de ton enfance.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.md</code> <code>.gen</code> <code>.smd</code> <code>.bin (en-tête SEGA)</code></dd></div><div><dt>Commandes</dt><dd>Croix, A, B, C, X, Y, Z, Mode et Start.</dd></div></dl></div>
           </details>
           <details class="console-card aqua" data-system="gg">
-            <summary aria-label="Ouvrir la fiche Game Gear">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/gg.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Portable</span><strong>Game Gear</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>La couleur dans la poche. Retrouve les commandes et les jeux de cette console portable.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gg</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, 1, 2 et Start.</dd></div></dl></div>
           </details>
           <details class="console-card violet" data-system="sat">
-            <summary aria-label="Ouvrir la fiche Sega Saturn">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/sat.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Salon</span><strong>Sega Saturn</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Le passage aux disques, les salles d’arcade et les premières aventures en 3D.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.iso</code> <code>.cue avec pistes</code> <code>.chd</code></dd></div><div><dt>Commandes</dt><dd>Croix, A, B, C, X, Y, Z, L, R et Start.</dd></div></dl></div>
           </details>
           <details class="console-card rose" data-system="dc">
-            <summary aria-label="Ouvrir la fiche Dreamcast">
-              <span class="cart-ridges" aria-hidden="true"></span>
+            <summary>
               <span class="console-art"><img src="assets/dc.webp" width="180" height="110" loading="lazy" alt=""></span>
               <span class="console-label"><span class="console-family">Salon</span><strong>Dreamcast</strong></span>
-              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span><span class="contacts" aria-hidden="true"></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
             <div class="hardware-data"><p>Une nouvelle génération de jeux et de sensations d’arcade. La résolution est réglable avant le lancement.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gdi avec pistes</code> <code>.cdi</code> <code>.cue avec pistes</code> <code>.chd</code></dd></div><div><dt>Commandes</dt><dd>Stick, croix, A, B, X, Y, gâchettes et Start.</dd></div></dl></div>
           </details>
         </div>
       </div>
+      <p class="other-edition">Tu cherches une autre console ? <a href="../game-overtime/#consoles">Game Boy, Super NES et 6 autres consoles <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="living section" id="salon" aria-label="Les façons de jouer">
@@ -140,9 +138,9 @@
         <div class="feature-picker" role="tablist" aria-label="Choisir une fonctionnalité" hidden></div>
 
         <article class="feature-slide" id="hand-panel" data-label="Tactile">
-          <div class="feature-media feature-phone"><img src="assets/jeu-tactile.svg" width="1280" height="640" loading="lazy" alt="Mise en situation des commandes Game Gear de SIGA autour d’un jeu rétro illustré."></div>
-          <div class="feature-copy"><h2>Une partie dans <span class="pixel accent-peach">ta poche.</span></h2><p>Joue en portrait ou en paysage avec les commandes adaptées à chaque console. Sur Game Gear, retrouve la croix, les deux boutons et le bouton Start.</p><p>Les dispositions sont propres à chaque console.</p></div>
-          <a class="text-link" href="assets/jeu-tactile.svg" data-lightbox="Mise en situation des commandes Game Gear de SIGA autour d’un jeu rétro illustré.">Voir l’illustration des commandes <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <div class="feature-media feature-phone"><img src="assets/jeu-tactile.svg" width="1280" height="640" loading="lazy" alt="Mise en situation des commandes Game Gear autour d’un jeu rétro illustré."></div>
+          <div class="feature-copy"><h2>Joue du bout <span class="pixel accent-peach">des doigts.</span></h2><p>Joue en portrait ou en paysage avec les commandes adaptées à chaque console. Sur Game Gear, retrouve la croix, les deux boutons et le bouton Start.</p><p>Chaque console garde sa propre disposition.</p></div>
+          <a class="text-link" href="assets/jeu-tactile.svg" data-lightbox="Game Gear · Commandes tactiles illustrées">Voir l’illustration des commandes <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
 
         <article class="feature-slide" id="bluetooth-panel" data-label="Bluetooth">
@@ -158,15 +156,14 @@
         </article>
 
         <article class="feature-slide" id="editor-panel" data-label="Boutons">
-          <div class="feature-media feature-phone"><img src="assets/commandes-siga.svg" width="1280" height="640" loading="lazy" alt="Éditeur SIGA de Mega Drive avec le bouton A et les réglages de taille mis en évidence."></div>
+          <div class="feature-media feature-phone"><img src="assets/commandes-siga.svg" width="1280" height="640" loading="lazy" alt="Éditeur de la Mega Drive et taille des boutons."></div>
           <div class="feature-copy"><h2>Les boutons sous <span class="pixel accent-peach">tes pouces.</span></h2><p>Dans <strong>Thèmes → Commandes tactiles</strong>, choisis une console, déplace tes touches, puis ajuste leur taille. Tu peux aussi déplacer la barre de réglages.</p><p>Enregistre ta disposition pour retrouver tes réglages en portrait et en paysage.</p></div>
-          <a class="text-link" href="assets/commandes-siga.svg" data-lightbox="Éditeur SIGA de Mega Drive avec le bouton A et les réglages de taille mis en évidence.">Agrandir l’éditeur <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <a class="text-link" href="assets/guide-controls.webp" data-lightbox="L’éditeur · Capture de l’application">Voir l’éditeur dans l’appli <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
 
         <article class="feature-slide" id="tv-panel" data-label="Télé">
           <div class="feature-media "><img src="assets/tv-siga.svg" width="960" height="540" loading="lazy" alt="Mise en situation d’une manette et d’un téléviseur affichant un jeu spatial rétro."></div>
           <div class="feature-copy"><h2>Sur un <span class="pixel accent-peach">second écran.</span></h2><p>Dans <strong>Réglages → Jouer sur la télé</strong>, utilise un écran Android compatible ou la recopie d’écran. Le fonctionnement dépend du téléphone et du téléviseur.</p></div>
-          
         </article>
 
         <div class="feature-arrows" role="group" aria-label="Parcourir les fonctionnalités" hidden>
@@ -180,30 +177,30 @@
     <section class="manual section" id="appli" aria-labelledby="manual-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="manual-title">Dans <span class="pixel accent-cyan">l’appli.</span></h2>
-          <p>De la boîte à cartouches<br class="wide-only"> à la prochaine sauvegarde.</p>
+          <h2 id="manual-title">Ta première <span class="pixel accent-cyan">partie.</span></h2>
+          <p>Choisis un dossier, lance un jeu et garde ta progression.</p>
         </div>
         <div class="manual-layout">
           <div class="guide-choices">
             <details name="guide" class="guide-entry" data-guide="importer" data-art="assets/importer-siga.svg" open>
               <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Retrouve tes jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans Ajouter, touche « Rechercher mes jeux », ouvre un fichier ou choisis un dossier. Pour les jeux sur disque CUE/GDI, conserve les pistes avec le fichier principal.</p><a href="assets/guide-add.webp" data-lightbox="Retrouve tes jeux – capture de l’application SIGA">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Dans <strong>Ajouter</strong>, touche « Rechercher mes jeux », ouvre un fichier ou choisis un dossier. Pour un jeu sur disque au format CUE ou GDI, garde toutes les pistes dans le même dossier que le fichier principal.</p><a href="assets/guide-add.webp" data-lightbox="Retrouve tes jeux – capture de l’application">Voir la capture de l’application</a></div>
             </details>
             <details name="guide" class="guide-entry" data-guide="consoles" data-art="assets/collection-siga.svg">
               <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Choisis ta console</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans Consoles, retrouve ta collection classée par machine. Sélectionne un jeu compatible pour lancer la partie.</p><a href="assets/guide-consoles.webp" data-lightbox="Choisis ta console – capture de l’application SIGA">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Dans Consoles, retrouve ta collection classée par machine. Sélectionne un jeu compatible pour lancer la partie.</p><a href="assets/guide-consoles.webp" data-lightbox="Choisis ta console – capture de l’application">Voir la capture de l’application</a></div>
             </details>
             <details name="guide" class="guide-entry" data-guide="jaquettes" data-art="assets/jaquettes-siga.svg">
               <summary><i class="ico box-icon" aria-hidden="true"></i><span>Choisis ta jaquette</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans Jaquettes, recherche la couverture de ton jeu, vérifie le titre et l’édition, puis applique l’image. Elle reste sur ton téléphone.</p><a href="assets/guide-covers.webp" data-lightbox="Choisis ta jaquette – capture de l’application SIGA">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Dans Jaquettes, recherche la couverture de ton jeu, vérifie le titre et l’édition, puis applique l’image. Elle reste sur ton téléphone.</p><a href="assets/guide-covers.webp" data-lightbox="Choisis ta jaquette – capture de l’application">Voir la capture de l’application</a></div>
             </details>
             <details name="guide" class="guide-entry" data-guide="reprendre" data-art="assets/reprendre-siga.svg">
               <summary><i class="ico flag-icon" aria-hidden="true"></i><span>Reprends ta partie</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Retrouve ton dernier jeu dès l’accueil. Dans Bibliothèque → Gérer → Sauvegardes, exporte, importe ou supprime ta progression.</p><a href="assets/guide-manage.webp" data-lightbox="Reprends ta partie – capture de l’application SIGA">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Retrouve ton dernier jeu dès l’accueil. Dans Bibliothèque → Gérer → Sauvegardes, exporte, importe ou supprime ta progression.</p><a href="assets/guide-manage.webp" data-lightbox="Reprends ta partie – capture de l’application">Voir la capture de l’application</a></div>
             </details>
             <details name="guide" class="guide-entry" data-guide="commandes" data-art="assets/commandes-siga.svg">
               <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Personnalise tes commandes</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans Thèmes → Commandes tactiles, adapte la taille et la position des touches à tes pouces. Enregistre une disposition par console.</p><a href="assets/guide-controls.webp" data-lightbox="Personnalise tes commandes – capture de l’application SIGA">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Dans Thèmes → Commandes tactiles, adapte la taille et la position des touches à tes pouces. Enregistre une disposition par console.</p><a href="assets/guide-controls.webp" data-lightbox="Personnalise tes commandes – capture de l’application">Voir la capture de l’application</a></div>
             </details>
           </div>
           <a class="guide-art" id="guide-art" href="assets/guide-add.webp" data-lightbox="Rechercher et importer tes jeux" aria-label="Agrandir la fiche illustrée sur l’importation des jeux">
@@ -214,18 +211,47 @@
       </div>
     </section>
 
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-title">Avant de <span class="pixel">jouer.</span></h2>
+          <a class="contact-link" href="mailto:ovnis.app@gmail.com"><i class="ico mail-icon" aria-hidden="true"></i>Contacter l’équipe</a>
+        </div>
+        <div class="questions">
+          <details id="aide-play">
+            <summary>Comment rejoindre le test ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Le test est réservé aux comptes invités. Si tu as déjà reçu ton invitation, ouvre le <a href="https://play.google.com/apps/testing/app.gameovertime.sega">lien du test sur Google Play</a> avec le compte concerné.</p><p>Tu n’as pas reçu d’invitation ? <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request>Demande à rejoindre le test</a>. L’équipe pourra te préciser les modalités d’accès.</p></div>
+          </details>
+          <details id="jeux">
+            <summary>Est-ce que les jeux sont inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Aucun jeu n’est fourni. Importe tes propres fichiers de jeu compatibles, obtenus légalement. La <a href="#consoles">liste des consoles</a> indique les formats acceptés.</p></div>
+          </details>
+          <details id="telephone">
+            <summary>Mon téléphone est-il compatible ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Game OverTime nécessite Android 8 ou une version plus récente. La fluidité dépend du téléphone et du jeu, en particulier pour la Saturn et la Dreamcast.</p></div>
+          </details>
+          <details id="manette">
+            <summary>Faut-il une manette ou une connexion ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Tu peux jouer avec les touches à l’écran et les déplacer à ta convenance. Une manette Bluetooth reste facultative. Une fois tes jeux importés, tu peux jouer hors ligne. La recherche de jaquettes en ligne nécessite une connexion.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
     <section class="android-section" id="android" aria-labelledby="android-title">
       <div class="wrap">
         <div class="android-panel">
-          <div class="android-emblem"><img src="assets/icon.png" width="126" height="126" loading="lazy" alt="Icône OVNI de Game OverTime"></div>
           <div class="android-copy">
-            <h2 id="android-title">On reprend <span class="pixel">demain&nbsp;?</span></h2>
-            <p>Tu participes au test Android&nbsp;? Retrouve Game OverTime SIGA sur Google Play avec le compte inscrit au test.</p>
+            <h2 id="android-title">Envie de tester<span class="pixel"> ?</span></h2>
+            <p>Déjà invité ? Ouvre Google Play avec le compte qui a reçu l’invitation.</p>
             <div class="end-actions">
-              <a class="btn btn-dark" href="https://play.google.com/apps/testing/app.gameovertime.sega"><i class="ico android-icon" aria-hidden="true"></i>Accès testeurs Google Play</a>
-              <a class="contact-link" href="mailto:ovnis.app@gmail.com"><i class="ico mail-icon" aria-hidden="true"></i>Contacter l’équipe</a>
+              <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Demander un accès</a>
+              <a class="btn btn-outline" href="https://play.google.com/apps/testing/app.gameovertime.sega" aria-label="Déjà invité ? Ouvrir le test sur Google Play">Déjà invité ?<span class="arrow" aria-hidden="true"></span></a>
+              <a class="contact-link" href="mailto:ovnis.app@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20Game%20OverTime%20%E2%80%93%20Mega%20Drive%20et%20Dreamcast&amp;body=Bonjour%2C%0A%0AJe%20ne%20parviens%20pas%20%C3%A0%20ouvrir%20Game%20OverTime%20sur%20Google%20Play.%20Voici%20le%20message%20affich%C3%A9%20sur%20mon%20t%C3%A9l%C3%A9phone%C2%A0%3A%0A%0A">Besoin d’aide ?</a>
             </div>
           </div>
+          <img class="salon-art" fetchpriority="low" loading="lazy" src="../arcade/salon.webp" width="960" height="640" alt="Les deux pilotes OVNI jouent côte à côte dans le salon.">
+          <figure class="phone-qr"><img loading="lazy" src="assets/mobile.png" width="135" height="135" alt="Code QR vers la section Android de cette page"><figcaption>Continuer sur mobile</figcaption></figure>
         </div>
       </div>
     </section>
@@ -234,18 +260,31 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer-top">
-        <a class="wordmark" href="#accueil"><img src="assets/ovni.webp" width="38" height="38" alt=""><span>Game OverTime <b class="edition">SIGA</b></span></a>
-        <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/game-overtime-siga/">Confidentialité</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime/">Édition Nintendo</a></nav>
+        <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
+        <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/game-overtime-siga/">Confidentialité</a><a href="credits.html">Crédits visuels</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime/">Autre édition</a></nav>
       </div>
-      <p>Game OverTime SIGA est un émulateur indépendant, non affilié à SEGA ni approuvé par SEGA. Aucun jeu n’est fourni. Ajoute tes propres fichiers compatibles obtenus légalement. Les scènes en jeu présentées ici sont des mises en situation illustrées.</p>
+      <p>Game OverTime est un émulateur indépendant, non affilié à SEGA ni approuvé par SEGA. Les scènes de jeu sont illustratives. Aucun jeu n’est fourni. Utilise tes propres fichiers compatibles obtenus légalement.</p>
     </div>
   </footer>
+
+  <dialog id="invitation" class="modal request-dialog" aria-labelledby="request-title">
+    <div class="media-head"><h2 id="request-title">Rejoindre le test Android</h2><button class="close-modal" data-dismiss type="button" aria-label="Fermer"><i class="ico close-icon" aria-hidden="true"></i></button></div>
+    <div class="request-body">
+      <p>Envoie ta demande à l’équipe pour tester l’édition Mega Drive et Dreamcast. Utilise le compte Google Play que tu souhaites associer au test.</p>
+      <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21"><i class="ico mail-icon" aria-hidden="true"></i>Préparer mon e-mail</a>
+      <p>Tu peux aussi écrire à</p>
+      <div class="address"><strong>ovnis.app@gmail.com</strong><button type="button" id="copy-email" hidden>Copier</button></div>
+      <span class="copy-feedback" role="status"></span>
+      <a class="contact-link" href="https://play.google.com/apps/testing/app.gameovertime.sega">Déjà invité ? Ouvrir Google Play</a>
+    </div>
+  </dialog>
+
 
   <dialog id="console-dialog" class="modal hardware-dialog" aria-labelledby="console-title">
     <div class="modal-tools"><button class="close-modal" type="button" aria-label="Fermer la fiche console" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div class="hardware-top"><img id="detail-image" alt="" width="260" height="175"><div><p id="detail-family" class="detail-family"></p><h2 id="console-title"></h2></div></div>
     <div id="detail-copy"></div>
-    <div class="console-pagination"><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
+    <div class="console-pagination"><a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Demander un accès</a><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
   </dialog>
 
   <dialog id="media-dialog" class="modal media-dialog" aria-labelledby="media-title">
