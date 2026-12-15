@@ -22,15 +22,15 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="../game-overtime/assets/jersey.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="../game-overtime/assets/cartouche-bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../arcade/base.css?v=1">
+  <link rel="stylesheet" href="../arcade/base.css?v=2">
   <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="../metrics/audience.css?v=1">
   <link rel="stylesheet" href="../arcade/defis.css?v=2">
-  <script src="../arcade/ui.js?v=1" defer></script>
+  <script src="../arcade/ui.js?v=2" defer></script>
   <script src="site.js?v=8" defer></script>
   <script src="questions.js?v=1" defer></script>
   <script src="../arcade/jeux.js?v=2" defer></script>
-  <script src="../arcade/defis.js?v=2" defer></script>
+  <script src="../arcade/defis.js?v=3" defer></script>
   <script src="../metrics/audience.js?v=2" defer></script>
 </head>
 <body>
@@ -66,7 +66,7 @@
             <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a>
             <a class="btn btn-outline" href="assets/intro-game-overtime.mp4" data-film aria-label="Démo · 55 s – voir Game OverTime en action"><i class="ico play-icon" aria-hidden="true"></i>Démo · 55 s</a>
           </div>
-          <p class="hero-note">Jeux à importer · <a href="#aide-play" data-help>Aide à l’installation</a></p>
+          <p class="hero-note"><a class="starter-link" href="#jeux">Découvrir Ziri Nova</a> · <a href="#aide-play" data-help>Aide à l’installation</a></p>
         </div>
       </div>
     </section>
@@ -261,12 +261,12 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="manual-title">Ta première <span class="pixel accent-cyan">partie.</span></h2>
-          <p>Choisis un dossier, lance un jeu et garde ta progression.</p>
+          <p>Touche une jaquette pour jouer. Reprends ta partie quand tu veux.</p>
         </div>
         <div class="manual-layout">
           <div class="guide-choices">
             <details name="guide" class="guide-entry" data-guide="importer" data-art="assets/importer.webp" open>
-              <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Retrouve tes jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Ajoute tes propres jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
               <div class="guide-text"><p>Dans <strong>Ajouter</strong>, touche « Rechercher mes jeux » ou choisis un dossier. L’appli classe tes fichiers par console et regroupe les copies identiques. Extrais les archives ZIP avant l’importation.</p><a href="assets/guide-add.webp" data-lightbox="Ajouter un jeu · Capture de l’application">Voir l’écran d’ajout</a> · <a href="assets/importer-affiche.webp" data-lightbox="Rechercher et importer tes jeux">Agrandir la fiche illustrée</a></div>
             </details>
             <details name="guide" class="guide-entry" data-guide="consoles" data-art="assets/guide-consoles.webp">
@@ -303,8 +303,22 @@
             <div><p>Ouvre la fiche depuis ton téléphone Android avec le compte que tu utilises sur Google Play. Si tu participes au test, utilise l’<a href="https://play.google.com/apps/testing/app.cartouche.player">accès testeurs</a> avec le compte invité.</p><p>Si la fiche reste introuvable, <a href="mailto:ovnis.app@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20Game%20OverTime%20%E2%80%93%20Game%20Boy%20et%20GameCube&amp;body=Bonjour%2C%0A%0AJe%20ne%20parviens%20pas%20%C3%A0%20ouvrir%20Game%20OverTime%20sur%20Google%20Play.%20Voici%20le%20message%20affich%C3%A9%20sur%20mon%20t%C3%A9l%C3%A9phone%C2%A0%3A%0A%0A">écris à l’équipe</a> en précisant le message affiché, ou contacte-nous à <strong>ovnis.app@gmail.com</strong>.</p></div>
           </details>
           <details id="jeux">
-            <summary>Est-ce que les jeux sont inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
-            <div><p>Le mini-jeu et le quiz se jouent sur ce site. Pour jouer dans l’application, importe tes propres fichiers de jeu compatibles, obtenus légalement. La <a href="#consoles">liste des consoles</a> indique les formats acceptés.</p></div>
+            <summary>Un jeu est-il inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div class="starter-game">
+              <a class="starter-cover" href="../arcade/ziri-nova.jpg" data-lightbox="Ziri Nova · Jaquette du jeu" aria-label="Agrandir la jaquette de Ziri Nova">
+                <img src="../arcade/ziri-nova.jpg" alt="Ziri Nova, un petit pilote vert dans sa soucoupe parmi les étoiles." width="480" height="600" loading="lazy">
+                <i class="ico zoom-icon" aria-hidden="true"></i>
+              </a>
+              <div class="starter-title">
+                <h3 class="pixel">Ziri Nova</h3>
+                <span>NES · 5 zones</span>
+              </div>
+              <div class="starter-text">
+                <p><strong>Oui, dès la version 1.14.0.</strong> Ziri Nova est inclus à la première installation. Dans ta bibliothèque, touche sa jaquette pour jouer sans Internet.</p>
+                <p>Pilote ta soucoupe, évite les météorites et attrape 40 étoiles.</p>
+                <p>Tu peux aussi importer tes propres jeux. <a href="#consoles">Voir les formats acceptés</a></p>
+              </div>
+            </div>
           </details>
           <details id="telephone">
             <summary>Mon téléphone est-il compatible ?<i class="fold-sign" aria-hidden="true"></i></summary>
@@ -312,7 +326,7 @@
           </details>
           <details id="manette">
             <summary>Faut-il une manette ou une connexion ?<i class="fold-sign" aria-hidden="true"></i></summary>
-            <div><p>Tu peux jouer avec les touches à l’écran et les déplacer à ta convenance. Une manette Bluetooth reste facultative. Une fois tes jeux importés, tu peux jouer hors ligne. La recherche de jaquettes en ligne nécessite une connexion.</p></div>
+            <div><p>Tu peux jouer hors ligne avec les touches à l’écran. La manette Bluetooth est facultative. Internet sert à rechercher d’autres jaquettes.</p></div>
           </details>
         </div>
       </div>
@@ -322,7 +336,7 @@
         <div class="android-panel">
           <div class="android-copy">
             <h2 id="android-title">Prêt à rejouer<span class="pixel"> ?</span></h2>
-            <p>Ouvre la fiche de Game OverTime sur Google Play, puis importe tes propres jeux.</p>
+            <p>Retrouve Game OverTime sur Google Play et emporte tes jeux partout.</p>
             <div class="end-actions">
               <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player&amp;utm_source=ovnis-site&amp;utm_campaign=ovnis-n-vitrine" data-play-store><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a>
               <a class="btn btn-outline" href="https://play.google.com/apps/testing/app.cartouche.player" aria-label="Accès testeurs sur Google Play">Accès testeurs<span class="arrow" aria-hidden="true"></span></a>
@@ -342,7 +356,7 @@
         <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/ovni.png" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
         <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/retro-emulator/">Confidentialité</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime-siga/">Autre édition</a></nav>
       </div>
-      <p>Game OverTime est un émulateur indépendant, non affilié à Nintendo ni approuvé par Nintendo. Les scènes de jeu sont illustratives. Les défis sont propres au site. Dans l’application, utilise tes propres fichiers compatibles obtenus légalement.</p>
+      <p>Game OverTime est un émulateur indépendant, non affilié à Nintendo ni approuvé par Nintendo. Les scènes de jeu sont illustratives. Les défis sont propres au site. Pour ajouter tes jeux, utilise des fichiers compatibles obtenus légalement.</p>
     </div>
   </footer>
 

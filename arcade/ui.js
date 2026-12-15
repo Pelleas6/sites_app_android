@@ -191,8 +191,8 @@ function revealQuestion() {
   if (target && target.matches(".questions details")) target.open = true;
 }
 window.addEventListener("hashchange", revealQuestion);
-document.querySelectorAll("[data-help]").forEach(link => link.addEventListener("click", () => {
-  document.getElementById("aide-play").open = true;
+document.querySelectorAll("[data-help], .starter-link").forEach(link => link.addEventListener("click", () => {
+  document.getElementById(link.hash.slice(1)).open = true;
 }));
 revealQuestion();
 

@@ -491,3 +491,24 @@ code{display:inline-block;padding:.04rem .38rem;font:1rem/1.4 ui-monospace,monos
   .console-shelf{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Ziri Nova — first-install game in the Android app. */
+.hero-note .starter-link{color:var(--accent);font-weight:700;white-space:nowrap}
+.hero-note .starter-link:hover{color:var(--text)}
+.questions .starter-game{display:grid;grid-template-columns:clamp(10rem,16vw,12.4rem) minmax(0,1fr);column-gap:clamp(1.2rem,2.4vw,2.3rem);row-gap:.72rem;align-items:start;padding-top:.45rem;padding-bottom:1.55rem}
+.starter-cover{display:block;position:relative;grid-row:1/3;align-self:start;border-radius:.72rem;box-shadow:0 .4rem 1.4rem #0005;cursor:zoom-in}
+.starter-cover img{border-radius:inherit;width:100%;height:auto}
+.starter-cover::before{content:"";position:absolute;inset:auto .27rem .27rem auto;width:1.75rem;height:1.75rem;border-radius:.42rem;background:#0b0821cc}
+.starter-cover .ico{position:absolute;bottom:.6rem;right:.6rem;width:1.05rem;height:1.05rem;color:#fff;filter:drop-shadow(0 1px 3px #000)}
+.starter-title{align-self:end}
+.starter-title h3{font-size:clamp(2.5rem,4vw,3.55rem);line-height:.95;color:var(--text)}
+.starter-title span{display:block;margin-top:.32rem;color:var(--accent);font-weight:700;font-size:.96rem;line-height:1.28}
+.starter-text strong{color:var(--text)}
+@media(max-width:640px){
+  .questions .starter-game{grid-template-columns:clamp(5.3rem,24vw,7.2rem) minmax(0,1fr);gap:1rem}
+  .starter-cover{grid-row:1}
+  .starter-title{align-self:center}
+  .starter-title h3{font-size:clamp(2rem,9.5vw,2.95rem)}
+  .starter-title span{font-size:.89rem;text-wrap:balance}
+  .starter-text{grid-column:1/-1}
+}

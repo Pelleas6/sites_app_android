@@ -33,34 +33,48 @@
   const review = byId('review');
   const mistakes = byId('mistakes');
   let scoreType, shareLink, shareText;
-  let audio, soundOn = false;
+  let audio, output, soundOn = false;
 
   // Audio is synthesized only after an explicit opt-in.
   const signals = {
     star: [880,1320], jump: [320,480], lane: [250], hit: [160,95],
-    correct: [524,660,784], wrong: [280,210], win: [524,660,784,1048], start: [440,880]
+    correct: [524,660,784], wrong: [280,210], win: [524,660,784,1048],
+    over: [392,330,247], start: [440,880]
   };
-  function sound(id) {
+  function sound(id, delay=0) {
     if (!soundOn || !audio) return;
-    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    if (audio.state === 'suspended' || audio.state === 'interrupted') audio.resume().catch(() => {});
+    const onset = audio.currentTime + delay;
     signals[id].forEach((frequency,i) => {
-      const t = audio.currentTime + i * .075;
+      const t = onset + i * .075;
       const note = audio.createOscillator(), gain = audio.createGain();
       note.type = 'triangle';
       note.frequency.value = frequency;
       gain.gain.setValueAtTime(.0001,t);
       gain.gain.linearRampToValueAtTime(.085,t+.009);
       gain.gain.exponentialRampToValueAtTime(.0001,t+.14);
-      note.connect(gain); gain.connect(audio.destination);
+      note.connect(gain); gain.connect(output);
       note.start(t); note.stop(t+.15);
     });
   }
   const Audio = window.AudioContext || window.webkitAudioContext;
   audioBtn.hidden = !Audio;
-  audioBtn.onclick = () => {
+  audioBtn.onclick = event => {
+    // A pointer click must not steal the next Space jump.
+    if (event.detail && room.dataset.view==='game' && !pause.hidden) focusOn(title);
     try {
       if (!audio) audio = new Audio();
       soundOn = !soundOn;
+      if (soundOn) {
+        output = audio.createGain();
+        output.connect(audio.destination);
+      } else {
+        // Fade out pending notes too, including a scheduled end jingle.
+        const old = output;
+        old.gain.linearRampToValueAtTime(0,audio.currentTime+.008);
+        setTimeout(() => old.disconnect(),50);
+        output = null;
+      }
       audioBtn.setAttribute('aria-pressed',String(soundOn));
       audioBtn.querySelector('span').textContent = soundOn ? 'ON' : 'OFF';
       sound('star');
@@ -241,7 +255,7 @@
       if (result) {
         state = 'end';
         caption(gameButton).textContent = 'Rejouer';
-        showScore('game',result.points,result.finished?'Arrivée !':'Fin de partie','#arcade-'+track);
+        showScore('game',result.points,result.finished?'Arrivée !':'Fin de partie','#arcade-'+track,result.finished);
         return;
       }
     } else return;
@@ -350,7 +364,7 @@
     review.textContent = mistakes.hidden ? 'Mes erreurs (' + (5-correct) + ')' : 'Masquer le détail';
     if (!mistakes.hidden) review.scrollIntoView({block:'start',behavior:'instant'});
   };
-  function showScore(type, score, award, hash) {
+  function showScore(type, score, award, hash, finished=false) {
     scoreType = type;
     const quiz = type==='quiz';
     const name = quiz ? 'Quiz rétro' : gameTitle;
@@ -400,7 +414,8 @@
     byId('share-copy').hidden = true;
     changeView('result',name);
     focusOn(byId('final-score'));
-    if (score>0) sound('win');
+    if (!quiz && !finished) sound('over',.23);
+    else if (score>0) sound('win');
   }
   byId('same-track').onclick = () => launchGame(false,track);
   byId('replay').onclick = () => scoreType==='quiz' ? launchQuiz() : launchGame();
