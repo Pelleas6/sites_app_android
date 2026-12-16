@@ -1,96 +1,141 @@
 (() => {
   'use strict';
-  const panel = document.getElementById('hand-panel');
-  const clip = panel.querySelector('video');
-  const phone = panel.querySelector('.tactile-phone');
-  const expand = panel.querySelector('[data-tactile]');
-  const toggle = panel.querySelector('.tactile-toggle');
   const modal = document.getElementById('media-dialog');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = !motion.matches && !navigator.connection?.saveData;
-  let visible = !('IntersectionObserver' in window);
-  let failed = false;
+  const panels = [...document.querySelectorAll('.feature-slide')].filter(p => p.querySelector('.tactile-stage'));
 
-  function paint() {
-    toggle.classList.toggle('playing', !clip.paused);
-    toggle.querySelector('span').textContent = clip.paused ? 'Lire' : 'Pause';
-    const title = clip.paused ? 'Lire l’extrait de jeu' : 'Mettre l’extrait de jeu en pause';
-    toggle.setAttribute('aria-label', title);
-    toggle.title = title;
-  }
-
-  function sync() {
-    if (failed || !enabled || !visible || document.hidden || panel.hidden || document.querySelector('dialog[open]')) {
-      clip.pause();
-      return;
+  // La télé et la loupe reprennent une zone de la même capture, sans second lecteur.
+  function mirror(video, canvas) {
+    const context = canvas.getContext('2d', {alpha:false});
+    if (!context) return;
+    const crop = canvas.dataset.crop.split(' ').map(Number);
+    const draw = source => context.drawImage(source, ...crop, 0, 0, canvas.width, canvas.height);
+    let queued = false;
+    function frame() {
+      if (video.readyState >= 2 && video.videoWidth) draw(video);
+      if (video.paused || queued) return;
+      queued = true;
+      const next = () => { queued = false; frame(); };
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(next);
+      else requestAnimationFrame(next);
     }
-    if (!clip.hasAttribute('src')) clip.src = expand.href;
-    clip.muted = true;
-    if (clip.paused) clip.play().catch(error => {
-      if (error.name !== 'AbortError') enabled = false;
-      paint();
+    const still = new Image();
+    still.onload = () => { if (video.readyState < 2) draw(still); };
+    still.src = video.poster;
+    video.addEventListener('loadeddata', frame);
+    video.addEventListener('playing', frame);
+    video.addEventListener('seeked', frame);
+    video.addEventListener('pause', frame);
+    video.addEventListener('error', () => {
+      if (still.naturalWidth) draw(still);
     });
   }
 
-  clip.addEventListener('play', paint);
-  clip.addEventListener('pause', paint);
-  clip.addEventListener('error', () => {
-    failed = true;
-    toggle.hidden = true;
-    clip.removeAttribute('src');
-    clip.load();
-    expand.href = clip.poster;
-    expand.removeAttribute('aria-haspopup');
-    phone.removeAttribute('aria-haspopup');
-  }, {once:true});
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    if (panel.hidden) return;
-    enabled = clip.paused;
-    sync();
-  });
-  document.addEventListener('visibilitychange', sync);
-  window.addEventListener('pageshow', sync);
-  motion.addEventListener?.('change', () => {
-    if (motion.matches) { enabled = false; sync(); }
-  });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+  function setup(panel) {
+    const clip = panel.querySelector('video');
+    const stage = panel.querySelector('.tactile-stage');
+    const expand = panel.querySelector('[data-tactile]');
+    const toggle = panel.querySelector('.tactile-toggle');
+    const canvas = panel.querySelector('canvas[data-crop]');
+    const subject = panel.id === 'editor-panel' ? 'l’extrait de l’éditeur' : 'l’extrait de jeu';
+    let enabled = !motion.matches && !navigator.connection?.saveData;
+    let visible = !('IntersectionObserver' in window);
+    let failed = false;
+
+    function paint() {
+      toggle.classList.toggle('playing', !clip.paused);
+      toggle.querySelector('span').textContent = clip.paused ? 'Lire' : 'Pause';
+      const title = clip.paused ? 'Lire ' + subject : 'Mettre ' + subject + ' en pause';
+      toggle.setAttribute('aria-label', title);
+      toggle.title = title;
+    }
+
+    function sync() {
+      const shown = visible && !document.hidden && !panel.hidden;
+      if (shown && !clip.hasAttribute('poster')) {
+        clip.poster = clip.dataset.poster;
+        if (canvas) mirror(clip, canvas);
+      }
+      if (!shown || failed || !enabled || document.querySelector('dialog[open]')) {
+        clip.pause();
+        return;
+      }
+      if (!clip.hasAttribute('src')) clip.src = expand.href;
+      clip.muted = true;
+      if (clip.paused) clip.play().catch(error => {
+        if (error.name !== 'AbortError') enabled = false;
+        paint();
+      });
+    }
+
+    clip.addEventListener('play', paint);
+    clip.addEventListener('pause', paint);
+    clip.addEventListener('error', () => {
+      failed = true;
+      toggle.hidden = true;
+      clip.removeAttribute('src');
+      clip.load();
+      expand.href = clip.poster;
+      expand.removeAttribute('aria-haspopup');
+      stage.removeAttribute('aria-haspopup');
+    }, {once:true});
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      if (panel.hidden) return;
+      enabled = clip.paused;
       sync();
-    }).observe(clip);
+    });
+    motion.addEventListener?.('change', () => {
+      if (motion.matches) { enabled = false; sync(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(stage);
+    }
+    paint();
+    sync();
+
+    stage.disabled = false;
+    stage.addEventListener('click', () => {
+      if (!panel.hidden) expand.click();
+    });
+    if (modal.showModal) {
+      expand.setAttribute('aria-haspopup', 'dialog');
+      stage.setAttribute('aria-haspopup', 'dialog');
+      expand.addEventListener('click', event => {
+        if (failed || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        clip.pause();
+        const large = document.createElement('video');
+        large.controls = large.loop = large.muted = large.playsInline = true;
+        large.poster = clip.poster || clip.dataset.poster;
+        large.setAttribute('aria-label', clip.getAttribute('aria-label'));
+        large.src = expand.href;
+        if (clip.currentTime) large.currentTime = clip.currentTime;
+        document.getElementById('media-title').textContent = expand.dataset.tactile;
+        document.getElementById('media-content').replaceChildren(large);
+        modal.style.setProperty('--video-ratio', String(clip.width / clip.height));
+        modal.classList.add('tactile-dialog');
+        modal.showModal();
+        large.play().catch(() => { /* Le lecteur natif propose la lecture manuelle. */ });
+      });
+    }
+    return sync;
   }
-  const changes = new MutationObserver(sync);
-  changes.observe(panel, {attributes:true, attributeFilter:['hidden']});
+
+  const players = panels.map(setup);
+  const syncAll = () => players.forEach(sync => sync());
+  document.addEventListener('visibilitychange', syncAll);
+  window.addEventListener('pageshow', syncAll);
+  const changes = new MutationObserver(syncAll);
+  panels.forEach(panel => changes.observe(panel, {attributes:true, attributeFilter:['hidden']}));
   document.querySelectorAll('dialog').forEach(dialog => {
     changes.observe(dialog, {attributes:true, attributeFilter:['open']});
   });
-  paint();
-  sync();
-
-  // Le lecteur agrandi conserve la même séquence et les commandes Android.
-  phone.disabled = false;
-  phone.addEventListener('click', () => {
-    if (!panel.hidden) expand.click();
+  modal.addEventListener('close', () => {
+    modal.classList.remove('tactile-dialog');
+    modal.style.removeProperty('--video-ratio');
   });
-  if (!modal.showModal) return;
-  expand.setAttribute('aria-haspopup', 'dialog');
-  phone.setAttribute('aria-haspopup', 'dialog');
-  expand.addEventListener('click', event => {
-    if (failed || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    clip.pause();
-    const large = document.createElement('video');
-    large.controls = large.loop = large.muted = large.playsInline = true;
-    large.poster = clip.poster;
-    large.setAttribute('aria-label', clip.getAttribute('aria-label'));
-    large.src = expand.href;
-    if (clip.currentTime) large.currentTime = clip.currentTime;
-    document.getElementById('media-title').textContent = expand.dataset.tactile;
-    document.getElementById('media-content').replaceChildren(large);
-    modal.classList.add('tactile-dialog');
-    modal.showModal();
-    large.play().catch(() => { /* Lecture manuelle disponible dans le lecteur natif. */ });
-  });
-  modal.addEventListener('close', () => modal.classList.remove('tactile-dialog'));
 })();

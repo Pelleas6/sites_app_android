@@ -1,4 +1,4 @@
-/* La capture Android entière occupe l’écran. Seul le cadre est dessiné en CSS. */
+/* Le téléphone encadre la vidéo sans en déformer les proportions. */
 .tactile-demo {
   position:relative;
   grid-area:photo;
@@ -40,7 +40,7 @@
   object-fit:contain;
   border-radius:4.35% / 9.42%;
   pointer-events:none;
-  background:var(--ink);
+  background:#000;
 }
 .tactile-demo figcaption,.tactile-meta,.tactile-toggle {
   display:flex;
@@ -80,9 +80,118 @@
   clip-path:polygon(0 0,33% 0,33% 100%,0 100%,0 0,67% 0,100% 0,100% 100%,67% 100%,67% 0);
 }
 .tactile-toggle:hover,.tactile-toggle:focus-visible {color:var(--accent)}
-#media-dialog.tactile-dialog {width:min(87.75rem,calc(100% - 1.5rem),calc((100dvh - 7rem)*13/6))}
+/* Une hauteur commune garde les onglets à la même place sur mobile. */
+.tactile-stage {
+  display:grid;
+  place-items:center;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  aspect-ratio:1.9;
+  padding:0;
+  border:0;
+  border-radius:5.6% / 11.6%;
+  cursor:zoom-in;
+  background:none;
+}
+.tactile-stage>* {pointer-events:none}
+.scene-pad .tactile-phone {position:absolute;width:83%;left:0;top:7%}
+.tactile-accessory {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  filter:drop-shadow(0 6px 6px #03010d9c);
+}
+.tactile-accessory img {
+  position:absolute;
+  width:46%;
+  height:auto;
+  right:-5.5%;
+  bottom:0;
+  clip-path:url(#pad-shape);
+}
+/* L’agrandissement et le téléviseur suivent la vidéo du téléphone, image par image. */
+.tactile-stage canvas {display:block}
+.scene-portrait .tactile-phone {
+  position:absolute;
+  width:26%;
+  padding:.65%;
+  left:6%;
+  border-radius:11.6% / 5.6%;
+}
+.scene-portrait video {aspect-ratio:36/73;border-radius:9.42% / 4.35%}
+.scene-portrait .tactile-phone::before,.scene-portrait .tactile-phone::after {display:none}
+.scene-portrait .tactile-stage::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(31% 50%,47% 3%,47% 96%,31% 94%);
+  background:linear-gradient(90deg,transparent 28%,var(--accent) 47%);
+  opacity:.22;
+}
+.phone-detail {
+  position:absolute;
+  width:49%;
+  right:5%;
+  overflow:hidden;
+  border:2px solid var(--accent);
+  border-radius:6%;
+  box-shadow:0 6px 18px #05051277;
+}
+.phone-detail canvas {width:100%;height:auto}
+.scene-tv .tactile-phone {
+  position:absolute;
+  width:35%;
+  padding:.42%;
+  left:0;
+  bottom:.5%;
+  z-index:1;
+  border-width:1px;
+}
+.scene-tv .tactile-phone::before,.scene-tv .tactile-phone::after {height:2px;top:-3px}
+.tv-display {
+  position:absolute;
+  right:2%;
+  top:0;
+  width:76%;
+  aspect-ratio:16/9;
+  display:grid;
+  place-items:center;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  border:clamp(2px,.3vw,5px) solid transparent;
+  border-radius:1.2% / 2.1%;
+  background:linear-gradient(#000,#000) padding-box,linear-gradient(146deg,#aeb3c1,#353745 38%,#767684 70%,#272939) border-box;
+  box-shadow:0 0 0 1px #000b,0 8px 18px #06061190;
+}
+.tv-display canvas {height:100%;width:auto;max-width:100%;object-fit:contain}
+.tv-display::before,.tv-display::after {
+  content:"";
+  position:absolute;
+  top:100%;
+  height:10%;
+  width:3.3%;
+  left:13%;
+  transform:skewX(-35deg);
+  background:linear-gradient(90deg,#22222e 25%,#656673 45%,#353745);
+  z-index:-1;
+}
+.tv-display::after {left:auto;right:13%;transform:skewX(35deg)}
+#media-dialog.tactile-dialog {
+  width:min(87.75rem,calc(100% - 1.5rem),max(15rem,calc((100dvh - 7rem)*var(--video-ratio))));
+}
 .tactile-dialog #media-content {grid-template-columns:minmax(0,1fr)}
-.tactile-dialog #media-content video {aspect-ratio:13/6}
+.tactile-dialog #media-content video:not(:fullscreen) {
+  aspect-ratio:var(--video-ratio);
+  max-height:calc(100dvh - 7rem);
+}
+@media (max-width:760px) {
+  .feature-picker {overflow-y:hidden;scrollbar-width:none}
+  .feature-picker button {margin-bottom:0}
+}
+@media (max-width:360px) {
+  .feature-picker button {min-width:0;font-size:clamp(.8rem,4vw,.9rem)}
+}
 @media (max-width:440px),(min-width:761px) and (max-width:960px) {
   .tactile-meta i,.tactile-toggle span {display:none}
   .tactile-demo figcaption {font-size:.92rem;gap:.22rem}
