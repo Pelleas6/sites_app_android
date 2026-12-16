@@ -114,7 +114,7 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
     });
     time.textContent = "0:" + String(Math.floor(t)).padStart(2, "0");
     position.value = t;
-    position.setAttribute("aria-valuetext", Math.floor(t) + " secondes sur " + duration);
+    position.setAttribute("aria-valuetext", Math.floor(t) + filmText(" secondes sur ", " seconds of ") + duration);
     toggle.classList.toggle("playing", !video.paused);
     label(toggle, video.ended ? filmText("Revoir la démo", "Replay demo") : video.paused ? filmText("Lire la démo", "Play demo") : filmText("Mettre la démo en pause", "Pause demo"));
     sound.classList.toggle("muted", video.muted);
