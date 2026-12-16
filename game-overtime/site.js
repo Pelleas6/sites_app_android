@@ -1,88 +1,175 @@
 "use strict";
 
-const filmChapters = document.getElementById("film-chapters");
-const filmEnd = document.getElementById("film-end");
-const chapterButtons = Array.from(filmChapters.querySelectorAll("button"));
+(() => {
+  const preview = document.getElementById("extrait");
+  const loopButton = document.querySelector(".loop-switch");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = !("IntersectionObserver" in window);
+  let animate = !motion.matches && !navigator.connection?.saveData;
+  let failed = false;
 
-function setFilmChapter(time) {
-  const chapter = chapterButtons.slice().reverse().find((button) => time >= Number(button.dataset.start)) || chapterButtons[0];
-  if (mediaDialog.dataset.phase === chapter.dataset.phase) return;
-  mediaDialog.dataset.phase = chapter.dataset.phase;
-  for (const button of chapterButtons) {
-    if (button === chapter) button.setAttribute("aria-current", "true");
-    else button.removeAttribute("aria-current");
+  function label(button, value) {
+    button.setAttribute("aria-label", value);
+    button.title = value;
   }
-}
 
-function prepareFilm(video) {
-  video.controls = true;
-  video.playsInline = true;
-  video.poster = "assets/intro-demarrage.webp";
-  video.setAttribute("aria-label", "Présentation de Game OverTime, du démarrage à la partie de boxe");
-  const track = document.createElement("track");
-  track.kind = "captions";
-  track.label = "Description des images";
-  track.srclang = "fr";
-  track.src = "assets/intro-demo-fr.vtt?v=2";
-  video.append(track);
-  setFilmChapter(0);
-  const sync = () => { if (video.isConnected) setFilmChapter(video.currentTime); };
-  function showActions(ended) {
-    if (!video.isConnected) return;
-    filmEnd.hidden = !ended;
-    filmChapters.hidden = ended;
+  function paintLoop() {
+    loopButton.classList.toggle("playing", !preview.paused);
+    label(loopButton, preview.paused ? "Lire l’aperçu animé" : "Mettre l’aperçu en pause");
   }
-  video.addEventListener("ended", () => showActions(true));
-  video.addEventListener("play", () => showActions(false));
-  video.addEventListener("seeking", () => {
-    showActions(false);
-    sync();
+
+  function syncLoop() {
+    if (!animate || !visible || document.hidden || document.querySelector("dialog[open]") || failed) {
+      preview.pause();
+      return;
+    }
+    if (!preview.getAttribute("src")) preview.src = preview.dataset.src;
+    preview.muted = true;
+    if (preview.paused) preview.play().catch(error => {
+      if (error.name !== "AbortError") animate = false;
+      paintLoop();
+    });
+  }
+
+  loopButton.hidden = false;
+  preview.addEventListener("play", paintLoop);
+  preview.addEventListener("pause", paintLoop);
+  preview.addEventListener("error", () => {
+    failed = true;
+    loopButton.hidden = true;
+    preview.removeAttribute("src");
+    preview.load();
+  }, {once: true});
+  loopButton.addEventListener("click", () => {
+    animate = preview.paused;
+    syncLoop();
   });
-  video.addEventListener("timeupdate", sync);
-  if (video.requestVideoFrameCallback) {
-    const followFrame = (_, frame) => {
-      if (!video.isConnected) return;
-      setFilmChapter(frame.mediaTime);
-      video.requestVideoFrameCallback(followFrame);
-    };
-    video.requestVideoFrameCallback(followFrame);
-  }
-}
-
-filmChapters.addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-start]");
-  const video = mediaContent.querySelector("video");
-  if (!button || !video) return;
-  video.currentTime = Number(button.dataset.start);
-  video.play().catch(() => {});
-});
-
-
-const videoError = document.getElementById("video-error");
-document.addEventListener("click", (event) => {
-  const link = event.target.closest("a[data-film]");
-  if (!link || !mediaDialog.showModal || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  document.getElementById("media-title").textContent = "Game OverTime · Démo 55 s";
-  const video = document.createElement("video");
-  mediaDialog.classList.add("film-dialog");
-  filmChapters.hidden = false;
-  prepareFilm(video);
-  video.addEventListener("error", () => {
-    if (!video.isConnected) return;
-    videoError.hidden = false;
-    filmChapters.hidden = true;
-    video.hidden = true;
+  document.addEventListener("visibilitychange", syncLoop);
+  window.addEventListener("pageshow", syncLoop);
+  if (motion.addEventListener) motion.addEventListener("change", () => {
+    if (motion.matches) { animate = false; syncLoop(); }
   });
-  video.src = link.href;
-  mediaContent.replaceChildren(video);
-  mediaDialog.showModal();
-  video.play().catch(() => {});
-});
-mediaDialog.addEventListener("close", () => {
-  delete mediaDialog.dataset.phase;
-  mediaDialog.classList.remove("film-dialog");
-  filmChapters.hidden = true;
-  filmEnd.hidden = true;
-  videoError.hidden = true;
-});
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncLoop();
+    }).observe(preview);
+  }
+  const dialogs = new MutationObserver(syncLoop);
+  document.querySelectorAll("dialog").forEach(d => dialogs.observe(d, { attributes: true, attributeFilter: ["open"] }));
+  paintLoop();
+  syncLoop();
+
+  const chapters = document.getElementById("film-chapters");
+  const buttons = Array.from(chapters.querySelectorAll("button"));
+  const stage = document.getElementById("film-stage");
+  const bar = document.getElementById("film-bar");
+  const toggle = document.getElementById("film-toggle");
+  const sound = document.getElementById("film-volume");
+  const screen = document.getElementById("film-screen");
+  const position = document.getElementById("film-seek");
+  const time = document.getElementById("film-time");
+  const error = document.getElementById("video-error");
+  let video = null;
+
+  function syncControls() {
+    if (!video) return;
+    const t = video.currentTime;
+    const active = buttons.filter(b => Number(b.dataset.start) <= t).pop();
+    buttons.forEach(b => {
+      if (b === active) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
+    time.textContent = "0:" + String(Math.floor(t)).padStart(2, "0");
+    position.value = t;
+    position.setAttribute("aria-valuetext", Math.floor(t) + " secondes sur 48");
+    toggle.classList.toggle("playing", !video.paused);
+    label(toggle, video.ended ? "Revoir la démo" : video.paused ? "Lire la démo" : "Mettre la démo en pause");
+    sound.classList.toggle("muted", video.muted);
+    label(sound, video.muted ? "Activer le son" : "Couper le son");
+    label(screen, document.fullscreenElement === stage ? "Quitter le plein écran" : "Passer en plein écran");
+  }
+
+  function playFilm() {
+    if (!video) return;
+    video.play().catch(syncControls);
+  }
+
+  function toggleFilm() {
+    if (!video) return;
+    if (video.paused) playFilm();
+    else video.pause();
+  }
+
+  toggle.addEventListener("click", toggleFilm);
+  position.addEventListener("input", () => {
+    if (video) video.currentTime = position.valueAsNumber;
+  });
+  sound.addEventListener("click", () => {
+    if (video) video.muted = !video.muted;
+  });
+  screen.addEventListener("click", async () => {
+    if (!video) return;
+    try {
+      if (document.fullscreenElement === stage) await document.exitFullscreen();
+      else if (stage.requestFullscreen && document.fullscreenEnabled) await stage.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    } catch {
+      if (video) { video.controls = true; bar.hidden = true; }
+    }
+  });
+  document.addEventListener("fullscreenchange", syncControls);
+  chapters.addEventListener("click", event => {
+    const button = event.target.closest("button[data-start]");
+    if (button && video) {
+      video.currentTime = Number(button.dataset.start);
+      playFilm();
+    }
+  });
+  mediaDialog.addEventListener("keydown", event => {
+    if (!video || event.altKey || event.metaKey || event.ctrlKey || event.target === position) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      video.currentTime = Math.max(0, Math.min(48, video.currentTime + (event.key === "ArrowRight" ? 5 : -5)));
+    }
+    if (event.key === " " && !event.target.closest("button, a")) {
+      event.preventDefault();
+      toggleFilm();
+    }
+  });
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[data-film]");
+    if (!link || !mediaDialog.showModal || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    document.getElementById("media-title").textContent = "Game OverTime · 8 Consoles";
+    const current = document.createElement("video");
+    video = current;
+    current.playsInline = true;
+    current.poster = "assets/decouverte-8.webp";
+    current.setAttribute("aria-label", "Game OverTime en action sur Android");
+    current.setAttribute("aria-describedby", "film-description");
+    current.addEventListener("click", () => { if (!current.controls) toggleFilm(); });
+    for (const type of ["play", "pause", "ended", "timeupdate", "seeking", "volumechange", "loadedmetadata"]) {
+      current.addEventListener(type, syncControls);
+    }
+    current.addEventListener("error", () => {
+      if (video !== current) return;
+      error.hidden = false;
+      bar.hidden = chapters.hidden = current.hidden = true;
+    });
+    screen.hidden = !(stage.requestFullscreen && document.fullscreenEnabled) && !current.webkitEnterFullscreen;
+    mediaDialog.classList.add("film-dialog");
+    mediaContent.replaceChildren(current);
+    chapters.hidden = bar.hidden = false;
+    current.src = link.href;
+    syncControls();
+    mediaDialog.showModal();
+    playFilm();
+  });
+  mediaDialog.addEventListener("close", () => {
+    video = null;
+    mediaDialog.classList.remove("film-dialog");
+    chapters.hidden = bar.hidden = error.hidden = true;
+  });
+})();
