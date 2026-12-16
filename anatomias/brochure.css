@@ -1,0 +1,93 @@
+/* The on-page reader keeps its controls outside each square page. */
+#lecteur-brochure {
+  --room: max(175px, calc(100dvh - 154px));
+  width: min(96vw, max(510px, calc(var(--room) + 22px)), 960px);
+  max-width: none;
+  max-height: 98dvh;
+  padding: 6px 10px;
+  background: var(--ink);
+  overflow: auto;
+  border-radius: 17px;
+}
+#lecteur-brochure::backdrop {background:#010a10ed}
+.reader-tools,.reader-steps,.reader-tools button,.reader-steps button {display:flex; align-items:center; gap:7px}
+.reader-tools,.reader-steps {justify-content:space-between}
+.reader-tools {padding-bottom:7px}
+.reader-tools h2 {margin-right:auto; font-size:clamp(17px,3vw,23px); letter-spacing:-.03em}
+#lecture-page {font-size:14px; color:var(--soft); font-variant-numeric:tabular-nums; white-space:nowrap; margin-inline:5px}
+.reader-tools button,.reader-steps button {
+  min-height:44px;
+  min-width:44px;
+  justify-content:center;
+  border:1px solid var(--rule);
+  border-radius:11px;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.15;
+  color:var(--aqua);
+}
+.reader-tools .dismiss {position:static; flex:none}
+.reader-steps {padding-top:7px}
+.reader-steps button {padding-inline:13px}
+.reader-steps button:disabled,.reader-tools button:disabled {opacity:.45}
+.reader-tools [aria-pressed=true],.reader-tools button:enabled:hover,.reader-steps button:enabled:hover {background:#16373d; border-color:var(--aqua)}
+#lecture-precedente svg {transform:rotate(180deg)}
+#lecture-viewport {
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  max-height:var(--room);
+  overflow:auto;
+  overscroll-behavior:contain;
+  border-block:1px solid var(--rule);
+}
+#lecture-viewport:focus-visible {outline:1px solid var(--aqua); outline-offset:0}
+#lecture-papier {position:relative; margin:auto; width:min(100%, var(--room)); aspect-ratio:1; touch-action:pan-y pinch-zoom}
+#lecture-viewport.zoomed #lecture-papier {width:min(190%, 1500px); touch-action:auto}
+#lecture-image {width:100%; height:100%; object-fit:contain; user-select:none}
+#lecture-zones {position:absolute; inset:0}
+#lecture-zones>* {display:block; position:absolute; border-radius:5px}
+#lecture-zones>*:is(:hover,:focus-visible) {outline:2px solid #ffc883; outline-offset:-2px; background:#fff1}
+#lecture-accessible {padding:clamp(12px,3vw,35px); font-size:clamp(16px,2.1vw,20px); overflow-wrap:anywhere; line-height:1.65}
+#lecture-liens {margin-top:20px; display:grid; gap:4px}
+#lecture-liens>* {display:flex; align-items:center; min-height:44px; color:var(--aqua); text-align:left; border-top:1px solid var(--rule)}
+@media (max-width:620px) {
+  #lecteur-brochure {width:98vw; padding-inline:5px}
+  .reader-tools,.reader-steps {gap:4px}
+  .reader-steps button {font-size:14px; padding-inline:10px}
+  .reader-steps button span {display:none}
+  .reader-tools h2 {font-size:17px}
+  #lecture-page {font-size:13px; margin-inline:3px}
+  #lecture-viewport:has(#lecture-accessible:not([hidden])),#lecture-viewport.zoomed {aspect-ratio:auto; height:min(72dvh,var(--room))}
+}
+@media (max-width:355px) {
+  .reader-tools h2 {font-size:15px}
+  .reader-tools button {min-width:40px}
+  #lecteur-demande svg {display:none}
+}
+@media (max-height:440px) {
+  #lecteur-brochure {--room:max(140px,calc(100dvh - 130px))}
+}
+
+/* The optional request is kept separate from open online reading. */
+#demande-pdf {margin-top:18px; text-align:left; scroll-margin-block:24px}
+#formulaire-pdf {padding:clamp(16px,2vw,26px); background:var(--deep); border:1px solid var(--rule); border-radius:16px}
+#formulaire-pdf h3 {font-size:clamp(21px,1.8vw,26px); line-height:1.2}
+#formulaire-pdf p {margin-top:10px; font-size:15px; color:var(--soft)}
+#formulaire-pdf label {display:block; margin-top:17px; font-size:15px; font-weight:700}
+#formulaire-pdf label[for=email-pdf] span {font-weight:400; color:var(--mist)}
+#email-pdf {display:block; width:100%; min-width:0; margin-top:8px; padding:12px; border:1px solid #64818c; border-radius:9px; font:inherit; font-size:16px; background:var(--ink); color:var(--paper)}
+#email-pdf::placeholder {color:var(--mist)}
+#formulaire-pdf input:focus-visible {outline:2px solid var(--aqua); outline-offset:3px}
+#formulaire-pdf .opt-in {display:flex; align-items:flex-start; gap:11px; font-weight:400; line-height:1.45; cursor:pointer}
+#actualites-pdf {margin:1px 0 0; width:20px; height:20px; accent-color:var(--aqua); flex:none}
+#formulaire-pdf #facultatif-pdf {font-size:13px; margin:6px 0 0 31px; color:var(--mist)}
+#formulaire-pdf a.more {font-size:14px; line-height:1.35; padding:6px 0; text-decoration:underline; text-underline-offset:3px}
+#formulaire-pdf .form-actions {display:flex; gap:10px 20px; flex-wrap:wrap; align-items:center; margin-top:10px}
+#formulaire-pdf .button {min-height:48px; padding:0 16px; font-size:15px}
+#formulaire-pdf .button:disabled {opacity:.7; transform:none}
+#statut-pdf:empty {display:none}
+#formulaire-pdf #statut-pdf[data-state="error"],#reader-error {color:#ffb69e}
+#formulaire-pdf #statut-pdf[data-state="success"] {color:var(--aqua)}
+#resultat-pdf {margin-top:16px; overflow-wrap:anywhere}
+#donnees {scroll-margin-top:24px}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08181f">
+  <meta name="theme-color" content="#03121e">
   <meta name="color-scheme" content="dark">
   <title>Anatomias · Atlas d’anatomie 3D et quiz sur Android</title>
   <meta name="description" content="Explore le corps humain en 3D avec Anatomias. Essaie le quiz gratuit et feuillette la brochure. L’appli Android payante fonctionne hors ligne, sans publicité.">
@@ -14,20 +14,23 @@
   <meta property="og:title" content="Anatomias · Explore le corps humain">
   <meta property="og:description" content="Du cœur aux poumons, découvre l’atlas 3D sur Android. Ouvre la brochure interactive ou commence par un quiz gratuit de cinq questions.">
   <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/anatomias/">
-  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/anatomias/assets/apercu-android.jpg">
+  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/anatomias/assets/apercu-android.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="628">
   <meta property="og:image:alt" content="Anatomias sur Android, le cœur en 3D et la respiration dans l’application.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="preload" href="fonts/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="preload" href="fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/Fraunces_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="brochure.css?v=1">
   <link rel="stylesheet" href="../metrics/audience.css?v=2">
   <script defer src="quiz.js?v=1"></script>
   <script defer src="../metrics/audience.js?v=3"></script>
-  <script defer src="site.js?v=6"></script>
+  <script defer src="site.js?v=7"></script>
+  <script defer src="brochure/pages.js?v=1"></script>
+  <script defer src="brochure.js?v=1"></script>
   <script defer src="circulation.js"></script>
 </head>
 <body id="accueil">
@@ -68,7 +71,7 @@
       <nav id="navigation" aria-label="Navigation principale">
         <a href="#atlas"><svg class="nav-icon" aria-hidden="true"><use href="#book"/></svg>L’atlas</a>
         <a href="#quiz"><svg class="nav-icon" aria-hidden="true"><use href="#help"/></svg>Les quiz</a>
-        <a href="#brochure"><svg class="nav-icon" aria-hidden="true"><use href="#document"/></svg>Brochure PDF</a>
+        <a href="#brochure"><svg class="nav-icon" aria-hidden="true"><use href="#document"/></svg>Brochure</a>
         <a href="#application"><svg class="nav-icon" aria-hidden="true"><use href="#phone"/></svg>L’appli</a>
         <a href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>YouTube <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </nav>
@@ -83,11 +86,11 @@
     <section class="hero" aria-labelledby="titre">
       <div class="wrap showcase">
         <div class="intro">
-          <p class="kicker"><svg aria-hidden="true"><use href="#pulse"/></svg>Atlas 3D et quiz sur Android</p>
-          <h1 id="titre">Le corps humain,<br><em>vu de l’intérieur.</em></h1>
+          <p class="kicker"><svg aria-hidden="true"><use href="#pulse"/></svg>Atlas 3D &amp; quiz sur Android</p>
+          <h1 id="titre">Explore le<br><em>corps humain.</em></h1>
         </div>
         <div class="preview" role="group" aria-labelledby="edition">
-          <h2 id="edition">Aperçu d’Anatomias 1.9.3</h2>
+          <h2 id="edition">L’appli en images</h2>
           <div class="screens">
             <a class="capture" data-label="Le cœur en 3D" href="ecrans/explorer.webp" aria-label="Agrandir la capture — Le cœur en 3D" data-place="current">
               <img src="ecrans/explorer.webp" width="786" height="1704" alt="Le cœur derrière les côtes dans l’atlas interactif." fetchpriority="high">
@@ -117,18 +120,18 @@
           </div>
         </div>
         <div class="pitch">
-          <p>Où va le sang quand ton cœur se contracte&thinsp;? Suis son trajet en 3D, puis teste ce que tu as retenu.</p>
+          <p>Fais pivoter le corps, touche un organe et découvre son rôle. Puis teste tes connaissances avec un quiz.</p>
           <div class="actions">
             <a class="button primary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="accueil" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
-            <a class="button secondary" href="#quiz" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play"/></svg>Essayer le quiz</a>
+            <a class="button secondary" href="#quiz" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play"/></svg>Jouer au quiz</a>
           </div>
           <small id="pricing"><strong>Quiz web gratuit</strong> · <span>Appli Android payante,</span> sans pub ni compte</small>
-          <a class="more read-intro" href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf"><svg aria-hidden="true"><use href="#document"/></svg>Feuilleter la brochure PDF <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a class="more read-intro" href="#brochure" data-read-brochure aria-haspopup="dialog"><svg aria-hidden="true"><use href="#document"/></svg>Feuilleter la brochure <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
-      <ul class="wrap perks" aria-label="Dans la version 1.9.3 d’Anatomias">
+      <ul class="wrap perks" aria-label="Dans l’application Anatomias">
         <li><svg aria-hidden="true"><use href="#book"/></svg>124 fiches</li>
-        <li><svg aria-hidden="true"><use href="#help"/></svg>538 questions</li>
+        <li><svg aria-hidden="true"><use href="#help"/></svg>Plus de 480 questions</li>
         <li><svg aria-hidden="true"><use href="#globe"/></svg>8 langues</li>
         <li><svg aria-hidden="true"><use href="#offline"/></svg>Accès hors ligne</li>
       </ul>
@@ -242,7 +245,7 @@
             <div id="quiz-invite" hidden>
               <p>Tu as hésité&thinsp;? Dans l’appli, «&thinsp;Situer en 3D&thinsp;» te montre où se trouve la structure quand un modèle est disponible.</p>
               <a class="button primary" data-store="quiz-result" aria-describedby="quiz-note" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg><span>Voir Anatomias <span>sur Google Play</span></span></a>
-              <a class="more" href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf"><svg aria-hidden="true"><use href="#document"/></svg>Voir la brochure PDF <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+              <a class="more" href="#brochure" data-read-brochure aria-haspopup="dialog"><svg aria-hidden="true"><use href="#document"/></svg>Lire la brochure en ligne <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               <small id="quiz-note">Appli Android payante. <span>Ton score reste dans ce navigateur.</span></small>
             </div>
             <div class="game-actions">
@@ -259,25 +262,47 @@
 
     <section class="brochure" id="brochure" aria-labelledby="brochure-title">
       <div class="wrap spread">
-        <a class="cover" href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="Feuilleter la brochure Anatomias au format PDF">
-          <img src="brochure/couverture.webp" alt="Couverture de la brochure de découverte d’Anatomias" width="900" height="900" loading="lazy">
+        <a class="cover" href="#brochure" data-read-brochure aria-haspopup="dialog" aria-label="Ouvrir la brochure Anatomias en ligne">
+          <img src="brochure/couverture.webp?v=2" alt="Qu’y a-t-il sous tes côtes ? Couverture de la brochure Anatomias" width="900" height="900" loading="lazy">
         </a>
         <div class="invitation">
-          <p class="kicker"><svg aria-hidden="true"><use href="#document"/></svg>Brochure interactive</p>
-          <h2 id="brochure-title">Une question <em>pour commencer</em></h2>
-          <p>Quel muscle t’aide à respirer&thinsp;? Choisis ta réponse dans la brochure et retrouve ce muscle sur une vue en 3D. Le sommaire te permet de passer du cœur au quiz ou au suivi de tes révisions.</p>
+          <p class="kicker"><svg aria-hidden="true"><use href="#document"/></svg>Découvrir Anatomias</p>
+          <h2 id="brochure-title">Feuillette <em>la brochure</em></h2>
+          <p>Où se trouve ton cœur&thinsp;? Quel muscle t’aide à respirer&thinsp;? Parcours les écrans de l’application et essaie une question du quiz.</p>
           <div class="actions">
-            <a class="button primary" href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf"><svg aria-hidden="true"><use href="#book"/></svg>Lire le PDF <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-            <a class="button secondary" href="Anatomias-Decouverte.pdf" download="Anatomias-Decouverte.pdf" type="application/pdf" aria-describedby="pdf-format"><svg aria-hidden="true"><use href="#download"/></svg>Télécharger</a>
+            <button type="button" class="button primary" id="lire-brochure" data-read-brochure aria-haspopup="dialog"><svg aria-hidden="true"><use href="#book"/></svg>Lire en ligne</button>
+            <button type="button" class="button secondary" id="ouvrir-demande" aria-controls="demande-pdf" aria-expanded="false" hidden><svg aria-hidden="true"><use href="#download"/></svg>Télécharger le PDF</button>
           </div>
           <div class="document-info">
-            <small id="pdf-format">PDF en français · 6 pages · 1,7&nbsp;Mo</small>
-            <button type="button" class="more" id="copy-pdf" hidden>
+            <small id="reading-note">6 pages en accès libre</small>
+            <button type="button" class="more" id="copy-brochure" hidden>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>
-              <span aria-live="polite">Copier le lien du PDF</span>
+              <span aria-live="polite">Copier le lien de la brochure</span>
             </button>
           </div>
-          <input id="pdf-address" type="url" aria-label="Adresse de la brochure à copier" readonly hidden>
+          <input id="brochure-address" type="url" aria-label="Lien de la brochure à copier" readonly hidden>
+          <p id="reader-error" role="status" hidden></p>
+          <noscript>Active JavaScript pour feuilleter la brochure.</noscript>
+          <div id="demande-pdf" hidden>
+            <form id="formulaire-pdf" method="dialog" aria-labelledby="titre-demande">
+              <h3 id="titre-demande">Télécharger la brochure</h3>
+              <p id="aide-pdf">Indique ton adresse e-mail pour obtenir le PDF. Tu peux aussi lire les six pages en ligne sans donner ton adresse.</p>
+              <label for="email-pdf">Adresse e-mail <span>(obligatoire)</span></label>
+              <input type="email" name="email" id="email-pdf" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="aide-pdf" placeholder="toi@exemple.fr">
+              <label class="opt-in" for="actualites-pdf">
+                <input type="checkbox" name="marketing" value="yes" id="actualites-pdf" autocomplete="off" aria-describedby="facultatif-pdf">
+                <span>J’accepte de recevoir par e-mail des actualités et offres d’Anatomias de la part d’OVNIS.APP.</span>
+              </label>
+              <p id="facultatif-pdf">Facultatif. Tu peux télécharger la brochure sans cocher cette case.</p>
+              <a class="more" href="#donnees">Comment sont utilisées mes données&thinsp;?</a>
+              <div class="form-actions">
+                <button class="button primary" type="submit" id="envoyer-pdf"><svg aria-hidden="true"><use href="#download"/></svg>Obtenir le PDF</button>
+                <button class="more" type="button" id="fermer-demande">Fermer</button>
+              </div>
+              <p id="statut-pdf" role="status" aria-live="polite" aria-atomic="true"></p>
+              <div id="resultat-pdf" hidden></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -307,15 +332,41 @@
         <a href="#accueil" class="brand" aria-label="Anatomias, retour en haut"><img src="assets/anatomias.webp" width="40" height="40" alt="">Anatomias</a>
         <nav aria-label="Liens utiles">
           <a href="https://www.youtube.com/@Anatomias-3D-Quiz"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>YouTube</a>
-          <a href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf">Brochure PDF</a>
+          <a href="#brochure">Brochure</a>
           <a href="https://pelleas6.github.io/Confidentialite/anatomias/">Confidentialité</a>
           <a href="mailto:ovnis.app@gmail.com">Assistance</a>
         </nav>
       </div>
-      <p>Cet aperçu présente la version 1.9.3 d’Anatomias. La version disponible sur Google Play peut varier. Les illustrations du visage, des organes et du quiz web sont des créations artistiques.</p>
+      <p>Les illustrations du visage, des organes et du quiz web sont des créations artistiques.</p>
+      <div id="donnees" tabindex="-1"></div>
     </div>
   </footer>
 
+  <dialog id="lecteur-brochure" aria-labelledby="lecteur-titre">
+    <div class="reader-tools">
+      <h2 id="lecteur-titre">Anatomias</h2>
+      <span id="lecture-page" aria-live="polite" aria-atomic="true">1 / 6</span>
+      <button type="button" id="lecture-texte" aria-pressed="false" aria-label="Lire en mode texte" title="Mode texte">Aa</button>
+      <button type="button" id="lecture-zoom" aria-pressed="false" aria-label="Agrandir la page" title="Agrandir la page"><svg aria-hidden="true"><use href="#zoom"/></svg></button>
+      <button type="button" class="dismiss" aria-label="Fermer la brochure" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="lecture-viewport" tabindex="0" role="group" aria-labelledby="lecture-page">
+      <div id="lecture-papier">
+        <img id="lecture-image" width="1500" height="1500" alt="" draggable="false">
+        <div id="lecture-zones"></div>
+      </div>
+      <div id="lecture-accessible" hidden>
+        <p id="lecture-contenu"></p>
+        <div id="lecture-liens"></div>
+      </div>
+    </div>
+    <div class="reader-steps">
+      <button id="lecture-precedente" type="button" aria-label="Page précédente"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Précédente</span></button>
+      <button id="lecture-sommaire" type="button"><svg aria-hidden="true"><use href="#grid"/></svg>Sommaire</button>
+      <button id="lecture-suivante" type="button" aria-label="Page suivante"><span>Suivante</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button id="lecteur-demande" type="button" aria-label="Demander le téléchargement du PDF" hidden><svg aria-hidden="true"><use href="#download"/></svg>PDF</button>
+    </div>
+  </dialog>
   <dialog id="viewer" aria-labelledby="capture-label">
     <div class="viewer-nav">
       <button type="button" data-step="-1" aria-label="Capture précédente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>

@@ -83,14 +83,62 @@
       next.click();
     }
     if (visited.size !== 6) throw new Error('parcours des captures');
-    const links = [...doc.querySelectorAll('a[type="application/pdf"]')];
-    const download = links.find(a => a.hasAttribute('download'));
-    if (!download || links.length < 5 || !links.every(a => a.href === download.href)) throw new Error('liens de la brochure');
     const cover = doc.querySelector('.cover img');
     cover.loading = 'eager';
     await cover.decode();
-    const pdf = await fetch(download.href, {method:'HEAD'});
-    if (!pdf.ok || !pdf.headers.get('content-type')?.includes('application/pdf')) throw new Error('type ou disponibilité du PDF');
+  }
+  async function checkReader(doc) {
+    const get = id => doc.getElementById(id);
+    const book = get('lecteur-brochure');
+    const page = get('lecture-image');
+    const viewport = get('lecture-viewport');
+    const zones = get('lecture-zones');
+    if (!doc.querySelector('.read-intro[data-read-brochure]') ||
+        !doc.querySelector('#quiz-invite [data-read-brochure]')) throw new Error('accès à la lecture');
+    if (!get('email-pdf')?.required || get('actualites-pdf')?.required || get('actualites-pdf')?.checked) {
+      throw new Error('demande de téléchargement');
+    }
+    // Reading only. Never fill or submit the request, or follow outgoing links.
+    get('lire-brochure').click();
+    try {
+      if (!book.open || !get('demande-pdf').hidden) throw new Error('lecture libre');
+      for (let n=1; n<=6; n++) {
+        await page.decode();
+        if (book.dataset.page !== String(n) || !page.src.includes('page-' + n + '.webp') ||
+            !page.naturalWidth || !page.alt || !zones.children.length) throw new Error('page ' + n);
+        if (book.scrollWidth > book.clientWidth + 1) throw new Error('largeur du lecteur');
+        for (const zone of zones.children) {
+          const r = zone.getBoundingClientRect();
+          const image = page.getBoundingClientRect();
+          if (!r.width || !r.height || r.left < image.left - 1 || r.right > image.right + 1 ||
+              r.top < image.top - 1 || r.bottom > image.bottom + 1) throw new Error('zones de la page ' + n);
+        }
+        if (n < 6) get('lecture-suivante').click();
+      }
+      if (!zones.querySelector('a[href="#quiz"]')) throw new Error('renvoi au quiz');
+      get('lecture-precedente').click();
+      if (book.dataset.page !== '5') throw new Error('page précédente');
+      get('lecture-sommaire').click();
+      if (book.dataset.page !== '1') throw new Error('sommaire');
+      zones.querySelector('button[data-page="3"]').click();
+      if (book.dataset.page !== '3') throw new Error('question de la brochure');
+      const answers = [...zones.querySelectorAll('button[data-page="4"]')];
+      if (answers.length < 4) throw new Error('réponses de la brochure');
+      answers[0].click();
+      if (book.dataset.page !== '4') throw new Error('correction de la brochure');
+      await page.decode();
+      get('lecture-zoom').click();
+      if (viewport.scrollWidth <= viewport.clientWidth) throw new Error('zoom');
+      get('lecture-zoom').click();
+      get('lecture-texte').click();
+      if (get('lecture-accessible').hidden || !get('lecture-contenu').textContent) throw new Error('lecture texte');
+      get('lecture-texte').click();
+      if (!get('demande-pdf').hidden) throw new Error('lecture sans inscription');
+      if (doc.querySelector('a[type="application/pdf"], a[download], a[href$=".pdf"]')) throw new Error('accès direct au fichier');
+    } finally {
+      if (book.open) book.querySelector('.dismiss').click();
+    }
+    if (book.open) throw new Error('fermeture du lecteur');
   }
   frame.addEventListener('load',async () => {
     if (options.length || !frame.contentDocument.querySelector('main')) return;
@@ -119,11 +167,13 @@
     show(320);
     try { await checkPreview(frame.contentDocument); }
     catch (error) { issues.set('Aperçu', error.message); }
+    try { await checkReader(frame.contentDocument); }
+    catch (error) { issues.set('Lecture', error.message); }
     show(390);
     still.remove();
     document.querySelector('#summary').textContent = issues.size
       ? 'À vérifier · ' + Array.from(issues).join(' / ')
-      : widths.length + ' largeurs vérifiées · 3 vues · 6 captures · brochure PDF';
+      : widths.length + ' largeurs vérifiées · 3 vues · 6 captures · lecture libre des 6 pages';
   });
   // The preview should always use the current deployment, even after a cached test.
   frame.src = '../?audience_test=1&apercu=' + Date.now();

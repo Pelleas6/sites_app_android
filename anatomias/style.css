@@ -1,17 +1,18 @@
-@font-face{font-family:Manrope;src:url(fonts/Manrope_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/Inter_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/Inter_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces_700Bold_Italic.woff) format("woff");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_400Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
 
 :root {
-  --ink:#08181f;
-  --deep:#0a1f29;
-  --paper:#f1faf9;
-  --soft:#c6d9df;
-  --mist:#adc5ce;
-  --aqua:#80e3ce;
-  --rule:#25424c;
-  --heading:Manrope,system-ui,sans-serif;
-  --sans:Inter,system-ui,sans-serif;
+  --ink:#030f1a;
+  --deep:#041421;
+  --paper:#f8faf8;
+  --soft:#c2d1da;
+  --mist:#a8beca;
+  --aqua:#65efd6;
+  --rule:rgba(162,213,218,.18);
+  --heading:Fraunces,Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth; scroll-padding-top:12px}
@@ -30,14 +31,14 @@ svg {display:block; width:1.35em; height:1.35em; fill:none; stroke:currentColor;
 .skip:focus {top:12px}
 p,h1,h2,h3,ul {margin:0}
 h1,h2 {font:700 clamp(38px,3.8vw,56px)/1.07 var(--heading); letter-spacing:-.043em; text-wrap:balance}
-em {font-style:normal; color:var(--aqua)}
+em {font-style:italic; color:var(--aqua)}
 .wrap {width:min(87.5%,1240px); margin-inline:auto}
 header {position:relative; z-index:4; background:var(--ink); border-bottom:1px solid var(--rule)}
 .bar,.foot,.brand,nav,nav a,.actions,.button,.more,.perks,.perks li,.kicker,.motion,.progress {display:flex; align-items:center}
 .bar,.foot,.progress {justify-content:space-between}
 .bar {height:82px}
-.brand {gap:.39em; font:700 27px/1 var(--heading); letter-spacing:-.03em}
-.brand img {width:1.5em; border-radius:50%; border:1px solid #41626c}
+.brand {gap:.39em; font:700 29px/1 var(--heading); letter-spacing:-.045em}
+.brand img {width:1.37em; border-radius:50%; border:1px solid #41626c}
 nav {gap:clamp(14px,2.1vw,36px); font-size:clamp(13px,1.08vw,15px); color:#d5e0e6}
 nav a {gap:8px; padding:10px 0}
 nav svg,.more svg:last-child {width:1em; height:1em}
@@ -45,7 +46,7 @@ nav svg.nav-icon {width:1.28em; height:1.28em; color:var(--aqua)}
 nav .youtube,.watch .more .youtube {width:1.68em; height:1.68em}
 nav a:hover,.source:hover {color:var(--aqua)}
 .toggle {display:none}
-.button {display:inline-flex; justify-content:center; gap:11px; border-radius:14px; font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.15; padding:0 25px; min-height:56px; white-space:nowrap; border:1px solid transparent}
+.button {display:inline-flex; justify-content:center; gap:11px; border-radius:999px; font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.15; padding:0 25px; min-height:56px; white-space:nowrap; border:1px solid transparent}
 .store-top {min-height:43px; padding:0 21px; font-size:14px; gap:9px; color:var(--aqua); border-color:#579c96}
 .store-top svg {width:17px}
 .store-top:hover,.secondary:hover,.motion:hover,.dismiss:hover {background:#12333c; border-color:var(--aqua)}
@@ -63,7 +64,8 @@ nav a:hover,.source:hover {color:var(--aqua)}
 .hero {background:radial-gradient(ellipse 42% 70% at 75% 46%,#103942,transparent 90%)}
 .showcase {display:grid; grid-template-columns:48% 49%; justify-content:space-between; align-items:center; padding:48px 0 34px}
 .intro {align-self:end}
-h1 {font-size:clamp(40px,5.25vw,75px); line-height:1.07; letter-spacing:-.052em; margin:21px 0 24px; text-wrap:nowrap}
+h1 {font-size:clamp(40px,6.3vw,90px); line-height:1.01; letter-spacing:-.055em; margin:23px 0 24px; text-wrap:nowrap}
+h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .pitch {align-self:start; grid-column:1; min-width:0}
 .pitch>p,.atlas-intro>p:last-child,.invitation>p:not(.kicker) {font-size:clamp(17px,1.36vw,20px); color:var(--soft); line-height:1.55; max-width:26em; text-wrap:pretty}
 .actions {gap:14px; margin-top:32px; flex-wrap:wrap}
@@ -184,7 +186,7 @@ h1 {font-size:clamp(40px,5.25vw,75px); line-height:1.07; letter-spacing:-.052em;
 .hint:hover {background:#134351}
 #clue {line-height:1.45; color:#ffe0a6; font-size:15px; margin-top:14px}
 .medal {width:min(58%,348px); padding:7px; display:grid; background:conic-gradient(var(--aqua) var(--score),#284451 var(--score)); box-shadow:0 0 64px #14b1a733}
-.medal span {border-radius:50%; display:grid; place-items:center; background:radial-gradient(at 50% 70%,#0b3944,var(--ink)); font:700 clamp(46px,6.8vw,98px)/1 var(--heading); color:var(--aqua)}
+.medal span {border-radius:50%; display:grid; place-items:center; background:radial-gradient(at 50% 70%,#0b3944,var(--ink)); font:italic 700 clamp(46px,6.8vw,98px)/1 var(--heading); color:var(--aqua)}
 .game {grid-column:2; min-width:0; padding:0 0 54px; z-index:1}
 .app h2 {margin:14px 0 22px}
 .progress {gap:18px; color:var(--mist); font-size:14px}
@@ -223,9 +225,9 @@ h1 {font-size:clamp(40px,5.25vw,75px); line-height:1.07; letter-spacing:-.052em;
 .invitation .kicker svg {height:21px; width:21px}
 .invitation .primary svg:last-child {width:16px}
 .document-info {display:flex; align-items:center; flex-wrap:wrap; gap:0 20px; margin-top:12px}
-#pdf-format {color:var(--mist); font-size:14px}
-#copy-pdf {font-size:14px; gap:7px}
-#pdf-address {display:block; width:100%; min-width:0; border:1px solid var(--rule); border-radius:8px; padding:10px; font:400 16px/1.5 var(--sans); background:var(--ink); color:var(--paper)}
+#reading-note {color:var(--mist); font-size:14px}
+#copy-brochure {font-size:14px; gap:7px}
+#brochure-address {display:block; width:100%; min-width:0; border:1px solid var(--rule); border-radius:8px; padding:10px; font:400 16px/1.5 var(--sans); background:var(--ink); color:var(--paper)}
 @media (max-width:760px) {.document-info {justify-content:center}}
 .app {padding:90px 0}
 .about .kicker img {width:36px; border-radius:50%}
@@ -419,7 +421,7 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .invitation>p:not(.kicker) {font-size:15px; margin:auto; text-wrap:balance}
   .kicker {font-size:10px}
   .kicker svg {height:19px; width:34px}
-  h1 {font-size:clamp(32px,10.6vw,63px); margin:13px 0 0; line-height:1.06}
+  h1 {font-size:clamp(36px,11.9vw,70px); margin:13px 0 0; line-height:1.06}
   .portrait {position:relative; width:min(113vw,578px); inset:auto; margin:4px 0 max(-54px,-10vw); transform:none; font-size:11px}
   .portrait img {mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 73%,transparent 97%),linear-gradient(to right,transparent,#000 22%,#000 83%,transparent); mask-composite:intersect}
   .pin {font-size:clamp(10px,2.7vw,12px)}

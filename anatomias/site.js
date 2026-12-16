@@ -24,29 +24,6 @@
     if (e.relatedTarget && !$('header').contains(e.relatedTarget)) setMenu(false);
   });
 
-  // Share the permanent PDF address without the referring page's campaign data.
-  const copy = $('#copy-pdf');
-  const address = $('#pdf-address');
-  const copyLabel = copy.querySelector('span');
-  let resetLabel;
-  copy.hidden = false;
-  copy.addEventListener('click', async () => {
-    const pdf = $('.brochure a[download]').href;
-    clearTimeout(resetLabel);
-    try {
-      await navigator.clipboard.writeText(pdf);
-      address.hidden = true;
-      copyLabel.textContent = 'Lien copié';
-    } catch {
-      address.value = pdf;
-      address.hidden = false;
-      address.focus();
-      address.select();
-      copyLabel.textContent = 'Lien à copier ci-dessous';
-    }
-    resetLabel = setTimeout(() => { copyLabel.textContent = 'Copier le lien du PDF'; }, 3000);
-  });
-
   // Manual, keyboard-accessible gallery. Raw image links still work without JS.
   const gallery = $('.preview');
   const viewer = $('#viewer');
