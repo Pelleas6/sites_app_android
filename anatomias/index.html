@@ -24,13 +24,14 @@
   <link rel="preload" href="fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/Fraunces_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css?v=9">
-  <link rel="stylesheet" href="brochure.css?v=1">
+  <link rel="stylesheet" href="brochure.css?v=2">
   <link rel="stylesheet" href="../metrics/audience.css?v=2">
   <script defer src="quiz.js?v=1"></script>
   <script defer src="../metrics/audience.js?v=3"></script>
   <script defer src="site.js?v=7"></script>
   <script defer src="brochure/pages.js?v=1"></script>
   <script defer src="brochure.js?v=1"></script>
+  <script defer src="demande.js?v=1"></script>
   <script defer src="circulation.js"></script>
 </head>
 <body id="accueil">
@@ -286,14 +287,14 @@
           <div id="demande-pdf" hidden>
             <form id="formulaire-pdf" method="dialog" aria-labelledby="titre-demande">
               <h3 id="titre-demande">Télécharger la brochure</h3>
-              <p id="aide-pdf">Indique ton adresse e-mail pour obtenir le PDF. Tu peux aussi lire les six pages en ligne sans donner ton adresse.</p>
+              <p id="aide-pdf">Le téléchargement démarre ici dès que tu valides ton adresse e-mail. Pour lire la brochure en ligne, tu n’as rien à remplir.</p>
               <label for="email-pdf">Adresse e-mail <span>(obligatoire)</span></label>
               <input type="email" name="email" id="email-pdf" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="aide-pdf" placeholder="toi@exemple.fr">
               <label class="opt-in" for="actualites-pdf">
                 <input type="checkbox" name="marketing" value="yes" id="actualites-pdf" autocomplete="off" aria-describedby="facultatif-pdf">
                 <span>J’accepte de recevoir par e-mail des actualités et offres d’Anatomias de la part d’OVNIS.APP.</span>
               </label>
-              <p id="facultatif-pdf">Facultatif. Tu peux télécharger la brochure sans cocher cette case.</p>
+              <p id="facultatif-pdf">Facultatif. Sans cette case, ton adresse sert uniquement à traiter ta demande.</p>
               <a class="more" href="#donnees">Comment sont utilisées mes données&thinsp;?</a>
               <div class="form-actions">
                 <button class="button primary" type="submit" id="envoyer-pdf"><svg aria-hidden="true"><use href="#download"/></svg>Obtenir le PDF</button>
@@ -338,7 +339,18 @@
         </nav>
       </div>
       <p>Les illustrations du visage, des organes et du quiz web sont des créations artistiques.</p>
-      <div id="donnees" tabindex="-1"></div>
+      <details id="donnees">
+        <summary>Ton adresse e-mail et la brochure</summary>
+        <div id="retrait" hidden>
+          <p>Tu ne souhaites plus recevoir les actualités d’Anatomias&thinsp;?</p>
+          <button type="button" class="button secondary" id="retrait-confirmer">Me désinscrire</button>
+          <p id="retrait-info" role="status"></p>
+        </div>
+        <p><strong>Lecture et téléchargement.</strong> La consultation est libre. OVNIS.APP, responsable du traitement, demande une adresse e-mail pour le téléchargement du PDF. Nous la conservons 7 jours pour suivre la demande et répondre aux problèmes de téléchargement. Ce traitement repose sur notre intérêt légitime à assurer ce service.</p>
+        <p><strong>Actualités d’Anatomias.</strong> Si tu coches la case facultative, notre équipe commerciale conserve ton adresse et la preuve de ton accord dans son espace privé Nod, pendant 365 jours au maximum à compter de ton dernier accord. Tu peux le retirer à tout moment par le lien de désinscription ou par e-mail. Les données sont hébergées sur notre serveur chez Hostinger. Nous ne les revendons pas.</p>
+        <p><strong>Tes droits.</strong> Pour demander l’accès à tes données, leur rectification, leur effacement, leur limitation ou leur portabilité, ou pour t’opposer au traitement, écris à <a href="mailto:ovnis.app@gmail.com?subject=Anatomias%20-%20Mes%20donn%C3%A9es">ovnis.app@gmail.com</a>. Tu peux également adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
+        <button id="retour-demande" type="button" class="more">Revenir au formulaire</button>
+      </details>
     </div>
   </footer>
 

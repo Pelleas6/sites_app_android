@@ -169,11 +169,28 @@
     catch (error) { issues.set('Aperçu', error.message); }
     try { await checkReader(frame.contentDocument); }
     catch (error) { issues.set('Lecture', error.message); }
+    try {
+      const doc = frame.contentDocument;
+      const btn=doc.getElementById('ouvrir-demande');
+      if(btn.hidden) throw new Error('bouton indisponible');
+      btn.click();
+      const f=doc.getElementById('formulaire-pdf');
+      for(const width of widths) {
+        show(width);
+        if (!f.clientWidth || f.scrollWidth>f.clientWidth+1 || doc.documentElement.scrollWidth>doc.documentElement.clientWidth) {
+          issues.set('Formulaire '+width,'largeur incorrecte');
+        }
+      }
+      doc.getElementById('fermer-demande').click();
+      const legacy = await fetch('../Anatomias-Decouverte.pdf', {method:'HEAD',cache:'no-store'});
+      if (![404,410].includes(legacy.status)) throw new Error('ancienne adresse PDF · HTTP '+legacy.status);
+    } catch (error) { issues.set('Formulaire',error.message); }
     show(390);
+    frame.contentWindow.scrollTo({top:0,behavior:'instant'});
     still.remove();
     document.querySelector('#summary').textContent = issues.size
       ? 'À vérifier · ' + Array.from(issues).join(' / ')
-      : widths.length + ' largeurs vérifiées · 3 vues · 6 captures · lecture libre des 6 pages';
+      : widths.length + ' largeurs vérifiées · 3 vues · 6 captures · lecture libre des 6 pages · formulaire · ancien PDF retiré';
   });
   // The preview should always use the current deployment, even after a cached test.
   frame.src = '../?audience_test=1&apercu=' + Date.now();

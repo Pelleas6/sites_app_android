@@ -42,7 +42,7 @@
   border-block:1px solid var(--rule);
 }
 #lecture-viewport:focus-visible {outline:1px solid var(--aqua); outline-offset:0}
-#lecture-papier {position:relative; margin:auto; width:min(100%, var(--room)); aspect-ratio:1; touch-action:pan-y pinch-zoom}
+#lecture-papier {position:relative; margin:auto; width:min(100%, calc(var(--room) - 2px)); aspect-ratio:1; touch-action:pan-y pinch-zoom}
 #lecture-viewport.zoomed #lecture-papier {width:min(190%, 1500px); touch-action:auto}
 #lecture-image {width:100%; height:100%; object-fit:contain; user-select:none}
 #lecture-zones {position:absolute; inset:0}
@@ -91,3 +91,16 @@
 #formulaire-pdf #statut-pdf[data-state="success"] {color:var(--aqua)}
 #resultat-pdf {margin-top:16px; overflow-wrap:anywhere}
 #donnees {scroll-margin-top:24px}
+
+#lecture-viewport:not(.zoomed):has(#lecture-accessible[hidden]) {overflow:hidden}
+#formulaire-pdf h3 {font-family:var(--heading)}
+#formulaire-pdf .more {white-space:normal; max-width:100%}
+#formulaire-pdf .opt-in span {min-width:0}
+#donnees {margin-top:14px; max-width:78ch; color:var(--soft); font-size:15px}
+#donnees summary {display:list-item; color:var(--aqua); cursor:pointer; padding:8px 0; font-size:14px}
+#donnees p {text-align:left; font-size:15px; margin:9px 0 15px; line-height:1.55; color:var(--soft)}
+#donnees a {color:var(--aqua); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere}
+#donnees strong {color:var(--paper)}
+#donnees #retrait {margin:16px 0; padding:18px; border:1px solid var(--rule); border-radius:12px}
+#retrait-info:empty {display:none}
+@media (max-width:760px) {#donnees summary {text-align:center}}
