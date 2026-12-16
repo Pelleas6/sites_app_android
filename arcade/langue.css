@@ -45,14 +45,6 @@
 .languages button[aria-pressed="false"]:hover::before {background:#ffffff14}
 .languages button:focus-visible {outline-offset:-1px}
 html[lang="en"] .fr-guide-extra {display:none}
-html[lang="en"] .guide-art {
-  background:radial-gradient(ellipse at center, var(--panel), var(--deep));
-  aspect-ratio:1.55;
-}
-html[lang="en"] .guide-art img {padding:.6rem;object-fit:contain}
-@media(max-width:760px) {
-  html[lang="en"] .guide-art {aspect-ratio:1.32;max-height:21rem}
-}
 .credits-top {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.75rem}
 .credits-page p,.credits-page li {line-height:1.55}
 .credits-page ul {padding:1rem 1.25rem}

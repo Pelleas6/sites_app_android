@@ -35,7 +35,7 @@
     }
   }
   for (const attr of ['aria-label','aria-description','title','alt','placeholder','data-lightbox',
-    'data-label','data-tactile','content','aria-valuetext']) {
+    'data-label','data-tactile','data-art-alt','content','aria-valuetext']) {
     document.querySelectorAll('[' + attr + ']').forEach(element => {
       bind(element.getAttribute(attr), v => element.setAttribute(attr, v));
     });

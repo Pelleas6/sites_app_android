@@ -32,16 +32,16 @@
   <link rel="stylesheet" href="../arcade/defis.css?v=2">
   <link rel="stylesheet" href="../arcade/alertes.css?v=1">
   <link rel="stylesheet" href="../arcade/tactile.css?v=3">
-  <link rel="stylesheet" href="../arcade/langue.css?v=2">
+  <link rel="stylesheet" href="../arcade/langue.css?v=3">
   <script>
     document.documentElement.classList.add('language-pending');
     function showPage() { document.documentElement.classList.remove('language-pending'); }
     document.addEventListener('DOMContentLoaded', showPage, {once:true});
     setTimeout(showPage, 2200);
   </script>
-  <script src="../arcade/anglais.js?v=3" defer></script>
-  <script src="../arcade/langue.js?v=1" defer></script>
-  <script src="../arcade/ui.js?v=15" defer></script>
+  <script src="../arcade/anglais.js?v=4" defer></script>
+  <script src="../arcade/langue.js?v=2" defer></script>
+  <script src="../arcade/ui.js?v=16" defer></script>
   <script src="site.js?v=16" defer></script>
   <script src="../arcade/tactile.js?v=16" defer></script>
   <script src="questions.js?v=15" defer></script>
@@ -341,24 +341,24 @@
         </div>
         <div class="manual-layout">
           <div class="guide-choices">
-            <details name="guide" class="guide-entry" data-guide="importer" data-art-en="assets/guide-add-en.png" data-art="assets/importer.webp" open>
+            <details name="guide" class="guide-entry" data-guide="importer" data-art="assets/importer.webp" data-art-alt="Trois cartouches à étiquette OVNI dans un coffret bleu translucide." open>
               <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Ajoute tes propres jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
               <div class="guide-text"><p>Dans <strong>Ajouter</strong>, touche « Rechercher mes jeux » ou choisis un dossier. L’appli classe tes fichiers par console et regroupe les copies identiques. Extrais les archives ZIP avant l’importation.</p><a href="assets/guide-add.webp" data-href-en="assets/guide-add-en.png" data-lightbox="Ajouter un jeu · Capture de l’application">Voir l’écran d’ajout</a><span class="fr-guide-extra"> · <a href="assets/importer-affiche.webp" data-lightbox="Rechercher et importer tes jeux">Agrandir la fiche illustrée</a></span></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="consoles" data-art-en="assets/guide-consoles-en.png" data-art="assets/guide-consoles.webp">
+            <details name="guide" class="guide-entry" data-guide="consoles" data-art="assets/collection.webp" data-art-alt="Une Super NES et sa manette derrière une Game Boy et une Game Boy Advance violette.">
               <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Choisis ta console</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Ouvre <strong>Consoles</strong> pour retrouver tes jeux par machine. Sélectionne une console, puis touche le titre auquel tu veux jouer.</p><a href="assets/guide-consoles.webp" data-href-en="assets/guide-consoles-en.png" data-lightbox="Les consoles · Capture de l’application">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Ouvre <strong>Consoles</strong> pour retrouver tes jeux par machine. Sélectionne une console, puis touche le titre auquel tu veux jouer.</p><a href="assets/guide-consoles.webp" data-href-en="assets/guide-consoles-en.png" data-lightbox="Les consoles · Capture de l’application">Voir l’écran des consoles</a></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="jaquettes" data-art-en="assets/guide-covers-en.png" data-art="assets/jaquettes.webp">
+            <details name="guide" class="guide-entry" data-guide="jaquettes" data-art="assets/jaquettes.webp" data-art-alt="Trois jaquettes illustrées avec un phénix, une soucoupe et une voiture de course.">
               <summary><i class="ico box-icon" aria-hidden="true"></i><span>Choisis ta jaquette</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Le nom t’échappe, mais tu reconnaîtrais la boîte entre mille. Ouvre Jaquettes, agrandis l’aperçu et choisis ton édition. L’image reste sur ton téléphone.</p><a href="assets/jaquettes-affiche.webp" data-href-en="assets/guide-covers-en.png" data-lightbox="Associer une jaquette à son jeu">Agrandir la fiche illustrée</a></div>
+              <div class="guide-text"><p>Le nom t’échappe, mais tu reconnaîtrais la boîte entre mille. Ouvre Jaquettes, agrandis l’aperçu et choisis ton édition. L’image reste sur ton téléphone.</p><a href="assets/guide-covers.png" data-href-en="assets/guide-covers-en.png" data-lightbox="Choisir une jaquette · Capture de l’application">Voir l’écran des jaquettes</a><span class="fr-guide-extra"> · <a href="assets/jaquettes-affiche.webp" data-lightbox="Associer une jaquette à son jeu">Agrandir la fiche illustrée</a></span></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="reprendre" data-art-en="assets/guide-manage-en.png" data-art="assets/reprendre.webp">
+            <details name="guide" class="guide-entry" data-guide="reprendre" data-art="assets/reprendre.webp" data-art-alt="Une cartouche violette flotte au-dessus d’un point de sauvegarde doré.">
               <summary><i class="ico flag-icon" aria-hidden="true"></i><span>Reprends ta partie</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Tu t’arrêtes devant le château&nbsp;? Ouvre Pause et choisis «&nbsp;Sauvegarder la partie&nbsp;». Depuis l’accueil, retrouve ton dernier jeu. Pour revenir à l’endroit enregistré, choisis «&nbsp;Charger ma sauvegarde&nbsp;» dans Pause.</p><a href="assets/reprendre-affiche.webp" data-href-en="assets/guide-manage-en.png" data-lightbox="Retrouver ta dernière partie">Agrandir la fiche illustrée</a></div>
+              <div class="guide-text"><p>Tu t’arrêtes devant le château&nbsp;? Ouvre Pause et choisis «&nbsp;Sauvegarder la partie&nbsp;». Depuis l’accueil, retrouve ton dernier jeu. Pour revenir à l’endroit enregistré, choisis «&nbsp;Charger ma sauvegarde&nbsp;» dans Pause.</p><a href="assets/guide-resume-fr.webp" data-href-en="assets/guide-resume-en.webp" data-lightbox="Bibliothèque · Capture de l’application">Voir la bibliothèque</a><span class="fr-guide-extra"> · <a href="assets/reprendre-affiche.webp" data-lightbox="Retrouver ta dernière partie">Agrandir la fiche illustrée</a></span></div>
             </details>
           </div>
-          <a class="guide-art" id="guide-art" href="assets/guide-add.webp" data-href-en="assets/guide-add-en.png" data-lightbox="Ajouter un jeu · Capture de l’application" aria-label="Voir l’écran d’ajout">
+          <a class="guide-art" id="guide-art" href="assets/importer.webp" data-lightbox="Ajoute tes propres jeux" aria-label="Agrandir la fiche illustrée sur l’importation des jeux">
             <img id="guide-picture" src="assets/importer.webp" width="900" height="549" loading="lazy" alt="Trois cartouches à étiquette OVNI dans un coffret bleu translucide.">
             <span class="enlarge"><i class="ico zoom-icon" aria-hidden="true"></i></span>
           </a>

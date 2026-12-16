@@ -128,13 +128,6 @@ document.querySelectorAll(".play-carousel").forEach(setupPlayCarousel);
 
 const guideImage = document.getElementById("guide-picture");
 const guideArt = document.getElementById("guide-art");
-const guideAlts = {
-  importer: "Des cartouches dans un coffret.",
-  consoles: "Les consoles disponibles dans l’application.",
-  commandes: "L’éditeur de commandes de la Mega Drive.",
-  jaquettes: "Trois jaquettes illustrées.",
-  reprendre: "Une cartouche violette flotte au-dessus d’un point de sauvegarde doré."
-};
 const guides = Array.from(document.querySelectorAll(".guide-entry"));
 guides.forEach((guide) => {
   guide.addEventListener("toggle", () => {
@@ -147,12 +140,15 @@ guides.forEach((guide) => {
   });
 });
 function showGuide(guide) {
-  const link = guide.querySelector(".guide-text a");
-  guideImage.src = uiText(guide.dataset.art, guide.dataset.artEn);
-  guideImage.alt = uiText(guideAlts[guide.dataset.guide], link.dataset.lightbox);
-  guideArt.href = link.href;
-  guideArt.dataset.lightbox = link.dataset.lightbox;
-  guideArt.setAttribute("aria-label", uiText("Agrandir « " + link.dataset.lightbox + " »", "Enlarge · " + link.dataset.lightbox));
+  // La vignette et son agrandissement partagent le même dessin en FR et EN.
+  // Seul le lien dans le texte ouvre la capture localisée de l’application.
+  const {art, artAlt} = guide.dataset;
+  const title = guide.querySelector("summary span").textContent.trim();
+  if (guideImage.getAttribute("src") !== art) guideImage.src = art;
+  guideImage.alt = artAlt;
+  guideArt.href = art;
+  guideArt.dataset.lightbox = title;
+  guideArt.setAttribute("aria-label", uiText("Agrandir l’illustration « " + title + " »", "Enlarge illustration · " + title));
 }
 function currentGuide() { showGuide(guides.find(guide => guide.open) || guides[0]); }
 currentGuide();
@@ -263,7 +259,7 @@ document.addEventListener("click", (event) => {
   const title = link.dataset.lightbox;
   document.getElementById("media-title").textContent = title;
   const item = document.createElement("img");
-  item.alt = title;
+  item.alt = link === guideArt ? guideImage.alt : title;
   item.src = link.href;
   mediaContent.replaceChildren(item);
   mediaDialog.showModal();
