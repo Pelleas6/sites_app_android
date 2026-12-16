@@ -1,18 +1,17 @@
-@font-face{font-family:Fraunces;src:url(fonts/Fraunces_700Bold.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:Fraunces;src:url(fonts/Fraunces_700Bold_Italic.woff) format("woff");font-weight:700;font-style:italic;font-display:swap}
-@font-face{font-family:"DM Sans";src:url(fonts/DMSans_400Regular.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"DM Sans";src:url(fonts/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root {
-  --ink:#030f1a;
-  --deep:#041421;
-  --paper:#f8faf8;
-  --soft:#c2d1da;
-  --mist:#a8beca;
-  --aqua:#65efd6;
-  --rule:rgba(162,213,218,.18);
-  --serif:Fraunces,Georgia,serif;
-  --sans:"DM Sans",system-ui,sans-serif;
+  --ink:#08181f;
+  --deep:#0a1f29;
+  --paper:#f1faf9;
+  --soft:#c6d9df;
+  --mist:#adc5ce;
+  --aqua:#80e3ce;
+  --rule:#25424c;
+  --heading:Manrope,system-ui,sans-serif;
+  --sans:Inter,system-ui,sans-serif;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth; scroll-padding-top:12px}
@@ -30,28 +29,28 @@ svg {display:block; width:1.35em; height:1.35em; fill:none; stroke:currentColor;
 .skip {position:fixed; z-index:20; left:1rem; top:-10rem; background:var(--aqua); color:var(--ink); padding:12px 20px}
 .skip:focus {top:12px}
 p,h1,h2,h3,ul {margin:0}
-h1,h2 {font:700 clamp(38px,3.8vw,56px)/1.07 var(--serif); letter-spacing:-.043em; text-wrap:balance}
-em {font-style:italic; color:var(--aqua)}
+h1,h2 {font:700 clamp(38px,3.8vw,56px)/1.07 var(--heading); letter-spacing:-.043em; text-wrap:balance}
+em {font-style:normal; color:var(--aqua)}
 .wrap {width:min(87.5%,1240px); margin-inline:auto}
-header {position:relative; z-index:4; background:#03101c; border-bottom:1px solid var(--rule)}
+header {position:relative; z-index:4; background:var(--ink); border-bottom:1px solid var(--rule)}
 .bar,.foot,.brand,nav,nav a,.actions,.button,.more,.perks,.perks li,.kicker,.motion,.progress {display:flex; align-items:center}
 .bar,.foot,.progress {justify-content:space-between}
 .bar {height:82px}
-.brand {gap:.39em; font:700 29px/1 var(--serif); letter-spacing:-.045em}
-.brand span {display:grid; place-items:center; width:1.24em; aspect-ratio:1; border:1.6px solid; border-radius:.31em; color:var(--aqua); font-size:1.05em; font-style:italic; padding-right:.075em; padding-bottom:.02em}
-nav {gap:clamp(24px,3vw,48px); font-size:15px; color:#d5e0e6}
+.brand {gap:.39em; font:700 27px/1 var(--heading); letter-spacing:-.03em}
+.brand img {width:1.5em; border-radius:50%; border:1px solid #41626c}
+nav {gap:clamp(14px,2.1vw,36px); font-size:clamp(13px,1.08vw,15px); color:#d5e0e6}
 nav a {gap:8px; padding:10px 0}
 nav svg,.more svg:last-child {width:1em; height:1em}
 nav svg.nav-icon {width:1.28em; height:1.28em; color:var(--aqua)}
 nav .youtube,.watch .more .youtube {width:1.68em; height:1.68em}
 nav a:hover,.source:hover {color:var(--aqua)}
 .toggle {display:none}
-.button {display:inline-flex; justify-content:center; gap:11px; border-radius:999px; font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.15; padding:0 25px; min-height:56px; white-space:nowrap; border:1px solid transparent}
-.store-top {min-height:43px; padding:0 21px; font-size:14px; gap:9px; color:var(--aqua); border-color:#4bcdb5}
+.button {display:inline-flex; justify-content:center; gap:11px; border-radius:14px; font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.15; padding:0 25px; min-height:56px; white-space:nowrap; border:1px solid transparent}
+.store-top {min-height:43px; padding:0 21px; font-size:14px; gap:9px; color:var(--aqua); border-color:#579c96}
 .store-top svg {width:17px}
 .store-top:hover,.secondary:hover,.motion:hover,.dismiss:hover {background:#12333c; border-color:var(--aqua)}
 .primary {color:#032426; background:var(--aqua); box-shadow:0 5px 24px #31e7c120}
-.primary:hover {background:#94ffe8; box-shadow:0 5px 28px #31e7c137; transform:translateY(-2px)}
+.primary:hover {background:#a7f8e6; box-shadow:0 5px 28px #31e7c137; transform:translateY(-2px)}
 .secondary {background:#0b1c28a1; border-color:#6c8594; gap:8px; padding:0 22px}
 .secondary svg {width:19px}
 .kicker {gap:12px; color:var(--aqua); font-size:12px; font-weight:700; letter-spacing:.165em; text-transform:uppercase; line-height:1.4}
@@ -60,21 +59,51 @@ nav a:hover,.source:hover {color:var(--aqua)}
 .more:hover {color:white}
 .more svg:last-child {stroke-width:2}
 
-.hero {position:relative; isolation:isolate; overflow:hidden; overflow:clip; background:radial-gradient(ellipse at 68% 47%,#064454 0%,#031826 42%,transparent 68%),linear-gradient(115deg,#030f1a,#031320 74%,#02121b)}
-.stage {position:relative; display:flex; flex-direction:column; justify-content:center; min-height:clamp(590px,46vw,700px); padding:64px 0 74px}
-.intro,.pitch {width:53%; position:relative; z-index:1; pointer-events:none}
-.actions a,.pitch p,#pricing,h1,.kicker,.perks {pointer-events:auto}
-h1 {font-size:clamp(64px,6.65vw,96px); line-height:1.01; letter-spacing:-.055em; margin:23px 0 24px; text-wrap:nowrap}
-h1 em {letter-spacing:-.052em; word-spacing:.052em}
-.pitch>p {font-size:clamp(17px,1.36vw,20px); color:var(--soft); line-height:1.55; max-width:min(91%,25.5em); text-wrap:pretty}
-.actions {gap:14px; margin-top:32px}
+/* The Android gallery is distinct from the illustrations that power the web quiz. */
+.hero {background:radial-gradient(ellipse 42% 70% at 75% 46%,#103942,transparent 90%)}
+.showcase {display:grid; grid-template-columns:48% 49%; justify-content:space-between; align-items:center; padding:48px 0 34px}
+.intro {align-self:end}
+h1 {font-size:clamp(40px,5.25vw,75px); line-height:1.07; letter-spacing:-.052em; margin:21px 0 24px; text-wrap:nowrap}
+.pitch {align-self:start; grid-column:1; min-width:0}
+.pitch>p,.atlas-intro>p:last-child,.invitation>p:not(.kicker) {font-size:clamp(17px,1.36vw,20px); color:var(--soft); line-height:1.55; max-width:26em; text-wrap:pretty}
+.actions {gap:14px; margin-top:32px; flex-wrap:wrap}
 #pricing,#quiz-note {display:block; margin-top:12px; color:var(--soft); font-size:14px; line-height:1.45; text-wrap:balance}
 #pricing strong {color:var(--aqua)}
 #pricing span,#quiz-note span,#quiz-invite .button span span {display:inline-block}
-.perks {list-style:none; padding:0; margin-top:24px; color:#c8d8e0; font-size:14px; width:fit-content}
-.perks li {gap:9px; line-height:1.1; white-space:nowrap}
-.perks li+li {border-left:1px solid #2e4653; margin-left:21px; padding-left:21px}
-.perks svg {color:var(--aqua); width:20px; height:20px}
+.read-intro {margin-top:22px}
+.perks {list-style:none; padding:25px 0; color:var(--soft); font-size:clamp(14px,1.18vw,16px); justify-content:space-evenly; border-block:1px solid var(--rule)}
+.perks li {gap:11px; line-height:1.3}
+.perks svg {color:var(--aqua); width:21px; height:21px}
+
+.preview {grid-area:1 / 2 / span 2; min-width:0; justify-self:center; width:100%}
+#edition {font:700 13px/1.35 var(--sans); text-align:center; letter-spacing:.02em; color:var(--mist); margin:0 0 15px}
+.screens {position:relative; aspect-ratio:1.23; touch-action:pan-y pinch-zoom}
+.capture {display:block; position:absolute; top:50%; left:50%; width:36.5%; aspect-ratio:393/852; border-radius:9% / 4.15%; overflow:hidden; background:#0a1520; box-shadow:0 12px 32px #0006; outline:1px solid #628087; outline-offset:0; cursor:zoom-in; transform:translate(-50%, -50%); transition:transform .32s ease, box-shadow .22s}
+.capture img {width:100%; height:100%; object-fit:contain}
+.capture[data-place=previous] {transform:translate(-144%, -50%) scale(.805)}
+.capture[data-place=next] {transform:translate(44%, -50%) scale(.805)}
+.capture[data-place=current] {z-index:1; outline-color:#99ccc5; box-shadow:0 8px 26px #001017b3,0 0 0 4px #0e2429,0 0 0 5px #4e7778}
+.capture:is(:hover,:focus-visible) {outline:2px solid var(--aqua); outline-offset:3px}
+.viewer-nav,.viewer-nav button,.viewer-nav span {display:flex; align-items:center; justify-content:center; gap:9px}
+.viewer-nav {width:fit-content; margin:18px auto 0; font-size:14px; line-height:1.2; font-weight:700}
+.viewer-nav button {min-width:44px; min-height:44px; border-radius:50%; border:1px solid var(--rule); color:var(--aqua)}
+.viewer-nav [data-step="-1"] svg {transform:rotate(180deg)}
+.viewer-nav .enlarge {border-color:transparent; min-width:225px; color:var(--paper); border-radius:14px}
+.viewer-nav .enlarge svg {width:17px; color:var(--aqua)}
+.viewer-nav button:is(:hover,:focus-visible) {background:#12333c; border-color:#70a59c}
+.viewer-nav b {color:var(--aqua); font-size:.88em; font-variant-numeric:tabular-nums; white-space:nowrap}
+#viewer {width:min(97vw,530px); max-width:none; max-height:98dvh; padding:6px 12px 13px; overflow:auto; background:#07151e}
+#viewer .viewer-nav {justify-content:space-between; margin:0 0 9px; width:100%}
+#viewer .dismiss {position:static; flex:none}
+#viewer>img {width:auto; height:min(86dvh,calc(98dvh - 92px)); max-width:100%; margin:auto; object-fit:contain; touch-action:pan-y pinch-zoom}
+#viewer::backdrop {background:#010a10ed}
+#capture-label {flex:1; text-align:center}
+
+.anatomy {position:relative; isolation:isolate; overflow:hidden; overflow:clip; background:radial-gradient(ellipse at 68% 47%,#064454 0%,#08181f 62%,transparent 73%)}
+.stage {position:relative; display:flex; flex-direction:column; justify-content:center; min-height:clamp(540px,46vw,680px); padding:60px 0}
+.atlas-intro {position:relative; width:48%; z-index:1}
+.atlas-intro h2,.invitation h2 {margin:19px 0 23px}
+.atlas-intro>p:last-child {max-width:22em}
 .portrait {position:absolute; isolation:isolate; width:min(71%,880px); left:76%; top:53%; transform:translate(-50%,-50%); aspect-ratio:1402/1122; font-size:clamp(12px,.94vw,14px)}
 .portrait img {position:absolute; inset:0; z-index:-1; height:100%; object-fit:cover; mask-image:linear-gradient(to right,transparent 0,#000 25%,#000 92%,transparent),linear-gradient(to bottom,transparent 0,#000 7%,#000 79%,transparent 100%); mask-composite:intersect}
 .pin {position:absolute; display:flex; align-items:center; min-height:44px; transform:translateY(-50%); padding:0 0 0 12px; white-space:nowrap; text-shadow:0 1px 5px #02131b; font-weight:700; line-height:1.1}
@@ -93,7 +122,7 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .cheek i::after {animation-delay:.4s}
 .neck {flex-direction:row-reverse; padding:0 12px 0 0; right:calc(42% - 22px); top:76%; --lead:clamp(76px,10vw,142px)}
 .neck i::after {animation-delay:.8s}
-.hero::after {content:""; position:absolute; inset:auto 0 0; height:13%; pointer-events:none; background:linear-gradient(transparent,var(--ink))}
+.anatomy::after {content:""; position:absolute; inset:auto 0 0; height:13%; pointer-events:none; background:linear-gradient(transparent,var(--ink))}
 .portrait img:not([hidden]) {animation:scan-in .44s ease-out}
 @keyframes scan-in {from {opacity:.55; filter:brightness(1.48) saturate(.68)}}
 .portrait .pin {--pin-pad:22px; top:var(--pin-y)}
@@ -107,13 +136,13 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .layers button:hover,.modes button:hover {background:#13313d; color:var(--aqua)}
 .layers button[aria-pressed=true],.modes button[aria-pressed=true],.modes button.active {background:var(--aqua); color:#042427; box-shadow:0 2px 12px #65efd624}
 
-.atlas {padding:48px 0 90px; border-top:1px solid var(--rule)}
+.atlas {padding:58px 0 84px; border-top:1px solid var(--rule)}
 .section-head {display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:30px}
 .section-head p {font-size:16px; color:var(--mist)}
 .gallery {display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(13px,1.55vw,24px)}
 .organ {position:relative; overflow:hidden; border:1px solid var(--rule); border-radius:21px; background:#010c17; text-align:left; isolation:isolate; aspect-ratio:1/1.2}
 .organ img {position:absolute; inset:4% 0 auto; z-index:-1; width:94%; margin:auto; mask-image:radial-gradient(ellipse closest-side,#000 86%,transparent 110%); transition:transform .55s cubic-bezier(.2,.72,.24,1)}
-.organ span {display:flex; align-items:center; justify-content:space-between; position:absolute; inset:auto 0 0; padding:22% 7.5% 7.5%; background:linear-gradient(transparent,#031321f0 63%,#031321); font:700 clamp(20px,1.82vw,27px)/1.15 var(--serif); letter-spacing:-.04em}
+.organ span {display:flex; align-items:center; justify-content:space-between; position:absolute; inset:auto 0 0; padding:22% 7.5% 7.5%; background:linear-gradient(transparent,#031321f0 63%,#031321); font:700 clamp(20px,1.82vw,27px)/1.15 var(--heading); letter-spacing:-.04em}
 .organ i,.dismiss,.poster i {display:grid; place-items:center; border-radius:50%; border:1px solid #6abfb969; background:rgba(10,32,42,.72); color:var(--aqua)}
 .organ i {flex:none; width:1.45em; height:1.45em}
 .organ svg {width:.82em; height:.82em}
@@ -124,14 +153,14 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .to-zoom {margin:25px auto 0}
 .atlas-examples {display:grid; grid-template-columns:1fr 1fr; gap:5%; margin-top:38px}
 .atlas-examples article {display:flex; flex-direction:column; border-top:1px solid var(--rule); padding-top:24px}
-.atlas-examples h3 {font:700 clamp(20px,1.8vw,26px)/1.22 var(--serif); letter-spacing:-.03em; text-wrap:balance}
+.atlas-examples h3 {font:700 clamp(20px,1.8vw,26px)/1.22 var(--heading); letter-spacing:-.03em; text-wrap:balance}
 .atlas-examples p {margin:12px 0 6px; color:var(--soft); max-width:60ch; text-wrap:pretty}
 .atlas-examples .more {margin-top:auto}
 .organ:hover,.organ:focus-visible {border-color:#5cd9cb9c}
 .organ:hover img {transform:scale(1.07)}
 .organ:hover i,.poster:hover i {color:var(--ink); background:var(--aqua)}
 
-.quiz {position:relative; overflow:hidden; overflow:clip; border-block:1px solid var(--rule); background:#041422}
+.quiz {position:relative; overflow:hidden; overflow:clip; border-block:1px solid var(--rule); background:#0b1c26}
 .quiz-layout,.app {display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7%}
 .quiz-layout {min-height:clamp(550px,46vw,650px); position:relative; align-content:center; row-gap:0}
 .quiz-heading {grid-column:2; z-index:1; padding-top:54px}
@@ -155,7 +184,7 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .hint:hover {background:#134351}
 #clue {line-height:1.45; color:#ffe0a6; font-size:15px; margin-top:14px}
 .medal {width:min(58%,348px); padding:7px; display:grid; background:conic-gradient(var(--aqua) var(--score),#284451 var(--score)); box-shadow:0 0 64px #14b1a733}
-.medal span {border-radius:50%; display:grid; place-items:center; background:radial-gradient(at 50% 70%,#0b3944,var(--ink)); font:italic 700 clamp(46px,6.8vw,98px)/1 var(--serif); color:var(--aqua)}
+.medal span {border-radius:50%; display:grid; place-items:center; background:radial-gradient(at 50% 70%,#0b3944,var(--ink)); font:700 clamp(46px,6.8vw,98px)/1 var(--heading); color:var(--aqua)}
 .game {grid-column:2; min-width:0; padding:0 0 54px; z-index:1}
 .app h2 {margin:14px 0 22px}
 .progress {gap:18px; color:var(--mist); font-size:14px}
@@ -186,8 +215,20 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 #quiz-invite .button {margin-top:15px; padding:11px 20px; white-space:normal; text-align:center; line-height:1.25}
 #quiz-note {margin:10px 0 20px; font-size:13px}
 
-.app {padding:100px 0}
-.about .kicker img {width:36px; border-radius:10px}
+.brochure {background:radial-gradient(ellipse at 28% 52%,#143c40,transparent 54%); border-bottom:1px solid var(--rule)}
+.spread {display:grid; grid-template-columns:46% 48%; justify-content:space-between; align-items:center; padding:80px 0}
+.cover {width:min(100%,440px); justify-self:center; box-shadow:0 14px 40px #020e13b0,0 0 0 1px #617e83; border-radius:4px; background:#08181f}
+.cover:hover {transform:translateY(-3px); box-shadow:0 14px 40px #020e13b0,0 0 0 2px var(--aqua)}
+.invitation h2 {max-width:13em}
+.invitation .kicker svg {height:21px; width:21px}
+.invitation .primary svg:last-child {width:16px}
+.document-info {display:flex; align-items:center; flex-wrap:wrap; gap:0 20px; margin-top:12px}
+#pdf-format {color:var(--mist); font-size:14px}
+#copy-pdf {font-size:14px; gap:7px}
+#pdf-address {display:block; width:100%; min-width:0; border:1px solid var(--rule); border-radius:8px; padding:10px; font:400 16px/1.5 var(--sans); background:var(--ink); color:var(--paper)}
+@media (max-width:760px) {.document-info {justify-content:center}}
+.app {padding:90px 0}
+.about .kicker img {width:36px; border-radius:50%}
 .about>p:not(.kicker) {font-size:17px; color:var(--soft); margin-bottom:16px; max-width:32em}
 .about .button {margin-top:12px}
 .about small {display:block; font-size:13px; color:var(--mist); margin-top:13px}
@@ -199,12 +240,12 @@ h1 em {letter-spacing:-.052em; word-spacing:.052em}
 .poster i .youtube {width:100%; height:100%}
 .poster:hover i {background:none; transform:scale(1.08)}
 .poster span svg {display:inline-block; width:1.04em; height:1.04em; margin-left:.3em; vertical-align:-.16em}
-.poster span {position:absolute; z-index:1; bottom:7%; left:6%; font:700 clamp(18px,1.8vw,26px) var(--serif); letter-spacing:-.02em}
+.poster span {position:absolute; z-index:1; bottom:7%; left:6%; font:700 clamp(18px,1.8vw,26px) var(--heading); letter-spacing:-.02em}
 .watch .more {margin:13px auto 0}
 footer {padding:38px 0; border-top:1px solid var(--rule); background:var(--deep)}
 footer .brand {font-size:23px}
 footer p {color:var(--mist); font-size:13px; margin-top:18px}
-footer nav {font-size:14px}
+footer nav {font-size:14px; flex-wrap:wrap; justify-content:center; row-gap:0}
 
 dialog {max-width:min(92vw,840px); max-height:90dvh; padding:0; border-radius:24px; border:1px solid #315567; background:var(--deep); color:var(--paper); overscroll-behavior:contain}
 dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
@@ -239,14 +280,16 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   #choices button {font-size:15px}
   .stage {min-height:clamp(530px,54vw,590px); padding:54px 0}
   .portrait {width:75%; top:51%; left:75%}
-  h1 {font-size:6.8vw}
+  .showcase {padding:42px 0 30px}
+  .spread {padding:66px 0}
+  .bar nav {gap:17px}
+  .bar nav a {gap:6px}
+  .bar nav .nav-icon {display:none}
   .bar {height:74px}
   .brand {font-size:26px}
   .actions {gap:11px}
   .actions .button {min-height:51px; padding:0 18px; font-size:15px; gap:8px}
   .pitch>p {font-size:17px; max-width:23em}
-  .perks li+li {margin-left:15px; padding-left:15px}
-  .perks {font-size:13px}
   .pin span {padding:8px 10px}
   .temple {--lead:clamp(38px,16vw - 100px,84px)}
   .cheek {--lead:clamp(62px,20vw - 108px,110px)}
@@ -270,19 +313,26 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   #pricing {font-size:13px}
   #quiz-invite .button {font-size:15px; padding-inline:16px}
   .wrap {width:91%}
-  .bar nav {gap:clamp(11px,1.8vw,20px); font-size:clamp(13px,1.5vw,14px)}
+  .bar nav {gap:clamp(11px,1.8vw,18px); font-size:13px}
   .bar nav a {gap:6px}
   .store-top {padding:0 16px}
   .bar .brand {font-size:24px}
-  .hero {background:radial-gradient(ellipse at 68% 47%,#064454 0%,#031826 42%,transparent 68%),var(--ink)}
+  .anatomy {background:radial-gradient(ellipse at 68% 47%,#064454 0%,#031826 42%,transparent 68%),var(--ink)}
   .stage {min-height:480px}
-  .pitch>p {font-size:16px; max-width:93%}
+  .pitch>p,.atlas-intro>p:last-child,.invitation>p:not(.kicker) {font-size:16px; max-width:98%}
+  h1 {margin:17px 0}
+  .showcase {padding:42px 0 34px}
+  .read-intro {margin-top:13px}
+  .atlas-intro h2 {font-size:4.15vw}
+  .section-head h2 {font-size:3.85vw}
+  .viewer-nav {font-size:13px; gap:6px}
+  .viewer-nav .enlarge {min-width:207px}
+  .bar nav a .youtube {width:1.3em}
   .kicker {letter-spacing:.13em; font-size:11px; gap:9px}
-  .actions,.perks {margin-top:24px}
-  .actions .button {min-height:48px; padding:0 14px; font-size:14px; gap:7px}
-  .perks {font-size:12px}
+  .actions {margin-top:24px; gap:9px}
+  .actions .button {min-height:48px; padding:0 12px; font-size:13px; gap:6px}
+  .perks {font-size:13px}
   .perks li {gap:7px}
-  .perks li+li {margin-left:12px; padding-left:12px}
   .perks svg {width:17px; height:17px}
   .portrait {width:78%; left:74%}
   .pin {font-size:11px}
@@ -347,13 +397,29 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .bar nav {display:none; position:absolute; inset:100% 0 auto; padding:10px 5% 19px; background:#051723; border-block:1px solid var(--rule); box-shadow:0 18px 22px #0005}
   .bar nav.open {display:block}
   .bar nav a {font-size:17px; gap:13px; padding:12px 2px}
-  .hero {background:radial-gradient(ellipse at 53% 43%,#064754 0,transparent 58%),var(--ink)}
-  .stage {padding:35px 0 42px; align-items:center; text-align:center}
-  .intro,.pitch {width:100%}
-  .intro .kicker,.actions,.perks {justify-content:center}
+  .anatomy {background:radial-gradient(ellipse at 53% 43%,#064754 0,transparent 58%),var(--ink)}
+  .bar nav .nav-icon {display:block}
+  .hero {background:radial-gradient(ellipse 74% 30% at 50% 40%,#113d43,transparent)}
+  .showcase {padding:24px 0 22px; display:flex; flex-direction:column; text-align:center}
+  .intro,.pitch,.atlas-intro {width:100%}
+  .preview {width:min(100%,420px); margin:15px auto 10px}
+  #edition {font-size:12px; margin:0 0 10px}
+  .capture[data-place=current] {box-shadow:0 6px 18px #001017b3,0 0 0 2px #0e2429,0 0 0 3px #4e7778}
+  .viewer-nav {margin-top:11px}
+  .stage {padding:38px 0 35px; align-items:center; text-align:center}
+  .intro .kicker,.atlas-intro .kicker,.actions {justify-content:center}
+  .read-intro {margin:4px auto 0; font-size:14px}
+  .atlas-intro h2,.section-head h2 {font-size:clamp(30px,8.35vw,42px)}
+  .atlas-intro h2 {margin:12px 0 15px}
+  .atlas-intro>p:last-child {margin:auto; max-width:28em; text-wrap:balance; font-size:15px}
+  .spread {padding:48px 0; display:flex; flex-direction:column; gap:35px; text-align:center}
+  .cover {width:min(84%,360px)}
+  .invitation .kicker {justify-content:center}
+  .invitation h2 {margin:13px auto 15px; text-wrap:balance}
+  .invitation>p:not(.kicker) {font-size:15px; margin:auto; text-wrap:balance}
   .kicker {font-size:10px}
   .kicker svg {height:19px; width:34px}
-  h1 {font-size:clamp(40px,11.9vw,70px); margin:14px 0 0; line-height:1.02}
+  h1 {font-size:clamp(32px,10.6vw,63px); margin:13px 0 0; line-height:1.06}
   .portrait {position:relative; width:min(113vw,578px); inset:auto; margin:4px 0 max(-54px,-10vw); transform:none; font-size:11px}
   .portrait img {mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 73%,transparent 97%),linear-gradient(to right,transparent,#000 22%,#000 83%,transparent); mask-composite:intersect}
   .pin {font-size:clamp(10px,2.7vw,12px)}
@@ -365,11 +431,10 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .cheek {--lead:min(12vw,66px); left:calc(56.5% - 20px)}
   .neck {--lead:min(16vw,96px); right:calc(42% - 20px); top:74%}
   .pitch>p {font-size:clamp(15px,3.8vw,17px); margin:auto; max-width:26em; text-wrap:balance}
-  .actions {gap:10px; margin-top:21px}
-  .actions .button {font-size:clamp(13px,3.45vw,16px); min-height:49px; padding:0 clamp(12px,3.6vw,22px)}
-  .perks {margin:23px auto 0}
-  .perks li {gap:6px}
-  .perks li+li {margin-left:11px; padding-left:11px}
+  .actions {gap:10px; margin-top:17px}
+  .actions .button {font-size:clamp(13px,3.38vw,16px); min-height:49px; padding:0 clamp(10px,3.1vw,22px)}
+  .perks {display:grid; grid-template-columns:repeat(2,auto); padding:19px 0; gap:12px 16px; justify-content:space-evenly}
+  .perks li {gap:7px}
   .atlas {padding:34px 0 50px}
   h2 {font-size:clamp(32px,8.25vw,42px)}
   .section-head {display:block; text-align:center; margin-bottom:23px}
@@ -426,9 +491,12 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   .bar .brand {font-size:20px}
   .store-top {padding-inline:10px; font-size:12px}
   .actions {gap:7px}
-  .actions .button {padding:0 11px; font-size:12px; gap:5px; min-height:46px}
-  .perks li+li {margin-left:7px; padding-left:7px}
-  .perks li {font-size:11px; gap:4px}
+  .actions .button {padding:0 8px; font-size:12px; gap:5px; min-height:46px}
+  .viewer-nav .enlarge {min-width:0; padding:0 4px}
+  .viewer-nav,#viewer .viewer-nav {font-size:12px}
+  #capture-label {flex-direction:column; gap:2px}
+  #viewer {padding-inline:7px}
+  .perks li {font-size:12px; gap:6px}
   .perks svg {width:15px}
   .temple {--lead:4vw}
   .cheek {--lead:9vw}
@@ -438,8 +506,12 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
 }
 @media (max-width:330px) {
   .store-top {gap:5px; font-size:11px}
-  .actions {flex-direction:column}
-  .actions .button {width:90%; font-size:14px}
+  .actions {gap:6px}
+  .actions .button {font-size:12px; padding:0 7px}
+  .pitch .secondary svg,.bar .store-top svg {display:none}
+  .perks {column-gap:5px}
+  .viewer-nav {font-size:11.5px}
+  .viewer-nav span {gap:4px}
   .answers {grid-template-columns:1fr}
   .pin span {padding-inline:6px}
 }

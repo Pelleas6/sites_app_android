@@ -16,27 +16,32 @@
 <script>
   const frame = document.querySelector('iframe');
   const statusText = document.querySelector('output');
-  const widths = [320,360,390,412,480,600,740,760,761,768,820,940,941,1024,1121,1280,1440,1920];
+  const widths = [320,330,331,360,375,380,381,390,393,412,430,480,600,740,760,761,768,820,940,941,1024,1120,1121,1280,1366,1440,1920];
   const options = [];
   function measure() {
     const doc = frame.contentDocument;
     const root = doc.documentElement;
     const failures = [];
     if (root.scrollWidth > root.clientWidth) failures.push('débordement horizontal');
-    for (const element of doc.querySelectorAll('h1, .actions, .pin, .perks, .organ, .answers button, .motion, nav a, .button, .layers, .modes, .to-zoom')) {
+    for (const element of doc.querySelectorAll('h1, .actions, .pin, .perks, .organ, .answers button, .motion, nav a, .button, .layers, .modes, .more, .capture, .viewer-nav, .cover, .brand')) {
       const r = element.getBoundingClientRect();
-      if (r.width && (r.left < -1 || r.right > root.clientWidth+1)) failures.push(element.innerText);
+      if (r.width && (r.left < -1 || r.right > root.clientWidth+1)) failures.push(element.innerText || element.getAttribute('aria-label') || element.className);
     }
+    const shots = [...doc.querySelectorAll('.capture:not([hidden])')]
+      .map(node => node.getBoundingClientRect()).sort((a,b) => a.left - b.left);
+    if (shots.length !== 3 || shots[0].right > shots[1].left || shots[1].right > shots[2].left) failures.push('captures superposées');
+    const title = doc.querySelector('h1');
+    if (title.scrollWidth > title.clientWidth + 2) failures.push('titre trop large');
     if (doc.querySelectorAll('.answers button').length !== 4) failures.push('réponses absentes');
     const scene = doc.querySelector('.vessel').getBoundingClientRect();
     const isMobile = frame.contentWindow.matchMedia('(max-width:760px)').matches;
     if (isMobile && Math.abs(scene.left + scene.right - root.clientWidth) > 2) failures.push('centrage du vaisseau');
-    const label = doc.querySelector('.neck').getBoundingClientRect();
-    const actions = doc.querySelector('.actions').getBoundingClientRect();
-    const last = doc.querySelector('.actions a:last-child').getBoundingClientRect();
-    if (label.bottom > actions.top && label.top < actions.bottom && label.left < last.right) failures.push('repère au-dessus du bouton de quiz');
-    const layers = doc.querySelector('.layers').getBoundingClientRect();
-    if (layers.left < actions.right && layers.top < actions.bottom && actions.top < layers.bottom) failures.push('contrôles et boutons superposés');
+    const info = doc.querySelector('.atlas-intro').getBoundingClientRect();
+    const neck = doc.querySelector('.neck').getBoundingClientRect();
+    if (neck.left < info.right && neck.top < info.bottom && info.top < neck.bottom) failures.push('repère au-dessus du texte');
+    const copy = doc.querySelector('.pitch').getBoundingClientRect();
+    const capture = doc.querySelector('.preview').getBoundingClientRect();
+    if (capture.left < copy.right - 1 && capture.top < copy.bottom - 1 && copy.top < capture.bottom - 1) failures.push('galerie au-dessus des boutons');
     const top = doc.querySelectorAll('.bar > :not(.toggle)');
     if (!isMobile) {
       const [brand, nav, play] = Array.from(top, node => node.getBoundingClientRect());
@@ -57,9 +62,43 @@
     statusText.textContent = w+' px · '+(issues.join(', ') || 'OK');
     return issues;
   }
+  async function checkPreview(doc) {
+    const next = doc.querySelector('.preview [data-step="1"]');
+    const enlarge = doc.querySelector('.preview .enlarge');
+    if (!next || !enlarge) throw new Error('galerie absente');
+    const visited = new Set();
+    for (let i=0; i<6; i++) {
+      const current = doc.querySelector('.capture[data-place=current]');
+      visited.add(current.href);
+      const thumb = current.querySelector('img');
+      thumb.loading = 'eager';
+      await thumb.decode();
+      enlarge.click();
+      const viewer = doc.querySelector('#viewer');
+      if (!viewer.open || viewer.querySelector('img').src !== current.href) throw new Error('agrandissement');
+      const controls = viewer.querySelector('.viewer-nav');
+      if (controls.scrollWidth > controls.clientWidth + 1) throw new Error('barre de la galerie');
+      viewer.querySelector('.dismiss').click();
+      if (viewer.open) throw new Error('fermeture de la capture');
+      next.click();
+    }
+    if (visited.size !== 6) throw new Error('parcours des captures');
+    const links = [...doc.querySelectorAll('a[type="application/pdf"]')];
+    const download = links.find(a => a.hasAttribute('download'));
+    if (!download || links.length < 5 || !links.every(a => a.href === download.href)) throw new Error('liens de la brochure');
+    const cover = doc.querySelector('.cover img');
+    cover.loading = 'eager';
+    await cover.decode();
+    const pdf = await fetch(download.href, {method:'HEAD'});
+    if (!pdf.ok || !pdf.headers.get('content-type')?.includes('application/pdf')) throw new Error('type ou disponibilité du PDF');
+  }
   frame.addEventListener('load',async () => {
     if (options.length || !frame.contentDocument.querySelector('main')) return;
     await frame.contentDocument.fonts.ready;
+    // Geometry checks must sample the final positions, not a transition between captures.
+    const still = frame.contentDocument.createElement('style');
+    still.textContent = '.capture {transition:none!important}';
+    frame.contentDocument.head.append(still);
     widths.forEach(w => {
       const button = document.createElement('button');
       button.textContent=w;
@@ -67,7 +106,6 @@
       button.onclick=()=>show(w);
       statusText.before(button);
     });
-    const failed = [];
     const views = Array.from(frame.contentDocument.querySelectorAll('[data-layer]'));
     const issues = new Map();
     for (const layer of [...views].reverse()) {
@@ -75,14 +113,17 @@
       for (const w of widths) {
         const errs = show(w);
         if (!errs.length) continue;
-        if (!failed.includes(w)) failed.push(w);
         issues.set(layer.innerText + ' ' + w, errs.join(' · '));
       }
     }
-    document.querySelector('#summary').textContent = failed.length
-      ? 'À vérifier · ' + Array.from(issues).join(' / ')
-      : widths.length + ' largeurs vérifiées · 3 vues';
+    show(320);
+    try { await checkPreview(frame.contentDocument); }
+    catch (error) { issues.set('Aperçu', error.message); }
     show(390);
+    still.remove();
+    document.querySelector('#summary').textContent = issues.size
+      ? 'À vérifier · ' + Array.from(issues).join(' / ')
+      : widths.length + ' largeurs vérifiées · 3 vues · 6 captures · brochure PDF';
   });
   // The preview should always use the current deployment, even after a cached test.
   frame.src = '../?audience_test=1&apercu=' + Date.now();

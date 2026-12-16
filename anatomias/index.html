@@ -3,31 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#03121e">
+  <meta name="theme-color" content="#08181f">
   <meta name="color-scheme" content="dark">
   <title>Anatomias · Atlas d’anatomie 3D et quiz sur Android</title>
-  <meta name="description" content="Essaie le quiz gratuit de 5 questions. Découvre Anatomias, l’appli Android payante avec un atlas 3D, 124 fiches et 487 questions hors ligne, sans publicité.">
+  <meta name="description" content="Explore le corps humain en 3D avec Anatomias. Essaie le quiz gratuit et feuillette la brochure. L’appli Android payante fonctionne hors ligne, sans publicité.">
   <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/anatomias/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Anatomias">
   <meta property="og:title" content="Anatomias · Explore le corps humain">
-  <meta property="og:description" content="De la surface de la peau à l’intérieur d’un vaisseau, découvre l’anatomie en 3D et essaie le quiz.">
+  <meta property="og:description" content="Du cœur aux poumons, découvre l’atlas 3D sur Android. Ouvre la brochure interactive ou commence par un quiz gratuit de cinq questions.">
   <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/anatomias/">
-  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/anatomias/assets/partage.jpg">
+  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/anatomias/assets/apercu-android.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="628">
-  <meta property="og:image:alt" content="Visage anatomique illustré de profil, muscles et vaisseaux éclairés de turquoise.">
+  <meta property="og:image:alt" content="Anatomias sur Android, le cœur en 3D et la respiration dans l’application.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="preload" href="fonts/Fraunces_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="fonts/Fraunces_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="preload" href="fonts/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="stylesheet" href="../metrics/audience.css?v=2">
   <script defer src="quiz.js?v=1"></script>
   <script defer src="../metrics/audience.js?v=3"></script>
-  <script defer src="site.js?v=5"></script>
+  <script defer src="site.js?v=6"></script>
   <script defer src="circulation.js"></script>
 </head>
 <body id="accueil">
@@ -56,16 +56,20 @@
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
     <symbol id="pulse" viewBox="0 0 48 24"><path d="M1 12h12l3.5-6 5 16L27 2l4.3 13 3-6 2 3H47"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   </svg>
 
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#accueil" aria-label="Anatomias, accueil"><span aria-hidden="true">A</span>Anatomias</a>
+      <a class="brand" href="#accueil" aria-label="Anatomias, accueil"><img src="assets/anatomias.webp" width="40" height="40" alt="">Anatomias</a>
       <nav id="navigation" aria-label="Navigation principale">
         <a href="#atlas"><svg class="nav-icon" aria-hidden="true"><use href="#book"/></svg>L’atlas</a>
         <a href="#quiz"><svg class="nav-icon" aria-hidden="true"><use href="#help"/></svg>Les quiz</a>
-        <a href="#application"><svg class="nav-icon" aria-hidden="true"><use href="#phone"/></svg>L’application</a>
+        <a href="#brochure"><svg class="nav-icon" aria-hidden="true"><use href="#document"/></svg>Brochure PDF</a>
+        <a href="#application"><svg class="nav-icon" aria-hidden="true"><use href="#phone"/></svg>L’appli</a>
         <a href="https://www.youtube.com/@Anatomias-3D-Quiz" target="_blank" rel="noopener"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>YouTube <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </nav>
       <a class="button store-top" data-store="menu" aria-describedby="pricing" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg>Google Play</a>
@@ -77,15 +81,70 @@
 
   <main id="contenu">
     <section class="hero" aria-labelledby="titre">
-      <div class="wrap stage">
+      <div class="wrap showcase">
         <div class="intro">
-          <p class="kicker"><svg aria-hidden="true"><use href="#pulse"/></svg>Atlas 3D &amp; quiz sur Android</p>
-          <h1 id="titre">Explore le<br><em>corps humain.</em></h1>
+          <p class="kicker"><svg aria-hidden="true"><use href="#pulse"/></svg>Atlas 3D et quiz sur Android</p>
+          <h1 id="titre">Le corps humain,<br><em>vu de l’intérieur.</em></h1>
+        </div>
+        <div class="preview" role="group" aria-labelledby="edition">
+          <h2 id="edition">Aperçu d’Anatomias 1.9.3</h2>
+          <div class="screens">
+            <a class="capture" data-label="Le cœur en 3D" href="ecrans/explorer.webp" aria-label="Agrandir la capture — Le cœur en 3D" data-place="current">
+              <img src="ecrans/explorer.webp" width="786" height="1704" alt="Le cœur derrière les côtes dans l’atlas interactif." fetchpriority="high">
+            </a>
+            <a class="capture" data-label="La respiration" href="ecrans/respiration.webp" aria-label="Agrandir la capture — La respiration" data-place="next">
+              <img src="ecrans/respiration.webp" width="393" height="800" alt="Animation des poumons et du diaphragme pendant l’inspiration." decoding="async">
+            </a>
+            <a class="capture" data-label="Le chapitre du cœur" href="ecrans/apprendre.webp" aria-label="Agrandir la capture — Le chapitre du cœur" hidden>
+              <img src="ecrans/apprendre.webp" width="393" height="852" alt="Chapitre Cœur et circulation, avec un accès au cours, à l’animation et au quiz." loading="lazy">
+            </a>
+            <a class="capture" data-label="La correction du quiz" href="ecrans/correction.webp" aria-label="Agrandir la capture — La correction du quiz" hidden>
+              <img src="ecrans/correction.webp" width="393" height="852" alt="Correction d’une question sur la vésicule biliaire avec le bouton Situer en 3D." loading="lazy">
+            </a>
+            <a class="capture" data-label="Ta progression" href="ecrans/progression.webp" aria-label="Agrandir la capture — Ta progression" hidden>
+              <img src="ecrans/progression.webp" width="393" height="852" alt="Reprise du quiz et de la dernière fiche depuis l’écran Progression." loading="lazy">
+            </a>
+            <a class="capture" data-label="Le corps entier" href="ecrans/corps.webp" aria-label="Agrandir la capture — Le corps entier" data-place="previous">
+              <img src="ecrans/corps.webp" width="786" height="1704" alt="Vue de face du corps entier avec le squelette et les organes." decoding="async">
+            </a>
+          </div>
+          <div class="viewer-nav" hidden>
+            <button type="button" data-step="-1" aria-label="Capture précédente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="enlarge" aria-haspopup="dialog">
+              <span aria-live="polite" aria-atomic="true"></span><svg aria-hidden="true"><use href="#expand"/></svg>
+            </button>
+            <button type="button" data-step="1" aria-label="Capture suivante"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="pitch">
+          <p>Où va le sang quand ton cœur se contracte&thinsp;? Suis son trajet en 3D, puis teste ce que tu as retenu.</p>
+          <div class="actions">
+            <a class="button primary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="accueil" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
+            <a class="button secondary" href="#quiz" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play"/></svg>Essayer le quiz</a>
+          </div>
+          <small id="pricing"><strong>Quiz web gratuit</strong> · <span>Appli Android payante,</span> sans pub ni compte</small>
+          <a class="more read-intro" href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf"><svg aria-hidden="true"><use href="#document"/></svg>Feuilleter la brochure PDF <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+      <ul class="wrap perks" aria-label="Dans la version 1.9.3 d’Anatomias">
+        <li><svg aria-hidden="true"><use href="#book"/></svg>124 fiches</li>
+        <li><svg aria-hidden="true"><use href="#help"/></svg>538 questions</li>
+        <li><svg aria-hidden="true"><use href="#globe"/></svg>8 langues</li>
+        <li><svg aria-hidden="true"><use href="#offline"/></svg>Accès hors ligne</li>
+      </ul>
+    </section>
+
+    <section class="anatomy" id="atlas" aria-labelledby="atlas-title">
+      <div class="wrap stage">
+        <div class="atlas-intro">
+          <p class="kicker"><svg aria-hidden="true"><use href="#pulse"/></svg>L’atlas interactif</p>
+          <h2 id="atlas-title">Quel muscle bouge<br><em>quand tu mâches&thinsp;?</em></h2>
+          <p>Passe des muscles au squelette ou aux nerfs. Touche un repère pour découvrir son rôle.</p>
         </div>
         <div class="portrait" role="group" aria-label="Repères anatomiques du visage et du cou">
-          <img fetchpriority="high" src="assets/portrait.webp" srcset="assets/portrait-m.webp 860w, assets/portrait.webp 1402w" sizes="(max-width:760px) 107vw, (max-width:1540px) 61vw, 940px" alt="Portrait anatomique illustré de trois quarts, muscles du visage et du cou apparents." width="1402" height="1122">
-          <img class="layer-image" data-layer-name="squelette" src="assets/squelette.webp" alt="Crâne et vertèbres cervicales en vue de trois quarts." width="992" height="793" fetchpriority="low" hidden>
-          <img class="layer-image" data-layer-name="nerfs" src="assets/nerfs.webp" alt="Cerveau, moelle épinière et ramifications nerveuses illustrés en lumière dorée." width="992" height="793" fetchpriority="low" hidden>
+          <img loading="lazy" decoding="async" src="assets/portrait.webp" srcset="assets/portrait-m.webp 860w, assets/portrait.webp 1402w" sizes="(max-width:760px) 107vw, (max-width:1540px) 61vw, 940px" alt="Portrait anatomique illustré de trois quarts, muscles du visage et du cou apparents." width="1402" height="1122">
+          <img class="layer-image" data-layer-name="squelette" src="assets/squelette.webp" alt="Crâne et vertèbres cervicales en vue de trois quarts." width="992" height="793" loading="lazy" hidden>
+          <img class="layer-image" data-layer-name="nerfs" src="assets/nerfs.webp" alt="Cerveau, moelle épinière et ramifications nerveuses illustrés en lumière dorée." width="992" height="793" loading="lazy" hidden>
           <button class="pin temple" data-view="temporal" aria-haspopup="dialog"><i></i><span>Temporal</span></button>
           <button class="pin cheek" data-view="masseter" aria-haspopup="dialog"><i></i><span>Masséter</span></button>
           <button class="pin neck" data-view="cou" aria-haspopup="dialog"><i></i><span>Muscle du cou</span></button>
@@ -95,25 +154,12 @@
           <button data-layer="squelette" aria-pressed="false">Squelette</button>
           <button data-layer="nerfs" aria-pressed="false">Nerfs</button>
         </div>
-        <div class="pitch">
-          <p>Passe des muscles aux nerfs, touche un repère pour découvrir son rôle et relève le défi du jour.</p>
-          <div class="actions">
-            <a class="button primary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="accueil" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
-            <a class="button secondary" href="#quiz" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play"/></svg>Jouer au quiz</a>
-          </div>
-          <small id="pricing"><strong>Quiz web gratuit</strong> · <span>Appli Android payante,</span> sans pub et sans compte</small>
-          <ul class="perks">
-            <li><svg aria-hidden="true"><use href="#offline"/></svg>Hors ligne</li>
-            <li><svg aria-hidden="true"><use href="#help"/></svg>487 questions</li>
-            <li><svg aria-hidden="true"><use href="#globe"/></svg>8 langues</li>
-          </ul>
-        </div>
       </div>
     </section>
 
-    <section class="atlas wrap" id="atlas" aria-labelledby="atlas-title">
+    <section class="atlas wrap" aria-labelledby="organs-title">
       <div class="section-head">
-        <h2 id="atlas-title">L’atlas <em>interactif</em></h2>
+        <h2 id="organs-title">Huit organes <em>à explorer</em></h2>
         <div class="discovery">
           <p>Choisis un organe pour découvrir son rôle et jouer.</p>
           <div class="progress"><span id="visited-count">0 / 8 explorés</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -121,19 +167,19 @@
       </div>
       <div class="gallery">
         <button class="organ" data-view="coeur" aria-haspopup="dialog">
-          <img src="assets/coeur.webp" width="627" height="627" alt="">
+          <img src="assets/coeur.webp" width="627" height="627" loading="lazy" alt="">
           <span>Le cœur <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
         </button>
         <button class="organ" data-view="cerveau" aria-haspopup="dialog">
-          <img src="assets/cerveau.webp" width="627" height="627" alt="">
+          <img src="assets/cerveau.webp" width="627" height="627" loading="lazy" alt="">
           <span>Le cerveau <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
         </button>
         <button class="organ" data-view="poumons" aria-haspopup="dialog">
-          <img src="assets/poumons.webp" width="627" height="627" alt="">
+          <img src="assets/poumons.webp" width="627" height="627" loading="lazy" alt="">
           <span>Les poumons <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
         </button>
         <button class="organ" data-view="oeil" aria-haspopup="dialog">
-          <img src="assets/oeil.webp" width="627" height="627" alt="">
+          <img src="assets/oeil.webp" width="627" height="627" loading="lazy" alt="">
           <span>L’œil <i><svg aria-hidden="true"><use href="#plus"/></svg></i></span>
         </button>
         <button class="organ" data-view="rein" aria-haspopup="dialog">
@@ -194,8 +240,9 @@
             <p id="clue" role="status" hidden></p>
             <p id="feedback" role="status"></p>
             <div id="quiz-invite" hidden>
-              <p>Tu as hésité ? Dans Anatomias, la correction peut te montrer où se trouve la structure en 3D.</p>
-              <a class="button primary" data-store="quiz-result" aria-describedby="quiz-note" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg><span>Découvrir les 487 questions <span>sur Google Play</span></span></a>
+              <p>Tu as hésité&thinsp;? Dans l’appli, «&thinsp;Situer en 3D&thinsp;» te montre où se trouve la structure quand un modèle est disponible.</p>
+              <a class="button primary" data-store="quiz-result" aria-describedby="quiz-note" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg><span>Voir Anatomias <span>sur Google Play</span></span></a>
+              <a class="more" href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf"><svg aria-hidden="true"><use href="#document"/></svg>Voir la brochure PDF <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
               <small id="quiz-note">Appli Android payante. <span>Ton score reste dans ce navigateur.</span></small>
             </div>
             <div class="game-actions">
@@ -210,12 +257,37 @@
       </div>
     </section>
 
+    <section class="brochure" id="brochure" aria-labelledby="brochure-title">
+      <div class="wrap spread">
+        <a class="cover" href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="Feuilleter la brochure Anatomias au format PDF">
+          <img src="brochure/couverture.webp" alt="Couverture de la brochure de découverte d’Anatomias" width="900" height="900" loading="lazy">
+        </a>
+        <div class="invitation">
+          <p class="kicker"><svg aria-hidden="true"><use href="#document"/></svg>Brochure interactive</p>
+          <h2 id="brochure-title">Une question <em>pour commencer</em></h2>
+          <p>Quel muscle t’aide à respirer&thinsp;? Choisis ta réponse dans la brochure et retrouve ce muscle sur une vue en 3D. Le sommaire te permet de passer du cœur au quiz ou au suivi de tes révisions.</p>
+          <div class="actions">
+            <a class="button primary" href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf"><svg aria-hidden="true"><use href="#book"/></svg>Lire le PDF <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <a class="button secondary" href="Anatomias-Decouverte.pdf" download="Anatomias-Decouverte.pdf" type="application/pdf" aria-describedby="pdf-format"><svg aria-hidden="true"><use href="#download"/></svg>Télécharger</a>
+          </div>
+          <div class="document-info">
+            <small id="pdf-format">PDF en français · 6 pages · 1,7&nbsp;Mo</small>
+            <button type="button" class="more" id="copy-pdf" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>
+              <span aria-live="polite">Copier le lien du PDF</span>
+            </button>
+          </div>
+          <input id="pdf-address" type="url" aria-label="Adresse de la brochure à copier" readonly hidden>
+        </div>
+      </div>
+    </section>
+
     <section class="app wrap" id="application" aria-labelledby="app-title">
       <div class="about">
         <p class="kicker"><img src="assets/anatomias.webp" width="36" height="36" loading="lazy" alt="">Anatomias sur Android</p>
         <h2 id="app-title">Sous <em>la peau</em></h2>
         <p>Comment une coupure se referme-t-elle&thinsp;? Suis la cicatrisation en 3D, puis retrouve les couches de la peau dans l’atlas.</p>
-        <p>Explore 124 fiches en 13 chapitres et révise avec 487 questions. Quand un modèle est disponible, touche « Situer en 3D » après ta réponse. Pour les autres questions, ouvre la fiche correspondante.</p>
+        <p>Choisis l’un des 13 chapitres pour réviser. Avec 6 animations et 11 visites guidées, tu peux suivre un mouvement étape par étape. Retrouve ensuite ton quiz et tes résultats dans «&thinsp;Progression&thinsp;».</p>
         <a class="button primary" data-store="application" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
         <small>Application payante · Sans publicité ni compte à créer</small>
       </div>
@@ -232,17 +304,27 @@
   <footer>
     <div class="wrap">
       <div class="foot">
-        <a href="#accueil" class="brand" aria-label="Anatomias, retour en haut"><span aria-hidden="true">A</span>Anatomias</a>
+        <a href="#accueil" class="brand" aria-label="Anatomias, retour en haut"><img src="assets/anatomias.webp" width="40" height="40" alt="">Anatomias</a>
         <nav aria-label="Liens utiles">
           <a href="https://www.youtube.com/@Anatomias-3D-Quiz"><svg class="youtube" aria-hidden="true"><use href="#youtube"/></svg>YouTube</a>
+          <a href="Anatomias-Decouverte.pdf" target="_blank" rel="noopener" type="application/pdf">Brochure PDF</a>
           <a href="https://pelleas6.github.io/Confidentialite/anatomias/">Confidentialité</a>
           <a href="mailto:ovnis.app@gmail.com">Assistance</a>
         </nav>
       </div>
-      <p>Les illustrations de cette page sont des créations artistiques. La vidéo présente l’application Android.</p>
+      <p>Cet aperçu présente la version 1.9.3 d’Anatomias. La version disponible sur Google Play peut varier. Les illustrations du visage, des organes et du quiz web sont des créations artistiques.</p>
     </div>
   </footer>
 
+  <dialog id="viewer" aria-labelledby="capture-label">
+    <div class="viewer-nav">
+      <button type="button" data-step="-1" aria-label="Capture précédente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span id="capture-label" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-step="1" aria-label="Capture suivante"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button type="button" class="dismiss" aria-label="Fermer l’aperçu" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <img alt="">
+  </dialog>
   <dialog id="detail" aria-labelledby="name">
     <button class="dismiss" aria-label="Fermer la fiche" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     <div class="sheet">

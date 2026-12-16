@@ -24,6 +24,96 @@
     if (e.relatedTarget && !$('header').contains(e.relatedTarget)) setMenu(false);
   });
 
+  // Share the permanent PDF address without the referring page's campaign data.
+  const copy = $('#copy-pdf');
+  const address = $('#pdf-address');
+  const copyLabel = copy.querySelector('span');
+  let resetLabel;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    const pdf = $('.brochure a[download]').href;
+    clearTimeout(resetLabel);
+    try {
+      await navigator.clipboard.writeText(pdf);
+      address.hidden = true;
+      copyLabel.textContent = 'Lien copié';
+    } catch {
+      address.value = pdf;
+      address.hidden = false;
+      address.focus();
+      address.select();
+      copyLabel.textContent = 'Lien à copier ci-dessous';
+    }
+    resetLabel = setTimeout(() => { copyLabel.textContent = 'Copier le lien du PDF'; }, 3000);
+  });
+
+  // Manual, keyboard-accessible gallery. Raw image links still work without JS.
+  const gallery = $('.preview');
+  const viewer = $('#viewer');
+  const stills = all('.capture');
+  const enlarge = $('.enlarge');
+  let active = 0;
+  function showCapture(index, full = false) {
+    const total = stills.length;
+    active = (index + total) % total;
+    const screen = stills[active];
+    stills.forEach((link, i) => {
+      const offset = (i - active + total) % total;
+      const place = offset === 0 ? 'current' : offset === 1 ? 'next' : offset === total - 1 ? 'previous' : '';
+      link.hidden = !place;
+      link.dataset.place = place;
+    });
+    const label = screen.dataset.label;
+    const number = document.createElement('b');
+    number.textContent = (active + 1) + ' / ' + total;
+    enlarge.querySelector('span').replaceChildren(number, label);
+    enlarge.setAttribute('aria-label', 'Agrandir la capture — ' + label);
+    if (full || viewer.open) {
+      $('#capture-label').replaceChildren(number.cloneNode(true), label);
+      const large = viewer.querySelector('img');
+      large.alt = screen.querySelector('img').alt;
+      large.src = screen.href;
+      if (!viewer.open) viewer.showModal();
+    }
+  }
+  showCapture(0);
+  $('.preview .viewer-nav').hidden = false;
+  stills.forEach((link, i) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      showCapture(i, true);
+    });
+  });
+  enlarge.addEventListener('click', () => showCapture(active, true));
+  all('[data-step]').forEach(button => button.addEventListener('click', () => {
+    showCapture(active + Number(button.dataset.step));
+  }));
+  for (const group of [gallery, viewer]) {
+    group.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      showCapture(active + (event.key === 'ArrowLeft' ? -1 : 1));
+      if (event.target.closest('.capture')) stills[active].focus({preventScroll:true});
+    });
+    let gesture;
+    group.addEventListener('touchstart', event => {
+      gesture = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive:true});
+    group.addEventListener('touchcancel', () => { gesture = null; });
+    group.addEventListener('touchend', event => {
+      if (!gesture || event.touches.length) return;
+      const dx = event.changedTouches[0].clientX - gesture.clientX;
+      const dy = event.changedTouches[0].clientY - gesture.clientY;
+      gesture = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showCapture(active + (dx < 0 ? 1 : -1));
+    }, {passive:true});
+  }
+  viewer.addEventListener('close', () => {
+    if (document.activeElement === document.body) enlarge.focus({preventScroll:true});
+  });
+
   // The drawing and the labels are separate, so every point works by touch and keyboard.
   const topics = {
     temporal: {
