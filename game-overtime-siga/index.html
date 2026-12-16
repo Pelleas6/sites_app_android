@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070e21">
-  <title>Game OverTime – Émulateur arcade Android, 5 consoles</title>
-  <meta name="description" content="Retrouve tes jeux Master System, Mega Drive, Game Gear, Saturn et Dreamcast sur Android. Sans publicité, hors ligne, au tactile ou à la manette. Test sur invitation.">
+  <title>Game OverTime – Pixel Rétro · Émulateur rétro sur Android</title>
+  <meta name="description" content="De la Mega Drive à la Dreamcast, joue sur Android au tactile ou à la manette, sans publicité. Reçois un e-mail dès la sortie sur Google Play.">
   <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Game OverTime">
-  <meta property="og:title" content="Game OverTime – Émulateur arcade Android, 5 consoles">
-  <meta name="twitter:title" content="Game OverTime – Émulateur arcade Android, 5 consoles">
-  <meta property="og:description" content="Retrouve tes jeux Master System, Mega Drive, Game Gear, Saturn et Dreamcast sur Android. Sans publicité, hors ligne, au tactile ou à la manette. Test sur invitation.">
+  <meta property="og:title" content="Game OverTime – Pixel Rétro · Émulateur rétro sur Android">
+  <meta name="twitter:title" content="Game OverTime – Pixel Rétro · Émulateur rétro sur Android">
+  <meta property="og:description" content="De la Mega Drive à la Dreamcast, joue sur Android au tactile ou à la manette, sans publicité. Reçois un e-mail dès la sortie sur Google Play.">
   <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/game-overtime-siga/">
   <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/game-overtime-siga/assets/partage-arcade.jpg">
   <meta property="og:image:alt" content="Le pilote bleu de Game OverTime présente une course rétro sur un téléphone, au coucher du soleil.">
@@ -27,11 +27,13 @@
   <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="../metrics/audience.css?v=2">
   <link rel="stylesheet" href="../arcade/defis.css?v=2">
+  <link rel="stylesheet" href="../arcade/alertes.css?v=1">
   <script src="../arcade/ui.js?v=3" defer></script>
   <script src="site.js?v=8" defer></script>
   <script src="questions.js?v=1" defer></script>
   <script src="../arcade/jeux.js?v=2" defer></script>
   <script src="../arcade/defis.js?v=4" defer></script>
+  <script src="../arcade/alertes.js?v=1" defer></script>
   <script src="../metrics/audience.js?v=3" defer></script>
 </head>
 <body>
@@ -41,10 +43,10 @@
       <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
       <nav class="nav-main" aria-label="Navigation principale"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
       <div class="nav-actions">
-        <a class="android-link" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Accès au test</a>
+        <a class="android-link" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Alerte sortie</a>
         <details class="mobile-nav">
           <summary aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
-          <nav aria-label="Menu mobile"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android">Accès Android</a></nav>
+          <nav aria-label="Menu mobile"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android" data-alerte>Me prévenir à la sortie</a></nav>
         </details>
       </div>
     </div>
@@ -60,14 +62,14 @@
       <a class="defis-shortcut" href="#defis" hidden><i class="ico alien-icon" aria-hidden="true"></i>Mini-jeu et quiz<span aria-hidden="true">↓</span></a>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i> Émulateur <span aria-hidden="true">/</span> 5 consoles</p>
+          <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i> Pixel Rétro <span aria-hidden="true">/</span> 5 consoles</p>
           <h1 id="hero-title">L’esprit arcade <span class="pixel hero-pixel">sur Android.</span></h1>
           <p class="hero-lead">De la Mega Drive à la Dreamcast, retrouve tes classiques. Négocie le dernier virage au tactile ou à la manette, sans pub.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Demander un accès</a>
-            <a class="btn btn-outline" href="https://play.google.com/apps/testing/app.gameovertime.sega" aria-label="Déjà invité ? Ouvrir le test sur Google Play">Déjà invité ?<span class="arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-primary" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Me prévenir à la sortie</a>
+            <a class="btn btn-outline" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request>Tester l’appli</a>
           </div>
-          <p class="hero-note"><span>Test sur invitation</span> · <a class="starter-link" href="#jeux">Découvrir Ziri Nova</a></p>
+          <p class="hero-note"><a class="starter-link" href="#jeux">Découvrir Ziri Nova</a> · <a href="https://play.google.com/apps/testing/app.gameovertime.sega">Déjà invité ?</a></p>
         </div>
       </div>
     </section>
@@ -249,7 +251,11 @@
         <div class="questions">
           <details id="aide-play">
             <summary>Comment rejoindre le test ?<i class="fold-sign" aria-hidden="true"></i></summary>
-            <div><p>Le test est réservé aux comptes invités. Si tu as déjà reçu ton invitation, ouvre le <a href="https://play.google.com/apps/testing/app.gameovertime.sega">lien du test sur Google Play</a> avec le compte concerné.</p><p>Tu n’as pas reçu d’invitation ? <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request>Demande à rejoindre le test</a>. L’équipe pourra te préciser les modalités d’accès.</p></div>
+            <div><p>L’alerte de sortie et le test sont indépendants. Si tu as déjà reçu ton invitation, ouvre le <a href="https://play.google.com/apps/testing/app.gameovertime.sega">lien du test sur Google Play</a> avec le compte concerné.</p><p>Tu n’as pas reçu d’invitation ? <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request>Demande à rejoindre le test</a>. L’équipe pourra te préciser les modalités d’accès.</p></div>
+          </details>
+          <details>
+            <summary>Que vais-je recevoir avec l’alerte ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Un e-mail avec le lien Google Play à la sortie de <strong>Pixel Rétro</strong>. Pour recevoir aussi les nouveautés et les offres de cette édition, coche la case facultative dans le <a href="#android" data-alerte>formulaire d’alerte</a>.</p><p>Chaque édition a sa propre liste. Tu peux te désinscrire à tout moment avec le lien dans le message ou en écrivant à <a href="mailto:ovnis.app@gmail.com?subject=Retrait%20Pixel%20R%C3%A9tro">ovnis.app@gmail.com</a>.</p></div>
           </details>
           <details id="jeux">
             <summary>Un jeu est-il inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
@@ -263,7 +269,7 @@
                 <span>Master System · 5 zones</span>
               </div>
               <div class="starter-text">
-                <p><strong>Oui, dès la version 1.2.0.</strong> Ziri Nova est inclus à la première installation. Dans ta bibliothèque, touche sa jaquette pour jouer sans Internet.</p>
+                <p><strong>Oui, Ziri Nova est déjà dans l’appli.</strong> Dans ta bibliothèque, touche sa jaquette pour jouer sans Internet.</p>
                 <p>Pilote ta soucoupe, évite les météorites et attrape 40 étoiles.</p>
                 <p>Tu peux aussi importer tes propres jeux. <a href="#consoles">Voir les formats acceptés</a></p>
               </div>
@@ -284,13 +290,27 @@
       <div class="wrap">
         <div class="android-panel">
           <div class="android-copy">
-            <h2 id="android-title">Envie de tester<span class="pixel"> ?</span></h2>
-            <p>Déjà invité ? Ouvre Google Play avec le compte qui a reçu l’invitation.</p>
-            <div class="end-actions">
-              <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Demander un accès</a>
-              <a class="btn btn-outline" href="https://play.google.com/apps/testing/app.gameovertime.sega" aria-label="Déjà invité ? Ouvrir le test sur Google Play">Déjà invité ?<span class="arrow" aria-hidden="true"></span></a>
-              <a class="contact-link" href="mailto:ovnis.app@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20Game%20OverTime%20%E2%80%93%20Mega%20Drive%20et%20Dreamcast&amp;body=Bonjour%2C%0A%0AJe%20ne%20parviens%20pas%20%C3%A0%20ouvrir%20Game%20OverTime%20sur%20Google%20Play.%20Voici%20le%20message%20affich%C3%A9%20sur%20mon%20t%C3%A9l%C3%A9phone%C2%A0%3A%0A%0A">Besoin d’aide ?</a>
+            <h2 id="android-title">Un e-mail à la <span class="pixel">sortie</span></h2>
+            <div id="alerte-place">
+              <div id="alerte-contenu" data-edition="pixel-retro">
+                <form id="alerte-form" method="post" aria-labelledby="alerte-but" hidden>
+                  <p id="alerte-but">Préviens-moi par e-mail dès que <strong>Game OverTime – Pixel Rétro</strong> sera disponible sur Google Play.</p>
+                  <label for="alerte-email">Ton adresse e-mail</label>
+                  <input id="alerte-email" type="email" placeholder="toi@exemple.fr" maxlength="254" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="alerte-but">
+                  <label class="alerte-choix"><input id="alerte-offres" type="checkbox" autocomplete="off"><span>Je souhaite aussi recevoir par e-mail les nouveautés et les offres d’OVNIS.APP pour Pixel Rétro.</span></label>
+                  <button class="btn btn-primary" type="submit"><i class="ico mail-icon" aria-hidden="true"></i>Activer mon alerte</button>
+                </form>
+                <noscript>Active JavaScript pour t’inscrire ou <a href="mailto:ovnis.app@gmail.com?subject=Alerte%20Pixel%20R%C3%A9tro">contacte l’équipe</a>.</noscript>
+                <div id="alerte-statut" role="status" aria-live="polite" tabindex="-1"></div>
+                <button id="autre-alerte" type="button" hidden>Inscrire une autre adresse</button>
+                <details id="alerte-donnees">
+                  <summary>Mes données et ma désinscription</summary>
+                  <p>Ton e-mail est nécessaire pour l’alerte. L’équipe OVNIS.APP l’utilise avec ton accord pour Pixel Rétro uniquement. L’alerte est supprimée après l’envoi ou au bout de 365 jours. L’accord facultatif pour les offres est conservé séparément pendant 365 jours au plus.</p>
+                  <p>Tu peux retirer ton accord avec le lien dans chaque e-mail. Pour te désinscrire dès maintenant, consulter, corriger ou effacer tes données, écris à <a href="mailto:ovnis.app@gmail.com?subject=Mes%20donn%C3%A9es%20%E2%80%93%20Pixel%20R%C3%A9tro">ovnis.app@gmail.com</a>. Tu peux aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noreferrer">CNIL</a>.</p>
+                </details>
+              </div>
             </div>
+            <div class="test-access"><a href="https://play.google.com/apps/testing/app.gameovertime.sega">Accès testeurs</a> · <a href="#aide-play" data-help>Demander une invitation</a></div>
           </div>
           <img class="salon-art" fetchpriority="low" loading="lazy" src="../arcade/salon.webp" width="960" height="640" alt="Les deux pilotes OVNI jouent côte à côte dans le salon.">
           <figure class="phone-qr"><img loading="lazy" src="assets/mobile.png" data-qr="assets/mobile-qr.png" width="135" height="135" alt="Code QR vers la section Android de cette page"><figcaption>Continuer sur mobile</figcaption></figure>
@@ -303,7 +323,7 @@
     <div class="wrap">
       <div class="footer-top">
         <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
-        <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/game-overtime-siga/">Confidentialité</a><a href="credits.html">Crédits visuels</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime/">Autre édition</a></nav>
+        <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/game-overtime-siga/">Confidentialité</a><a href="credits.html">Crédits visuels</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime/">Voir 8 Consoles</a></nav>
       </div>
       <p>Game OverTime est un émulateur indépendant, non affilié à SEGA ni approuvé par SEGA. Les scènes de jeu sont illustratives. Les défis sont propres au site. Pour ajouter tes jeux, utilise des fichiers compatibles obtenus légalement.</p>
     </div>
@@ -375,8 +395,8 @@
         <input id="share-copy" readonly hidden aria-label="Copier le défi">
       </div>
       <div class="result-android">
-        <p>Teste Game OverTime sur Android</p>
-        <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Demander un accès</a>
+        <p>Game OverTime · Pixel Rétro</p>
+        <a class="btn btn-primary" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Me prévenir à la sortie</a>
         <a href="../game-overtime/#defis" id="other-game">Découvrir Saut orbital <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -386,12 +406,27 @@
     <div class="modal-tools"><button class="close-modal" type="button" aria-label="Fermer la fiche console" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div class="hardware-top"><img id="detail-image" alt="" width="260" height="175"><div><p id="detail-family" class="detail-family"></p><h2 id="console-title"></h2></div></div>
     <div id="detail-copy"></div>
-    <div class="console-pagination"><a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request><i class="ico mail-icon" aria-hidden="true"></i>Demander un accès</a><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
+    <div class="console-pagination"><a class="btn btn-primary" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Me prévenir à la sortie</a><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
   </dialog>
 
   <dialog id="media-dialog" class="modal media-dialog" aria-labelledby="media-title">
     <div class="media-head"><h2 id="media-title"></h2><button class="close-modal" data-dismiss type="button" aria-label="Fermer l’aperçu"><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div id="media-content"></div>
+  </dialog>
+  <dialog class="modal alerte-dialog" id="alerte-dialog" aria-labelledby="alerte-titre">
+    <div class="media-head">
+      <img src="assets/badge.webp" width="46" height="46" alt="">
+      <h2 id="alerte-titre">Game OverTime <span class="pixel">Pixel Rétro</span></h2>
+      <button class="close-modal" data-dismiss type="button" aria-label="Fermer"><i class="ico close-icon" aria-hidden="true"></i></button>
+    </div>
+    <div id="alerte-zone"></div>
+    <div id="retrait-zone" hidden>
+      <h3>Me désinscrire de Pixel Rétro</h3>
+      <p>Tu ne recevras plus l’alerte ni les offres de cette édition. Tes choix pour les autres applications resteront inchangés.</p>
+      <button class="btn btn-primary" type="button">Confirmer ma désinscription</button>
+      <p role="status" tabindex="-1"></p>
+      <a href="mailto:ovnis.app@gmail.com?subject=Retrait%20Pixel%20R%C3%A9tro">Contacter l’équipe</a>
+    </div>
   </dialog>
 </body>
 </html>

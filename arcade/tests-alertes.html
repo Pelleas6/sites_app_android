@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game OverTime · Vérification de l’affichage</title>
+<style>body{background:#34353b;color:white;font:14px system-ui;margin:0}header{padding:.6rem}button{margin:2px;cursor:pointer}iframe{display:block;border:0;margin:auto;transform-origin:top center}output{display:block}</style></head>
+<body><header><nav></nav><output>Vérification en cours</output></header>
+<iframe title="Aperçu de la vitrine" height="844" width="390"></iframe>
+<script>
+  const frame=document.querySelector('iframe');
+  const pixel=location.search.includes('pixel');
+  const widths=[320,330,340,342,343,350,360,375,376,380,390,393,412,430,480,600,740,760,761,768,820,860,861,940,1000,1001,1024,1130,1131,1280,1366,1440,1920];
+  const output=document.querySelector('output');
+  const failures=new Set();
+  function resize(w) {
+    frame.width=w+frame.clientWidth-frame.contentDocument.documentElement.clientWidth;
+    frame.height=w<=760?844:900;
+    frame.style.marginLeft=(document.documentElement.clientWidth-frame.clientWidth)/2+'px';
+    frame.style.transform='scale('+Math.min(1,document.documentElement.clientWidth/frame.clientWidth)+')';
+  }
+  function check(w,modal) {
+    resize(w);
+    const doc=frame.contentDocument, root=doc.documentElement;
+    if(root.scrollWidth>root.clientWidth+1)failures.add('Page '+w);
+    const elems=doc.querySelectorAll(modal?'#alerte-dialog, #alerte-form, #alerte-email, #alerte-form button, #alerte-donnees, #alerte-dialog .media-head, #alerte-dialog .close-modal':'.site-header,.header-inner,.nav-actions,.hero-actions,.hero-actions a,h1,.hero-tag,.hero-note,.android-panel,.android-copy,#alerte-contenu,#alerte-form,#alerte-form button,#alerte-email,.test-access,.footer nav');
+    for(const element of elems){
+      const r=element.getBoundingClientRect();
+      if(r.width && (r.left < -1 || r.right>root.clientWidth+1 || element.scrollWidth>element.clientWidth+2)) failures.add((modal?'Fenêtre ':'Page ')+(element.id||element.className||element.tagName)+' '+w);
+    }
+    const f=doc.querySelector('#alerte-form');
+    if(!f.clientWidth || !!f.closest('dialog')!==modal || f.querySelector('[type=checkbox]').checked)failures.add('Formulaire '+w);
+    const buttons=doc.querySelectorAll('.hero-actions a');
+    if(buttons[0].offsetTop!==buttons[1].offsetTop && w>342) split.add(w);
+  }
+  const split=new Set();
+  frame.addEventListener('load',async()=>{
+    try {
+      const d=frame.contentDocument;
+      const style=d.createElement('style'); style.textContent='*{transition:none!important;animation:none!important;scroll-behavior:auto!important}';d.head.append(style);
+      await d.fonts.ready;
+      for(const w of widths)check(w,false);
+      const dialog=d.querySelector('#alerte-dialog');
+      d.querySelector('.hero-actions [data-alerte]').click();
+      if(!dialog.open)throw new Error('Ouverture de l’alerte');
+      const details=d.querySelector('#alerte-donnees');
+      details.open=true;
+      for(const w of widths)check(w,true);
+      resize(390);
+      await new Promise(resolve=>{dialog.addEventListener('close',resolve,{once:true});dialog.querySelector('[data-dismiss]').click()});
+      check(390,false);
+      const intro=d.querySelector('.hero-actions [data-alerte]');
+      frame.contentWindow.scrollTo({top:0,behavior:'instant'});
+      style.remove();
+      for(const x of [320,360,375,390,430,768,1024,1280,1440,'Accueil','Formulaire','Alerte']){
+        const b=document.createElement('button');b.textContent=x;
+        b.onclick=()=>typeof x==='number'?resize(x):x==='Alerte'?intro.click():x==='Formulaire'?d.querySelector('#alerte-form').scrollIntoView({block:'center',behavior:'instant'}):frame.contentWindow.scrollTo({top:0,behavior:'instant'});
+        document.querySelector('nav').append(b);
+      }
+      output.textContent=(pixel?'Pixel Rétro':'8 Consoles')+' · '+widths.length+' largeurs · '+(failures.size?'À examiner → '+[...failures].join(', '):'Page et fenêtre vérifiées')+' · Actions sur deux lignes au-dessus de 342 px → '+([...split].join(', ')||'aucune');
+    }catch(error){output.textContent='Erreur · '+error.message}
+  },{once:true});
+  frame.src='../game-overtime'+(pixel?'-siga':'')+'/?audience_test=1&apercu='+Date.now();
+</script></body></html>
