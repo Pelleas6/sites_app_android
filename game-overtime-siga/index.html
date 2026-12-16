@@ -24,12 +24,12 @@
   <link rel="preload" href="../game-overtime/assets/jersey.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="../game-overtime/assets/cartouche-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="../arcade/base.css?v=3">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="stylesheet" href="../metrics/audience.css?v=2">
   <link rel="stylesheet" href="../arcade/defis.css?v=2">
   <link rel="stylesheet" href="../arcade/alertes.css?v=1">
   <script src="../arcade/ui.js?v=3" defer></script>
-  <script src="site.js?v=8" defer></script>
+  <script src="site.js?v=9" defer></script>
   <script src="questions.js?v=1" defer></script>
   <script src="../arcade/jeux.js?v=2" defer></script>
   <script src="../arcade/defis.js?v=4" defer></script>
@@ -54,22 +54,28 @@
   <main id="accueil">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art">
-        <img src="assets/pilote-1080.webp"
-          srcset="assets/pilote-720.webp 720w, assets/pilote-1080.webp 1080w, assets/pilote-1536.webp 1536w"
-          sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
-          width="1536" height="1024" alt="Le pilote bleu de Game OverTime présente une course rétro sur un téléphone, au coucher du soleil." fetchpriority="high">
+        <div class="hero-stage">
+          <img src="assets/pilote-1080.webp"
+            srcset="assets/pilote-720.webp 720w, assets/pilote-1080.webp 1080w, assets/pilote-1536.webp 1536w"
+            sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
+            width="1536" height="1024" alt="Le pilote bleu de Game OverTime te tend son téléphone." fetchpriority="high">
+          <a class="hero-clip" href="assets/decouverte-pixel.mp4" data-film aria-haspopup="dialog" aria-label="Voir Pixel Rétro en action, démo de 45 secondes">
+            <video id="extrait" muted loop playsinline preload="none" poster="assets/ecran-pixel.webp" data-src="assets/ecran-pixel.mp4" width="560" height="344" aria-hidden="true" tabindex="-1"></video>
+          </a>
+          <button type="button" class="loop-switch" aria-controls="extrait" aria-label="Lire l’aperçu animé" hidden></button>
+        </div>
       </div>
       <a class="defis-shortcut" href="#defis" hidden><i class="ico alien-icon" aria-hidden="true"></i>Mini-jeu et quiz<span aria-hidden="true">↓</span></a>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i> Pixel Rétro <span aria-hidden="true">/</span> 5 consoles</p>
           <h1 id="hero-title">L’esprit arcade <span class="pixel hero-pixel">sur Android.</span></h1>
-          <p class="hero-lead">De la Mega Drive à la Dreamcast, retrouve tes classiques. Négocie le dernier virage au tactile ou à la manette, sans pub.</p>
+          <p class="hero-lead">De la Mega Drive à la Dreamcast, retrouve tes classiques par leur jaquette. Place les boutons où tu veux ou joue à la manette, sans pub.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Me prévenir à la sortie</a>
-            <a class="btn btn-outline" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request>Tester l’appli</a>
+            <a class="btn btn-outline watch-demo" href="assets/decouverte-pixel.mp4" data-film aria-haspopup="dialog" aria-label="Voir la démo de Pixel Rétro, 45 secondes"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb">Voir la </span>démo · 45 s</span></a>
           </div>
-          <p class="hero-note"><a class="starter-link" href="#jeux">Découvrir Ziri Nova</a> · <a href="https://play.google.com/apps/testing/app.gameovertime.sega">Déjà invité ?</a></p>
+          <p class="hero-note"><a class="starter-link" href="#jeux">Ziri Nova inclus</a> · <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request>Tester l’appli</a> · <a href="https://play.google.com/apps/testing/app.gameovertime.sega">Déjà invité ?</a></p>
         </div>
       </div>
     </section>
@@ -325,7 +331,7 @@
         <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
         <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/game-overtime-siga/">Confidentialité</a><a href="credits.html">Crédits visuels</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime/">Voir 8 Consoles</a></nav>
       </div>
-      <p>Game OverTime est un émulateur indépendant, non affilié à SEGA ni approuvé par SEGA. Les scènes de jeu sont illustratives. Les défis sont propres au site. Pour ajouter tes jeux, utilise des fichiers compatibles obtenus légalement.</p>
+      <p>Game OverTime est un émulateur indépendant, non affilié à SEGA ni approuvé par SEGA. Les jeux présentés dans la démo viennent d’une collection personnelle. Seul Ziri Nova est inclus. Les défis sont propres au site. Pour ajouter tes jeux, utilise des fichiers compatibles obtenus légalement.</p>
     </div>
   </footer>
 
@@ -411,7 +417,38 @@
 
   <dialog id="media-dialog" class="modal media-dialog" aria-labelledby="media-title">
     <div class="media-head"><h2 id="media-title"></h2><button class="close-modal" data-dismiss type="button" aria-label="Fermer l’aperçu"><i class="ico close-icon" aria-hidden="true"></i></button></div>
-    <div id="media-content"></div>
+    <div id="film-stage">
+      <div id="media-content"></div>
+      <div id="film-bar" role="group" aria-label="Lecture de la démo" hidden>
+        <button type="button" id="film-toggle" aria-label="Lire la démo"></button>
+        <span id="film-time" aria-hidden="true">0:00</span>
+        <input type="range" id="film-seek" aria-label="Position dans la vidéo" value="0" min="0" max="45" step="0.1">
+        <span aria-hidden="true">0:45</span>
+        <button type="button" id="film-volume" aria-label="Couper le son">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+            <path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+            <path class="mute" d="m15 9 6 6m-6 0 6-6"/>
+          </svg>
+        </button>
+        <button type="button" id="film-screen" aria-label="Passer en plein écran">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+            <path class="contract" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p id="video-error" hidden>La vidéo ne se charge pas. <a href="#salon" data-dismiss>Voir les commandes en jeu</a></p>
+    <nav id="film-chapters" aria-label="Chapitres de la vidéo" hidden>
+      <button type="button" data-start="0">Début</button>
+      <button type="button" data-start="3.77">Consoles</button>
+      <button type="button" data-start="7.5">Jaquettes</button>
+      <button type="button" data-start="14.07" data-resume="28.14">En jeu</button>
+      <button type="button" data-start="21.57">Réglages</button>
+      <button type="button" data-start="37.5">Ziri Nova</button>
+    </nav>
+    <p id="film-description" hidden>Sur Android, Skate traverse les rues de Streets of Rage 2 sur Mega Drive et Mega Man saute de plateforme en plateforme sur Game Gear. Le joueur parcourt les cinq consoles, choisit une jaquette et retrouve son jeu dans la bibliothèque. Une loupe montre comment il agrandit la croix directionnelle et déplace les boutons. La démo se termine sur Ziri Nova, le seul jeu inclus.</p>
   </dialog>
   <dialog class="modal alerte-dialog" id="alerte-dialog" aria-labelledby="alerte-titre">
     <div class="media-head">
