@@ -50,12 +50,15 @@
       toggle.title = title;
     }
 
+    function prepare() {
+      if (clip.hasAttribute('poster')) return;
+      clip.poster = clip.dataset.poster;
+      if (canvas) mirror(clip, canvas);
+    }
+
     function sync() {
       const shown = visible && !document.hidden && !panel.hidden;
-      if (shown && !clip.hasAttribute('poster')) {
-        clip.poster = clip.dataset.poster;
-        if (canvas) mirror(clip, canvas);
-      }
+      if (shown) prepare();
       if (!shown || failed || !enabled || document.querySelector('dialog[open]')) {
         clip.pause();
         return;
@@ -122,11 +125,21 @@
         large.play().catch(() => { /* Le lecteur natif propose la lecture manuelle. */ });
       });
     }
-    return sync;
+    return {sync, prepare};
   }
 
   const players = panels.map(setup);
-  const syncAll = () => players.forEach(sync => sync());
+  // Préparer les premières images près de la section pour éviter un écran noir
+  // au changement d’onglet. La vidéo attend toujours l’ouverture de son onglet.
+  if (panels.length && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
+    const nearby = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      nearby.disconnect();
+      players.forEach(player => player.prepare());
+    }, {rootMargin:'200px 0px'});
+    nearby.observe(panels[0].closest('.play-carousel'));
+  }
+  const syncAll = () => players.forEach(player => player.sync());
   document.addEventListener('visibilitychange', syncAll);
   window.addEventListener('pageshow', syncAll);
   const changes = new MutationObserver(syncAll);
