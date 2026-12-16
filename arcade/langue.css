@@ -106,3 +106,10 @@ html[lang="en"] .guide-art img {padding:.6rem;object-fit:contain}
   .site-header .wordmark span {display:none}
   .site-header .wordmark img {display:block}
 }
+
+/* Les prises Android en anglais utilisent un écran 16:9. */
+html[lang="en"] .scene-portrait .tactile-phone {width:29%;left:4%}
+html[lang="en"] .scene-portrait video {aspect-ratio:9/16}
+html[lang="en"] .scene-portrait .phone-detail {width:50%;right:5%}
+html[lang="en"] .scene-edit .tactile-phone {width:91%}
+html[lang="en"] .scene-edit video {aspect-ratio:16/9}

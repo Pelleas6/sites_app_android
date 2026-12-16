@@ -9,8 +9,10 @@
   function mirror(video, canvas) {
     const context = canvas.getContext('2d', {alpha:false});
     if (!context) return;
-    const crop = canvas.dataset.crop.split(' ').map(Number);
-    const draw = source => context.drawImage(source, ...crop, 0, 0, canvas.width, canvas.height);
+    let crop;
+    const draw = source => {
+      if (crop) context.drawImage(source, ...crop, 0, 0, canvas.width, canvas.height);
+    };
     let queued = false;
     function frame() {
       if (video.readyState >= 2 && video.videoWidth) draw(video);
@@ -22,7 +24,6 @@
     }
     const still = new Image();
     still.onload = () => { if (video.readyState < 2) draw(still); };
-    still.src = video.poster;
     video.addEventListener('loadeddata', frame);
     video.addEventListener('playing', frame);
     video.addEventListener('seeked', frame);
@@ -30,6 +31,14 @@
     video.addEventListener('error', () => {
       if (still.naturalWidth) draw(still);
     });
+    return () => {
+      crop = tr(canvas.dataset.crop, canvas.dataset.cropEn || canvas.dataset.crop).split(' ').map(Number);
+      if (canvas.dataset.cropEn) {
+        canvas.width = crop[2];
+        canvas.height = crop[3];
+      }
+      still.src = video.poster;
+    };
   }
 
   function setup(panel) {
@@ -38,6 +47,9 @@
     const expand = panel.querySelector('[data-tactile]');
     const toggle = panel.querySelector('.tactile-toggle');
     const canvas = panel.querySelector('canvas[data-crop]');
+    const refreshMirror = canvas && mirror(clip, canvas);
+    const frenchSize = [clip.width, clip.height];
+    const poster = () => tr(clip.dataset.poster, clip.dataset.posterEn || clip.dataset.poster);
     let enabled = !motion.matches && !navigator.connection?.saveData;
     let visible = !('IntersectionObserver' in window);
     let failed = false;
@@ -55,8 +67,8 @@
 
     function prepare() {
       if (clip.hasAttribute('poster')) return;
-      clip.poster = clip.dataset.poster;
-      if (canvas) mirror(clip, canvas);
+      clip.poster = poster();
+      refreshMirror?.();
     }
 
     function sync() {
@@ -74,10 +86,32 @@
       });
     }
 
-    document.addEventListener('game-language', paint);
+    function localize() {
+      if (clip.dataset.sizeEn) {
+        [clip.width, clip.height] = tr(frenchSize, clip.dataset.sizeEn.split(' ').map(Number));
+        if (clip.hasAttribute('poster') && clip.getAttribute('poster') !== poster()) {
+          clip.pause();
+          clip.removeAttribute('src');
+          clip.removeAttribute('poster');
+          clip.load();
+          failed = false;
+          toggle.hidden = false;
+          if (modal.showModal) {
+            expand.setAttribute('aria-haspopup', 'dialog');
+            stage.setAttribute('aria-haspopup', 'dialog');
+          }
+          prepare();
+          sync();
+        }
+      }
+      paint();
+    }
+
+    document.addEventListener('game-language', localize);
     clip.addEventListener('play', paint);
     clip.addEventListener('pause', paint);
     clip.addEventListener('error', () => {
+      if (!clip.hasAttribute('src')) return;
       failed = true;
       toggle.hidden = true;
       clip.removeAttribute('src');
@@ -85,7 +119,7 @@
       expand.href = clip.poster;
       expand.removeAttribute('aria-haspopup');
       stage.removeAttribute('aria-haspopup');
-    }, {once:true});
+    });
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
       if (panel.hidden) return;
@@ -101,7 +135,7 @@
         sync();
       }).observe(stage);
     }
-    paint();
+    localize();
     sync();
 
     stage.disabled = false;
@@ -117,7 +151,7 @@
         clip.pause();
         const large = document.createElement('video');
         large.controls = large.loop = large.muted = large.playsInline = true;
-        large.poster = clip.poster || clip.dataset.poster;
+        large.poster = clip.poster || poster();
         large.setAttribute('aria-label', clip.getAttribute('aria-label'));
         large.src = expand.href;
         if (clip.currentTime) large.currentTime = clip.currentTime;
