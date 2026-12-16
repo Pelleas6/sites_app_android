@@ -66,6 +66,7 @@ function register(dir,kit,id) {
     const stamp=new Date().toISOString();
     lists.forEach((list,i)=>{
       const rows=sql[i].all.all().map(row=>({
+        edition:id, application:'Game OverTime – '+info.name, finalite:i?'nouveautes_et_offres':'alerte_unique_google_play',
         email:row.email, consentement:true, date_utc:new Date(row.at).toISOString(),
         expiration_utc:new Date(row.at+365*DAY).toISOString(), texte_accepte:row.consent,
         origine:info.page+'#android', verification_boite_mail:false, desinscription:info.page+'#retrait='+row.token

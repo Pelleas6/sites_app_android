@@ -21,6 +21,11 @@ async function setup(t,id){
     assert.equal(fs.statSync(f).mode&0o777,0o600);
     const obj=JSON.parse(fs.readFileSync(f));
     assert.equal(obj.edition,id);
+    for(const row of obj[list]){
+      assert.equal(row.edition,id);
+      assert.equal(row.application,'Game OverTime – '+reg.info.name);
+      assert.equal(row.finalite,list==='alertes'?'alerte_unique_google_play':'nouveautes_et_offres');
+    }
     return obj[list];
   };
   return {dir,kit,reg,get,post,form,a:()=>rows('alertes'),p:()=>rows('prospects')};
