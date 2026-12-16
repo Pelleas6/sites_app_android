@@ -63,3 +63,12 @@
 }
 .film-dialog #media-content{grid-template-columns:minmax(0,1fr)}
 .film-dialog video:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+/* Le mode agrandi reste disponible si le navigateur limite le plein écran natif. */
+.film-dialog.expanded{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:#000;overflow:hidden}
+.film-dialog.expanded .media-head,.film-dialog.expanded #film-chapters{display:none}
+.film-dialog.expanded #film-stage{display:flex;flex-direction:column;justify-content:center;height:100%;background:#000}
+.film-dialog.expanded #media-content{display:flex;flex:1;align-items:center;min-height:0;background:#000}
+.film-dialog.expanded #media-content video{height:100%;object-fit:contain}
+.film-dialog.expanded #film-bar{padding-bottom:env(safe-area-inset-bottom,0px)}
+#film-screen .contract,#film-screen.is-large .expand{display:none}
+#film-screen.is-large .contract{display:block}

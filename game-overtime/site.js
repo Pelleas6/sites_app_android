@@ -87,7 +87,9 @@
     label(toggle, video.ended ? "Revoir la démo" : video.paused ? "Lire la démo" : "Mettre la démo en pause");
     sound.classList.toggle("muted", video.muted);
     label(sound, video.muted ? "Activer le son" : "Couper le son");
-    label(screen, document.fullscreenElement === stage ? "Quitter le plein écran" : "Passer en plein écran");
+    const enlarged = document.fullscreenElement === stage || mediaDialog.classList.contains("expanded");
+    screen.classList.toggle("is-large", enlarged);
+    label(screen, enlarged ? "Quitter le plein écran" : "Passer en plein écran");
   }
 
   function playFilm() {
@@ -108,14 +110,31 @@
   sound.addEventListener("click", () => {
     if (video) video.muted = !video.muted;
   });
+  function expandWindow(expanded) {
+    mediaDialog.classList.toggle("expanded", expanded);
+    syncControls();
+  }
   screen.addEventListener("click", async () => {
     if (!video) return;
+    if (mediaDialog.classList.contains("expanded")) {
+      expandWindow(false);
+      return;
+    }
+    const current = video;
     try {
       if (document.fullscreenElement === stage) await document.exitFullscreen();
       else if (stage.requestFullscreen && document.fullscreenEnabled) await stage.requestFullscreen();
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      else if (current.webkitEnterFullscreen && current.readyState >= 1) current.webkitEnterFullscreen();
+      else expandWindow(true);
     } catch {
-      if (video) { video.controls = true; bar.hidden = true; }
+      if (video === current && mediaDialog.open && document.fullscreenElement !== stage) expandWindow(true);
+    }
+  });
+  mediaDialog.addEventListener("cancel", event => {
+    if (mediaDialog.classList.contains("expanded")) {
+      event.preventDefault();
+      expandWindow(false);
+      screen.focus();
     }
   });
   document.addEventListener("fullscreenchange", syncControls);
@@ -155,10 +174,10 @@
     }
     current.addEventListener("error", () => {
       if (video !== current) return;
+      expandWindow(false);
       error.hidden = false;
       bar.hidden = chapters.hidden = current.hidden = true;
     });
-    screen.hidden = !(stage.requestFullscreen && document.fullscreenEnabled) && !current.webkitEnterFullscreen;
     mediaDialog.classList.add("film-dialog");
     mediaContent.replaceChildren(current);
     chapters.hidden = bar.hidden = false;
@@ -169,7 +188,7 @@
   });
   mediaDialog.addEventListener("close", () => {
     video = null;
-    mediaDialog.classList.remove("film-dialog");
+    mediaDialog.classList.remove("film-dialog", "expanded");
     chapters.hidden = bar.hidden = error.hidden = true;
   });
 })();
