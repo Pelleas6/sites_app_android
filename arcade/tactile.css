@@ -1,0 +1,93 @@
+/* La capture Android entière occupe l’écran. Seul le cadre est dessiné en CSS. */
+.tactile-demo {
+  position:relative;
+  grid-area:photo;
+  align-self:center;
+  min-width:0;
+  margin:.6rem 0 0;
+  touch-action:pan-y pinch-zoom;
+}
+.tactile-phone {
+  position:relative;
+  display:block;
+  width:100%;
+  padding:1.04%;
+  border:2px solid transparent;
+  border-radius:5.6% / 11.6%;
+  background:linear-gradient(#05060b,#08080e) padding-box,
+    linear-gradient(118deg,#64667a,#e2e8fa 6%,#726e88 12%,#323444 31%,#b1b8c5 54%,#36384a 80%,#e0e5f1 95%,#555161) border-box;
+  box-shadow:0 0 0 1px #000b, inset 0 0 0 1px #151823,
+    0 12px 20px -9px #040412aa,0 1px 3rem -1.6rem var(--halo);
+  cursor:zoom-in;
+  isolation:isolate;
+}
+.tactile-phone::before,.tactile-phone::after {
+  content:"";
+  position:absolute;
+  top:-5px;
+  left:23%;
+  width:11%;
+  height:3px;
+  border-radius:3px 3px 0 0;
+  background:linear-gradient(#bac2d0,#434452);
+}
+.tactile-phone::after {left:37%;width:6%}
+.tactile-phone video {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:13/6;
+  object-fit:contain;
+  border-radius:4.35% / 9.42%;
+  pointer-events:none;
+  background:var(--ink);
+}
+.tactile-demo figcaption,.tactile-meta,.tactile-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.52rem;
+}
+.tactile-demo figcaption {
+  margin-top:.4rem;
+  color:var(--muted);
+  font-size:.96rem;
+  line-height:1.25;
+  flex-wrap:wrap;
+  row-gap:0;
+}
+.tactile-meta {gap:.4rem}
+.tactile-meta strong,.tactile-meta i {color:var(--accent)}
+.tactile-toggle {
+  min-height:2.75rem;
+  min-width:2.75rem;
+  padding:0 .25rem;
+  color:var(--text);
+  background:none;
+  border:0;
+  border-radius:.4rem;
+  font-weight:700;
+}
+.tactile-toggle::before {content:"";height:1rem;border-left:1px solid var(--line);margin-right:.3rem}
+.tactile-toggle i {
+  display:block;
+  width:.68rem;
+  height:.8rem;
+  background:currentColor;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.tactile-toggle.playing i {
+  clip-path:polygon(0 0,33% 0,33% 100%,0 100%,0 0,67% 0,100% 0,100% 100%,67% 100%,67% 0);
+}
+.tactile-toggle:hover,.tactile-toggle:focus-visible {color:var(--accent)}
+#media-dialog.tactile-dialog {width:min(87.75rem,calc(100% - 1.5rem),calc((100dvh - 7rem)*13/6))}
+.tactile-dialog #media-content {grid-template-columns:minmax(0,1fr)}
+.tactile-dialog #media-content video {aspect-ratio:13/6}
+@media (max-width:440px),(min-width:761px) and (max-width:960px) {
+  .tactile-meta i,.tactile-toggle span {display:none}
+  .tactile-demo figcaption {font-size:.92rem;gap:.22rem}
+}
+@media (max-width:500px){
+  .tactile-phone {border-width:1.5px}
+  .tactile-phone::before,.tactile-phone::after {height:2px;top:-3px}
+}
