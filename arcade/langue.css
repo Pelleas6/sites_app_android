@@ -1,0 +1,108 @@
+/* Compact two-way switch, with one full touch target per language. */
+.language-pending body { visibility:hidden }
+.languages {
+  display:inline-flex;
+  position:relative;
+  align-items:center;
+  flex:none;
+  padding:0 .14rem;
+  gap:.08rem;
+  isolation:isolate;
+}
+.languages::before {
+  content:"";
+  position:absolute;
+  inset:.21rem 0;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:.64rem;
+  z-index:-1;
+}
+.languages button {
+  position:relative;
+  width:2.55rem;
+  height:2.75rem;
+  padding:0;
+  font-size:.94rem;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:.015em;
+  color:var(--muted);
+  border:0;
+  border-radius:.5rem;
+  background:none;
+}
+.languages button::before {
+  content:"";
+  position:absolute;
+  inset:.36rem .04rem;
+  z-index:-1;
+  border-radius:.46rem;
+}
+.languages button[aria-pressed="true"] {color:var(--deep)}
+.languages button[aria-pressed="true"]::before {background:var(--accent)}
+.languages button[aria-pressed="false"]:hover {color:var(--text)}
+.languages button[aria-pressed="false"]:hover::before {background:#ffffff14}
+.languages button:focus-visible {outline-offset:-1px}
+html[lang="en"] .fr-guide-extra {display:none}
+html[lang="en"] .guide-art {
+  background:radial-gradient(ellipse at center, var(--panel), var(--deep));
+  aspect-ratio:1.55;
+}
+html[lang="en"] .guide-art img {padding:.6rem;object-fit:contain}
+@media(max-width:760px) {
+  html[lang="en"] .guide-art {aspect-ratio:1.32;max-height:21rem}
+}
+.credits-top {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.75rem}
+.credits-page p,.credits-page li {line-height:1.55}
+.credits-page ul {padding:1rem 1.25rem}
+.credits-page h1 {margin-bottom:1rem}
+@media(min-width:761px) and (max-width:1120px) {
+  .nav-main {gap:clamp(.65rem,1.9vw,1.27rem)}
+  .header-inner {gap:.6rem}
+}
+@media (min-width:761px) and (max-width:940px) {
+  .nav-main {font-size:.92rem;gap:.74rem}
+  .site-header .wordmark {font-size:1.34rem;gap:.46rem}
+  .site-header .wordmark img {width:2.2rem;height:2.2rem}
+  .nav-actions {gap:.34rem}
+  .nav-actions .android-link {padding-inline:.65rem}
+}
+@media (min-width:761px) and (max-width:865px),(max-width:480px) {
+  .nav-actions .android-link {
+    min-width:2.4rem;min-height:2.4rem;padding:0;gap:0;
+  }
+  .nav-actions .android-link .ico {display:inline-block;width:1.13rem;height:1.13rem}
+  .nav-actions .alert-label {
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    white-space:nowrap;clip-path:inset(50%);
+  }
+}
+@media (max-width:760px) {
+  .languages button {width:2.3rem;font-size:.88rem}
+}
+@media (max-width:400px) {
+  .site-header .wordmark {font-size:1.08rem;gap:.32rem}
+  .site-header .wordmark img {width:1.95rem;height:1.95rem}
+  .nav-actions {gap:.18rem}
+  .languages {gap:0}
+  .languages button {width:2.04rem;font-size:.84rem}
+}
+@media (max-width:360px) {
+  .site-header .wordmark {font-size:1rem;gap:.27rem}
+  .site-header .wordmark img {width:1.7rem;height:1.7rem}
+  .languages button {width:1.92rem;font-size:.81rem}
+  .nav-actions .android-link {min-width:2.16rem;min-height:2.16rem}
+}
+@media(max-width:325px) {
+  .site-header .wordmark {font-size:.97rem}
+  .header-inner {gap:.14rem}
+  .nav-actions {gap:.07rem}
+}
+@media(max-width:309px) {
+  .site-header .wordmark img {display:none}
+}
+@media(max-width:285px) {
+  .site-header .wordmark span {display:none}
+  .site-header .wordmark img {display:block}
+}

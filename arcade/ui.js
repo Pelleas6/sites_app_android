@@ -1,4 +1,5 @@
 "use strict";
+const uiText = window.gameLanguage?.text ?? (fr => fr);
 
 const softMenu = document.querySelector(".mobile-nav");
 document.addEventListener("click", (event) => {
@@ -85,7 +86,7 @@ function setupPlayCarousel(carousel) {
       if (offset < 0 || offset + tab.offsetWidth > picker.clientWidth)
         picker.scrollLeft += offset + (tab.offsetWidth - picker.clientWidth) / 2;
     }
-    status.textContent = announce ? slides[current].dataset.label + ", " + (current + 1) + " sur " + slides.length : "";
+    status.textContent = announce ? slides[current].dataset.label + ", " + (current + 1) + uiText(" sur ", " of ") + slides.length : "";
   }
 
   picker.addEventListener("keydown", (event) => {
@@ -112,9 +113,14 @@ function setupPlayCarousel(carousel) {
   });
   carousel.addEventListener("pointercancel", () => { swipeStart = null; });
 
-  showFeature(0);
   carousel.classList.add("is-ready");
-  carousel.closest("section").setAttribute("aria-roledescription", "carrousel");
+  function translateTabs() {
+    carousel.closest("section").setAttribute("aria-roledescription", uiText("carrousel", "carousel"));
+    tabs.forEach((tab, i) => { tab.textContent = slides[i].dataset.label; });
+    showFeature(current);
+  }
+  translateTabs();
+  document.addEventListener("game-language", translateTabs);
   picker.hidden = false;
   arrows.hidden = false;
 }
@@ -137,16 +143,20 @@ guides.forEach((guide) => {
       return;
     }
     for (const other of guides) if (other !== guide) other.open = false;
-    const key = guide.dataset.guide;
-    const link = guide.querySelector(".guide-text a");
-    guideImage.src = guide.dataset.art;
-    guideImage.alt = guideAlts[key];
-    guideArt.href = link.href;
-    guideArt.dataset.lightbox = link.dataset.lightbox;
-    guideArt.setAttribute("aria-label", "Agrandir « " + link.dataset.lightbox + " »");
+    showGuide(guide);
   });
 });
-
+function showGuide(guide) {
+  const link = guide.querySelector(".guide-text a");
+  guideImage.src = uiText(guide.dataset.art, guide.dataset.artEn);
+  guideImage.alt = uiText(guideAlts[guide.dataset.guide], link.dataset.lightbox);
+  guideArt.href = link.href;
+  guideArt.dataset.lightbox = link.dataset.lightbox;
+  guideArt.setAttribute("aria-label", uiText("Agrandir « " + link.dataset.lightbox + " »", "Enlarge · " + link.dataset.lightbox));
+}
+function currentGuide() { showGuide(guides.find(guide => guide.open) || guides[0]); }
+currentGuide();
+document.addEventListener("game-language", currentGuide);
 
 // Lookup across both editions, without requesting another page until the visitor
 // follows a link. Only a known console id can leave the search field.
@@ -188,7 +198,7 @@ const field = document.getElementById("filter");
 const reset = finder.querySelector("button");
 const matches = document.getElementById("matches");
 const otherEdition = document.querySelector(".other-edition");
-const otherPage = otherEdition.querySelector("a").href;
+const otherPage = otherEdition.querySelector("a");
 const otherCount = catalogue.length - consoles.length;
 function filterConsoles() {
   const q = normalize(field.value);
@@ -201,23 +211,25 @@ function filterConsoles() {
   otherEdition.hidden = false;
   if (!q) return;
   if (!results.length) {
-    matches.textContent = "Aucune correspondance. Vérifie le nom de la console ou l’extension du fichier.";
+    matches.textContent = uiText("Aucune correspondance. Vérifie le nom de la console ou l’extension du fichier.", "No matches. Check the console name or file extension.");
     return;
   }
-  if (here.length) matches.append(here.length === 1 ? "1 console trouvée" : here.length + " consoles trouvées");
+  if (here.length) matches.append(here.length === 1 ? uiText("1 console trouvée", "1 console found") : here.length + uiText(" consoles trouvées", " consoles found"));
   if (!elsewhere.length) return;
   otherEdition.hidden = true;
   const notice = document.createElement("span");
   notice.className = "console-transfer";
-  notice.append(elsewhere.length === 1 ?
+  notice.append(uiText(elsewhere.length === 1 ?
     "La " + elsewhere[0].name + " fait partie des " + otherCount + " consoles." :
-    "Dans l’édition " + otherCount + " consoles");
+    "Dans l’édition " + otherCount + " consoles",
+    elsewhere.length === 1 ? elsewhere[0].name + " is in the " + otherCount + "-console edition." :
+    "In the " + otherCount + "-console edition"));
   for (const system of elsewhere) {
     const link = document.createElement("a");
-    const url = new URL(otherPage);
+    const url = new URL(otherPage.href);
     url.searchParams.set("console", system.id);
     link.href = window.ovnisAudience?.edition(url.href) ?? url.href;
-    link.textContent = "Voir la " + system.name;
+    link.textContent = uiText("Voir la ", "View ") + system.name;
     notice.append(link);
   }
   matches.append(notice);
@@ -229,6 +241,7 @@ finder.hidden = false;
 field.addEventListener("input", filterConsoles);
 reset.addEventListener("click", () => { field.value = ""; filterConsoles(); field.focus(); });
 window.addEventListener("pageshow", filterConsoles);
+document.addEventListener("game-language", filterConsoles);
 filterConsoles();
 
 function revealQuestion() {

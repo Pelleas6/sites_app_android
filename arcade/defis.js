@@ -1,13 +1,14 @@
 /* Game OverTime — web challenges. No accounts, network calls or persistent player data. */
 (() => {
   'use strict';
+  const tr = window.gameLanguage?.text ?? (fr => fr);
   const byId = id => document.getElementById(id);
   const room = byId('playroom');
   if (!room.showModal) return;
   const section = byId('defis');
   const mode = section.dataset.edition;
   const title = byId('arcade-title');
-  const gameTitle = title.textContent;
+  let gameTitle = title.textContent;
   const canvas = byId('scene');
   const gameButton = section.querySelector('[data-launch="' + mode + '"]');
   const quizButton = section.querySelector('[data-launch="quiz"]');
@@ -107,13 +108,26 @@
   }
   let pack = startOfDay, index = 0, correct = 0, round = 0;
   let cards, inQuiz = false, answered = false;
+  function pickCards() {
+    return tr(window.retroQuestions, window.retroQuestionsEN).map((group, i) => {
+      const choices = shuffled(group,Math.floor(pack/5)+i*991);
+      return choices[(pack+round)%5];
+    });
+  }
+  function verdictText(hit, answer) {
+    return hit ? tr('Bien vu ! ', 'Nice one! ') :
+      tr('La bonne réponse était « ' + answer + ' ». ', 'The correct answer was “' + answer + '”. ');
+  }
+  function nextLabel() { return index === 4 ? tr('Voir mon score', 'See my score') : tr('Question suivante →', 'Next question →'); }
+  function roundLabel() {
+    byId('round-no').textContent = 'Question ' + (index + 1) + tr(' sur 5',' of 5');
+    caption(quizButton).textContent = tr('Continuer · ', 'Continue · ') + (index+1) + '/5';
+  }
+  function replayLabel() { caption(quizButton).textContent = tr('Rejouer · ', 'Play again · ') + correct + '/5'; }
   function launchQuiz() {
-    changeView('quiz', 'Quiz rétro');
+    changeView('quiz', tr('Quiz rétro', 'Retro quiz'));
     if (!inQuiz) {
-      cards = window.retroQuestions.map((group, i) => {
-        const choices = shuffled(group,Math.floor(pack/5)+i*991);
-        return choices[(pack+round)%5];
-      });
+      cards = pickCards();
       correct = 0;
       index = 0;
       progress.forEach(e=>e.className='');
@@ -127,8 +141,7 @@
   function showQuestion() {
     const [clue, text, choices, , alternative] = cards[index];
     answered = false;
-    caption(quizButton).textContent = 'Continuer · ' + (index+1) + '/5';
-    byId('round-no').textContent = 'Question ' + (index+1) + ' sur 5';
+    roundLabel();
     byId('total-correct').textContent = correct + ' / 5';
     progress[index].className = 'active';
     const img = byId('clue-image'), symbol = byId('clue-sign');
@@ -194,11 +207,11 @@
     byId('total-correct').textContent = correct + ' / 5';
     progress[index].className = hit ? 'hit' : 'miss';
     const verdict = document.createElement('strong');
-    verdict.textContent = hit ? 'Bien vu ! ' : 'La bonne réponse était « ' + answers[0] + ' ». ';
+    verdict.textContent = verdictText(hit, answers[0]);
     if (!hit) verdict.className = 'retry';
     explanation.replaceChildren(verdict,document.createTextNode(reason));
     byId('solution').hidden = false;
-    next.textContent = index === 4 ? 'Voir mon score' : 'Question suivante →';
+    next.textContent = nextLabel();
     focusOn(explanation);
     if (next.getBoundingClientRect().bottom > room.getBoundingClientRect().bottom - 8)
       room.scrollTop = room.scrollHeight;
@@ -207,8 +220,11 @@
     if (!answered) return;
     if (index < 4) { index++; showQuestion(); return; }
     inQuiz = false;
-    caption(quizButton).textContent = 'Rejouer · ' + correct + '/5';
-    const award = ['Premier essai','En route','Sur la bonne piste','Bon réflexe','Presque parfait','Sans faute !'][correct];
+    replayLabel();
+    const award = tr(
+      ['Premier essai','En route','Sur la bonne piste','Bon réflexe','Presque parfait','Sans faute !'],
+      ['First try','Off the mark','On the right track','Nice work','Almost perfect','Perfect score!']
+    )[correct];
     showScore('quiz',correct,award,'#quiz-'+pack+'-'+round);
     if (++round === 5) { round = 0; pack = (pack + 5) % 100000; }
   };
@@ -228,11 +244,11 @@
     if (speedometer.dataset.gear!==gear) speedometer.dataset.gear = gear;
     if (speedometer.getAttribute('aria-valuenow') !== pace) {
       speedometer.setAttribute('aria-valuenow',pace);
-      speedometer.textContent = '×' + pace.replace('.',',');
+      speedometer.textContent = '×' + tr(pace.replace('.',','), pace);
     }
     byId('points').textContent = points + (points===1 ? ' pt':' pts');
     byId('remaining').textContent = seconds + ' s';
-    lives.setAttribute('aria-label',hearts+(hearts>1 ? ' vies' : ' vie'));
+    lives.setAttribute('aria-label',hearts + tr(hearts>1 ? ' vies' : ' vie', hearts===1 ? ' life' : ' lives'));
     Array.from(lives.children).forEach((e,i)=>e.classList.toggle('lost',i>=hearts));
   }
   function stopFrame() {
@@ -254,8 +270,8 @@
       const result = game.advance(elapsed);
       if (result) {
         state = 'end';
-        caption(gameButton).textContent = 'Rejouer';
-        showScore('game',result.points,result.finished?'Arrivée !':'Fin de partie','#arcade-'+track,result.finished);
+        caption(gameButton).textContent = tr('Rejouer', 'Play again');
+        showScore('game',result.points,result.finished?tr('Arrivée !', 'Finish line!'):tr('Fin de partie', 'Game over'),'#arcade-'+track,result.finished);
         return;
       }
     } else return;
@@ -264,7 +280,7 @@
   function countIn(seconds) {
     stopFrame();
     state = 'count';
-    resume.textContent = 'Reprendre';
+    resume.textContent = tr('Reprendre', 'Resume');
     pause.hidden = false;
     overlay.hidden = false;
     overlay.classList.add('countdown');
@@ -281,14 +297,14 @@
     state = 'paused';
     overlay.hidden = false;
     overlay.classList.remove('countdown');
-    pauseLabel.textContent = 'En pause';
+    pauseLabel.textContent = tr('En pause', 'Paused');
     pause.hidden = true;
     resume.hidden = false;
     if (room.open) focusOn(resume);
   }
   function launchGame(readyOnly=false, courseId=null) {
     changeView('game',gameTitle);
-    caption(gameButton).textContent = 'Reprendre';
+    caption(gameButton).textContent = tr('Reprendre', 'Resume');
     if (state === 'paused') {
       if (readyOnly) { pause.hidden = true; focusOn(resume); }
       else countIn(1.46);
@@ -301,14 +317,14 @@
     if (readyOnly) {
       state = 'count';
       suspend();
-      pauseLabel.textContent = 'Prêt à jouer ?';
-      resume.textContent = 'Jouer';
+      pauseLabel.textContent = tr('Prêt à jouer ?', 'Ready to play?');
+      resume.textContent = tr('Jouer', 'Play');
     } else countIn(2.19);
   }
   const unpause = () => {
     if (state !== 'paused') return;
     pause.hidden = false;
-    resume.textContent = 'Reprendre';
+    resume.textContent = tr('Reprendre', 'Resume');
     countIn(1.46);
   };
   pause.onclick = suspend;
@@ -361,13 +377,13 @@
   review.onclick = () => {
     mistakes.hidden = !mistakes.hidden;
     review.setAttribute('aria-expanded',String(!mistakes.hidden));
-    review.textContent = mistakes.hidden ? 'Mes erreurs (' + (5-correct) + ')' : 'Masquer le détail';
+    review.textContent = mistakes.hidden ? tr('Mes erreurs (', 'My mistakes (') + (5-correct) + ')' : tr('Masquer le détail', 'Hide details');
     if (!mistakes.hidden) review.scrollIntoView({block:'start',behavior:'instant'});
   };
   function showScore(type, score, award, hash, finished=false) {
     scoreType = type;
     const quiz = type==='quiz';
-    const name = quiz ? 'Quiz rétro' : gameTitle;
+    const name = quiz ? tr('Quiz rétro', 'Retro quiz') : gameTitle;
     const unit = quiz ? ' / 5' : ' pts';
     const previousBest = medals[type];
     medals[type] = Math.max(score,previousBest||0);
@@ -382,7 +398,7 @@
     mistakes.hidden = true;
     mistakes.replaceChildren();
     if (!review.hidden) {
-      review.textContent = 'Mes erreurs (' + (5-correct) + ')';
+      review.textContent = tr('Mes erreurs (', 'My mistakes (') + (5-correct) + ')';
       cards.forEach(([art, prompt, answers, reason],i)=>{
         if (!progress[i].classList.contains('miss')) return;
         const item = document.createElement('article');
@@ -402,14 +418,15 @@
     }
     byId('award').textContent = award;
     byId('final-score').textContent = score + unit;
-    best.textContent = record ? 'Nouveau record sur cette page !' :
-      previousBest !== null ? 'Meilleur score ici · ' + medals[type] + unit :
-      quiz ? 'Une autre série de cinq questions ?' : 'Une revanche ou un autre parcours ?';
-    byId('replay').textContent = quiz ? 'Autre série' : 'Autre parcours';
-    byId('switch-mode').textContent = quiz ? (state==='paused'?'Reprendre le jeu':gameTitle) : (inQuiz?'Continuer le quiz':'Quiz rétro');
+    best.textContent = record ? tr('Nouveau record sur cette page !', 'New personal best!') :
+      previousBest !== null ? tr('Meilleur score ici · ', 'Best score here · ') + medals[type] + unit :
+      quiz ? tr('Une autre série de cinq questions ?', 'Another five questions?') : tr('Une revanche ou un autre parcours ?', 'Try again or play a new course?');
+    byId('replay').textContent = quiz ? tr('Autre série', 'New questions') : tr('Autre parcours', 'New course');
+    byId('switch-mode').textContent = quiz ? (state==='paused'?tr('Reprendre le jeu', 'Resume game'):gameTitle) : (inQuiz?tr('Continuer le quiz', 'Continue quiz'):tr('Quiz rétro', 'Retro quiz'));
     byId('switch-mode').hidden = (quiz ? gameButton : quizButton).hidden;
     shareLink = document.querySelector('link[rel=canonical]').href + hash;
-    shareText = 'J’ai fait ' + score + unit + ' sur ' + name + ' dans Game OverTime. À toi de jouer !';
+    shareText = tr('J’ai fait ' + score + unit + ' sur ' + name + ' dans Game OverTime. À toi de jouer !',
+      'I scored ' + score + unit + ' on ' + name + ' in Game OverTime. Can you beat me?');
     byId('sent').textContent = '';
     byId('share-copy').hidden = true;
     changeView('result',name);
@@ -433,17 +450,48 @@
     const value = message + ' ' + link;
     try {
       await navigator.clipboard.writeText(value);
-      if (shareLink===canonical) byId('sent').textContent='Score et lien du défi copiés.';
+      if (shareLink===canonical) byId('sent').textContent=tr('Score et lien du défi copiés.', 'Score and challenge link copied.');
     } catch {
       const field = byId('share-copy');
       field.hidden = false;
       field.value = value;
       field.select();
-      byId('sent').textContent='Copie le texte pour envoyer le défi.';
+      byId('sent').textContent=tr('Copie le texte pour envoyer le défi.', 'Copy the text to send your challenge.');
     }
   };
 
   gameButton.hidden = !window.makeRetroGame || !canvas.getContext('2d');
+  // The dialog is closed when the visitor changes language. Keep the active
+  // draw, selected answer, paused game and scores intact when they reopen it.
+  document.addEventListener('game-language', () => {
+    gameTitle = gameButton.querySelector('strong').textContent;
+    if (state === 'paused') {
+      caption(gameButton).textContent = tr('Reprendre','Resume');
+      pauseLabel.textContent = tr('En pause','Paused');
+      resume.textContent = tr('Reprendre','Resume');
+      const pace = speedometer.getAttribute('aria-valuenow');
+      if (pace) speedometer.textContent = '×' + tr(pace.replace('.',','), pace);
+    } else if (state === 'end') caption(gameButton).textContent = tr('Rejouer','Play again');
+    if (!inQuiz) {
+      if (medals.quiz !== null) replayLabel();
+      return;
+    }
+    cards = pickCards();
+    const [clue, text, answers, reason, alt] = cards[index];
+    const img = byId('clue-image');
+    roundLabel();
+    question.textContent = (img.hidden && alt ? alt + ' ' : '') + text;
+    if (alt) img.alt = answered ? answers[0] : alt;
+    if (clue.startsWith('@')) byId('clue-sign').textContent = clue.slice(1);
+    const order = shuffled(answers, pack*13+round*5+index);
+    Array.from(options.children).forEach((btn, i) => { btn.lastChild.textContent = order[i]; });
+    if (answered) {
+      explanation.firstElementChild.textContent = verdictText(progress[index].classList.contains('hit'), answers[0]);
+      explanation.lastChild.textContent = reason;
+      next.textContent = nextLabel();
+    }
+  });
+
   quizButton.hidden = !window.retroQuestions;
   if (gameButton.hidden && quizButton.hidden) return;
   section.hidden = false;

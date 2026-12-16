@@ -22,7 +22,7 @@
     resize(w);
     const doc=frame.contentDocument, root=doc.documentElement;
     if(root.scrollWidth>root.clientWidth+1)failures.add('Page '+w);
-    const elems=doc.querySelectorAll(modal?'#alerte-dialog, #alerte-form, #alerte-email, #alerte-form button, #alerte-donnees, #alerte-dialog .media-head, #alerte-dialog .close-modal':'.site-header,.header-inner,.nav-actions,.hero-actions,.hero-actions a,h1,.hero-tag,.hero-note,.android-panel,.android-copy,#alerte-contenu,#alerte-form,#alerte-form button,#alerte-email,.test-access,.footer nav');
+    const elems=doc.querySelectorAll(modal?'#alerte-dialog, #alerte-form, #alerte-email, #alerte-form button, #alerte-donnees, #alerte-dialog .media-head, #alerte-dialog .close-modal':'.site-header,.header-inner,.nav-actions,.languages,.nav-main,.hero-actions,.hero-actions a,h1,.hero-tag,.hero-note,.android-panel,.android-copy,#alerte-contenu,#alerte-form,#alerte-form button,#alerte-email,.test-access,.footer nav');
     for(const element of elems){
       const r=element.getBoundingClientRect();
       if(r.width && (r.left < -1 || r.right>root.clientWidth+1 || element.scrollWidth>element.clientWidth+2)) failures.add((modal?'Fenêtre ':'Page ')+(element.id||element.className||element.tagName)+' '+w);
@@ -59,5 +59,6 @@
       output.textContent=(pixel?'Pixel Rétro':'8 Consoles')+' · '+widths.length+' largeurs · '+(failures.size?'À examiner → '+[...failures].join(', '):'Page et fenêtre vérifiées')+' · Actions sur deux lignes au-dessus de 342 px → '+([...split].join(', ')||'aucune');
     }catch(error){output.textContent='Erreur · '+error.message}
   },{once:true});
-  frame.src='../game-overtime'+(pixel?'-siga':'')+'/?audience_test=1&apercu='+Date.now();
+  const lang=new URLSearchParams(location.search).get('lang');
+  frame.src='../game-overtime'+(pixel?'-siga':'')+'/?audience_test=1&apercu='+Date.now()+(['fr','en'].includes(lang)?'&lang='+lang:'');
 </script></body></html>

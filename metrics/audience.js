@@ -1,6 +1,7 @@
 /* OVNIS.APP — aggregate page metrics, with no visitor ID or persistent campaign. */
 (() => {
   'use strict';
+  const tr = window.gameLanguage?.text ?? (fr => fr);
   const endpoint = 'https://metrics.srv1768682.hstgr.cloud';
   const pages = new Map([
     ['/sites_app_android/game-overtime/', 'nintendo'],
@@ -76,6 +77,7 @@
         : url.hash === '#consoles' ? 'consoles' : 'edition';
       campaignTags(place).forEach((value, name) => url.searchParams.set(name, value));
     }
+    if (pages.get(path(url)) !== 'anatomias') window.gameLanguage?.edition(url);
     return url.href;
   }
   function challenge(href) {
@@ -129,11 +131,23 @@
   host.append(box);
   const button = box.querySelector('[data-audience-toggle]');
   const count = box.querySelector('[data-count]');
+  let totals;
+  function paintCounter() {
+    if (!totals) {
+      count.textContent = tr('Vues indisponibles','Views unavailable');
+      return;
+    }
+    const {views, since} = totals;
+    count.textContent = new Intl.NumberFormat(tr('fr-FR','en-US')).format(views) +
+      (views === 1 ? tr(' vue',' view') : tr(' vues',' views'));
+    count.title = tr('Vues mesurées depuis le ' + since + '. Les consultations de test sont exclues.',
+      'Views since ' + since + '. Test visits are excluded.');
+  }
   const refresh = () => fetch(endpoint + '/counter/' + key, {
     credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'
   }).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
-    count.textContent = new Intl.NumberFormat('fr-FR').format(data.views) + (data.views === 1 ? ' vue' : ' vues');
-    count.title = 'Vues mesurées depuis le ' + data.since + '. Les consultations de test sont exclues.';
+    totals = data;
+    paintCounter();
   }).catch(() => { /* Keep the fallback while the counter is unavailable. */ });
 
   let token, viewPromise, visibleAt = 0, visibleMs = 0, seq = 0;
@@ -159,10 +173,25 @@
     viewPromise = post('view').then(r => { if (!r.ok) throw new Error('Collection unavailable'); });
     viewPromise.then(() => { if (!disabled) refresh(); }).catch(() => {});
   }
+  const audienceCopy = [
+    [box.querySelector('summary'), 'Site analytics'],
+    [box.querySelector('details p'), 'OVNIS.APP measures page views, reading time, traffic sources, campaigns, clicks to Google Play or the test page and requests to draft an email. For the Anatomias quiz, we only count result views and clicks to Google Play. The counter never receives your scores, answers or email contents. Links may pass the campaign name to Google Play.'],
+    [box.querySelector('details p:nth-of-type(2)'), 'The counter uses no tracking cookies, stores no IP addresses and creates no visitor profiles. We keep aggregate statistics on our server for 13 months. After that, we only keep the total view count. Views can include repeat visits.'],
+    [box.querySelector('details p:last-child').firstChild, 'Opting out applies to all three sites in this browser. We respect Do Not Track and Global Privacy Control. '],
+    [box.querySelector('details a'), 'Contact us']
+  ].map(([node, en]) => [node, node.textContent, en]);
+  function paintAudience() {
+    if (window.gameLanguage) {
+      for (const [node, fr, en] of audienceCopy) node.textContent = tr(fr, en);
+      paintCounter();
+    }
+    button.textContent = signal ? tr('Mesure désactivée par votre navigateur','Analytics disabled by your browser')
+      : disabled ? tr('Autoriser la mesure d’audience','Allow analytics') : tr('Désactiver la mesure d’audience','Turn off analytics');
+  }
+  document.addEventListener('game-language', () => { updateLinks(); paintAudience(); });
   function applyChoice() {
     updateLinks();
-    button.textContent = signal ? 'Mesure désactivée par votre navigateur'
-      : disabled ? 'Autoriser la mesure d’audience' : 'Désactiver la mesure d’audience';
+    paintAudience();
     button.disabled = signal;
     box.querySelector('.audience-count').hidden = disabled || testing;
     if (disabled) { visibleAt = 0; visibleMs = 0; }
@@ -215,7 +244,7 @@
     try { url = new URL(link.href); } catch { return; }
     if (url.protocol === 'mailto:') {
       const invitation = key === 'sega' && (link.closest('#invitation,[data-request]') ||
-        url.searchParams.get('subject')?.startsWith('Demande de test'));
+        /^(Demande de test|Test request)/.test(url.searchParams.get('subject')));
       send(invitation ? 'email_prepare' : 'contact_click', true);
     } else if (url.origin === 'https://play.google.com') {
       if (url.pathname === '/store/apps/details') {

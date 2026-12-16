@@ -1,6 +1,7 @@
 // Une seule instance du formulaire, disponible dans la page et dans la fenêtre d'alerte.
 (() => {
   'use strict';
+  const tr = window.gameLanguage?.text ?? (fr => fr);
   const byId = id => document.getElementById(id);
   const container = byId('alerte-contenu');
   const edition = container.dataset.edition;
@@ -14,8 +15,19 @@
   const form = byId('alerte-form'), email = byId('alerte-email'), marketing = byId('alerte-offres');
   const status = byId('alerte-statut'), again = byId('autre-alerte');
   const send = form.querySelector('button');
+  let statusCopy = () => '';
+  function notify(copy) {
+    statusCopy = copy;
+    status.textContent = copy();
+  }
+  function invalidAddress() { return tr('Indique une adresse e-mail complète.', 'Enter a complete email address.'); }
+  email.addEventListener('invalid', () => email.setCustomValidity(invalidAddress()));
+  document.addEventListener('game-language', () => {
+    status.textContent = statusCopy();
+    if (email.validity.customError) email.setCustomValidity(invalidAddress());
+  });
   if (!location.pathname.replace(/index\.html$/,'').endsWith('/'+folder+'/')) {
-    status.textContent = 'Cette page ne correspond pas à l’édition demandée. Contacte ovnis.app@gmail.com.';
+    status.textContent = tr('Cette page ne correspond pas à l’édition demandée. Contacte ovnis.app@gmail.com.', 'This page is for a different edition. Email ovnis.app@gmail.com for help.');
     return;
   }
   async function post(route, data) {
@@ -31,15 +43,15 @@
     } finally { clearTimeout(timeout); }
   }
   function message(code) {
-    if (code === 429) return 'Trop de tentatives. Réessaie dans une minute.';
-    if (!navigator.onLine) return 'Tu es hors ligne. Reconnecte-toi puis réessaie.';
-    return 'La demande n’a pas pu être confirmée. Réessaie ou écris à ovnis.app@gmail.com.';
+    if (code === 429) return tr('Trop de tentatives. Réessaie dans une minute.', 'Too many attempts. Try again in a minute.');
+    if (!navigator.onLine) return tr('Tu es hors ligne. Reconnecte-toi puis réessaie.', 'You’re offline. Reconnect and try again.');
+    return tr('La demande n’a pas pu être confirmée. Réessaie ou écris à ovnis.app@gmail.com.', 'We couldn’t confirm your request. Try again or email ovnis.app@gmail.com.');
   }
   const reset = () => {
     form.reset();
     marketing.checked=false;
     form.hidden=false;
-    status.textContent='';
+    notify(() => '');
     status.className='';
     again.hidden=true;
   };
@@ -50,30 +62,35 @@
     e.preventDefault();
     if (send.disabled || form.hidden) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
-      email.setCustomValidity('Indique une adresse e-mail complète.');
+      email.setCustomValidity(invalidAddress());
       email.reportValidity();
       return;
     }
     const choice=marketing.checked;
     send.disabled=email.disabled=marketing.disabled=true;
     status.className='';
-    status.textContent='Enregistrement en cours…';
+    notify(() => tr('Enregistrement en cours…', 'Saving your alert…'));
     try {
       await post('alerte',{
         email:email.value.trim(),marketing:choice,
-        launch:byId('alerte-but').textContent.trim(),
-        offers:choice?form.querySelector('.alerte-choix span').textContent.trim():''
+        // The API validates the canonical wording for both translations.
+        launch:'Préviens-moi par e-mail dès que Game OverTime – '+label+' sera disponible sur Google Play.',
+        offers:choice?'Je souhaite aussi recevoir par e-mail les nouveautés et les offres d’OVNIS.APP pour '+label+'.':''
       });
       form.reset();
       form.hidden=true;
       status.className='ok';
-      status.textContent='Alerte activée pour '+label+' ! Tu recevras le lien Google Play à la sortie.'+
-        (choice?' Tu as aussi choisi les nouveautés et les offres de cette édition.':'');
+      notify(() => tr(
+        'Alerte activée pour '+label+' ! Tu recevras le lien Google Play à la sortie.'+
+          (choice?' Tu as aussi choisi les nouveautés et les offres de cette édition.':''),
+        'You’re on the list for '+label+'! We’ll email you the Google Play link at launch.'+
+          (choice?' You also signed up for news and offers for this edition.':'')
+      ));
       again.hidden=false;
       if (dialog.open || container.contains(document.activeElement))status.focus({preventScroll:true});
     } catch (error) {
       status.className='error';
-      status.textContent=error===422?'Vérifie ton adresse e-mail et réessaie.':message(error);
+      notify(() => error===422 ? tr('Vérifie ton adresse e-mail et réessaie.', 'Check your email address and try again.') : message(error));
     } finally {
       send.disabled=email.disabled=marketing.disabled=false;
     }
@@ -118,7 +135,7 @@
       button.disabled=true;
       try {
         await post('retrait',{token:match[1]});
-        feedback.textContent='Désinscription traitée pour '+label+'.';
+        feedback.textContent=tr('Désinscription traitée pour ', 'You’ve unsubscribed from ')+label+'.';
         button.hidden=true;
         reset();
         feedback.focus();

@@ -2,6 +2,7 @@
    course, small pre-rendered layers and no work while paused or closed. */
 (() => {
   'use strict';
+  const tr = window.gameLanguage?.text ?? (fr => fr);
   const W=384, H=208, END=40;
   const {sin,cos,abs,min,max,round,floor,sqrt,PI}=Math;
   const clamp=(n,lo,hi)=>min(hi,max(lo,n));
@@ -658,9 +659,9 @@
       }
       robot(c,h,t,velocity,immunity);
       if(next && next.at-t<1.38 && next.at-t>.12) {
-        if(next.kind==='drone') cue(c,'Au sol !','#9dffde');
-        else if(next.kind==='tower' && next.at-t<.91) cue(c,'Double saut !','#fff09a');
-        else if(next.kind==='rock' && t<8 && next.at-t<.72 && h===0) cue(c,'Saute !','#fff09a');
+        if(next.kind==='drone') cue(c,tr('Au sol !', 'Duck!'),'#9dffde');
+        else if(next.kind==='tower' && next.at-t<.91) cue(c,tr('Double saut !', 'Double jump!'),'#fff09a');
+        else if(next.kind==='rock' && t<8 && next.at-t<.72 && h===0) cue(c,tr('Saute !', 'Jump!'),'#fff09a');
       }
     }
     function drawRace(d) {
@@ -699,8 +700,8 @@
           }
         } else if(!item.done) prize(c,x,y-round(15*z),t,z*1.6);
       }
-      if(turn) cue(c,'Changement de file !','#ffe782');
-      else if(t>29.45 && t<30.3) cue(c,'Sprint final !','#a5fcff');
+      if(turn) cue(c,tr('Changement de file !', 'Switch lanes!'),'#ffe782');
+      else if(t>29.45 && t<30.3) cue(c,tr('Sprint final !', 'Final sprint!'),'#a5fcff');
       const x=round(192+lane*laneWidth);
       ellipse(c,'#180f34',x,base+4,37,5);
       if(immunity>0)c.globalAlpha=.67;

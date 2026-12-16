@@ -1,4 +1,5 @@
 "use strict";
+const filmText = window.gameLanguage?.text ?? (fr => fr);
 
 const invite = document.getElementById("invitation");
 const copy = document.getElementById("copy-email");
@@ -19,9 +20,9 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(email);
-      feedback.textContent = "Adresse copiée.";
+      feedback.textContent = filmText("Adresse copiée.", "Email address copied.");
     } catch {
-      feedback.textContent = "Sélectionne l’adresse ci-dessus pour la copier.";
+      feedback.textContent = filmText("Sélectionne l’adresse ci-dessus pour la copier.", "Select the email address above to copy it.");
     }
   });
 }
@@ -41,7 +42,7 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
 
   function paintLoop() {
     loopButton.classList.toggle("playing", !preview.paused);
-    label(loopButton, preview.paused ? "Lire l’aperçu animé" : "Mettre l’aperçu en pause");
+    label(loopButton, preview.paused ? filmText("Lire l’aperçu animé", "Play animated preview") : filmText("Mettre l’aperçu en pause", "Pause animated preview"));
   }
 
   function syncLoop() {
@@ -58,6 +59,7 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
   }
 
   loopButton.hidden = false;
+  document.addEventListener("game-language", paintLoop);
   preview.addEventListener("play", paintLoop);
   preview.addEventListener("pause", paintLoop);
   preview.addEventListener("error", () => {
@@ -114,12 +116,12 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
     position.value = t;
     position.setAttribute("aria-valuetext", Math.floor(t) + " secondes sur " + duration);
     toggle.classList.toggle("playing", !video.paused);
-    label(toggle, video.ended ? "Revoir la démo" : video.paused ? "Lire la démo" : "Mettre la démo en pause");
+    label(toggle, video.ended ? filmText("Revoir la démo", "Replay demo") : video.paused ? filmText("Lire la démo", "Play demo") : filmText("Mettre la démo en pause", "Pause demo"));
     sound.classList.toggle("muted", video.muted);
-    label(sound, video.muted ? "Activer le son" : "Couper le son");
+    label(sound, video.muted ? filmText("Activer le son", "Unmute") : filmText("Couper le son", "Mute"));
     const enlarged = document.fullscreenElement === stage || mediaDialog.classList.contains("expanded");
     screen.classList.toggle("is-large", enlarged);
-    label(screen, enlarged ? "Quitter le plein écran" : "Passer en plein écran");
+    label(screen, enlarged ? filmText("Quitter le plein écran", "Exit full screen") : filmText("Passer en plein écran", "Enter full screen"));
   }
 
   function playFilm() {
@@ -195,8 +197,8 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
     const current = document.createElement("video");
     video = current;
     current.playsInline = true;
-    current.poster = "assets/decouverte-pixel.webp";
-    current.setAttribute("aria-label", "Pixel Rétro en action sur Android");
+    current.poster = filmText("assets/decouverte-pixel.webp", "assets/decouverte-pixel-en.webp");
+    current.setAttribute("aria-label", filmText("Pixel Rétro en action sur Android", "Pixel Rétro in action on Android"));
     current.setAttribute("aria-describedby", "film-description");
     current.addEventListener("click", () => { if (!current.controls) toggleFilm(); });
     for (const type of ["play", "pause", "ended", "timeupdate", "seeking", "volumechange", "loadedmetadata"]) {

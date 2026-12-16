@@ -7,6 +7,9 @@
   <title>Game OverTime – Pixel Rétro · Émulateur rétro sur Android</title>
   <meta name="description" content="De la Mega Drive à la Dreamcast, joue sur Android au tactile ou à la manette, sans publicité. Reçois un e-mail dès la sortie sur Google Play.">
   <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/">
+  <link rel="alternate" hreflang="fr" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/?lang=fr">
+  <link rel="alternate" hreflang="en" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Game OverTime">
@@ -29,14 +32,23 @@
   <link rel="stylesheet" href="../arcade/defis.css?v=2">
   <link rel="stylesheet" href="../arcade/alertes.css?v=1">
   <link rel="stylesheet" href="../arcade/tactile.css?v=3">
-  <script src="../arcade/ui.js?v=3" defer></script>
-  <script src="site.js?v=9" defer></script>
-  <script src="../arcade/tactile.js?v=3" defer></script>
-  <script src="questions.js?v=1" defer></script>
-  <script src="../arcade/jeux.js?v=2" defer></script>
-  <script src="../arcade/defis.js?v=4" defer></script>
-  <script src="../arcade/alertes.js?v=1" defer></script>
-  <script src="../metrics/audience.js?v=3" defer></script>
+  <link rel="stylesheet" href="../arcade/langue.css?v=1">
+  <script>
+    document.documentElement.classList.add('language-pending');
+    function showPage() { document.documentElement.classList.remove('language-pending'); }
+    document.addEventListener('DOMContentLoaded', showPage, {once:true});
+    setTimeout(showPage, 2200);
+  </script>
+  <script src="../arcade/anglais.js?v=1" defer></script>
+  <script src="../arcade/langue.js?v=1" defer></script>
+  <script src="../arcade/ui.js?v=15" defer></script>
+  <script src="site.js?v=15" defer></script>
+  <script src="../arcade/tactile.js?v=15" defer></script>
+  <script src="questions.js?v=15" defer></script>
+  <script src="../arcade/jeux.js?v=15" defer></script>
+  <script src="../arcade/defis.js?v=15" defer></script>
+  <script src="../arcade/alertes.js?v=15" defer></script>
+  <script src="../metrics/audience.js?v=15" defer></script>
 </head>
 <body>
   <a class="skip" href="#accueil">Aller au contenu</a>
@@ -45,7 +57,11 @@
       <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
       <nav class="nav-main" aria-label="Navigation principale"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
       <div class="nav-actions">
-        <a class="android-link" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Alerte sortie</a>
+        <div class="languages" role="group" aria-label="Langue du site" data-languages hidden>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français" title="Français">FR</button>
+          <button type="button" data-language="en" lang="en" aria-label="English" title="English">EN</button>
+        </div>
+        <a class="android-link" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i><span class="alert-label">Alerte sortie</span></a>
         <details class="mobile-nav">
           <summary aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
           <nav aria-label="Menu mobile"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android" data-alerte>Me prévenir à la sortie</a></nav>
@@ -61,7 +77,7 @@
             srcset="assets/pilote-720.webp 720w, assets/pilote-1080.webp 1080w, assets/pilote-1536.webp 1536w"
             sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
             width="1536" height="1024" alt="Le pilote bleu de Game OverTime te tend son téléphone." fetchpriority="high">
-          <a class="hero-clip" href="assets/decouverte-pixel.mp4" data-film aria-haspopup="dialog" aria-label="Voir Pixel Rétro en action, démo de 45 secondes">
+          <a class="hero-clip" href="assets/decouverte-pixel.mp4" data-href-en="assets/decouverte-pixel-en.mp4" data-film aria-haspopup="dialog" aria-label="Voir Pixel Rétro en action, démo de 45 secondes">
             <video id="extrait" muted loop playsinline preload="none" poster="assets/ecran-pixel.webp" data-src="assets/ecran-pixel.mp4" width="560" height="344" aria-hidden="true" tabindex="-1"></video>
           </a>
           <button type="button" class="loop-switch" aria-controls="extrait" aria-label="Lire l’aperçu animé" hidden></button>
@@ -75,9 +91,9 @@
           <p class="hero-lead">De la Mega Drive à la Dreamcast, retrouve tes classiques par leur jaquette. Place les boutons où tu veux ou joue à la manette, sans pub.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Me prévenir à la sortie</a>
-            <a class="btn btn-outline watch-demo" href="assets/decouverte-pixel.mp4" data-film aria-haspopup="dialog" aria-label="Voir la démo de Pixel Rétro, 45 secondes"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb">Voir la </span>démo · 45 s</span></a>
+            <a class="btn btn-outline watch-demo" href="assets/decouverte-pixel.mp4" data-href-en="assets/decouverte-pixel-en.mp4" data-film aria-haspopup="dialog" aria-label="Voir la démo de Pixel Rétro, 45 secondes"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb">Voir la </span>démo · 45 s</span></a>
           </div>
-          <p class="hero-note"><a class="starter-link" href="#jeux">Ziri Nova inclus</a> · <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request>Tester l’appli</a> · <a href="https://play.google.com/apps/testing/app.gameovertime.sega">Déjà invité ?</a></p>
+          <p class="hero-note"><a class="starter-link" href="#jeux">Ziri Nova inclus</a> · <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-href-en="mailto:ovnis.app@gmail.com?subject=Test%20request%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Hello%2C%0A%0AI%E2%80%99d%20like%20to%20try%20Game%20OverTime%20for%20Mega%20Drive%2C%20Game%20Gear%20and%20Dreamcast%20on%20Android.%20How%20can%20I%20join%20the%20test%3F%0A%0AThanks%21" data-request>Tester l’appli</a> · <a href="https://play.google.com/apps/testing/app.gameovertime.sega">Déjà invité ?</a></p>
         </div>
       </div>
     </section>
@@ -300,28 +316,28 @@
         </div>
         <div class="manual-layout">
           <div class="guide-choices">
-            <details name="guide" class="guide-entry" data-guide="importer" data-art="assets/importer-siga.svg" open>
+            <details name="guide" class="guide-entry" data-guide="importer" data-art-en="assets/guide-add-en.webp" data-art="assets/importer-siga.svg" open>
               <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Ajoute tes propres jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans <strong>Ajouter</strong>, touche « Rechercher mes jeux », ouvre un fichier ou choisis un dossier. Pour un jeu sur disque au format CUE ou GDI, garde toutes les pistes dans le même dossier que le fichier principal.</p><a href="assets/guide-add.webp" data-lightbox="Retrouve tes jeux – capture de l’application">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Dans <strong>Ajouter</strong>, touche « Rechercher mes jeux », ouvre un fichier ou choisis un dossier. Pour un jeu sur disque au format CUE ou GDI, garde toutes les pistes dans le même dossier que le fichier principal.</p><a href="assets/guide-add.webp" data-href-en="assets/guide-add-en.webp" data-lightbox="Retrouve tes jeux – capture de l’application">Voir la capture de l’application</a></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="consoles" data-art="assets/collection-siga.svg">
+            <details name="guide" class="guide-entry" data-guide="consoles" data-art-en="assets/guide-consoles-en.webp" data-art="assets/collection-siga.svg">
               <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Choisis ta console</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans Consoles, retrouve ta collection classée par machine. Sélectionne un jeu compatible pour lancer la partie.</p><a href="assets/guide-consoles.webp" data-lightbox="Choisis ta console – capture de l’application">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Dans Consoles, retrouve ta collection classée par machine. Sélectionne un jeu compatible pour lancer la partie.</p><a href="assets/guide-consoles.webp" data-href-en="assets/guide-consoles-en.webp" data-lightbox="Choisis ta console – capture de l’application">Voir la capture de l’application</a></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="jaquettes" data-art="assets/jaquettes-siga.svg">
+            <details name="guide" class="guide-entry" data-guide="jaquettes" data-art-en="assets/guide-covers-en.webp" data-art="assets/jaquettes-siga.svg">
               <summary><i class="ico box-icon" aria-hidden="true"></i><span>Choisis ta jaquette</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans Jaquettes, recherche la couverture de ton jeu, vérifie le titre et l’édition, puis applique l’image. Elle reste sur ton téléphone.</p><a href="assets/guide-covers.webp" data-lightbox="Choisis ta jaquette – capture de l’application">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Dans Jaquettes, recherche la couverture de ton jeu, vérifie le titre et l’édition, puis applique l’image. Elle reste sur ton téléphone.</p><a href="assets/guide-covers.webp" data-href-en="assets/guide-covers-en.webp" data-lightbox="Choisis ta jaquette – capture de l’application">Voir la capture de l’application</a></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="reprendre" data-art="assets/reprendre-siga.svg">
+            <details name="guide" class="guide-entry" data-guide="reprendre" data-art-en="assets/guide-manage-en.webp" data-art="assets/reprendre-siga.svg">
               <summary><i class="ico flag-icon" aria-hidden="true"></i><span>Reprends ta partie</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Retrouve ton dernier jeu dès l’accueil. Dans Bibliothèque → Gérer → Sauvegardes, exporte, importe ou supprime ta progression.</p><a href="assets/guide-manage.webp" data-lightbox="Reprends ta partie – capture de l’application">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Retrouve ton dernier jeu dès l’accueil. Dans Bibliothèque → Gérer → Sauvegardes, exporte, importe ou supprime ta progression.</p><a href="assets/guide-manage.webp" data-href-en="assets/guide-manage-en.webp" data-lightbox="Reprends ta partie – capture de l’application">Voir la capture de l’application</a></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="commandes" data-art="assets/commandes-siga.svg">
+            <details name="guide" class="guide-entry" data-guide="commandes" data-art-en="assets/guide-controls-en.webp" data-art="assets/commandes-siga.svg">
               <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Personnalise tes commandes</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans Thèmes → Commandes tactiles, adapte la taille et la position des touches à tes pouces. Enregistre une disposition par console.</p><a href="assets/guide-controls.webp" data-lightbox="Personnalise tes commandes – capture de l’application">Voir la capture de l’application</a></div>
+              <div class="guide-text"><p>Dans Thèmes → Commandes tactiles, adapte la taille et la position des touches à tes pouces. Enregistre une disposition par console.</p><a href="assets/guide-controls.webp" data-href-en="assets/guide-controls-en.webp" data-lightbox="Personnalise tes commandes – capture de l’application">Voir la capture de l’application</a></div>
             </details>
           </div>
-          <a class="guide-art" id="guide-art" href="assets/guide-add.webp" data-lightbox="Rechercher et importer tes jeux" aria-label="Agrandir la fiche illustrée sur l’importation des jeux">
+          <a class="guide-art" id="guide-art" href="assets/guide-add.webp" data-href-en="assets/guide-add-en.webp" data-lightbox="Rechercher et importer tes jeux" aria-label="Agrandir la fiche illustrée sur l’importation des jeux">
             <img id="guide-picture" src="assets/importer-siga.svg" width="900" height="549" loading="lazy" alt="Cartouches rétro dans un coffret aux reflets cuivrés.">
             <span class="enlarge"><i class="ico zoom-icon" aria-hidden="true"></i></span>
           </a>
@@ -339,13 +355,13 @@
         <div class="questions">
           <details id="aide-play">
             <summary>Comment rejoindre le test ?<i class="fold-sign" aria-hidden="true"></i></summary>
-            <div><p>L’alerte de sortie et le test sont indépendants. Si tu as déjà reçu ton invitation, ouvre le <a href="https://play.google.com/apps/testing/app.gameovertime.sega">lien du test sur Google Play</a> avec le compte concerné.</p><p>Tu n’as pas reçu d’invitation ? <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-request>Demande à rejoindre le test</a>. L’équipe pourra te préciser les modalités d’accès.</p></div>
+            <div><p>L’alerte de sortie et le test sont indépendants. Si tu as déjà reçu ton invitation, ouvre le <a href="https://play.google.com/apps/testing/app.gameovertime.sega">lien du test sur Google Play</a> avec le compte concerné.</p><p>Tu n’as pas reçu d’invitation ? <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-href-en="mailto:ovnis.app@gmail.com?subject=Test%20request%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Hello%2C%0A%0AI%E2%80%99d%20like%20to%20try%20Game%20OverTime%20for%20Mega%20Drive%2C%20Game%20Gear%20and%20Dreamcast%20on%20Android.%20How%20can%20I%20join%20the%20test%3F%0A%0AThanks%21" data-request>Demande à rejoindre le test</a>. L’équipe pourra te préciser les modalités d’accès.</p></div>
           </details>
           <details>
             <summary>Comment fonctionne l’alerte par e-mail ?<i class="fold-sign" aria-hidden="true"></i></summary>
             <div>
               <p>Un e-mail avec le lien Google Play dès la sortie de <strong>Pixel Rétro</strong>. Tu reçois aussi les nouveautés et les offres si tu coches la case du <a href="#android" data-alerte>formulaire d’alerte</a>.</p>
-              <p>Chaque application a sa propre liste. Tu peux te désinscrire depuis chaque e-mail ou nous écrire à <a href="mailto:ovnis.app@gmail.com?subject=Retrait%20Pixel%20R%C3%A9tro">ovnis.app@gmail.com</a>.</p>
+              <p>Chaque application a sa propre liste. Tu peux te désinscrire depuis chaque e-mail ou nous écrire à <a href="mailto:ovnis.app@gmail.com?subject=Retrait%20Pixel%20R%C3%A9tro" data-href-en="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%20Pixel%20R%C3%A9tro">ovnis.app@gmail.com</a>.</p>
               <p>Tu peux aussi adresser une réclamation à l’autorité de protection des données de ton pays.</p>
             </div>
           </details>
@@ -392,14 +408,14 @@
                   <label class="alerte-choix"><input id="alerte-offres" type="checkbox" autocomplete="off"><span>Je souhaite aussi recevoir par e-mail les nouveautés et les offres d’OVNIS.APP pour Pixel Rétro.</span></label>
                   <button class="btn btn-primary" type="submit"><i class="ico mail-icon" aria-hidden="true"></i>Activer mon alerte</button>
                 </form>
-                <noscript>Active JavaScript pour t’inscrire ou <a href="mailto:ovnis.app@gmail.com?subject=Alerte%20Pixel%20R%C3%A9tro">contacte l’équipe</a>.</noscript>
+                <noscript>Active JavaScript pour t’inscrire ou <a href="mailto:ovnis.app@gmail.com?subject=Alerte%20Pixel%20R%C3%A9tro" data-href-en="mailto:ovnis.app@gmail.com?subject=Launch%20alert%20for%20Pixel%20R%C3%A9tro">contacte l’équipe</a>.</noscript>
                 <div id="alerte-statut" role="status" aria-live="polite" tabindex="-1"></div>
                 <button id="autre-alerte" type="button" hidden>Inscrire une autre adresse</button>
                 <details id="alerte-donnees">
                   <summary>Ton adresse et tes choix</summary>
                   <p>OVNIS.APP t’écrit uniquement pour Pixel Rétro. Ton alerte prend fin dès qu’on t’envoie le lien Google Play.</p>
                   <p>Les nouveautés et les offres sont en option. On garde ton adresse au maximum 365 jours par liste.</p>
-                  <p>Tu peux te désinscrire depuis chaque e-mail. Pour consulter, corriger ou supprimer tes données, écris-nous à <a href="mailto:ovnis.app@gmail.com?subject=Mes%20donn%C3%A9es%20%E2%80%93%20Pixel%20R%C3%A9tro">ovnis.app@gmail.com</a>.</p>
+                  <p>Tu peux te désinscrire depuis chaque e-mail. Pour consulter, corriger ou supprimer tes données, écris-nous à <a href="mailto:ovnis.app@gmail.com?subject=Mes%20donn%C3%A9es%20%E2%80%93%20Pixel%20R%C3%A9tro" data-href-en="mailto:ovnis.app@gmail.com?subject=My%20data%20%E2%80%93%20Pixel%20R%C3%A9tro">ovnis.app@gmail.com</a>.</p>
                 </details>
               </div>
             </div>
@@ -426,7 +442,7 @@
     <div class="media-head"><h2 id="request-title">Rejoindre le test Android</h2><button class="close-modal" data-dismiss type="button" aria-label="Fermer"><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div class="request-body">
       <p>Envoie ta demande à l’équipe pour tester l’édition Mega Drive et Dreamcast. Utilise le compte Google Play que tu souhaites associer au test.</p>
-      <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21"><i class="ico mail-icon" aria-hidden="true"></i>Préparer mon e-mail</a>
+      <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-href-en="mailto:ovnis.app@gmail.com?subject=Test%20request%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Hello%2C%0A%0AI%E2%80%99d%20like%20to%20try%20Game%20OverTime%20for%20Mega%20Drive%2C%20Game%20Gear%20and%20Dreamcast%20on%20Android.%20How%20can%20I%20join%20the%20test%3F%0A%0AThanks%21"><i class="ico mail-icon" aria-hidden="true"></i>Préparer mon e-mail</a>
       <p>Tu peux aussi écrire à</p>
       <div class="address"><strong>ovnis.app@gmail.com</strong><button type="button" id="copy-email" hidden>Copier</button></div>
       <span class="copy-feedback" role="status"></span>
@@ -549,7 +565,7 @@
       <p>Tu ne recevras plus l’alerte ni les offres de cette édition. Tes choix pour les autres applications resteront inchangés.</p>
       <button class="btn btn-primary" type="button">Confirmer ma désinscription</button>
       <p role="status" tabindex="-1"></p>
-      <a href="mailto:ovnis.app@gmail.com?subject=Retrait%20Pixel%20R%C3%A9tro">Contacter l’équipe</a>
+      <a href="mailto:ovnis.app@gmail.com?subject=Retrait%20Pixel%20R%C3%A9tro" data-href-en="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%20Pixel%20R%C3%A9tro">Contacter l’équipe</a>
     </div>
   </dialog>
 </body>

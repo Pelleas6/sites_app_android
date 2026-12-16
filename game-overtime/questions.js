@@ -62,3 +62,42 @@ window.retroQuestions = [
       "Le second stick, appelé stick C, permet de déplacer la caméra dans les jeux qui utilisent cette commande."]
   ]
 ];
+
+// Same daily draw, answers and scoring in either language.
+window.retroQuestionsEN = [
+  [
+    ["n64", "Can you recognize this silhouette?", ["Nintendo 64", "Super NES", "GameCube"], "Three grips on the controller, four ports on the front. That’s a full couch for Mario Kart 64.", "Home console with a three-pronged controller."],
+    ["gba", "Which handheld is hiding in the shadows?", ["Game Boy Advance", "Game Boy", "Nintendo DS"], "The original model put the screen between your hands, with the L and R buttons right under your index fingers.", "A wide handheld with a single screen in the middle."],
+    ["gcm", "Which console has this shape?", ["GameCube", "Nintendo 64", "NES"], "The GameCube lives up to its name with a nearly cube-shaped case. Its discs are just eight centimeters across.", "An almost cubic case and a controller with rounded grips."],
+    ["nds", "Whose silhouette is this?", ["Nintendo DS", "Game Boy Advance", "Game Boy Color"], "The Nintendo DS opens like a book. You can draw on the lower screen while keeping an eye on the top one.", "An open handheld with two screens, one above the other."],
+    ["nes", "Which console came with this controller?", ["NES", "Super NES", "Nintendo 64"], "Those square corners give the NES controller away. The Super NES rounded them off.", "A rectangular console with a narrow, square-edged controller."]
+  ],
+  [
+    ["gb", "In Tetris on Game Boy, how many lines do you need to clear to finish B-Type?", ["25", "10", "50"], "B-Type gives you 25 lines to clear. In A-Type, the blocks keep falling as long as you have room."],
+    ["gcm", "In Luigi’s Mansion, what does Luigi use to catch ghosts?", ["A vacuum cleaner", "A camera", "A net"], "First he freezes them with his flashlight, then he sucks them up. Quite a cleanup job for his first GameCube adventure!"],
+    ["sfc", "Which driver is famous for racing in F-Zero?", ["Captain Falcon", "Fox McCloud", "Olimar"], "Captain Falcon was already in the artwork for the first F-Zero, even though you never saw him get out of his machine."],
+    ["sfc", "What makes the track look like it’s turning in Super Mario Kart?", ["Mode 7", "Stereo sound", "Split screen"], "Mode 7 rotates and scales a flat background so a 2D track looks like it stretches into the distance."],
+    ["gb", "How did players trade Pokémon between two Game Boys in Pokémon Red and Blue?", ["A Game Link Cable", "A memory card", "Infrared on the original gray Game Boy"], "Each player needed a copy of the game. A Game Link Cable connected the two systems."]
+  ],
+  [
+    ["gb", "How many AA batteries did the original Game Boy take?", ["4 batteries", "2 batteries", "6 batteries"], "The original used four AA batteries. The Game Boy Pocket got by with two smaller AAA batteries."],
+    ["nds", "Which app let you send drawings to nearby friends on the original Nintendo DS?", ["PictoChat", "Flipnote Studio", "Miiverse"], "PictoChat came built in. Up to 16 people could chat in the same room."],
+    ["gcm", "Which official controller let you play wirelessly on GameCube?", ["WaveBird", "Rumble Pak", "Game Link"], "The WaveBird used radio waves. You could keep playing even if a friend walked between you and the console."],
+    ["gba", "With the right link cables, how many Game Boy Advance systems could you connect to play together?", ["4", "2", "8"], "Some games let four players share a single cartridge."],
+    ["n64", "How many controllers can you plug straight into a Nintendo 64?", ["4", "2", "6"], "All four ports were on the front. Each friend could bring a controller for a four-player game."]
+  ],
+  [
+    ["@1989", "Which of these handhelds launched in Japan in 1989?", ["Game Boy", "Game Boy Color", "Game Boy Advance"], "The original Game Boy launched in Japan in 1989. Tetris came to the handheld that same year."],
+    ["@SUPER FX", "Which Super NES game was the first to use the Super FX chip?", ["Star Fox (Starwing)", "Super Mario Kart", "F-Zero"], "Star Fox, known as Starwing in Europe, used the chip in its cartridge to draw 3D shapes."],
+    ["gbc", "How many colors can a Game Boy Color display at once in standard mode?", ["56", "4", "32,000"], "It can display up to 56 at once from a palette of over 32,000 colors."],
+    ["@160 × 144", "Which screen has this resolution in pixels?", ["Game Boy", "Game Boy Advance", "One Nintendo DS screen"], "The Game Boy screen is 160 pixels wide and 144 high. The Pocket and Color kept that resolution."],
+    ["nds", "Which other cartridges can you plug directly into the original Nintendo DS?", ["Game Boy Advance", "Game Boy Color", "Super NES"], "The original DS had a second slot at the bottom for Game Boy Advance cartridges."]
+  ],
+  [
+    ["@.GBA", "You find this file on your phone. Which library does it belong in?", ["Game Boy Advance", "Game Boy Color", "GameCube"], "Search for .gba in the console list. The .gbc extension is for Game Boy Color."],
+    ["@.Z64", "Which console should you choose for a game with this extension?", ["Nintendo 64", "GameCube", "Super NES"], "Game OverTime also recognizes .n64 and .v64 files for Nintendo 64."],
+    ["@.SMC", "You find an .smc file. Which console is it for?", ["Super NES", "NES", "Game Boy"], "Super NES games use .smc or .sfc. NES games usually use .nes."],
+    ["nds", "Where do you tap to use your finger as the DS stylus?", ["The bottom screen", "The top screen", "The D-pad"], "The touch area is on the bottom screen, leaving the top screen in view."],
+    ["gcm", "In Game OverTime, which GameCube stick is often used to move the camera?", ["The C stick", "The Z button", "The R trigger"], "The second stick is called the C stick. Many games use it to move the camera."]
+  ]
+];

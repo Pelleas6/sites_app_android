@@ -1,4 +1,5 @@
 "use strict";
+const filmText = window.gameLanguage?.text ?? (fr => fr);
 
 (() => {
   const preview = document.getElementById("extrait");
@@ -15,7 +16,7 @@
 
   function paintLoop() {
     loopButton.classList.toggle("playing", !preview.paused);
-    label(loopButton, preview.paused ? "Lire l’aperçu animé" : "Mettre l’aperçu en pause");
+    label(loopButton, preview.paused ? filmText("Lire l’aperçu animé", "Play animated preview") : filmText("Mettre l’aperçu en pause", "Pause animated preview"));
   }
 
   function syncLoop() {
@@ -32,6 +33,7 @@
   }
 
   loopButton.hidden = false;
+  document.addEventListener("game-language", paintLoop);
   preview.addEventListener("play", paintLoop);
   preview.addEventListener("pause", paintLoop);
   preview.addEventListener("error", () => {
@@ -84,12 +86,12 @@
     position.value = t;
     position.setAttribute("aria-valuetext", Math.floor(t) + " secondes sur 48");
     toggle.classList.toggle("playing", !video.paused);
-    label(toggle, video.ended ? "Revoir la démo" : video.paused ? "Lire la démo" : "Mettre la démo en pause");
+    label(toggle, video.ended ? filmText("Revoir la démo", "Replay demo") : video.paused ? filmText("Lire la démo", "Play demo") : filmText("Mettre la démo en pause", "Pause demo"));
     sound.classList.toggle("muted", video.muted);
-    label(sound, video.muted ? "Activer le son" : "Couper le son");
+    label(sound, video.muted ? filmText("Activer le son", "Unmute") : filmText("Couper le son", "Mute"));
     const enlarged = document.fullscreenElement === stage || mediaDialog.classList.contains("expanded");
     screen.classList.toggle("is-large", enlarged);
-    label(screen, enlarged ? "Quitter le plein écran" : "Passer en plein écran");
+    label(screen, enlarged ? filmText("Quitter le plein écran", "Exit full screen") : filmText("Passer en plein écran", "Enter full screen"));
   }
 
   function playFilm() {
@@ -165,8 +167,8 @@
     const current = document.createElement("video");
     video = current;
     current.playsInline = true;
-    current.poster = "assets/decouverte-8.webp";
-    current.setAttribute("aria-label", "Game OverTime en action sur Android");
+    current.poster = filmText("assets/decouverte-8.webp", "assets/decouverte-8-en.webp");
+    current.setAttribute("aria-label", filmText("Game OverTime en action sur Android", "Game OverTime in action on Android"));
     current.setAttribute("aria-describedby", "film-description");
     current.addEventListener("click", () => { if (!current.controls) toggleFilm(); });
     for (const type of ["play", "pause", "ended", "timeupdate", "seeking", "volumechange", "loadedmetadata"]) {

@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const tr = window.gameLanguage?.text ?? (fr => fr);
   const modal = document.getElementById('media-dialog');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const panels = [...document.querySelectorAll('.feature-slide')].filter(p => p.querySelector('.tactile-stage'));
@@ -37,15 +38,17 @@
     const expand = panel.querySelector('[data-tactile]');
     const toggle = panel.querySelector('.tactile-toggle');
     const canvas = panel.querySelector('canvas[data-crop]');
-    const subject = panel.id === 'editor-panel' ? 'l’extrait de l’éditeur' : 'l’extrait de jeu';
     let enabled = !motion.matches && !navigator.connection?.saveData;
     let visible = !('IntersectionObserver' in window);
     let failed = false;
 
     function paint() {
+      const subject = panel.id === 'editor-panel'
+        ? tr('l’extrait de l’éditeur', 'control editor clip')
+        : tr('l’extrait de jeu', 'gameplay clip');
       toggle.classList.toggle('playing', !clip.paused);
-      toggle.querySelector('span').textContent = clip.paused ? 'Lire' : 'Pause';
-      const title = clip.paused ? 'Lire ' + subject : 'Mettre ' + subject + ' en pause';
+      toggle.querySelector('span').textContent = clip.paused ? tr('Lire', 'Play') : 'Pause';
+      const title = clip.paused ? tr('Lire ', 'Play ') + subject : tr('Mettre ' + subject + ' en pause', 'Pause ' + subject);
       toggle.setAttribute('aria-label', title);
       toggle.title = title;
     }
@@ -71,6 +74,7 @@
       });
     }
 
+    document.addEventListener('game-language', paint);
     clip.addEventListener('play', paint);
     clip.addEventListener('pause', paint);
     clip.addEventListener('error', () => {

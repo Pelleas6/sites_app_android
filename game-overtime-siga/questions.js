@@ -62,3 +62,42 @@ window.retroQuestions = [
       "Le pavé directionnel est à gauche. À droite, on retrouve les boutons numérotés de la portable et la touche Start."]
   ]
 ];
+
+// Same daily draw, answers and scoring in either language.
+window.retroQuestionsEN = [
+  [
+    ["gg", "Which console is hiding in the shadows?", ["Game Gear", "Master System", "Mega Drive"], "The big color screen between your hands gives away the Game Gear. You could take buttons 1 and 2 wherever you went.", "A one-piece handheld with a screen between your hands."],
+    ["dc", "Which console came with this controller?", ["Dreamcast", "Sega Saturn", "Mega Drive"], "A window in the Dreamcast controller lets you see the little screen on the memory card.", "A square console with a two-grip controller and a window in the middle."],
+    ["md", "Do you recognize this home console?", ["Mega Drive", "Master System", "Dreamcast"], "The original Mega Drive had a big circle around the cartridge slot. It went by a different name in North America.", "Wide rectangular case, bean-shaped controller and a circle around the cartridge slot."],
+    ["sms", "Which machine has this angular silhouette?", ["Master System", "Dreamcast", "Sega Saturn"], "The angular front panel and small rectangular controller belong to the Master System. Two buttons are all you need to get started.", "A large case with slanted corners and a slim rectangular controller."],
+    ["sat", "Which console is behind this silhouette?", ["Sega Saturn", "Game Gear", "Dreamcast"], "The Saturn controller has six face buttons and two shoulder buttons. Just right for arcade games.", "A home console with a broad, curved case. Its controller has six face buttons."]
+  ],
+  [
+    ["md", "What kind of animal is Tails in Sonic 2?", ["A fox", "A squirrel", "A hedgehog"], "Miles Prower, better known as Tails, is a fox. He spins his two tails like a rotor to fly."],
+    ["dc", "Graffiti, inline skates and music. Which game features Beat?", ["Jet Set Radio", "Crazy Taxi", "Sega Rally"], "In Jet Set Radio, Beat skates around the city spraying graffiti."],
+    ["sat", "Which fighting game was available at the Japanese launch of the Saturn?", ["Virtua Fighter", "Soulcalibur", "Virtua Fighter 2"], "Virtua Fighter came straight from the arcades to the Saturn when the console launched in Japan in November 1994."],
+    ["md", "In Sonic 2 on Mega Drive, how many rings do you need at a checkpoint to reach a Special Stage?", ["50", "30", "100"], "Pass a checkpoint with at least 50 rings and a circle of stars appears above it. Jump in!"],
+    ["dc", "Which arcade driving game brought The Offspring and Bad Religion to the Dreamcast?", ["Crazy Taxi", "Daytona USA", "Sega Rally 2"], "The Dreamcast version of Crazy Taxi kept both bands on the soundtrack. Good luck easing off the gas!"]
+  ],
+  [
+    ["gg", "How many AA batteries did the original Game Gear take?", ["6 batteries", "2 batteries", "4 batteries"], "Six AA batteries powered the handheld and its backlit color screen. You could also use an AC adapter."],
+    ["md", "What was the Mega Drive called in North America?", ["Genesis", "Nomad", "Master System"], "SEGA’s 16-bit console was the Genesis there. That’s where the .gen file extension comes from."],
+    ["dc", "What was the modem that came with the Dreamcast for?", ["Connecting to the internet", "Playing DVDs", "Watching TV"], "The modem let you browse the web and play online from your console."],
+    ["gg", "With the right accessory, what could you turn your Game Gear into?", ["A pocket TV", "A CD player", "An instant camera"], "The TV tuner plugged into the handheld so you could watch analog television on the go."],
+    ["md", "Which add-on let the Mega Drive play games on CD?", ["Mega-CD", "32X", "Visual Memory"], "The Mega-CD added a CD-ROM drive to the Mega Drive. It even had its own processor."]
+  ],
+  [
+    ["@1998", "Which console launched in Japan that year?", ["Dreamcast", "Sega Saturn", "Game Gear"], "The Dreamcast launched in Japan on November 27, 1998. The Saturn had arrived four years earlier."],
+    ["@VMU", "What made the Dreamcast VMU memory card special?", ["A small LCD screen", "A built-in CD drive", "A color camera"], "You could see its screen through the controller. Some games used it as a compass or to display extra information."],
+    ["@GD-ROM", "Which home console used this disc format?", ["Dreamcast", "Sega Saturn", "Mega Drive"], "Dreamcast GD-ROMs packed about a gigabyte onto a disc by recording data more densely."],
+    ["sat", "Why did SEGA name the Saturn after this planet?", ["It was SEGA’s sixth home console", "It read discs with rings", "It was set to launch in June"], "Saturn is the sixth planet from the Sun. SEGA chose the name for its sixth home console."],
+    ["md", "In Sonic 2 on Mega Drive, what do you get for collecting 100 rings?", ["An extra life", "A permanent shield", "A new zone"], "A hundred rings earn you an extra life. Keep them all and you’ll get another at 200."]
+  ],
+  [
+    ["@.GDI", "You have a .gdi file and its tracks. Which console should you pick?", ["Dreamcast", "Sega Saturn", "Game Gear"], "Keep the tracks in the same folder as the .gdi file so Game OverTime can read the entire disc."],
+    ["@.SMD", "Which console in this edition supports .smd files?", ["Mega Drive", "Game Gear", "Sega Saturn"], "Mega Drive games also use .md and .gen. Try searching for either extension on this site."],
+    ["@.CHD", "Which two consoles in this edition both support .chd files?", ["Saturn and Dreamcast", "Mega Drive and Game Gear", "Master System and Saturn"], "Both disc-based consoles in this edition support .chd. Search for the extension to see both consoles."],
+    ["@.SMS", "Which library does an .sms file belong in?", ["Master System", "Sega Saturn", "Mega Drive"], "The .sms extension is for the Master System. You can also search this site by console name."],
+    ["gg", "Which action buttons are on the right of the Game Gear screen in the app?", ["1 and 2", "A and B", "X and Y"], "The D-pad is on the left. The two numbered action buttons and Start are on the right."]
+  ]
+];
