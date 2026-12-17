@@ -4,6 +4,20 @@
   --accent:#c5ff53;--button-edge:#779c34;--halo:#713dd9;
   --lilac:#bc9aff;--peach:#ffb387;--cyan:#84ebf6;
 }
+/* Le libellé Google Play reste lisible à côté du sélecteur de langue sur tablette. */
+@media(min-width:761px) and (max-width:1024px){
+  .site-header .nav-main{font-size:.92rem;gap:.7rem}
+  .site-header .nav-main .to-challenges .ico{display:none}
+  .site-header .header-inner{gap:.55rem;width:calc(100% - 3rem)}
+  .site-header .nav-actions{gap:.34rem}
+  .site-header .nav-actions .android-link{padding-inline:.6rem}
+}
+@media(min-width:761px) and (max-width:865px){
+  .site-header .nav-actions .android-link{padding-inline:0}
+}
+@media(min-width:866px) and (max-width:1000px){
+  .site-header .nav-actions .android-link .ico{display:none}
+}
 #video-error{line-height:1.5;padding:1.1rem;max-width:22rem}
 #video-error a{color:var(--accent);text-decoration:underline}
 /* Les quatre coins de l’écran suivent le dessin du pilote au format 3:2. */

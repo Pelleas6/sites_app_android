@@ -171,6 +171,9 @@ function serve(registry) {
         const email=emailAddress(body.email);
         if(!email||typeof body.marketing!=='boolean'||body.launch!==info.launch||
            body.offers!==(body.marketing?info.offers:'')||Object.keys(body).length!==5)return end(422);
+        // Les copies en cache de la vitrine 8 Consoles ne doivent plus inscrire de contacts.
+        // Le retrait reste disponible pour les adresses déjà inscrites.
+        if (info.id==='8-consoles') return end(410);
         registry.record(email,body.marketing);
         return end(204);
       } catch { console.warn('Echec de stockage');return end(503) }

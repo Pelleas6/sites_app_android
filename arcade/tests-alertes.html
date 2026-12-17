@@ -9,7 +9,7 @@
 <script>
   const frame=document.querySelector('iframe');
   const pixel=location.search.includes('pixel');
-  const widths=[320,330,340,342,343,350,360,375,376,380,390,393,412,430,480,600,740,760,761,768,820,860,861,940,1000,1001,1024,1130,1131,1280,1366,1440,1920];
+  const widths=[320,330,340,342,343,350,360,375,376,380,390,393,412,430,480,600,740,760,761,768,820,860,861,865,866,890,891,920,939,940,941,950,960,980,1000,1001,1024,1025,1080,1120,1121,1130,1131,1280,1366,1440,1920];
   const output=document.querySelector('output');
   const failures=new Set();
   function resize(w) {
@@ -42,7 +42,7 @@
       const intro=d.querySelector('.hero-actions [data-alerte]');
       if (pixel) {
         const dialog=d.querySelector('#alerte-dialog');
-        d.querySelector('.hero-actions [data-alerte]').click();
+        intro.click();
         if(!dialog.open)throw new Error('Ouverture de l’alerte');
         const details=d.querySelector('#alerte-donnees');
         details.open=true;
@@ -60,7 +60,7 @@
       }
       frame.contentWindow.scrollTo({top:0,behavior:'instant'});
       style.remove();
-      for(const x of [320,360,375,390,430,768,1024,1280,1440,'Accueil',...(pixel?['Formulaire','Alerte']:['Google Play'])]){
+      for(const x of [320,360,375,390,430,768,940,1024,1280,1440,'Accueil',...(pixel?['Formulaire','Alerte']:['Google Play'])]){
         const b=document.createElement('button');b.textContent=x;
         b.onclick=()=>typeof x==='number'?resize(x):x==='Alerte'?intro.click():x==='Google Play'||x==='Formulaire'?d.querySelector(pixel?'#alerte-form':'#android').scrollIntoView({block:'center',behavior:'instant'}):frame.contentWindow.scrollTo({top:0,behavior:'instant'});
         document.querySelector('nav').append(b);

@@ -36,8 +36,12 @@ test('Deux volumes, même adresse, consentements indépendants, doublons et retr
   assert.throws(()=>register(n.dir,s.kit,'8-consoles'));
   assert.equal((await s.post(n.form())).status,422);
   assert.equal((await n.post(s.form(true))).status,422);
-  assert.equal((await n.post(n.form(true))).status,204);
-  assert.equal((await n.post({...n.form(true),email:email.toUpperCase()})).status,204);
+  // Données constituées avant la sortie. Les anciennes pages ne peuvent plus en ajouter.
+  n.reg.record(email,true);
+  assert.equal((await n.post(n.form(true))).status,410);
+  assert.equal((await n.post({...n.form(),email:'nouvelle@example.org'})).status,410);
+  assert.equal((await n.get('/health')).status,200);
+  assert.equal((await s.post({...s.form(),email:email.toUpperCase()})).status,204);
   assert.equal((await s.post(s.form())).status,204);
   assert.deepEqual([n.a().length,n.p().length,s.a().length,s.p().length],[1,1,1,0]);
   assert.equal(n.p()[0].email,email);
