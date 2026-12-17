@@ -57,6 +57,25 @@ function setupPlayCarousel(carousel) {
   const status = carousel.querySelector(".feature-status");
   let current = 0;
   let swipeStart = null;
+  let inView = !("IntersectionObserver" in window);
+  let pressing = false;
+  let timer;
+  const interval = 7000;
+
+  // Un seul délai, réinitialisé après chaque navigation ou reprise.
+  function canAdvance() {
+    return inView && !pressing && !document.hidden &&
+      !slides[current].hasAttribute("data-clip-paused") &&
+      !document.querySelector("dialog[open]") && !carousel.querySelector(":focus-visible");
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!canAdvance()) return;
+    timer = setTimeout(() => {
+      if (canAdvance()) showFeature(current + 1);
+    }, interval);
+  }
 
   const tabs = slides.map((slide, index) => {
     const tab = document.createElement("button");
@@ -73,10 +92,23 @@ function setupPlayCarousel(carousel) {
   });
 
   function showFeature(index, announce = false) {
+    const previous = current;
     current = (index + slides.length) % slides.length;
+    if (previous !== current) {
+      const from = tabs[previous].getBoundingClientRect();
+      const to = tabs[current].getBoundingClientRect();
+      const sameRow = Math.abs(from.top - to.top) < 1;
+      const forward = index > previous;
+      const wrap = forward && current === 0;
+      const dx = sameRow && !wrap ? from.left - to.left : (forward ? -16 : 16);
+      tabs[current].style.setProperty("--tab-dx", dx + "px");
+      tabs[current].style.setProperty("--tab-scale", String(to.width && sameRow && !wrap ? from.width / to.width : 1));
+      carousel.style.setProperty("--slide-x", forward ? "-9%" : "9%");
+    }
     slides.forEach((slide, position) => {
       const selected = position === current;
       slide.hidden = !selected;
+      slide.toggleAttribute("inert", !selected);
       tabs[position].tabIndex = selected ? 0 : -1;
       tabs[position].setAttribute("aria-selected", String(selected));
     });
@@ -87,6 +119,7 @@ function setupPlayCarousel(carousel) {
         picker.scrollLeft += offset + (tab.offsetWidth - picker.clientWidth) / 2;
     }
     status.textContent = announce ? slides[current].dataset.label + ", " + (current + 1) + uiText(" sur ", " of ") + slides.length : "";
+    schedule();
   }
 
   picker.addEventListener("keydown", (event) => {
@@ -100,6 +133,10 @@ function setupPlayCarousel(carousel) {
   arrows.querySelector(".feature-next").addEventListener("click", () => showFeature(current + 1, true));
 
   carousel.addEventListener("pointerdown", (event) => {
+    if (event.isPrimary) {
+      pressing = true;
+      clearTimeout(timer);
+    }
     swipeStart = null;
     if (event.pointerType === "mouse" || !event.isPrimary || !event.target.closest(".feature-slide") || event.target.closest("a")) return;
     swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -111,7 +148,27 @@ function setupPlayCarousel(carousel) {
     swipeStart = null;
     if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.4 * Math.abs(dy)) showFeature(current + (dx < 0 ? 1 : -1), true);
   });
-  carousel.addEventListener("pointercancel", () => { swipeStart = null; });
+  function release(event) {
+    if (!pressing || !event.isPrimary) return;
+    pressing = false;
+    swipeStart = null;
+    schedule();
+  }
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+  carousel.addEventListener("focusin", schedule);
+  carousel.addEventListener("focusout", () => queueMicrotask(schedule));
+  document.addEventListener("visibilitychange", () => {
+    pressing = false;
+    swipeStart = null;
+    schedule();
+  });
+  window.addEventListener("pageshow", schedule);
+  const changes = new MutationObserver(schedule);
+  slides.forEach(slide => changes.observe(slide, {attributes:true, attributeFilter:["data-clip-paused"]}));
+  document.querySelectorAll("dialog").forEach(dialog => {
+    changes.observe(dialog, {attributes:true, attributeFilter:["open"]});
+  });
 
   carousel.classList.add("is-ready");
   function translateTabs() {
@@ -123,6 +180,12 @@ function setupPlayCarousel(carousel) {
   document.addEventListener("game-language", translateTabs);
   picker.hidden = false;
   arrows.hidden = false;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].isIntersecting;
+      schedule();
+    }, {rootMargin:"-64px 0px 0px 0px"}).observe(picker);
+  }
 }
 document.querySelectorAll(".play-carousel").forEach(setupPlayCarousel);
 

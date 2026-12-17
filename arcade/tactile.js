@@ -59,7 +59,9 @@
         : tr('l’extrait de jeu', 'gameplay clip');
       toggle.classList.toggle('playing', !clip.paused);
       toggle.querySelector('span').textContent = clip.paused ? tr('Lire', 'Play') : 'Pause';
-      const title = clip.paused ? tr('Lire ', 'Play ') + subject : tr('Mettre ' + subject + ' en pause', 'Pause ' + subject);
+      const title = clip.paused
+        ? tr('Lire ' + subject + ' et reprendre le défilement', 'Play ' + subject + ' and resume carousel')
+        : tr('Mettre ' + subject + ' et le défilement en pause', 'Pause ' + subject + ' and carousel');
       toggle.setAttribute('aria-label', title);
       toggle.title = title;
     }
@@ -122,6 +124,7 @@
     toggle.addEventListener('click', () => {
       if (panel.hidden) return;
       pausedByUser = !clip.paused;
+      panel.toggleAttribute('data-clip-paused', pausedByUser);
       sync();
     });
     if ('IntersectionObserver' in window) {
