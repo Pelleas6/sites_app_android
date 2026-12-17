@@ -30,6 +30,8 @@ window.gameOverTimeEnglish = Object.freeze({
   "sur Android.": "on Android.",
   "De la Game Boy à la GameCube, retrouve tes jeux d’enfance. Sauvegarde ta partie et reprends-la où tu veux, même hors ligne.": "From Game Boy to GameCube, rediscover the games you grew up with. Save your progress and pick up where you left off, even offline.",
   "Voir la démo de Game OverTime, 48 secondes": "Watch the 48-second Game OverTime demo",
+  "La démo montre Ziri Nova en 1.14.0.": "This demo shows Ziri Nova in version 1.14.0.",
+  "La version 1.13.0 sur Google Play est fournie sans jeu.": "Version 1.13.0 on Google Play comes without games.",
   "Voir la": "Watch the",
   "démo · 48 s": "demo · 48 s",
   "Jeux à importer": "Bring your own games",
