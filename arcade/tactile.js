@@ -2,7 +2,6 @@
   'use strict';
   const tr = window.gameLanguage?.text ?? (fr => fr);
   const modal = document.getElementById('media-dialog');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const panels = [...document.querySelectorAll('.feature-slide')].filter(p => p.querySelector('.tactile-stage'));
 
   // La télé et la loupe reprennent une zone de la même capture, sans second lecteur.
@@ -50,7 +49,7 @@
     const refreshMirror = canvas && mirror(clip, canvas);
     const frenchSize = [clip.width, clip.height];
     const poster = () => tr(clip.dataset.poster, clip.dataset.posterEn || clip.dataset.poster);
-    let enabled = !motion.matches && !navigator.connection?.saveData;
+    let pausedByUser = false;
     let visible = !('IntersectionObserver' in window);
     let failed = false;
 
@@ -74,16 +73,15 @@
     function sync() {
       const shown = visible && !document.hidden && !panel.hidden;
       if (shown) prepare();
-      if (!shown || failed || !enabled || document.querySelector('dialog[open]')) {
+      // Charger seulement l’extrait visible, sans relancer une pause volontaire.
+      clip.autoplay = shown && !failed && !pausedByUser && !document.querySelector('dialog[open]');
+      if (!clip.autoplay) {
         clip.pause();
         return;
       }
-      if (!clip.hasAttribute('src')) clip.src = expand.href;
       clip.muted = true;
-      if (clip.paused) clip.play().catch(error => {
-        if (error.name !== 'AbortError') enabled = false;
-        paint();
-      });
+      if (!clip.hasAttribute('src')) clip.src = expand.href;
+      if (clip.paused) clip.play().catch(paint);
     }
 
     function localize() {
@@ -123,11 +121,8 @@
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
       if (panel.hidden) return;
-      enabled = clip.paused;
+      pausedByUser = !clip.paused;
       sync();
-    });
-    motion.addEventListener?.('change', () => {
-      if (motion.matches) { enabled = false; sync(); }
     });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
@@ -150,7 +145,7 @@
         event.preventDefault();
         clip.pause();
         const large = document.createElement('video');
-        large.controls = large.loop = large.muted = large.playsInline = true;
+        large.autoplay = large.controls = large.loop = large.muted = large.playsInline = true;
         large.poster = clip.poster || poster();
         large.setAttribute('aria-label', clip.getAttribute('aria-label'));
         large.src = expand.href;

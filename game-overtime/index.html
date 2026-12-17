@@ -43,8 +43,8 @@
   <script src="../arcade/anglais.js?v=7" defer></script>
   <script src="../arcade/langue.js?v=2" defer></script>
   <script src="../arcade/ui.js?v=16" defer></script>
-  <script src="site.js?v=16" defer></script>
-  <script src="../arcade/tactile.js?v=16" defer></script>
+  <script src="site.js?v=17" defer></script>
+  <script src="../arcade/tactile.js?v=17" defer></script>
   <script src="questions.js?v=15" defer></script>
   <script src="../arcade/jeux.js?v=15" defer></script>
   <script src="../arcade/defis.js?v=15" defer></script>
@@ -79,7 +79,7 @@
             sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
             width="1536" height="1024" alt="Le pilote vert de Game OverTime te tend son téléphone." fetchpriority="high">
           <a class="hero-clip" href="assets/decouverte-8.mp4" data-href-en="assets/decouverte-8-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir Game OverTime en action, démo de 48 secondes">
-            <video id="extrait" muted loop playsinline preload="none" poster="assets/ecran-8.webp" data-src="assets/ecran-8.mp4" width="560" height="344" aria-hidden="true" tabindex="-1"></video>
+            <video id="extrait" autoplay muted loop playsinline preload="auto" poster="assets/ecran-8.webp" src="assets/ecran-8.mp4" width="560" height="344" aria-hidden="true" tabindex="-1"></video>
           </a>
           <button type="button" class="loop-switch" aria-controls="extrait" aria-label="Lire l’aperçu animé" hidden></button>
         </div>
@@ -220,7 +220,7 @@
           <figure class="tactile-demo scene-hand" aria-label="Extrait de jeu · Game Boy Advance · Hajime no Ippo">
             <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Game Boy Advance · Hajime no Ippo" aria-description="Un échange sur le ring dans Hajime no Ippo. La croix et les boutons de la Game Boy Advance s’éclairent à chaque appui sur le téléphone." disabled>
               <span class="tactile-phone">
-                <video id="tactile-video" width="1404" height="648" muted loop playsinline preload="none" poster="assets/tactile-gba.webp" aria-label="Un échange sur le ring dans Hajime no Ippo. La croix et les boutons de la Game Boy Advance s’éclairent à chaque appui sur le téléphone."></video>
+                <video id="tactile-video" width="1404" height="648" autoplay muted loop playsinline preload="none" poster="assets/tactile-gba.webp" aria-label="Un échange sur le ring dans Hajime no Ippo. La croix et les boutons de la Game Boy Advance s’éclairent à chaque appui sur le téléphone."></video>
               </span>
             </button>
             <figcaption>
@@ -247,7 +247,7 @@
             </svg>
             <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Nintendo 64 · Pokémon Stadium" aria-description="La séquence d’ouverture de Pokémon Stadium tourne sur le téléphone. Une manette Bluetooth est illustrée au premier plan." disabled>
               <span class="tactile-phone">
-                <video id="bluetooth-video" width="960" height="720" muted loop playsinline preload="none" data-poster="assets/manette-n64.webp" aria-label="La séquence d’ouverture de Pokémon Stadium tourne sur le téléphone. Une manette Bluetooth est illustrée au premier plan."></video>
+                <video id="bluetooth-video" width="960" height="720" autoplay muted loop playsinline preload="none" data-poster="assets/manette-n64.webp" aria-label="La séquence d’ouverture de Pokémon Stadium tourne sur le téléphone. Une manette Bluetooth est illustrée au premier plan."></video>
               </span>
               <span class="tactile-accessory" aria-hidden="true"><img src="assets/manette-bluetooth.webp" alt="" loading="lazy" width="960" height="540"></span>
             </button>
@@ -268,7 +268,7 @@
           <figure class="tactile-demo scene-full" aria-label="Extrait de jeu · Super NES · Yoshi’s Island">
             <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Super NES · Yoshi’s Island" aria-description="Yoshi saute de plateforme en plateforme au-dessus des nuages. L’image de la Super NES reste centrée sur le téléphone, sans touches tactiles." disabled>
               <span class="tactile-phone">
-                <video id="fullscreen-video" width="938" height="720" muted loop playsinline preload="none" data-poster="assets/plein-ecran-snes.webp" aria-label="Yoshi saute de plateforme en plateforme au-dessus des nuages. L’image de la Super NES reste centrée sur le téléphone, sans touches tactiles."></video>
+                <video id="fullscreen-video" width="938" height="720" autoplay muted loop playsinline preload="none" data-poster="assets/plein-ecran-snes.webp" aria-label="Yoshi saute de plateforme en plateforme au-dessus des nuages. L’image de la Super NES reste centrée sur le téléphone, sans touches tactiles."></video>
               </span>
             </button>
             <figcaption>
@@ -288,7 +288,7 @@
           <figure class="tactile-demo scene-portrait" aria-label="Éditeur de commandes · Game Boy">
             <button type="button" class="tactile-stage" aria-label="Agrandir l’éditeur · Game Boy · Réglage des touches" aria-description="Le téléphone est en portrait. Un agrandissement montre la croix de la Game Boy qui bouge et change de taille dans l’éditeur." disabled>
               <span class="tactile-phone">
-                <video id="editor-video" width="648" height="1314" muted loop playsinline preload="none" data-poster="assets/editeur-gb.webp" data-poster-en="assets/editeur-gb-en.webp" data-size-en="540 960" aria-label="Le téléphone est en portrait. Un agrandissement montre la croix de la Game Boy qui bouge et change de taille dans l’éditeur."></video>
+                <video id="editor-video" width="648" height="1314" autoplay muted loop playsinline preload="none" data-poster="assets/editeur-gb.webp" data-poster-en="assets/editeur-gb-en.webp" data-size-en="540 960" aria-label="Le téléphone est en portrait. Un agrandissement montre la croix de la Game Boy qui bouge et change de taille dans l’éditeur."></video>
               </span>
               <span class="phone-detail" aria-hidden="true"><canvas width="648" height="694" data-crop="0 620 648 694" data-crop-en="0 438 540 522"></canvas></span>
             </button>
@@ -309,7 +309,7 @@
           <figure class="tactile-demo scene-tv" aria-label="Extrait de jeu · Super NES · Yoshi’s Island">
             <button type="button" class="tactile-stage" aria-label="Agrandir le téléphone · Super NES · Yoshi’s Island" aria-description="La même partie de Yoshi’s Island défile sur les deux écrans. La croix et les boutons de la Super NES restent sur le téléphone." disabled>
               <span class="tactile-phone">
-                <video id="tv-video" width="1404" height="648" muted loop playsinline preload="none" data-poster="assets/tele-snes.webp" aria-label="La même partie de Yoshi’s Island défile sur les deux écrans. La croix et les boutons de la Super NES restent sur le téléphone."></video>
+                <video id="tv-video" width="1404" height="648" autoplay muted loop playsinline preload="none" data-poster="assets/tele-snes.webp" aria-label="La même partie de Yoshi’s Island défile sur les deux écrans. La croix et les boutons de la Super NES restent sur le téléphone."></video>
               </span>
               <span class="tv-display" aria-hidden="true"><canvas width="808" height="620" data-crop="308 14 808 620"></canvas></span>
             </button>

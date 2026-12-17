@@ -42,8 +42,8 @@
   <script src="../arcade/anglais.js?v=4" defer></script>
   <script src="../arcade/langue.js?v=2" defer></script>
   <script src="../arcade/ui.js?v=16" defer></script>
-  <script src="site.js?v=16" defer></script>
-  <script src="../arcade/tactile.js?v=16" defer></script>
+  <script src="site.js?v=17" defer></script>
+  <script src="../arcade/tactile.js?v=17" defer></script>
   <script src="questions.js?v=15" defer></script>
   <script src="../arcade/jeux.js?v=15" defer></script>
   <script src="../arcade/defis.js?v=15" defer></script>
@@ -78,7 +78,7 @@
             sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
             width="1536" height="1024" alt="Le pilote bleu de Game OverTime te tend son téléphone." fetchpriority="high">
           <a class="hero-clip" href="assets/decouverte-pixel.mp4" data-href-en="assets/decouverte-pixel-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir Pixel Rétro en action, démo de 45 secondes">
-            <video id="extrait" muted loop playsinline preload="none" poster="assets/ecran-pixel.webp" data-src="assets/ecran-pixel.mp4" width="560" height="344" aria-hidden="true" tabindex="-1"></video>
+            <video id="extrait" autoplay muted loop playsinline preload="auto" poster="assets/ecran-pixel.webp" src="assets/ecran-pixel.mp4" width="560" height="344" aria-hidden="true" tabindex="-1"></video>
           </a>
           <button type="button" class="loop-switch" aria-controls="extrait" aria-label="Lire l’aperçu animé" hidden></button>
         </div>
@@ -195,7 +195,7 @@
           <figure class="tactile-demo scene-hand" aria-label="Extrait de jeu · Game Gear · Mega Man">
             <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Game Gear · Mega Man" aria-description="Mega Man tire puis avance dans une galerie. Les commandes de la Game Gear restent visibles de chaque côté sur le téléphone." disabled>
               <span class="tactile-phone">
-                <video id="tactile-video" width="1404" height="648" muted loop playsinline preload="none" poster="assets/tactile-game-gear.webp" aria-label="Mega Man tire puis avance dans une galerie. Les commandes de la Game Gear restent visibles de chaque côté sur le téléphone."></video>
+                <video id="tactile-video" width="1404" height="648" autoplay muted loop playsinline preload="none" poster="assets/tactile-game-gear.webp" aria-label="Mega Man tire puis avance dans une galerie. Les commandes de la Game Gear restent visibles de chaque côté sur le téléphone."></video>
               </span>
             </button>
             <figcaption>
@@ -222,7 +222,7 @@
             </svg>
             <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Mega Drive · Streets of Rage 2" aria-description="Le curseur passe d’un personnage à l’autre dans Streets of Rage 2. Une manette Bluetooth est illustrée devant le téléphone." disabled>
               <span class="tactile-phone">
-                <video id="bluetooth-video" width="940" height="720" muted loop playsinline preload="none" data-poster="assets/manette-md.webp" aria-label="Le curseur passe d’un personnage à l’autre dans Streets of Rage 2. Une manette Bluetooth est illustrée devant le téléphone."></video>
+                <video id="bluetooth-video" width="940" height="720" autoplay muted loop playsinline preload="none" data-poster="assets/manette-md.webp" aria-label="Le curseur passe d’un personnage à l’autre dans Streets of Rage 2. Une manette Bluetooth est illustrée devant le téléphone."></video>
               </span>
               <span class="tactile-accessory" aria-hidden="true"><img src="assets/manette-siga.svg" alt="" loading="lazy" width="960" height="540"></span>
             </button>
@@ -243,7 +243,7 @@
           <figure class="tactile-demo scene-full" aria-label="Extrait de jeu · Mega Drive · Streets of Rage 2">
             <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Mega Drive · Streets of Rage 2" aria-description="Skate se bat dans la rue. L’image de la Mega Drive reste centrée sur le téléphone, sans touches tactiles." disabled>
               <span class="tactile-phone">
-                <video id="fullscreen-video" width="940" height="720" muted loop playsinline preload="none" data-poster="assets/plein-ecran-md.webp" aria-label="Skate se bat dans la rue. L’image de la Mega Drive reste centrée sur le téléphone, sans touches tactiles."></video>
+                <video id="fullscreen-video" width="940" height="720" autoplay muted loop playsinline preload="none" data-poster="assets/plein-ecran-md.webp" aria-label="Skate se bat dans la rue. L’image de la Mega Drive reste centrée sur le téléphone, sans touches tactiles."></video>
               </span>
             </button>
             <figcaption>
@@ -263,7 +263,7 @@
           <figure class="tactile-demo scene-edit" aria-label="Éditeur de commandes · Game Gear">
             <button type="button" class="tactile-stage" aria-label="Agrandir l’éditeur · Game Gear · Réglage des touches" aria-description="Dans l’éditeur Game Gear, la croix change de taille et le bouton 2 se déplace sur la droite du téléphone." disabled>
               <span class="tactile-phone">
-                <video id="editor-video" width="1404" height="648" muted loop playsinline preload="none" data-poster="assets/editeur-gg.webp" data-poster-en="assets/editeur-gg-en.webp" data-size-en="960 540" aria-label="Dans l’éditeur Game Gear, la croix change de taille et le bouton 2 se déplace sur la droite du téléphone."></video>
+                <video id="editor-video" width="1404" height="648" autoplay muted loop playsinline preload="none" data-poster="assets/editeur-gg.webp" data-poster-en="assets/editeur-gg-en.webp" data-size-en="960 540" aria-label="Dans l’éditeur Game Gear, la croix change de taille et le bouton 2 se déplace sur la droite du téléphone."></video>
               </span>
             </button>
             <figcaption>
@@ -283,7 +283,7 @@
           <figure class="tactile-demo scene-tv" aria-label="Extrait de jeu · Game Gear · Mega Man">
             <button type="button" class="tactile-stage" aria-label="Agrandir le téléphone · Game Gear · Mega Man" aria-description="La même partie de Mega Man défile sur les deux écrans. La croix et les boutons de la Game Gear restent sur le téléphone." disabled>
               <span class="tactile-phone">
-                <video id="tv-video" width="1404" height="648" muted loop playsinline preload="none" data-poster="assets/tele-gg.webp" aria-label="La même partie de Mega Man défile sur les deux écrans. La croix et les boutons de la Game Gear restent sur le téléphone."></video>
+                <video id="tv-video" width="1404" height="648" autoplay muted loop playsinline preload="none" data-poster="assets/tele-gg.webp" aria-label="La même partie de Mega Man défile sur les deux écrans. La croix et les boutons de la Game Gear restent sur le téléphone."></video>
               </span>
               <span class="tv-display" aria-hidden="true"><canvas width="784" height="588" data-crop="324 24 784 588"></canvas></span>
             </button>

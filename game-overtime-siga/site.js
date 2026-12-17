@@ -30,9 +30,9 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
 (() => {
   const preview = document.getElementById("extrait");
   const loopButton = document.querySelector(".loop-switch");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let visible = !("IntersectionObserver" in window);
-  let animate = !motion.matches && !navigator.connection?.saveData;
+  const bounds = preview.getBoundingClientRect();
+  let visible = !("IntersectionObserver" in window) || (bounds.bottom > 0 && bounds.top < window.innerHeight);
+  let pausedByUser = false;
   let failed = false;
 
   function label(button, value) {
@@ -46,16 +46,14 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
   }
 
   function syncLoop() {
-    if (!animate || !visible || document.hidden || document.querySelector("dialog[open]") || failed) {
+    // Une interruption du navigateur ne doit pas mémoriser une pause manuelle.
+    preview.autoplay = visible && !pausedByUser && !failed && !document.hidden && !document.querySelector("dialog[open]");
+    if (!preview.autoplay) {
       preview.pause();
       return;
     }
-    if (!preview.getAttribute("src")) preview.src = preview.dataset.src;
     preview.muted = true;
-    if (preview.paused) preview.play().catch(error => {
-      if (error.name !== "AbortError") animate = false;
-      paintLoop();
-    });
+    if (preview.paused) preview.play().catch(paintLoop);
   }
 
   loopButton.hidden = false;
@@ -69,14 +67,11 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
     preview.load();
   }, {once: true});
   loopButton.addEventListener("click", () => {
-    animate = preview.paused;
+    pausedByUser = !preview.paused;
     syncLoop();
   });
   document.addEventListener("visibilitychange", syncLoop);
   window.addEventListener("pageshow", syncLoop);
-  if (motion.addEventListener) motion.addEventListener("change", () => {
-    if (motion.matches) { animate = false; syncLoop(); }
-  });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -196,7 +191,7 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
     document.getElementById("media-title").textContent = "Game OverTime · Pixel Rétro";
     const current = document.createElement("video");
     video = current;
-    current.playsInline = true;
+    current.autoplay = current.playsInline = true;
     current.poster = filmText("assets/decouverte-pixel.webp", "assets/decouverte-pixel-en.webp");
     current.setAttribute("aria-label", filmText("Pixel Rétro en action sur Android", "Pixel Rétro in action on Android"));
     current.setAttribute("aria-describedby", "film-description");
@@ -216,7 +211,11 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
     current.src = link.href;
     syncControls();
     mediaDialog.showModal();
-    playFilm();
+    current.play().catch(reason => {
+      if (current !== video || !mediaDialog.open || reason.name !== "NotAllowedError") return;
+      current.muted = true;
+      playFilm();
+    });
   });
   mediaDialog.addEventListener("close", () => {
     video = null;

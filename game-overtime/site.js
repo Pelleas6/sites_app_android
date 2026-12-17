@@ -4,9 +4,9 @@ const filmText = window.gameLanguage?.text ?? (fr => fr);
 (() => {
   const preview = document.getElementById("extrait");
   const loopButton = document.querySelector(".loop-switch");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let visible = !("IntersectionObserver" in window);
-  let animate = !motion.matches && !navigator.connection?.saveData;
+  const bounds = preview.getBoundingClientRect();
+  let visible = !("IntersectionObserver" in window) || (bounds.bottom > 0 && bounds.top < window.innerHeight);
+  let pausedByUser = false;
   let failed = false;
 
   function label(button, value) {
@@ -20,16 +20,14 @@ const filmText = window.gameLanguage?.text ?? (fr => fr);
   }
 
   function syncLoop() {
-    if (!animate || !visible || document.hidden || document.querySelector("dialog[open]") || failed) {
+    // Une interruption du navigateur ne doit pas mémoriser une pause manuelle.
+    preview.autoplay = visible && !pausedByUser && !failed && !document.hidden && !document.querySelector("dialog[open]");
+    if (!preview.autoplay) {
       preview.pause();
       return;
     }
-    if (!preview.getAttribute("src")) preview.src = preview.dataset.src;
     preview.muted = true;
-    if (preview.paused) preview.play().catch(error => {
-      if (error.name !== "AbortError") animate = false;
-      paintLoop();
-    });
+    if (preview.paused) preview.play().catch(paintLoop);
   }
 
   loopButton.hidden = false;
@@ -43,14 +41,11 @@ const filmText = window.gameLanguage?.text ?? (fr => fr);
     preview.load();
   }, {once: true});
   loopButton.addEventListener("click", () => {
-    animate = preview.paused;
+    pausedByUser = !preview.paused;
     syncLoop();
   });
   document.addEventListener("visibilitychange", syncLoop);
   window.addEventListener("pageshow", syncLoop);
-  if (motion.addEventListener) motion.addEventListener("change", () => {
-    if (motion.matches) { animate = false; syncLoop(); }
-  });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -166,7 +161,7 @@ const filmText = window.gameLanguage?.text ?? (fr => fr);
     document.getElementById("media-title").textContent = "Game OverTime · 8 Consoles";
     const current = document.createElement("video");
     video = current;
-    current.playsInline = true;
+    current.autoplay = current.playsInline = true;
     current.poster = filmText("assets/decouverte-8.webp", "assets/decouverte-8-en.webp");
     current.setAttribute("aria-label", filmText("Game OverTime en action sur Android", "Game OverTime in action on Android"));
     current.setAttribute("aria-describedby", "film-description");
@@ -186,7 +181,11 @@ const filmText = window.gameLanguage?.text ?? (fr => fr);
     current.src = link.href;
     syncControls();
     mediaDialog.showModal();
-    playFilm();
+    current.play().catch(reason => {
+      if (current !== video || !mediaDialog.open || reason.name !== "NotAllowedError") return;
+      current.muted = true;
+      playFilm();
+    });
   });
   mediaDialog.addEventListener("close", () => {
     video = null;
