@@ -22,13 +22,13 @@
     resize(w);
     const doc=frame.contentDocument, root=doc.documentElement;
     if(root.scrollWidth>root.clientWidth+1)failures.add('Page '+w);
-    const elems=doc.querySelectorAll(modal?'#alerte-dialog, #alerte-form, #alerte-email, #alerte-form button, #alerte-donnees, #alerte-dialog .media-head, #alerte-dialog .close-modal':'.site-header,.header-inner,.nav-actions,.languages,.nav-main,.hero-actions,.hero-actions a,h1,.hero-tag,.hero-note,.android-panel,.android-copy,#alerte-contenu,#alerte-form,#alerte-form button,#alerte-email,.test-access,.footer nav');
+    const elems=doc.querySelectorAll(modal?'#alerte-dialog, #alerte-form, #alerte-email, #alerte-form button, #alerte-donnees, #alerte-dialog .media-head, #alerte-dialog .close-modal':'.site-header,.header-inner,.nav-actions,.languages,.nav-main,.hero-actions,.hero-actions a,h1,.hero-tag,.hero-note,.android-panel,.android-copy,.end-actions a,#alerte-contenu,#alerte-form,#alerte-form button,#alerte-email,.test-access,.footer nav');
     for(const element of elems){
       const r=element.getBoundingClientRect();
       if(r.width && (r.left < -1 || r.right>root.clientWidth+1 || element.scrollWidth>element.clientWidth+2)) failures.add((modal?'Fenêtre ':'Page ')+(element.id||element.className||element.tagName)+' '+w);
     }
     const f=doc.querySelector('#alerte-form');
-    if(!f.clientWidth || !!f.closest('dialog')!==modal || f.querySelector('[type=checkbox]').checked)failures.add('Formulaire '+w);
+    if(pixel && (!f?.clientWidth || !!f.closest('dialog')!==modal || f.querySelector('[type=checkbox]').checked))failures.add('Formulaire '+w);
     const buttons=doc.querySelectorAll('.hero-actions a');
     if(buttons[0].offsetTop!==buttons[1].offsetTop && w>342) split.add(w);
   }
@@ -39,24 +39,33 @@
       const style=d.createElement('style'); style.textContent='*{transition:none!important;animation:none!important;scroll-behavior:auto!important}';d.head.append(style);
       await d.fonts.ready;
       for(const w of widths)check(w,false);
-      const dialog=d.querySelector('#alerte-dialog');
-      d.querySelector('.hero-actions [data-alerte]').click();
-      if(!dialog.open)throw new Error('Ouverture de l’alerte');
-      const details=d.querySelector('#alerte-donnees');
-      details.open=true;
-      for(const w of widths)check(w,true);
-      resize(390);
-      await new Promise(resolve=>{dialog.addEventListener('close',resolve,{once:true});dialog.querySelector('[data-dismiss]').click()});
-      check(390,false);
       const intro=d.querySelector('.hero-actions [data-alerte]');
+      if (pixel) {
+        const dialog=d.querySelector('#alerte-dialog');
+        d.querySelector('.hero-actions [data-alerte]').click();
+        if(!dialog.open)throw new Error('Ouverture de l’alerte');
+        const details=d.querySelector('#alerte-donnees');
+        details.open=true;
+        for(const w of widths)check(w,true);
+        resize(390);
+        await new Promise(resolve=>{dialog.addEventListener('close',resolve,{once:true});dialog.querySelector('[data-dismiss]').click()});
+        check(390,false);
+      } else {
+        if(d.querySelector('#alerte-form,[data-alerte],a[href*="/apps/testing/"]')) failures.add('Ancien accès');
+        for (const selector of ['.android-link','.mobile-nav nav a:last-child','.hero-actions a.btn-primary','#aide-play a','#android a.btn-primary','#scorecard a.btn-primary','#console-dialog a.btn-primary']) {
+          const url = new URL(d.querySelector(selector)?.href || 'about:blank');
+          if (url.origin!=='https://play.google.com' || url.pathname!=='/store/apps/details' || url.searchParams.get('id')!=='app.cartouche.player') failures.add(selector);
+        }
+        resize(390);
+      }
       frame.contentWindow.scrollTo({top:0,behavior:'instant'});
       style.remove();
-      for(const x of [320,360,375,390,430,768,1024,1280,1440,'Accueil','Formulaire','Alerte']){
+      for(const x of [320,360,375,390,430,768,1024,1280,1440,'Accueil',...(pixel?['Formulaire','Alerte']:['Google Play'])]){
         const b=document.createElement('button');b.textContent=x;
-        b.onclick=()=>typeof x==='number'?resize(x):x==='Alerte'?intro.click():x==='Formulaire'?d.querySelector('#alerte-form').scrollIntoView({block:'center',behavior:'instant'}):frame.contentWindow.scrollTo({top:0,behavior:'instant'});
+        b.onclick=()=>typeof x==='number'?resize(x):x==='Alerte'?intro.click():x==='Google Play'||x==='Formulaire'?d.querySelector(pixel?'#alerte-form':'#android').scrollIntoView({block:'center',behavior:'instant'}):frame.contentWindow.scrollTo({top:0,behavior:'instant'});
         document.querySelector('nav').append(b);
       }
-      output.textContent=(pixel?'Pixel Rétro':'8 Consoles')+' · '+widths.length+' largeurs · '+(failures.size?'À examiner → '+[...failures].join(', '):'Page et fenêtre vérifiées')+' · Actions sur deux lignes au-dessus de 342 px → '+([...split].join(', ')||'aucune');
+      output.textContent=(pixel?'Pixel Rétro':'8 Consoles')+' · '+widths.length+' largeurs · '+(failures.size?'À examiner → '+[...failures].join(', '):(pixel?'Page et fenêtre vérifiées':'Page et liens Google Play vérifiés'))+' · Actions sur deux lignes au-dessus de 342 px → '+([...split].join(', ')||'aucune');
     }catch(error){output.textContent='Erreur · '+error.message}
   },{once:true});
   const lang=new URLSearchParams(location.search).get('lang');

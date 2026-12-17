@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100c1e">
   <title>Game OverTime – 8 Consoles · Émulateur rétro sur Android</title>
-  <meta name="description" content="Retrouve tes jeux de la Game Boy à la GameCube sur Android. Sauvegarde ta partie et reprends-la hors ligne. Reçois un e-mail dès la sortie sur Google Play.">
+  <meta name="description" content="Game OverTime est disponible sur Google Play. Retrouve 8 consoles sur Android, de la Game Boy à la GameCube. Joue sans publicité, même hors ligne.">
   <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/game-overtime/">
   <link rel="alternate" hreflang="fr" href="https://pelleas6.github.io/sites_app_android/game-overtime/?lang=fr">
   <link rel="alternate" hreflang="en" href="https://pelleas6.github.io/sites_app_android/game-overtime/?lang=en">
@@ -15,12 +15,13 @@
   <meta property="og:site_name" content="Game OverTime">
   <meta property="og:title" content="Game OverTime – 8 Consoles · Émulateur rétro sur Android">
   <meta name="twitter:title" content="Game OverTime – 8 Consoles · Émulateur rétro sur Android">
-  <meta property="og:description" content="Retrouve tes jeux de la Game Boy à la GameCube sur Android. Sauvegarde ta partie et reprends-la hors ligne. Reçois un e-mail dès la sortie sur Google Play.">
+  <meta property="og:description" content="Game OverTime est disponible sur Google Play. Retrouve 8 consoles sur Android, de la Game Boy à la GameCube. Joue sans publicité, même hors ligne.">
   <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/game-overtime/">
   <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/game-overtime/assets/partage-arcade.jpg">
   <meta property="og:image:alt" content="Le pilote vert de Game OverTime présente un jeu de plateformes sur un téléphone, au-dessus des montagnes.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:description" content="Game OverTime est disponible sur Google Play. Retrouve 8 consoles sur Android, de la Game Boy à la GameCube. Joue sans publicité, même hors ligne.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -39,7 +40,7 @@
     document.addEventListener('DOMContentLoaded', showPage, {once:true});
     setTimeout(showPage, 2200);
   </script>
-  <script src="../arcade/anglais.js?v=4" defer></script>
+  <script src="../arcade/anglais.js?v=5" defer></script>
   <script src="../arcade/langue.js?v=2" defer></script>
   <script src="../arcade/ui.js?v=16" defer></script>
   <script src="site.js?v=16" defer></script>
@@ -47,8 +48,8 @@
   <script src="questions.js?v=15" defer></script>
   <script src="../arcade/jeux.js?v=15" defer></script>
   <script src="../arcade/defis.js?v=15" defer></script>
-  <script src="../arcade/alertes.js?v=15" defer></script>
-  <script src="../metrics/audience.js?v=15" defer></script>
+  <script src="../arcade/alertes.js?v=16" defer></script>
+  <script src="../metrics/audience.js?v=16" defer></script>
 </head>
 <body>
   <a class="skip" href="#accueil">Aller au contenu</a>
@@ -61,10 +62,10 @@
           <button type="button" data-language="fr" lang="fr" aria-label="Français" title="Français">FR</button>
           <button type="button" data-language="en" lang="en" aria-label="English" title="English">EN</button>
         </div>
-        <a class="android-link" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i><span class="alert-label">Alerte sortie</span></a>
+        <a class="android-link" href="https://play.google.com/store/apps/details?id=app.cartouche.player" aria-label="Voir sur Google Play"><i class="ico android-icon" aria-hidden="true"></i><span class="alert-label">Google Play</span></a>
         <details class="mobile-nav">
           <summary aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
-          <nav aria-label="Menu mobile"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android" data-alerte>Me prévenir à la sortie</a></nav>
+          <nav aria-label="Menu mobile"><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="menu-mobile">Voir sur Google Play</a></nav>
         </details>
       </div>
     </div>
@@ -90,10 +91,10 @@
           <h1 id="hero-title">Tes jeux rétro <span class="pixel hero-pixel">sur Android.</span></h1>
           <p class="hero-lead">De la Game Boy à la GameCube, retrouve tes jeux d’enfance. Sauvegarde ta partie et reprends-la où tu veux, même hors ligne.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Me prévenir à la sortie</a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="accueil"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a>
             <a class="btn btn-outline watch-demo" href="assets/decouverte-8.mp4" data-href-en="assets/decouverte-8-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir la démo de Game OverTime, 48 secondes"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb">Voir la </span>démo · 48 s</span></a>
           </div>
-          <p class="hero-note"><a class="starter-link" href="#jeux">Ziri Nova inclus</a> · <a href="https://play.google.com/apps/testing/app.cartouche.player">Accès testeurs</a></p>
+          <p class="hero-note">Application payante · <a class="starter-link" href="#jeux">Jeux à importer</a></p>
         </div>
       </div>
     </section>
@@ -376,31 +377,26 @@
         <div class="questions">
           <details id="aide-play">
             <summary>Comment accéder à l’appli ?<i class="fold-sign" aria-hidden="true"></i></summary>
-            <div><p>Tu peux <a href="#android" data-alerte>demander une alerte</a> pour recevoir le lien dès la sortie de l’édition 8 Consoles sur Google Play.</p><p>Tu as déjà une invitation ? Ouvre l’<a href="https://play.google.com/apps/testing/app.cartouche.player">accès testeurs</a> avec le compte invité. En cas de difficulté, <a href="mailto:ovnis.app@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20Game%20OverTime%20%E2%80%93%20Game%20Boy%20et%20GameCube&amp;body=Bonjour%2C%0A%0AJe%20ne%20parviens%20pas%20%C3%A0%20ouvrir%20Game%20OverTime%20sur%20Google%20Play.%20Voici%20le%20message%20affich%C3%A9%20sur%20mon%20t%C3%A9l%C3%A9phone%C2%A0%3A%0A%0A" data-href-en="mailto:ovnis.app@gmail.com?subject=Game%20OverTime%20access%20%E2%80%93%20Game%20Boy%20and%20GameCube&amp;body=Hello%2C%0A%0AI%E2%80%99m%20having%20trouble%20opening%20Game%20OverTime%20on%20Google%20Play.%20Here%E2%80%99s%20the%20message%20I%20see%20on%20my%20phone.%0A%0A">écris à l’équipe</a> en précisant le message affiché, ou contacte-nous à <strong>ovnis.app@gmail.com</strong>.</p></div>
-          </details>
-          <details>
-            <summary>Comment fonctionne l’alerte par e-mail ?<i class="fold-sign" aria-hidden="true"></i></summary>
             <div>
-              <p>Un e-mail avec le lien Google Play dès la sortie de <strong>8 Consoles</strong>. Tu reçois aussi les nouveautés et les offres si tu coches la case du <a href="#android" data-alerte>formulaire d’alerte</a>.</p>
-              <p>Chaque application a sa propre liste. Tu peux te désinscrire depuis chaque e-mail ou nous écrire à <a href="mailto:ovnis.app@gmail.com?subject=Retrait%208%20Consoles" data-href-en="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%208%20Consoles">ovnis.app@gmail.com</a>.</p>
-              <p>Tu peux aussi adresser une réclamation à l’autorité de protection des données de ton pays.</p>
+              <p>Game OverTime – Émulateur (8 consoles) est disponible sur <a href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="faq">Google Play</a>. Ouvre la fiche sur ton appareil Android pour voir le prix et acheter l’appli.</p>
+              <p>Si tu as besoin d’aide, <a href="mailto:ovnis.app@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20Game%20OverTime%20%E2%80%93%20Game%20Boy%20et%20GameCube&amp;body=Bonjour%2C%0A%0AJe%20ne%20parviens%20pas%20%C3%A0%20ouvrir%20Game%20OverTime%20sur%20Google%20Play.%20Voici%20le%20message%20affich%C3%A9%20sur%20mon%20t%C3%A9l%C3%A9phone%C2%A0%3A%0A%0A" data-href-en="mailto:ovnis.app@gmail.com?subject=Game%20OverTime%20access%20%E2%80%93%20Game%20Boy%20and%20GameCube&amp;body=Hello%2C%0A%0AI%E2%80%99m%20having%20trouble%20opening%20Game%20OverTime%20on%20Google%20Play.%20Here%E2%80%99s%20the%20message%20I%20see%20on%20my%20phone.%0A%0A">écris à l’équipe</a> en précisant le message qui s’affiche sur ton appareil.</p>
             </div>
           </details>
           <details id="jeux">
             <summary>Un jeu est-il inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
             <div class="starter-game">
-              <a class="starter-cover" href="../arcade/ziri-nova.jpg" data-lightbox="Ziri Nova · Jaquette du jeu" aria-label="Agrandir la jaquette de Ziri Nova">
+              <a class="starter-cover" href="../arcade/ziri-nova.jpg" data-lightbox="Ziri Nova · Version 1.14.0" aria-label="Agrandir la jaquette de Ziri Nova">
                 <img src="../arcade/ziri-nova.jpg" alt="Ziri Nova, un petit pilote vert dans sa soucoupe parmi les étoiles." width="480" height="600" loading="lazy">
                 <i class="ico zoom-icon" aria-hidden="true"></i>
               </a>
               <div class="starter-title">
                 <h3 class="pixel">Ziri Nova</h3>
-                <span>NES · 5 zones</span>
+                <span>NES · 1.14.0</span>
               </div>
               <div class="starter-text">
-                <p><strong>Oui, Ziri Nova est déjà dans l’appli.</strong> Dans ta bibliothèque, touche sa jaquette pour jouer sans Internet.</p>
-                <p>Pilote ta soucoupe, évite les météorites et attrape 40 étoiles.</p>
-                <p>Tu peux aussi importer tes propres jeux. <a href="#consoles">Voir les formats acceptés</a></p>
+                <p><strong>La version 1.13.0 sur Google Play ne fournit aucun jeu.</strong> Importe tes propres fichiers depuis le menu Ajouter.</p>
+                <p>Tu as vu Ziri Nova dans la démo ? Ce jeu est inclus dès la première installation de la version 1.14.0. Une mise à jour conserve ta bibliothèque sans y ajouter le jeu.</p>
+                <p><a href="#consoles">Voir les formats acceptés</a></p>
               </div>
             </div>
           </details>
@@ -419,28 +415,9 @@
       <div class="wrap">
         <div class="android-panel">
           <div class="android-copy">
-            <h2 id="android-title">Un e-mail à la <span class="pixel">sortie</span></h2>
-            <div id="alerte-place">
-              <div id="alerte-contenu" data-edition="8-consoles">
-                <form id="alerte-form" method="post" aria-labelledby="alerte-but" hidden>
-                  <p id="alerte-but">Préviens-moi par e-mail dès que <strong>Game OverTime – 8 Consoles</strong> sera disponible sur Google Play.</p>
-                  <label for="alerte-email">Ton adresse e-mail</label>
-                  <input id="alerte-email" type="email" placeholder="toi@exemple.fr" maxlength="254" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="alerte-but">
-                  <label class="alerte-choix"><input id="alerte-offres" type="checkbox" autocomplete="off"><span>Je souhaite aussi recevoir par e-mail les nouveautés et les offres d’OVNIS.APP pour 8 Consoles.</span></label>
-                  <button class="btn btn-primary" type="submit"><i class="ico mail-icon" aria-hidden="true"></i>Activer mon alerte</button>
-                </form>
-                <noscript>Active JavaScript pour t’inscrire ou <a href="mailto:ovnis.app@gmail.com?subject=Alerte%208%20Consoles" data-href-en="mailto:ovnis.app@gmail.com?subject=Launch%20alert%20for%208%20Consoles">contacte l’équipe</a>.</noscript>
-                <div id="alerte-statut" role="status" aria-live="polite" tabindex="-1"></div>
-                <button id="autre-alerte" type="button" hidden>Inscrire une autre adresse</button>
-                <details id="alerte-donnees">
-                  <summary>Ton adresse et tes choix</summary>
-                  <p>OVNIS.APP t’écrit uniquement pour 8 Consoles. Ton alerte prend fin dès qu’on t’envoie le lien Google Play.</p>
-                  <p>Les nouveautés et les offres sont en option. On garde ton adresse au maximum 365 jours par liste.</p>
-                  <p>Tu peux te désinscrire depuis chaque e-mail. Pour consulter, corriger ou supprimer tes données, écris-nous à <a href="mailto:ovnis.app@gmail.com?subject=Mes%20donn%C3%A9es%20%E2%80%93%208%20Consoles" data-href-en="mailto:ovnis.app@gmail.com?subject=My%20data%20%E2%80%93%208%20Consoles">ovnis.app@gmail.com</a>.</p>
-                </details>
-              </div>
-            </div>
-            <div class="test-access"><a href="https://play.google.com/apps/testing/app.cartouche.player">Accès testeurs</a></div>
+            <h2 id="android-title">Disponible sur <span class="pixel">Google Play</span></h2>
+            <p>Avec Game OverTime – Émulateur, retrouve 8 consoles sur Android. Importe tes jeux et joue hors ligne, sans publicité.</p>
+            <div class="end-actions"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="android"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a></div>
           </div>
           <img class="salon-art" fetchpriority="low" loading="lazy" src="../arcade/salon.webp" width="960" height="640" alt="Les deux pilotes OVNI jouent côte à côte dans le salon.">
           <figure class="phone-qr"><img loading="lazy" src="assets/mobile.png" data-qr="assets/mobile-qr.png" width="135" height="135" alt="Code QR vers la section Android de cette page"><figcaption>Continuer sur mobile</figcaption></figure>
@@ -455,7 +432,7 @@
         <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/ovni.png" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
         <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/retro-emulator/">Confidentialité</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime-siga/">Voir Pixel Rétro</a></nav>
       </div>
-      <p>Game OverTime est un émulateur indépendant, non affilié à Nintendo ni approuvé par Nintendo. Les jeux présentés dans la démo viennent d’une collection personnelle. Seul Ziri Nova est inclus. Les défis sont propres au site. Pour ajouter tes jeux, utilise des fichiers compatibles obtenus légalement.</p>
+      <p>Game OverTime est un émulateur indépendant, non affilié à Nintendo ni approuvé par Nintendo. Les jeux présentés dans la démo viennent d’une collection personnelle. La version 1.13.0 ne fournit aucun jeu. Les défis sont propres au site. Pour ajouter tes jeux, utilise des fichiers compatibles obtenus légalement.</p>
     </div>
   </footer>
 
@@ -514,7 +491,7 @@
       </div>
       <div class="result-android">
         <p>Game OverTime · 8 Consoles</p>
-        <a class="btn btn-primary" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Me prévenir à la sortie</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="defi"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a>
         <a href="../game-overtime-siga/#defis" id="other-game">Découvrir Turbo Azur <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -524,7 +501,7 @@
     <div class="modal-tools"><button class="close-modal" type="button" aria-label="Fermer la fiche console" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div class="hardware-top"><img id="detail-image" alt="" width="260" height="175"><div><p id="detail-family" class="detail-family"></p><h2 id="console-title"></h2></div></div>
     <div id="detail-copy"></div>
-    <div class="console-pagination"><a class="btn btn-primary" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Me prévenir à la sortie</a><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
+    <div class="console-pagination"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="console"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
   </dialog>
 
   <dialog id="media-dialog" class="modal media-dialog" aria-labelledby="media-title">
@@ -560,7 +537,7 @@
       <button type="button" data-start="32">En jeu</button>
       <button type="button" data-start="42">Ziri Nova</button>
     </nav>
-    <p id="film-description" hidden>Sur Android, une partie de Yoshi’s Island laisse place à un combat de boxe. Le joueur parcourt ses jaquettes, en choisit une et ouvre la grille des huit consoles. Après les écrans de Pokémon Stadium et de Zelda, il change les couleurs, déplace la croix et agrandit le bouton A. Les commandes s’éclairent sous ses doigts. Seul Ziri Nova est inclus.</p>
+    <p id="film-description" hidden>Sur Android, une partie de Yoshi’s Island laisse place à un combat de boxe. Le joueur parcourt ses jaquettes, en choisit une et ouvre la grille des huit consoles. Après les écrans de Pokémon Stadium et de Zelda, il change les couleurs, déplace la croix et agrandit le bouton A. Les commandes s’éclairent sous ses doigts. La vidéo se termine par un aperçu de Ziri Nova dans la version 1.14.0.</p>
   </dialog>
   <dialog class="modal alerte-dialog" id="alerte-dialog" aria-labelledby="alerte-titre">
     <div class="media-head">
@@ -568,10 +545,9 @@
       <h2 id="alerte-titre">Game OverTime <span class="pixel">8 Consoles</span></h2>
       <button class="close-modal" data-dismiss type="button" aria-label="Fermer"><i class="ico close-icon" aria-hidden="true"></i></button>
     </div>
-    <div id="alerte-zone"></div>
-    <div id="retrait-zone" hidden>
+    <div id="retrait-zone" data-edition="8-consoles" hidden>
       <h3>Me désinscrire de 8 Consoles</h3>
-      <p>Tu ne recevras plus l’alerte ni les offres de cette édition. Tes choix pour les autres applications resteront inchangés.</p>
+      <p>Tu ne recevras plus d’e-mails pour cette édition. Tes choix pour les autres applications resteront inchangés.</p>
       <button class="btn btn-primary" type="button">Confirmer ma désinscription</button>
       <p role="status" tabindex="-1"></p>
       <a href="mailto:ovnis.app@gmail.com?subject=Retrait%208%20Consoles" data-href-en="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%208%20Consoles">Contacter l’équipe</a>

@@ -1,33 +1,22 @@
-// Une seule instance du formulaire, disponible dans la page et dans la fenêtre d'alerte.
+// Les liens de retrait restent actifs après la fermeture des inscriptions.
 (() => {
   'use strict';
   const tr = window.gameLanguage?.text ?? (fr => fr);
   const byId = id => document.getElementById(id);
   const container = byId('alerte-contenu');
-  const edition = container.dataset.edition;
+  const edition = container?.dataset.edition ?? byId('retrait-zone')?.dataset.edition;
   const config = new Map([
     ['8-consoles', ['game-overtime', 'alerte8.srv1768682.hstgr.cloud', '8 Consoles']],
     ['pixel-retro', ['game-overtime-siga', 'alertepixel.srv1768682.hstgr.cloud', 'Pixel Rétro']]
   ]);
+  if (!config.has(edition)) return;
   const [folder, host, label] = config.get(edition);
   const place = byId('alerte-place'), zone = byId('alerte-zone');
   const dialog = byId('alerte-dialog'), withdrawal = byId('retrait-zone');
   const form = byId('alerte-form'), email = byId('alerte-email'), marketing = byId('alerte-offres');
   const status = byId('alerte-statut'), again = byId('autre-alerte');
-  const send = form.querySelector('button');
-  let statusCopy = () => '';
-  function notify(copy) {
-    statusCopy = copy;
-    status.textContent = copy();
-  }
-  function invalidAddress() { return tr('Indique une adresse e-mail complète.', 'Enter a complete email address.'); }
-  email.addEventListener('invalid', () => email.setCustomValidity(invalidAddress()));
-  document.addEventListener('game-language', () => {
-    status.textContent = statusCopy();
-    if (email.validity.customError) email.setCustomValidity(invalidAddress());
-  });
   if (!location.pathname.replace(/index\.html$/,'').endsWith('/'+folder+'/')) {
-    status.textContent = tr('Cette page ne correspond pas à l’édition demandée. Contacte ovnis.app@gmail.com.', 'This page is for a different edition. Email ovnis.app@gmail.com for help.');
+    if (status) status.textContent = tr('Cette page ne correspond pas à l’édition demandée. Contacte ovnis.app@gmail.com.', 'This page is for a different edition. Email ovnis.app@gmail.com for help.');
     return;
   }
   async function post(route, data) {
@@ -47,14 +36,30 @@
     if (!navigator.onLine) return tr('Tu es hors ligne. Reconnecte-toi puis réessaie.', 'You’re offline. Reconnect and try again.');
     return tr('La demande n’a pas pu être confirmée. Réessaie ou écris à ovnis.app@gmail.com.', 'We couldn’t confirm your request. Try again or email ovnis.app@gmail.com.');
   }
-  const reset = () => {
+  function reset() {
     form.reset();
     marketing.checked=false;
     form.hidden=false;
     notify(() => '');
     status.className='';
     again.hidden=true;
-  };
+  }
+  // Installer le retrait même si la page ne contient plus de formulaire.
+  showWithdrawal();
+  window.addEventListener('hashchange',showWithdrawal);
+  if (!form) return;
+  const send = form.querySelector('button');
+  let statusCopy = () => '';
+  function notify(copy) {
+    statusCopy = copy;
+    status.textContent = copy();
+  }
+  function invalidAddress() { return tr('Indique une adresse e-mail complète.', 'Enter a complete email address.'); }
+  email.addEventListener('invalid', () => email.setCustomValidity(invalidAddress()));
+  document.addEventListener('game-language', () => {
+    status.textContent = statusCopy();
+    if (email.validity.customError) email.setCustomValidity(invalidAddress());
+  });
   reset();
   again.onclick=()=>{reset();email.focus()};
   email.oninput=()=>email.setCustomValidity('');
@@ -125,23 +130,21 @@
     if(!match)return;
     history.replaceState(null,'',location.pathname+location.search+'#android');
     const button=withdrawal.querySelector('button'), feedback=withdrawal.querySelector('[role=status]');
-    if (dialog.open)place.append(container);
+    if (dialog.open && container)place.append(container);
     withdrawal.hidden=false;
     feedback.textContent='';
     button.hidden=button.disabled=false;
     if (dialog.showModal) { if(!dialog.open)dialog.showModal(); }
-    else { place.prepend(withdrawal);withdrawal.scrollIntoView(); }
+    else { (place ?? byId('android')).prepend(withdrawal);withdrawal.scrollIntoView(); }
     button.onclick=async()=>{
       button.disabled=true;
       try {
         await post('retrait',{token:match[1]});
         feedback.textContent=tr('Désinscription traitée pour ', 'You’ve unsubscribed from ')+label+'.';
         button.hidden=true;
-        reset();
+        if (form) reset();
         feedback.focus();
       } catch (error) { feedback.textContent=message(error);button.disabled=false; }
     };
   }
-  showWithdrawal();
-  window.addEventListener('hashchange',showWithdrawal);
 })();

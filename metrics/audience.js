@@ -125,7 +125,7 @@
   const box = document.createElement('div');
   box.className = 'audience';
   box.innerHTML = '<p class="audience-count"><span aria-hidden="true">◉</span> <span data-count>Vues indisponibles</span></p>' +
-    '<details><summary>Mesure d’audience</summary><p>OVNIS.APP compte les pages vues, la lecture, les sources et campagnes, les clics vers la fiche Google Play ou le test et les demandes de préparation d’un e-mail. Pour le quiz Anatomias, seuls l’affichage du bilan et les clics vers Play sont comptés. Ni scores, ni réponses, ni contenu des e-mails ne sont transmis au compteur. Les liens peuvent transmettre le nom de la campagne à Google Play.</p>' +
+    '<details><summary>Mesure d’audience</summary><p>OVNIS.APP compte les pages vues, la lecture, les sources et campagnes, les clics vers la fiche Google Play' + (key === 'nintendo' ? '' : ' ou le test') + ' et les demandes de préparation d’un e-mail. Pour le quiz Anatomias, seuls l’affichage du bilan et les clics vers Play sont comptés. Ni scores, ni réponses, ni contenu des e-mails ne sont transmis au compteur. Les liens peuvent transmettre le nom de la campagne à Google Play.</p>' +
     '<p>Aucun cookie de suivi, aucune adresse IP enregistrée par le compteur, aucun profil visiteur. Les statistiques agrégées sont conservées 13 mois sur notre serveur. Seul le total des vues est conservé au-delà. Les vues ne représentent pas des visiteurs uniques.</p>' +
     '<button type="button" data-audience-toggle></button><p>Le choix de refus reste dans ce navigateur pour les trois vitrines. La mesure respecte « Ne pas me suivre » et Global Privacy Control. <a href="mailto:ovnis.app@gmail.com">Nous contacter</a></p></details>';
   host.append(box);
@@ -175,7 +175,7 @@
   }
   const audienceCopy = [
     [box.querySelector('summary'), 'Site analytics'],
-    [box.querySelector('details p'), 'OVNIS.APP measures page views, reading time, traffic sources, campaigns, clicks to Google Play or the test page and requests to draft an email. For the Anatomias quiz, we only count result views and clicks to Google Play. The counter never receives your scores, answers or email contents. Links may pass the campaign name to Google Play.'],
+    [box.querySelector('details p'), 'OVNIS.APP measures page views, reading time, traffic sources, campaigns, clicks to Google Play' + (key === 'nintendo' ? '' : ' or the test page') + ' and requests to draft an email. For the Anatomias quiz, we only count result views and clicks to Google Play. The counter never receives your scores, answers or email contents. Links may pass the campaign name to Google Play.'],
     [box.querySelector('details p:nth-of-type(2)'), 'The counter uses no tracking cookies, stores no IP addresses and creates no visitor profiles. We keep aggregate statistics on our server for 13 months. After that, we only keep the total view count. Views can include repeat visits.'],
     [box.querySelector('details p:last-child').firstChild, 'Opting out applies to all three sites in this browser. We respect Do Not Track and Global Privacy Control. '],
     [box.querySelector('details a'), 'Contact us']
