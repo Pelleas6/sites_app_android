@@ -15,7 +15,7 @@
   if (!key || !host) return;
   const prefix = key === 'anatomias' ? 'ovnis-anatomias-' : key === 'nintendo' ? 'ovnis-n-' : 'ovnis-s-';
   const params = new URLSearchParams(location.search);
-  const testing = params.get('audience_test') === '1' || location.hostname !== 'pelleas6.github.io';
+  const testing = navigator.webdriver === true || params.get('audience_test') === '1' || location.hostname !== 'pelleas6.github.io';
   const signal = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
   const preference = 'ovnisAudienceOff';
   let disabled = signal, localChoice = false;
@@ -143,36 +143,62 @@
     count.title = tr('Vues mesurées depuis le ' + since + '. Les consultations de test sont exclues.',
       'Views since ' + since + '. Test visits are excluded.');
   }
-  const refresh = () => fetch(endpoint + '/counter/' + key, {
+  let readId = 0;
+  const refresh = () => {
+    const id = ++readId;
+    return fetch(endpoint + '/counter/' + key, {
     credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'
   }).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    if (id !== readId || !Number.isSafeInteger(data.views) || data.views < 0) return;
     totals = data;
     paintCounter();
-  }).catch(() => { /* Keep the fallback while the counter is unavailable. */ });
+  }).catch(() => { /* Keep the last confirmed value. */ });
+  };
 
   let token, viewPromise, visibleAt = 0, visibleMs = 0, seq = 0;
   const sent = new Set();
-  const post = (event, sequence) => fetch(endpoint + '/collect', {
-    method: 'POST', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer',
-    headers: {'Content-Type': 'text/plain'},
-    body: JSON.stringify({page: key, event, token, source, campaign, medium, seq: sequence})
-  });
+  let generation = 0;
+  const post = async (event, sequence, epoch) => {
+    for (const delay of [0, 1000, 4000]) {
+      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+      if (disabled || testing || epoch !== generation) return false;
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 8000);
+      try {
+        const response = await fetch(endpoint + '/collect', {
+          signal: abort.signal, method: 'POST', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer',
+          headers: {'Content-Type': 'text/plain'},
+          body: JSON.stringify({page: key, event, token, source, campaign, medium, seq: sequence})
+        });
+        if (response.ok) return true;
+        if (response.status < 500 && response.status !== 408) break;
+      } catch { /* Retry with the same document token and action sequence. */ }
+      finally { clearTimeout(timer); }
+    }
+    return false;
+  };
   function send(event, repeat = false) {
     if (!viewPromise || disabled || (!repeat && sent.has(event))) return;
     if (!repeat) sent.add(event);
     const sequence = repeat ? ++seq : undefined;
-    viewPromise.then(() => {
-      if (!disabled) return post(event, sequence);
-    }).catch(() => {});
+    const epoch = generation;
+    viewPromise.then(ok => ok && post(event, sequence, epoch));
   }
   function start() {
     if (disabled || document.visibilityState !== 'visible') return;
-    visibleAt = performance.now();
-    if (viewPromise || testing || !window.crypto?.randomUUID) return;
-    token = crypto.randomUUID(); // Memory only, new for every document.
-    viewPromise = post('view').then(r => { if (!r.ok) throw new Error('Collection unavailable'); });
-    viewPromise.then(() => { if (!disabled) refresh(); }).catch(() => {});
+    if (!visibleAt) visibleAt = performance.now();
+    if (viewPromise || testing || !window.crypto?.getRandomValues) return;
+    token ||= crypto.randomUUID?.() || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g,
+      c => (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16));
+    const epoch = generation;
+    viewPromise = post('view', undefined, epoch).then(ok => {
+      if (epoch !== generation || disabled) return false;
+      if (!ok) { viewPromise = null; sent.clear(); }
+      refresh();
+      return ok;
+    });
   }
+  addEventListener('online', () => { if (!disabled) { refresh(); start(); } });
   const audienceCopy = [
     [box.querySelector('summary'), 'Site analytics'],
     [box.querySelector('details p'), 'OVNIS.APP measures page views, reading time, traffic sources, campaigns, clicks to Google Play' + (key === 'nintendo' ? '' : ' or the test page') + ' and requests to draft an email. For the Anatomias quiz, we only count result views and clicks to Google Play. The counter never receives your scores, answers or email contents. Links may pass the campaign name to Google Play.'],
@@ -193,8 +219,9 @@
     updateLinks();
     paintAudience();
     button.disabled = signal;
-    box.querySelector('.audience-count').hidden = disabled || testing;
-    if (disabled) { visibleAt = 0; visibleMs = 0; }
+    box.querySelector('.audience-count').hidden = disabled;
+    if (!disabled && !totals) refresh();
+    if (disabled) { generation++; viewPromise = null; sent.clear(); visibleAt = 0; visibleMs = 0; }
     else start();
   }
   button.addEventListener('click', () => {
@@ -215,7 +242,7 @@
     } catch { /* Optional preference storage. */ }
   }
   addEventListener('storage', e => { if (!e.key || e.key === preference) syncChoice(); });
-  addEventListener('pageshow', e => { if (e.persisted) syncChoice(); });
+  addEventListener('pageshow', e => { if (e.persisted) { syncChoice(); if (!disabled) refresh(); } });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') { syncChoice(); start(); }
     else {
@@ -236,7 +263,7 @@
 
   function record(event) {
     const link = event.target.closest('a[href]');
-    if (!link || box.contains(link)) return;
+    if (!event.isTrusted || !link || box.contains(link)) return;
     if (link.hasAttribute('data-film')) send('video_open', true);
     // Opening the invitation dialog is not a request to prepare an email.
     if (event.defaultPrevented) return;
