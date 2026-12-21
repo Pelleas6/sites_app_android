@@ -12,6 +12,18 @@ for(const url of ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', 
  const demo=d.querySelector('#demo');demo.click();
  let valid=d.querySelector('#demoFlag').hidden===false;
  demo.click();valid=valid&&d.querySelector('#demoFlag').hidden&&d.querySelector('#play').href==='https://play.google.com/store/apps/details?id=app.cartouche.player'&&d.querySelectorAll('.tabs a').length===4&&[...d.querySelectorAll('.tabs a')].every(a=>a.href.includes('audience_test=1'))&&!d.querySelector('a[href*="game-overtime"]');
+ if(url.includes('drift')){
+   const panels=d.querySelectorAll('.tune');
+   for(const box of panels){
+     const x=box.querySelector('input'),record=box.querySelector('[data-result="ok"]');
+     x.value='12';record.click();x.value='8';record.click();
+     valid=valid && box.querySelector('p').textContent.includes('8%');
+     box.querySelector('[data-result="drift"]').click();
+     valid=valid && box.querySelector('p').textContent.includes('12%');
+   }
+   d.querySelector('#clearTune').click();
+   valid=valid && panels.length===2 && [...panels].every(p=>!p.querySelector('input').value && !p.querySelector('small').textContent);
+ }
  const checks=[...d.querySelectorAll('.inspect')];
  if(url.includes('occasion')||url.includes('used-controller')){for(const c of checks)c.click();valid=valid&&checks.length===4&&d.querySelector('#completed').textContent.startsWith('4 / 4');}
  const v=d.querySelector('#clip');

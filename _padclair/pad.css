@@ -149,3 +149,15 @@ nav.tabs{height:auto;justify-content:flex-start;gap:8px;display:flex;flex-wrap:w
 .clip-file{color:var(--sky);font-size:.875rem}
 @media(max-width:620px){#video{grid-template-columns:minmax(0,1fr);gap:18px}#clip{max-width:236px;justify-self:center}#clip-text{font-size:.95rem}#clip-title{margin:9px 0}}
 @media print{#video{display:none}}
+#fortnite{border-top:1px solid var(--line);padding-top:27px}
+#fortnite p{max-width:76ch;margin:10px 0}
+#fortnite>a{color:var(--sky);display:inline-block;padding:10px}
+.tunes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 12px}
+.tune{min-width:0;margin:0;padding:16px 20px;border-radius:20px;background:#171e30;border:1px solid #46506b}
+.tune legend{font-weight:bold;font-size:1.15rem;padding:0 6px}
+.tune label{color:var(--minor);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tune input{min-width:0;width:7em;padding:8px 10px;border:1px solid #55607a;border-radius:10px;background:var(--base);cursor:text}
+.tune button{margin:12px 6px 0 0;padding:8px 12px}
+.tune [data-result=ok]{background:var(--lime);color:#082732}
+.tune p{color:var(--lime);font-weight:bold}.tune small{color:var(--minor)}
+@media(max-width:780px){.tunes{grid-template-columns:minmax(0,1fr)}}

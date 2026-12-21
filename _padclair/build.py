@@ -89,6 +89,22 @@ for i,copy in enumerate([fr,en]):
             for k,a,b in labels[1:]:
                 method+=f'<a href="{routes[k][i]}"><strong>{t(a,b)} ↗</strong><span>{copy[k][2]}</span></a>'
             method+='</div></section>'
+        if part=='drift':
+            page=page.replace('<div class="shortcuts">',f'<div class="shortcuts"><a class="help watch" href="#fortnite">{t("Zones mortes Fortnite","Fortnite deadzones")} ↓</a>')
+            panels=''
+            for side,label in [('left',t('Gauche · Déplacement','Left · Movement')),('right',t('Droit · Visée','Right · Aim'))]:
+                panels+=f'''<fieldset class="tune"><legend>{label}</legend>
+              <label>{t('Zone morte testée dans le jeu (%)','Deadzone tested in game (%)')}<input type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="{t('Ex. 10','e.g. 10')}" required></label>
+              <div>{''.join(f'<button type="button" data-result="{code}">{label2}</button>' for code,label2 in [('drift',t('Ça dérive','Drifts')),('ok',t('Stable et précis','Stable and precise')),('slow',t('Trop lent','Sluggish'))])}</div>
+              <p role="status">{t('Aucun essai enregistré.','No tests recorded.')}</p><small></small></fieldset>'''
+            method+=f'''<section class="method" id="fortnite"><p class="eyebrow"><i></i>{t('Fortnite · Outil indépendant','Fortnite · Independent tool')}</p>
+            <h2>{t('Trouve la zone morte de chaque stick','Find each stick’s deadzone')}</h2>
+            <p>{t('Dans les options de manette de Fortnite, note tes réglages actuels. Sur une île en mode Créatif, lâche les sticks, puis essaie un léger déplacement et une visée fine. Change un seul réglage à la fois.', 'Note your current values in Fortnite’s Controller Options. On a Creative island, release both sticks, then try a small movement and a fine aim adjustment. Change one setting at a time.')}</p>
+            <p>{t('Saisis le pourcentage affiché dans le jeu et choisis le résultat de ton essai. Le test du navigateur sert de repère. Les mesures ne se convertissent pas directement en réglages Fortnite.', 'Enter the percentage shown in the game and pick the result of your test. Browser measurements are a reference and cannot be converted directly into Fortnite settings.')}</p>
+            <div class="tunes">{panels}</div>
+            <button type="button" id="clearTune">{t('Effacer les essais','Clear trials')}</button>
+            <a href="#test">{t('Mesurer les sticks ↑','Check sticks ↑')}</a>
+            <p><small>{t('Les essais restent dans cette page et disparaissent au rechargement. Aucun réglage du jeu n’est modifié. PadClair est indépendant d’Epic Games.', 'Trials stay on this page and reset on reload. No game settings are changed. PadClair is independent of Epic Games.')}</small></p></section>'''
         if part in ('home','press'):
             cta=t('Voir la vidéo','Watch video')
             page=page.replace('<div class="shortcuts">',f'<div class="shortcuts"><a class="help watch" href="#video">▶ {cta} · 16 s</a>')

@@ -315,3 +315,29 @@
   window.addEventListener('pageshow',poll);
   poll();
 })();
+
+// Manual in-game comparisons are local and independent of browser axis values.
+(() => {
+  const tr=(fr,en)=>document.documentElement.lang==='fr'?fr:en;
+  for(const panel of document.querySelectorAll('.tune')){
+    const field=panel.querySelector('input'),status=panel.querySelector('p'),history=panel.querySelector('small');
+    const initial=status.textContent, trials=new Map();
+    for(const button of panel.querySelectorAll('button')){
+      button.addEventListener('click',()=>{
+        if(!field.reportValidity())return;
+        const level=field.valueAsNumber,kind=button.dataset.result;
+        trials.delete(level);
+        trials.set(level,{kind,label:button.textContent});
+        const list=[...trials],good=list.filter(([,v])=>v.kind==='ok').map(([x])=>x);
+        let hint=kind==='drift'?tr('Monte d’un cran dans le jeu et réessaie.','Raise it one step in game and retest.'):
+          kind==='slow'?tr('Baisse d’un cran et vérifie que le stick reste stable.','Lower it one step and check for drift.'):
+          tr('Vérifie à nouveau après quelques mouvements.','Repeat after a few movements.');
+        status.textContent=(good.length?tr('Plus bas réglage stable testé','Lowest stable value tested')+' · '+Math.min(...good)+'%. ':'')+hint;
+        history.textContent=list.slice(-5).reverse().map(([n,v])=>n+'% '+v.label).join(' · ');
+      });
+    }
+    document.getElementById('clearTune').addEventListener('click',()=>{
+      trials.clear();field.value='';status.textContent=initial;history.textContent='';
+    });
+  }
+})();
