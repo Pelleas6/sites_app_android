@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://pelleas6.github.io/sites_app_android/test-manette/en.html">
   <link rel="alternate" hreflang="x-default" href="https://pelleas6.github.io/sites_app_android/test-manette/">
   <link rel="icon" href="../game-overtime/assets/favicon.png">
-  <link rel="stylesheet" href="pad.css?v=1">
+  <link rel="stylesheet" href="pad.css?v=2">
   <script defer src="pad.js?v=1"></script>
 </head>
 <body>
@@ -33,7 +33,10 @@
       <h1>Teste ta <em>manette.</em></h1>
       <p class="intro">Un bouton qui répond deux fois ? Un stick qui dévie ? Vérifie ce que reçoit ton navigateur.</p>
     </div>
-    <a class="help" href="#aide">Comment la connecter ? ↓</a>
+    <div class="shortcuts">
+      <a class="help" href="#aide">Connexion ↓</a>
+      <a class="help two" href="#duo">Jouer à deux sur Android ↓</a>
+    </div>
   </div>
   <section class="bench" aria-label="Testeur de manette">
     <div class="stage">
@@ -106,7 +109,7 @@
       <div class="row cap"><h2>Appuis en direct</h2><button id="reset" type="button" disabled><span aria-hidden="true">↺ </span>Effacer</button></div>
       <div class="values">
         <div><small>Dernier bouton</small><strong id="last">—</strong></div>
-        <div><small>Appuis dessus</small><strong id="hits">0</strong></div>
+        <div><small>Nb d’appuis</small><strong id="hits">0</strong></div>
         <div><small>Maintien</small><strong id="held">0.0 s</strong></div>
       </div>
       <p class="tip" id="action">Garde un bouton enfoncé. Le compteur doit augmenter une seule fois par appui.</p>
@@ -120,7 +123,7 @@
     </div>
   </section>
   <div class="below">Test gratuit dans ce navigateur. La compatibilité avec chaque jeu ou application peut varier.</div>
-  <section class="promo" aria-labelledby="titleApp">
+  <section id="duo" class="promo" aria-labelledby="titleApp">
     <div class="promoCopy">
       <span class="eyebrow">Game OverTime <b>/</b> 8 consoles</span>
       <h2 id="titleApp">Et si on jouait à deux ?</h2>

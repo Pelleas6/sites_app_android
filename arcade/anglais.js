@@ -1,5 +1,7 @@
 // Text and labels shared by both Game OverTime pages. Dynamic strings live with their controls.
 window.gameOverTimeEnglish = Object.freeze({
+  "Tester ma manette": "Test my controller",
+  "Tester les boutons et les sticks →": "Test buttons and sticks →",
   "Game OverTime – 8 Consoles · Émulateur rétro sur Android": "Game OverTime – 8 Consoles · Retro emulator for Android",
   "Game OverTime est disponible sur Google Play. Retrouve 8 consoles sur Android, de la Game Boy à la GameCube. Joue sans publicité, même hors ligne.": "Game OverTime is available on Google Play. Play games from 8 consoles on Android, from Game Boy to GameCube. Enjoy ad-free play, even offline.",
   "Voir sur Google Play": "Get it on Google Play",

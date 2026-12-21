@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Contrôle mobile du testeur OVNIS.APP</title>
+<style>
+body{background:#242738;color:white;font:16px system-ui;margin:16px}main{display:flex;gap:18px;align-items:start}
+section{flex:none}iframe{border:1px solid #536086;background:#101528;display:block;margin:10px 0}
+output{color:#b4edc5}h1{font-size:18px}
+</style></head>
+<body><h1>Testeur de manette · Contrôle des petits écrans</h1>
+<main>
+<section>Français · 360 px <output></output><iframe width="360" height="800" title="Android 360" src="../../test-manette/?audience_test=1"></iframe></section>
+<section>English · 320 px <output></output><iframe width="320" height="750" title="Android 320" src="../../test-manette/en.html?audience_test=1"></iframe></section>
+<section>Français · 412 px <output></output><iframe width="412" height="915" title="Android 412" src="../../test-manette/?audience_test=1"></iframe></section>
+</main>
+<script>
+for(const f of document.querySelectorAll('iframe')){
+ const check=()=>{
+   try{
+     if(!f.contentDocument)return;
+     const root=f.contentDocument.documentElement;
+     const wide=root.scrollWidth-root.clientWidth;
+     f.previousElementSibling.textContent=wide>0?'Débordement de '+wide+' px':'Largeur OK';
+   }catch{}
+ };
+ f.addEventListener('load',()=>{check();f.contentDocument?.fonts.ready.then(check);});
+}
+</script>
+</body></html>

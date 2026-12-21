@@ -540,3 +540,7 @@ code{display:inline-block;padding:.04rem .38rem;font:1rem/1.4 ui-monospace,monos
   .starter-title span{font-size:.89rem;text-wrap:balance}
   .starter-text{grid-column:1/-1}
 }
+
+.ribbon .pad-invite{display:inline-flex;align-items:center;gap:.45em;min-height:44px;margin-block:-.6rem;color:#ddc8ff;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#bba2ed94}
+.ribbon .pad-invite:hover{color:white;text-decoration-color:currentColor}
+@media(max-width:410px){.ribbon .pad-invite{font-size:.92em;white-space:normal}}

@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://pelleas6.github.io/sites_app_android/test-manette/en.html">
   <link rel="alternate" hreflang="x-default" href="https://pelleas6.github.io/sites_app_android/test-manette/">
   <link rel="icon" href="../game-overtime/assets/favicon.png">
-  <link rel="stylesheet" href="pad.css?v=1">
+  <link rel="stylesheet" href="pad.css?v=2">
   <script defer src="pad.js?v=1"></script>
 </head>
 <body>
@@ -33,7 +33,10 @@
       <h1>Test your <em>controller.</em></h1>
       <p class="intro">A button firing twice? A stick drifting? Check what your browser actually receives.</p>
     </div>
-    <a class="help" href="#aide">How do I connect it? ↓</a>
+    <div class="shortcuts">
+      <a class="help" href="#aide">Set up ↓</a>
+      <a class="help two" href="#duo">Two players on Android ↓</a>
+    </div>
   </div>
   <section class="bench" aria-label="Gamepad tester">
     <div class="stage">
@@ -106,7 +109,7 @@
       <div class="row cap"><h2>Live inputs</h2><button id="reset" type="button" disabled><span aria-hidden="true">↺ </span>Reset</button></div>
       <div class="values">
         <div><small>Last button</small><strong id="last">—</strong></div>
-        <div><small>Presses on it</small><strong id="hits">0</strong></div>
+        <div><small>Presses</small><strong id="hits">0</strong></div>
         <div><small>Hold time</small><strong id="held">0.0 s</strong></div>
       </div>
       <p class="tip" id="action">Hold a button down. Its count should go up only once per press.</p>
@@ -120,7 +123,7 @@
     </div>
   </section>
   <div class="below">Free browser test. Results may differ in individual games or apps.</div>
-  <section class="promo" aria-labelledby="titleApp">
+  <section id="duo" class="promo" aria-labelledby="titleApp">
     <div class="promoCopy">
       <span class="eyebrow">Game OverTime <b>/</b> 8 consoles</span>
       <h2 id="titleApp">Ready for two players?</h2>
