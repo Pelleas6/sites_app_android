@@ -10,7 +10,7 @@ import zoneinfo
 
 HOST = 'https://pelleas6.github.io'
 PREFIX = '/pad/v1/'
-EVENTS = {'home8', 'home5', 'search', 'shared', 'other', 'start', 'shop', 'guide', 'demo', 'share'}
+EVENTS = {'home8', 'home5', 'search', 'shared', 'other', 'start', 'shop', 'guide', 'demo', 'share', 'report'}
 data_dir = os.environ.get('COUNT_DIR', '/tmp/totals')
 os.makedirs(data_dir, mode=0o700, exist_ok=True)
 file = data_dir + '/days.json'
@@ -62,7 +62,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if body: self.wfile.write(body)
     def do_GET(self):
         if self.path == PREFIX+'health':
-            return self.answer(200,b'{"ok":true,"version":1}')
+            return self.answer(200,b'{"ok":true,"version":2}')
         self.answer(404)
     def do_POST(self):
         if self.path != PREFIX+'event' or self.headers.get('Origin') != HOST:

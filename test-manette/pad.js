@@ -11,6 +11,14 @@
   const signal = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
   let optOut = true;
   const recorded = new Set();
+  // Voluntary feedback is separate from billing. Keep navigation state only in this tab.
+  let leftAt = null, switched = false, dismissed = false;
+  const previewReply = page.searchParams.get('audience_test') === '1' && page.hash === '#returnBox';
+  const forgetTrip = () => {
+    leftAt = null;
+    switched = false;
+    $('returnBox').hidden = true;
+  };
   const localSetting = () => {try{return localStorage.getItem(preference) === '1';}catch{return true;}};
   const origin = () => {
     const from = page.searchParams.get('from');
@@ -39,6 +47,7 @@
   };
   const apply = off => {
     optOut = signal || off;
+    if(optOut) forgetTrip();
     $('play').href = build(play,true);
     $('discover').href = build(guide,false);
     $('toggle').hidden = false;
@@ -66,9 +75,33 @@
   }
   for(const [id,event] of [['play','shop'],['discover','guide']]){
     for (const type of ['click','auxclick']) $(id).addEventListener(type, e=>{
-      if(e.isTrusted && (e.button===0 || e.button===1))measure(event);
+      if(!e.isTrusted || (e.button!==0 && e.button!==1) || e.defaultPrevented) return;
+      measure(event);
+      if(id==='play' && !optOut && !testing && !dismissed && !document.hidden){
+        forgetTrip();
+        leftAt=performance.now();
+      }
     });
   }
+  const returnCheck=()=>{
+    if(leftAt===null) return;
+    if(document.hidden){switched=true;return;}
+    if(optOut || localSetting() || performance.now()-leftAt>3600000){forgetTrip();return;}
+    if(switched && !dismissed) $('returnBox').hidden=false;
+  };
+  if(previewReply) $('returnBox').hidden=false;
+  $('skip').onclick=()=>{dismissed=true;forgetTrip();};
+  $('report').onclick=e=>{
+    if(!e.isTrusted || $('returnBox').hidden || dismissed || document.hidden) return;
+    if(!previewReply){
+      returnCheck();
+      if(!switched || leftAt===null || !recorded.has('shop') || $('returnBox').hidden) return;
+      measure('report');
+    }
+    dismissed=true;
+    forgetTrip();
+    $('thanks').hidden=false;
+  };
   $('share').onclick=async () => {
     const url=root+tr('','en.html')+(optOut?'':'?from=shared');
     try{
@@ -233,6 +266,7 @@
   window.addEventListener('gamepadconnected',poll);
   window.addEventListener('gamepaddisconnected',()=>{active='';poll();});
   document.addEventListener('visibilitychange',()=>{
+    returnCheck();
     if(document.hidden){stop();demo=0;latest=null;active='';clear();}
     else {measure(origin());poll();}
   });

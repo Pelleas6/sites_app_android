@@ -12,6 +12,7 @@ function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false}={
    addEventListener(k,f){this[k]=f;}}};
  const id=k=>byId[k]??=el();
  id('play').href='https://play.google.com/store/apps/details?id=app.cartouche.player';
+ id('returnBox').hidden=id('thanks').hidden=true;
  id('lang').href=root+'en.html';id('discover').href=new URL('../game-overtime/?lang=fr#salon',root).href;
  for(let i=0;i<17;i++){const e=el();e.dataset.b=String(i);dirs.push(e);}
  for(let i=0;i<2;i++){vals.push(el());meters.push(el());}
@@ -55,4 +56,28 @@ for(const pref of [{test:true},{dnt:true},{denied:true}]){
 for(const pref of [{fail:true},{no:true}]){
  const b=run({...pref,lang:'en'});assert.equal(b.id('status').textContent,'API unavailable');b.id('demo').onclick();assert.equal(b.id('status').textContent,'Preview');
 }
-console.log("Passed: demo/standard, hold, release, sticks, triggers, reset, interrupted sampling, multiple pads, raw mode, disconnect, UTM, privacy, deduplication and fallback.");
+// No real navigation, events or purchases. Check the voluntary response after a store visit.
+const genuine={isTrusted:true,button:0};
+const visit=(b,ms=20000)=>{
+ b.id('play').click(genuine);
+ assert(b.id('returnBox').hidden);
+ b.doc.hidden=true;b.events.visibilitychange();b.step(ms);
+ b.doc.hidden=false;b.events.visibilitychange();
+};
+const yes=run();
+yes.id('report').onclick(genuine);assert.deepEqual(yes.sent,['home8']);
+visit(yes);assert(!yes.id('returnBox').hidden);
+yes.id('report').onclick({isTrusted:false});assert(!yes.sent.includes('report'));
+yes.id('report').onclick(genuine);yes.id('report').onclick(genuine);
+assert(yes.id('returnBox').hidden);assert(!yes.id('thanks').hidden);
+visit(yes);assert(yes.id('returnBox').hidden);
+assert.deepEqual(yes.sent,['home8','shop','report']);
+const skip=run();visit(skip);skip.id('skip').onclick();visit(skip);assert(skip.id('returnBox').hidden);
+assert.deepEqual(skip.sent,['home8','shop']);
+const revoke=run();visit(revoke);revoke.id('toggle').onclick();assert(revoke.id('returnBox').hidden);
+revoke.id('report').onclick(genuine);assert(!revoke.sent.includes('report'));
+const expired=run();visit(expired,3600001);assert(expired.id('returnBox').hidden);
+for(const pref of [{test:true},{dnt:true},{denied:true}]){
+ const b=run(pref);visit(b);assert(b.id('returnBox').hidden);assert.deepEqual(b.sent,[]);
+}
+console.log("Passed: demo/standard, hold, release, sticks, triggers, reset, interrupted sampling, multiple pads, raw mode, disconnect, UTM, privacy, deduplication, fallback and optional reply (closed, accepted, expired, disabled).");

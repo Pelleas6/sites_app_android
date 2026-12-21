@@ -12,8 +12,8 @@
   <link rel="alternate" hreflang="en" href="https://pelleas6.github.io/sites_app_android/test-manette/en.html">
   <link rel="alternate" hreflang="x-default" href="https://pelleas6.github.io/sites_app_android/test-manette/">
   <link rel="icon" href="../game-overtime/assets/favicon.png">
-  <link rel="stylesheet" href="pad.css?v=3">
-  <script defer src="pad.js?v=1"></script>
+  <link rel="stylesheet" href="pad.css?v=4">
+  <script defer src="pad.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -139,7 +139,14 @@
       <p class="sub">Paid Android app, ad-free. Only Ziri Nova comes with a new install. For two players, add your own legally obtained, compatible games.</p>
     </div>
     <div class="actions">
-      <a id="play" href="https://play.google.com/store/apps/details?id=app.cartouche.player" rel="noreferrer">See price on Google Play <span aria-hidden="true">↗</span></a>
+      <a id="play" href="https://play.google.com/store/apps/details?id=app.cartouche.player" target="_blank" rel="noopener noreferrer">See price on Google Play <span aria-hidden="true">↗</span></a>
+      <div id="returnBox" hidden aria-live="polite">
+        <p>Did this test help you decide to buy Game OverTime?</p>
+        <small>Optional. We count replies without a visitor ID. Answering won't place an order.</small>
+        <button id="report" type="button">Yes, I just bought it</button>
+        <button id="skip" type="button">Dismiss</button>
+      </div>
+      <p id="thanks" hidden role="status">Thanks for letting us know!</p>
       <a id="discover" href="../game-overtime/?lang=en#salon">See the controls in action →</a>
     </div>
   </section>
@@ -158,6 +165,7 @@
     </details>
     <details id="privacy"><summary>What leaves my device?</summary>
       <p>The controller model, buttons, axes and results stay on your device. The OVNIS.APP counter only receives categories such as page views and store clicks. It keeps daily totals for 31 days and size-limited summary logs, with no visitor ID. Google Play links may include the campaign name.</p>
+      <p>When you return from Google Play, you can tell us if this test helped you decide to buy the app. We only count voluntary yes replies. This page cannot see your order.</p>
       <p>Your opt-out is shared with the OVNIS pages in this browser. Do Not Track and Global Privacy Control are respected.</p>
       <button type="button" id="toggle" hidden></button>
     </details>
