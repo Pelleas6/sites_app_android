@@ -1,5 +1,8 @@
 // Text and labels shared by both Game OverTime pages. Dynamic strings live with their controls.
 window.gameOverTimeEnglish = Object.freeze({
+  "Peut-on jouer à deux avec une seule manette ?": "Can two people play with a single controller?",
+  "Oui, sur les jeux NES et Super NES compatibles. Le premier joueur utilise les touches à l’écran et le second la manette.": "Yes, on supported NES and Super NES games. Player 1 uses the touchscreen and Player 2 uses the controller.",
+  "Voir comment activer le mode deux joueurs": "See how to enable two-player mode",
   "Tester ma manette": "Test my controller",
   "Tester les boutons et les sticks →": "Test buttons and sticks →",
   "Game OverTime – 8 Consoles · Émulateur rétro sur Android": "Game OverTime – 8 Consoles · Retro emulator for Android",

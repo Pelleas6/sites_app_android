@@ -64,6 +64,13 @@
       button.setAttribute('aria-pressed', String(button.dataset.language === lang));
     }
     updateEditionLinks();
+    if (new URL(location.href).searchParams.get('audience_test') === '1') {
+      for (const a of document.querySelectorAll('a[href*="/test-manette/"]')) {
+        const u = new URL(a.href);
+        u.searchParams.set('audience_test','1');
+        a.href = u.href;
+      }
+    }
     group.hidden = false;
     document.dispatchEvent(new Event('game-language'));
   }
@@ -87,6 +94,13 @@
       try { history.replaceState(history.state, '', url.href); } catch { /* Local file preview. */ }
       if (root.lang === lang) {
         updateEditionLinks();
+    if (new URL(location.href).searchParams.get('audience_test') === '1') {
+      for (const a of document.querySelectorAll('a[href*="/test-manette/"]')) {
+        const u = new URL(a.href);
+        u.searchParams.set('audience_test','1');
+        a.href = u.href;
+      }
+    }
         return;
       }
       // Anchor the section currently being read, including when its height changes.
