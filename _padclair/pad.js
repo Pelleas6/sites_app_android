@@ -22,7 +22,13 @@
     $('returnBox').hidden = true;
   };
   const localSetting = () => {try{return localStorage.getItem(preference) === '1';}catch{return true;}};
-  const origin = () => {
+  // Only an allowlisted label can leave this page. Keep the existing Play tags.
+  const directories = new Map([
+    ['launch.ignlab.net','ignlab'],
+    ['toolalternatives.com','toolalt'],
+    ['nosignuptools.com','nstools']
+  ]);
+  const origin = (detail=false) => {
     const from = page.searchParams.get('from');
     if (['home8','home5','legacy'].includes(from)) return 'legacy';
     if(from==='shared')return 'shared';
@@ -31,6 +37,8 @@
     if(host===page.hostname)return 'inside';
     if(host==='pelleas6.github.io')return 'legacy';
     if(!host)return 'direct';
+    const directory = directories.get(host.replace(/^www\./,''));
+    if(directory)return detail ? directory : 'referral';
     return /(^|\.)(bing\.com|google\.(?:[a-z]{2,3}|com?\.[a-z]{2}|com)|duckduckgo\.com|ecosia\.org|search\.yahoo\.com|search\.brave\.com|qwant\.com)$/.test(host) ? 'search' : 'referral';
   };
   const measure = name => {
@@ -38,7 +46,7 @@
     recorded.add(name);
     fetch('/events',{
       method:'POST',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer',
-      headers:{'Content-Type':'text/plain'},body:[name,section,origin(),language].join('.')
+      headers:{'Content-Type':'text/plain'},body:[name,section,origin(true),language].join('.')
     }).catch(()=>{});
   };
   const build = (base,store) => {

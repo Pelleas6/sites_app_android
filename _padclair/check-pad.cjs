@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
 const code=fs.readFileSync(process.argv[2]||"pad.js","utf8");
 const root='https://padclair.srv1768682.hstgr.cloud/';
-function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false}={}){
+function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false,referrer='',from='',source='direct'}={}){
  const byId={},events={},sent=[],dirs=[],vals=[],meters=[],storage={};
  let now=10,pads=[],task;
  const el=()=>{const state=new Set();return {textContent:'',disabled:false,hidden:false,attrs:{},
@@ -16,17 +16,34 @@ function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false}={
  id('lang').href=root+'en.html';id('discover').href=new URL('../game-overtime/?lang=fr#salon',root).href;
  for(let i=0;i<17;i++){const e=el();e.dataset.b=String(i);dirs.push(e);}
  for(let i=0;i<2;i++){vals.push(el());meters.push(el());}
- const doc={hidden:false,documentElement:{lang},getElementById:id,querySelectorAll:q=>({'meter':meters,'[data-b]':dirs,'.axis-row output':vals}[q]||[]),body:el(),addEventListener:(k,fn)=>events[k]=fn};
+ const doc={hidden:false,referrer,documentElement:{lang},getElementById:id,querySelectorAll:q=>({'meter':meters,'[data-b]':dirs,'.axis-row output':vals}[q]||[]),body:el(),addEventListener:(k,fn)=>events[k]=fn};
  const window={addEventListener:(k,fn)=>events[k]=fn};
- const env={document:doc,window,URL,URLSearchParams,Option:class{},location:new URL(root+'?email=private'+(test?'&audience_test=1':'')),
+ const env={document:doc,window,URL,URLSearchParams,Option:class{},location:new URL(root+'?email=private'+(test?'&audience_test=1':'')+(from?'&from='+from:'')),
     navigator:{doNotTrack:dnt?'1':'0',getGamepads:no?undefined:()=>{if(fail)throw Error('disabled');return pads;}},
     localStorage:{getItem:k=>{if(denied)throw Error('unavailable');return storage[k]},setItem:(k,v)=>storage[k]=v},
     performance:{now:()=>now},setTimeout:f=>task=f,requestAnimationFrame:f=>task=f,clearTimeout(){},cancelAnimationFrame(){},
-    fetch:async (url,options)=>{assert.equal(url,'/events');assert.match(options.body,/^[a-z]+\.home\.direct\.(fr|en)$/);sent.push(options.body.split('.')[0]);return {ok:true}}};
+    fetch:async (url,options)=>{assert.equal(url,'/events');const event=options.body.split('.')[0];assert.match(event,/^[a-z]+$/);assert.equal(options.body,[event,'home',source,lang].join('.'));sent.push(event);return {ok:true}}};
  vm.runInNewContext(code,env);
  return {id,sent,dirs,meters,vals,doc,events,set(p){pads=p;events.gamepadconnected()},step(ms=16){now+=ms;task()}};
 }
 const pad=(index=0,mapping='standard')=>({index,connected:true,mapping,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]});
+for(const [host,source] of [
+ ['launch.ignlab.net','ignlab'],['toolalternatives.com','toolalt'],['www.nosignuptools.com','nstools'],
+ ['nosignuptools.com.invalid','referral'],['www.google.fr','search'],['padclair.srv1768682.hstgr.cloud','inside']
+]){
+ const referrer='https://'+host+'/some/path?x=private';
+ const b=run({referrer,source,lang:'en'});b.set([pad()]);
+ b.id('play').click({isTrusted:true,button:0});
+ assert.deepEqual(b.sent,['open','start','shop']);
+ assert(!b.id('play').href.includes('private'));
+ if(['ignlab','toolalt','nstools'].includes(source))
+   assert.equal(new URL(b.id('play').href).searchParams.get('utm_content'),'home-en-referral');
+ for(const prefs of [{test:true},{dnt:true},{denied:true},{from:'legacy'}])
+   assert.deepEqual(run({referrer,...prefs}).sent,[]);
+ assert.deepEqual(run({referrer,from:'shared',source:'shared'}).sent,['open']);
+}
+assert.deepEqual(run({from:'ignlab',source:'direct'}).sent,['open']);
+console.log('OK: directory hosts, no URL or label shared with store, opt-out, legacy, QA and referral spoofing by query parameter');
 let a=run({}),p=pad();
 assert.deepEqual(a.sent,['open']);
 assert.equal(new URL(a.id('play').href).searchParams.get('utm_campaign'),'padclair-v1');

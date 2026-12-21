@@ -12,7 +12,8 @@ HOST = 'https://padclair.srv1768682.hstgr.cloud'
 PREFIX = '/pad/v1/'
 EVENTS = {'open','demo','start','shop','report','print','checked','share','centre','guide'}
 PAGES = {'home','drift','press','used'}
-SOURCES = {'direct','search','inside','shared','referral'}
+DIRECTORIES = {'ignlab','toolalt','nstools'}
+SOURCES = {'direct','search','inside','shared','referral'} | DIRECTORIES
 def valid(raw):
     parts = raw.split('.')
     if len(parts)!=4: return False
@@ -82,7 +83,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if body: self.wfile.write(body)
     def do_GET(self):
         if self.path in {'/metrics-health',PREFIX+'health'}:
-            return self.answer(200,b'{"ok":true,"version":4}')
+            return self.answer(200,b'{"ok":true,"version":5}')
         self.answer(404)
     def do_POST(self):
         if self.path != '/events' or self.headers.get('Origin') != HOST:
@@ -107,6 +108,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             bucket = days.setdefault(date().isoformat(), {})
             bucket[event] = bucket.get(event,0) + 1
             if event in ('open','start','shop','report'):
+                # Directory subtotals are included in referral, never extra visits.
+                if source in DIRECTORIES:
+                    detail = event+'.dir_'+source
+                    bucket[detail] = bucket.get(detail,0) + 1
+                    source = 'referral'
                 for label in (page,source,lang):
                     key=event+'.'+label
                     bucket[key] = bucket.get(key,0) + 1

@@ -38,4 +38,21 @@ with contextlib.redirect_stdout(buf):
 out=json.loads(buf.getvalue())
 assert set(out)=={'at','days'} and out['days']==m.days
 assert all(key.split('.')[0] in m.EVENTS for day in out['days'].values() for key in day)
+assert req('/events',b'qa:report.drift.ignlab.fr')==200
+assert req('/events',b'qa:checked.press.nstools.en')==200
+assert not any('.dir_' in k for day in m.days.values() for k in day)
+assert req('/events',b'open.home.unknown.en')==400
+assert req('/events',b'open.home.dir_ignlab.en')==400
+bucket=m.days[m.date().isoformat()]
+for ev in ('open','start','shop','report'):
+    before=bucket[ev]
+    for src in ('ignlab','toolalt','nstools','referral'):
+        assert req('/events',(ev+'.press.'+src+'.en').encode())==204
+    assert bucket[ev]==before+4
+    assert bucket[ev+'.referral']==bucket[ev+'.press']==bucket[ev+'.en']==4
+    assert all(bucket[ev+'.dir_'+s]==1 for s in m.DIRECTORIES)
+    assert not any(ev+'.'+s in bucket for s in m.DIRECTORIES)
+assert req('/events',b'demo.press.toolalt.en')==204
+assert 'demo.dir_toolalt' not in bucket
+print('OK: referral includes each directory once and excludes QA, no extra totals')
 print('OK: daily totals, opt-in report category, bounded snapshots, validation and expiry')
