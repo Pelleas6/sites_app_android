@@ -1,0 +1,103 @@
+from content import routes,fr,en
+from pathlib import Path
+import re,zipfile,hashlib,html,os,json
+os.chdir(Path(__file__).parent)
+host='https://padclair.srv1768682.hstgr.cloud'
+index_key='39b0ddb11031f4db94af4a0205f978d5'
+base=Path('templates')
+out=Path('public')
+out.mkdir(exist_ok=True)
+written={}
+def save(f,s):
+    p=out/f
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(s)
+    written[f]=s
+def link(href,txt): return f'<a href="{href}">{txt}</a>'
+def sub(page,left,right,value):
+    a=page.index(left)
+    b=page.index(right,a+1)
+    return page[:a]+value+page[b:]
+mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#6cf6d2"/><path d="M7 21h5l4-9 6 16 4-9h7" fill="none" stroke="#092834" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+save("icon.svg",mark)
+urls=[]
+for i,copy in enumerate([fr,en]):
+    lang=['fr','en'][i]
+    def t(a,b):return (a,b)[i]
+    labels=[('home','Test complet','All controls'),('drift','Drift des sticks','Stick drift'),('press','Double appui','Double inputs'),('used','Manette d’occasion','Used controller')]
+    for part,paths in routes.items():
+        path=paths[i]
+        url=host+path
+        urls.append(url)
+        title,heading,desc,steps=copy[part]
+        page=(base/('en.html' if i else 'index.html')).read_text()
+        canonical=f'''<title>{title} | PadClair</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="fr" href="{host+paths[0]}">
+  <link rel="alternate" hreflang="en" href="{host+paths[1]}">
+  <link rel="alternate" hreflang="x-default" href="{host+paths[1]}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{title} | PadClair">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{url}">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/pad.css">
+  <script defer src="/pad.js"></script>
+'''
+        page=sub(page,'<title>','</head>',canonical).replace('<body>',f'<body data-page="{part}">').replace('content="no-referrer"','content="strict-origin-when-cross-origin"')
+        page=sub(page,'<a class="brand"','<div class="tools">',f'<a class="brand" href="{routes["home"][i]}"><img width="34" height="34" src="/icon.svg" alt="">Pad<span>Clair</span></a>\n    ')
+        page=re.sub('id="lang" href="[^"]+"',f'id="lang" href="{paths[1-i]}"',page)
+        tabs=''.join('<a '+('aria-current="page" ' if k==part else '')+'href="'+routes[k][i]+'">'+t(a,b)+'</a>' for k,a,b in labels)
+        page=page.replace('<div class="hero">',f'<nav class="tabs" aria-label="{t("Tests","Checks")}">{tabs}</nav>\n  <div class="hero">')
+        page=sub(page,'<h1>','</div>\n    <div class="shortcuts">',f'<h1>{heading}</h1>\n      <p class="intro">{desc}</p>\n    ')
+        tip=t('Mode d’emploi ↓','Steps ↓') if steps else t('Guide des tests ↓','More checks ↓')
+        page=re.sub(r'<a class="help two".*?</a>',f'<a class="help two" href="#method">{tip}</a>',page)
+        page=page.replace('id="result" aria-live="polite"', 'id="result" aria-live="polite"')
+        page=page.replace('<section class="bench"','<section id="test" class="bench"')
+        page=page.replace('<div class="below">','<div class="below">')
+        page=page.replace('  <section id="duo"', '  <div id="trials" hidden></div>\n  <section id="duo"')
+        page=page.replace('id="titleApp">Et si on jouait à deux ?', 'id="titleApp">Jouer à deux sur Android').replace('id="titleApp">Ready for two players?', 'id="titleApp">Play together on Android')
+        page=page.replace('Game OverTime <b>/</b> 8 consoles',t('À découvrir · Application payante','Featured paid app'))
+        page=page.replace('Game OverTime <b>/</b> 8 consoles'.upper(),t('À découvrir · Application payante','Featured paid app'))
+        page=page.replace('<span class="eyebrow">Game OverTime', '<span class="eyebrow">Game OverTime')
+        page=re.sub(r'<a id="discover".*?</a>','<a id="discover" href="#test">'+t('Revenir au test ↑','Back to the test ↑')+'</a>',page)
+        page=page.replace('Le compteur OVNIS.APP reçoit uniquement des catégories d’actions, comme l’ouverture du test et le clic vers la boutique.', 'PadClair compte les pages ouvertes, la catégorie de provenance, les tests, les clics boutique, les réponses et les partages. Aucun résultat de test ni adresse de provenance complète ne figure dans ces compteurs.').replace('Le choix de refus est partagé avec les vitrines OVNIS dans ce navigateur.', 'Ton choix de mesure reste sur ce site dans ce navigateur.')
+        page=page.replace('The OVNIS.APP counter only receives categories such as page views and store clicks.', 'PadClair counts page views, source categories, tests, store clicks, replies and shares. These counters do not include test results or full referring addresses.').replace('Your opt-out is shared with the OVNIS pages in this browser.', 'Your opt-out stays on this site in this browser.')
+        page=page.replace('Utilise les boutons','Utilise les boutons')
+        page=sub(page,'<footer','</body>',f'''<footer class="wrap">{link(routes['home'][i],'PadClair')}{link('#privacy',t('Mesure d’audience','Analytics'))}{link('#test',t('Retour au test ↑','Back to test ↑'))}</footer>
+''')
+        page=page.replace('OVNIS.APP','PadClair')
+        if steps:
+            intro=t('Fiche de contrôle','Inspection checklist') if part=='used' else t('Le test, étape par étape','Step by step')
+            helptext=t('Coche les points vérifiés. Les autres resteront à contrôler sur ta fiche.','Tick each check you completed. Unticked items will stay marked for review on the sheet.')
+            method=f'<section class="method" id="method"><h2>{intro}</h2>'
+            if part=='used': method+=f'<p>{helptext}</p>'
+            method+='<ol class="steps">'
+            for n,(name,step) in enumerate(steps,1):
+                check=f'<label><input type="checkbox" class="inspect"> {t("Vérifié","Checked")}</label>' if part=='used' else ''
+                method+=f'<li><h3>{name}</h3><p>{step}</p>{check}</li>\n'
+            method+='</ol>'
+            if part=='used':method+=f'''<div class="sheet"><span id="completed" role="status">0 / 4</span><button type="button" id="print">{t("Imprimer ou enregistrer en PDF","Print or save as PDF")}</button></div><p class="paper">PadClair · {t("Contrôle manuel, sans certification","Manual inspection, not a certificate")} · {url}</p>'''
+            method+='</section>'
+        else:
+            method='<section class="method" id="method"><h2>'+t('Que veux-tu vérifier ?','What do you want to check?')+'</h2><div class="more">'
+            for k,a,b in labels[1:]:
+                method+=f'<a href="{routes[k][i]}"><strong>{t(a,b)} ↗</strong><span>{copy[k][2]}</span></a>'
+            method+='</div></section>'
+        page=page.replace('  <section id="duo"',method+'\n  <section id="duo"')
+        page=page.replace('Le compteur de cette touche devrait','Le compteur de cette touche devrait')
+        save(path[1:]+'index.html',page)
+save('pad.js',Path('pad.js').read_text())
+save('pad.css',Path('pad.css').read_text())
+save('qa/index.html',Path('preview.html').read_text())
+save('qa.js',Path('preview.js').read_text())
+save('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {host}/sitemap.xml\n')
+save(index_key+'.txt',index_key)
+save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>\n')
+with zipfile.ZipFile('release.zip','w') as bundle:
+    for f,s in sorted(written.items()):
+        z=zipfile.ZipInfo(f,(2026,12,21,0,0,0))
+        z.external_attr=0o100644<<16
+        bundle.writestr(z,s,compress_type=zipfile.ZIP_DEFLATED)
+print(len(written),'files',hashlib.sha256(Path('release.zip').read_bytes()).hexdigest())

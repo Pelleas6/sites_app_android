@@ -1,0 +1,83 @@
+/* Runs in Node, with a stub controller, no browser or network calls. */
+const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
+const code=fs.readFileSync(process.argv[2]||"pad.js","utf8");
+const root='https://padclair.srv1768682.hstgr.cloud/';
+function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false}={}){
+ const byId={},events={},sent=[],dirs=[],vals=[],meters=[],storage={};
+ let now=10,pads=[],task;
+ const el=()=>{const state=new Set();return {textContent:'',disabled:false,hidden:false,attrs:{},
+   nextElementSibling:{},dataset:{},replaceChildren(...args){this.list=args;},
+   getAttribute(k){return this.attrs[k]},removeAttribute(k){delete this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},
+   classList:{toggle:(k,on)=>on?state.add(k):state.delete(k),remove:k=>state.delete(k),contains:k=>state.has(k)},
+   addEventListener(k,f){this[k]=f;}}};
+ const id=k=>byId[k]??=el();
+ id('play').href='https://play.google.com/store/apps/details?id=app.cartouche.player';
+ id('returnBox').hidden=id('thanks').hidden=true;
+ id('lang').href=root+'en.html';id('discover').href=new URL('../game-overtime/?lang=fr#salon',root).href;
+ for(let i=0;i<17;i++){const e=el();e.dataset.b=String(i);dirs.push(e);}
+ for(let i=0;i<2;i++){vals.push(el());meters.push(el());}
+ const doc={hidden:false,documentElement:{lang},getElementById:id,querySelectorAll:q=>({'meter':meters,'[data-b]':dirs,'.axis-row output':vals}[q]||[]),body:el(),addEventListener:(k,fn)=>events[k]=fn};
+ const window={addEventListener:(k,fn)=>events[k]=fn};
+ const env={document:doc,window,URL,URLSearchParams,Option:class{},location:new URL(root+'?email=private'+(test?'&audience_test=1':'')),
+    navigator:{doNotTrack:dnt?'1':'0',getGamepads:no?undefined:()=>{if(fail)throw Error('disabled');return pads;}},
+    localStorage:{getItem:k=>{if(denied)throw Error('unavailable');return storage[k]},setItem:(k,v)=>storage[k]=v},
+    performance:{now:()=>now},setTimeout:f=>task=f,requestAnimationFrame:f=>task=f,clearTimeout(){},cancelAnimationFrame(){},
+    fetch:async (url,options)=>{assert.equal(url,'/events');assert.match(options.body,/^[a-z]+\.home\.direct\.(fr|en)$/);sent.push(options.body.split('.')[0]);return {ok:true}}};
+ vm.runInNewContext(code,env);
+ return {id,sent,dirs,meters,vals,doc,events,set(p){pads=p;events.gamepadconnected()},step(ms=16){now+=ms;task()}};
+}
+const pad=(index=0,mapping='standard')=>({index,connected:true,mapping,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]});
+let a=run({}),p=pad();
+assert.deepEqual(a.sent,['open']);
+assert.equal(new URL(a.id('play').href).searchParams.get('utm_campaign'),'padclair-v1');
+assert.equal(new URLSearchParams(new URL(a.id('play').href).searchParams.get('referrer')).get('utm_campaign'),'padclair-v1');
+assert(!a.id('play').href.includes('private'));
+a.id('demo').onclick();a.step();assert(!a.id('demoFlag').hidden);assert(a.id('rest').disabled);
+a.set([null,p]);assert(a.id('demoFlag').hidden);assert.equal(a.id('hits').textContent,'0');
+p.buttons[0].pressed=true;a.step();for(let j=0;j<125;j++)a.step();
+assert.equal(a.id('hits').textContent,'1');assert.equal(a.id('held').textContent,'2.0 s');assert(a.dirs[0].classList.contains('lit'));
+p.buttons[0].pressed=false;a.step();p.buttons[0].pressed=true;a.step();
+assert.equal(a.id('hits').textContent,'2');
+p.buttons[6].value=.4;p.axes[0]=-.18;p.axes[3]=.05;a.step();assert.equal(a.meters[0].value,.4);
+a.id('rest').onclick();for(let j=0;j<127;j++)a.step();assert.match(a.id('result').textContent,/18%.*5%/);
+a.id('reset').onclick();a.step();assert.equal(a.id('hits').textContent,'0');
+a.id('rest').onclick();a.step(800);assert.match(a.id('result').textContent,/interrompue/);
+const two=pad(1,'');two.buttons[3].pressed=true;
+a.set([p,two]);assert.equal(a.id('devices').hidden,false);a.id('devices').value='1';a.id('devices').onchange({target:a.id('devices')});
+assert(!a.id('raw').hidden);assert.match(a.id('raw').textContent,/B3/);assert(a.id('axes').hidden);
+a.set([]);assert.equal(a.id('hits').textContent,'0');assert(a.id('rest').disabled);assert.match(a.id('message').textContent,/déconnectée/);
+a.id('play').click({isTrusted:true,button:0});a.id('play').click({isTrusted:true,button:0});
+assert.deepEqual(a.sent,['open','demo','start','centre','shop']);
+a.id('toggle').onclick();assert(!a.id('play').href.includes('utm_'));assert(!a.id('discover').href.includes('utm_'));
+for(const pref of [{test:true},{dnt:true},{denied:true}]){
+ const b=run(pref);b.set([p]);b.id('play').click({isTrusted:true,button:0});
+ assert.deepEqual(b.sent,[]);assert(!b.id('play').href.includes('utm_'));
+}
+for(const pref of [{fail:true},{no:true}]){
+ const b=run({...pref,lang:'en'});assert.equal(b.id('status').textContent,'API unavailable');b.id('demo').onclick();assert.equal(b.id('status').textContent,'Preview');
+}
+// No real navigation, events or purchases. Check the voluntary response after a store visit.
+const genuine={isTrusted:true,button:0};
+const visit=(b,ms=20000)=>{
+ b.id('play').click(genuine);
+ assert(b.id('returnBox').hidden);
+ b.doc.hidden=true;b.events.visibilitychange();b.step(ms);
+ b.doc.hidden=false;b.events.visibilitychange();
+};
+const yes=run();
+yes.id('report').onclick(genuine);assert.deepEqual(yes.sent,['open']);
+visit(yes);assert(!yes.id('returnBox').hidden);
+yes.id('report').onclick({isTrusted:false});assert(!yes.sent.includes('report'));
+yes.id('report').onclick(genuine);yes.id('report').onclick(genuine);
+assert(yes.id('returnBox').hidden);assert(!yes.id('thanks').hidden);
+visit(yes);assert(yes.id('returnBox').hidden);
+assert.deepEqual(yes.sent,['open','shop','report']);
+const skip=run();visit(skip);skip.id('skip').onclick();visit(skip);assert(skip.id('returnBox').hidden);
+assert.deepEqual(skip.sent,['open','shop']);
+const revoke=run();visit(revoke);revoke.id('toggle').onclick();assert(revoke.id('returnBox').hidden);
+revoke.id('report').onclick(genuine);assert(!revoke.sent.includes('report'));
+const expired=run();visit(expired,3600001);assert(expired.id('returnBox').hidden);
+for(const pref of [{test:true},{dnt:true},{denied:true}]){
+ const b=run(pref);visit(b);assert(b.id('returnBox').hidden);assert.deepEqual(b.sent,[]);
+}
+console.log("Passed: demo/standard, hold, release, sticks, triggers, reset, interrupted sampling, multiple pads, raw mode, disconnect, UTM, privacy, deduplication, fallback and optional reply (closed, accepted, expired, disabled).");

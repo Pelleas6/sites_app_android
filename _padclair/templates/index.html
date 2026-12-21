@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101523">
+  <meta name="referrer" content="no-referrer">
+  <title>Test de manette Android et PC en ligne · Boutons et sticks | OVNIS.APP</title>
+  <meta name="description" content="Teste gratuitement ta manette Bluetooth ou USB dans ton navigateur. Vérifie les appuis répétés, les gâchettes et le retour des sticks au centre. Sans téléchargement.">
+  <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/test-manette/">
+  <link rel="alternate" hreflang="fr" href="https://pelleas6.github.io/sites_app_android/test-manette/">
+  <link rel="alternate" hreflang="en" href="https://pelleas6.github.io/sites_app_android/test-manette/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://pelleas6.github.io/sites_app_android/test-manette/">
+  <link rel="icon" href="../game-overtime/assets/favicon.png">
+  <link rel="stylesheet" href="pad.css?v=4">
+  <script defer src="pad.js?v=2"></script>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="../game-overtime/?lang=fr"><img width="40" height="40" src="../game-overtime/assets/favicon.png" alt="">OVNIS<span>.APP</span></a>
+    <div class="tools">
+      <button id="share" type="button"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 11L15 6M8 13L15 18"/></svg>Partager</button>
+      <a id="lang" href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <div id="copy" hidden><label>Lien à partager <input readonly></label></div>
+  <div class="hero">
+    <div>
+      <p class="eyebrow"><i></i> Android & PC <b>/</b> Bluetooth & USB</p>
+      <h1>Teste ta <em>manette.</em></h1>
+      <p class="intro">Un bouton qui répond deux fois ? Un stick qui dévie ? Vérifie ce que reçoit ton navigateur.</p>
+    </div>
+    <div class="shortcuts">
+      <a class="help" href="#aide">Connexion ↓</a>
+      <a class="help two" href="#duo">Jouer à deux sur Android ↓</a>
+    </div>
+  </div>
+  <section class="bench" aria-label="Testeur de manette">
+    <div class="stage">
+      <div class="rail">
+        <span id="status" role="status">En attente</span>
+        <select id="devices" aria-label="Manette à tester" hidden></select>
+        <button id="demo" hidden type="button" aria-pressed="false">▷ Voir la démo</button>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 640 370" aria-hidden="true" focusable="false" class="pad">
+<defs>
+ <linearGradient id="shell" x2="0.1" y2="1"><stop stop-color="#fff"/><stop offset=".46" stop-color="#dfe4f3"/><stop offset=".79" stop-color="#bfc9e1"/><stop offset=".98" stop-color="#96a5c4"/></linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#596284"/><stop offset="1" stop-color="#657396"/></linearGradient>
+ <linearGradient id="cap" x2=".2" y2="1"><stop stop-color="#50576c"/><stop offset=".55" stop-color="#292e44"/><stop offset="1" stop-color="#161931"/></linearGradient>
+ <radialGradient id="stick" cy=".35"><stop stop-color="#1f2434"/><stop offset=".76" stop-color="#30384e"/><stop offset="1" stop-color="#191d2c"/></radialGradient>
+ <radialGradient id="halo"><stop stop-color="#75f4ba" stop-opacity=".26"/><stop offset="1" stop-color="#75f4ba" stop-opacity="0"/></radialGradient>
+ <path id="shape" d="M153 56 Q320 68 487 56 Q565 50 592 148 C616 236 638 338 581 344 C538 349 502 276 460 260 Q442 256 425 264 C386 276 370 246 347 245 L293 245 C270 246 254 276 215 264 Q198 256 180 260 C138 276 102 349 59 344 C2 338 24 236 48 148 Q75 50 153 56 Z"/>
+ <g id="hat"><circle cy="3" r="37" fill="#060a13"/><circle r="37" fill="url(#cap)" stroke="#626881" stroke-width="2"/><circle r="29" fill="url(#stick)" stroke="#545c74" stroke-width="1"/><circle r="24" fill="none" stroke="#828ca5" stroke-dasharray="1 3" stroke-width="2" opacity=".65"/></g>
+ <path id="dir" d="M-14 -43 Q-14 -48 -9 -48 H9 Q14 -48 14 -43 V-15 L0 -1 L-14 -15 Z"/>
+ <g id="pod"><circle r="55" fill="#929cba"/><circle cy="3" r="53" fill="#edf1ff"/><circle r="50" fill="#28314a"/><circle r="45" fill="url(#stick)" stroke="#14182a" stroke-width="2"/></g>
+ <g id="btn"><circle cy="2" r="22.5" fill="#8d97b0"/><circle cy="4" r="22" fill="#f3f5ff"/><circle cy="2" r="20" fill="#171c30"/><circle r="19.5" fill="url(#cap)" stroke="currentColor" stroke-width="2" class="lamp"/></g>
+</defs>
+<ellipse cx="320" cy="199" rx="320" ry="176" fill="url(#halo)"/>
+<g fill="#282d49" stroke="#79809a" stroke-width="2">
+ <path data-b="6" d="M107 48L112 24 Q115 13 135 13H167Q182 13 188 42Z"/>
+ <path data-b="7" d="M533 48L528 24 Q525 13 505 13H473Q458 13 452 42Z"/>
+ <path data-b="4" d="M76 85 Q76 35 133 32H199Q216 34 214 65Z"/>
+ <path data-b="5" d="M564 85 Q564 35 507 32H441Q424 34 426 65Z"/>
+</g>
+<g fill="#ccd6f1" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">
+ <text x="146" y="28">L2</text><text x="494" y="28">R2</text><text x="146" y="50">L1</text><text x="494" y="50">R1</text>
+</g>
+<use href="#shape" transform="translate(0 11)" fill="#101426" stroke="#0a1120" stroke-width="7"/>
+<use href="#shape" transform="translate(0 7)" fill="url(#edge)" stroke="#374159" stroke-width="4"/>
+<use href="#shape" fill="url(#shell)" stroke="#eff4ff" stroke-width="3"/>
+<path d="M77 91 Q94 61 153 60 Q320 72 487 60 Q546 61 563 91" fill="none" stroke="white" stroke-width="3"/>
+<path d="M51 330 Q77 351 128 274 L165 216 M589 330 Q563 351 512 274 L475 216" fill="none" stroke="#8d98b4" stroke-width="1.8"/>
+<path d="M183 263Q196 246 224 249H416Q444 246 457 263" fill="none" stroke="#adb4cb" stroke-width="2"/>
+<g transform="translate(138 144)">
+ <circle r="65" fill="#afb9d0"/><circle r="64" cy="3" fill="#f8faff"/><circle r="62" fill="#c6cede"/>
+ <path d="M-17 -50H17V-17H50V17H17V50H-17V17H-50V-17H-17Z" fill="#1b2033" stroke="#13182b" stroke-width="5" stroke-linejoin="round"/>
+ <g fill="#383f55"><use href="#dir" data-b="12"/><use href="#dir" data-b="15" transform="rotate(90)"/><use href="#dir" data-b="13" transform="rotate(180)"/><use href="#dir" data-b="14" transform="rotate(270)"/></g>
+ <path fill="#f7fcff" d="M0 -41 l-6 8h12z M0 41l-6 -8h12z M-41 0l8 6v-12z M41 0l-8 6v-12z"/>
+</g>
+<circle cx="502" cy="144" r="66" fill="#a2aac5"/><circle cx="502" cy="146" r="65" fill="#f2f6fe"/><circle cx="502" cy="144" r="63" fill="#cbd3e6"/>
+<g text-anchor="middle" font-size="22" font-weight="bold" font-family="Arial, sans-serif">
+ <g data-b="0" style="color:#67ffbc" transform="translate(502 182)"><use href="#btn"/><text y="8">A</text></g>
+ <g data-b="1" style="color:#ff849a" transform="translate(540 144)"><use href="#btn"/><text y="8">B</text></g>
+ <g data-b="2" style="color:#6ce3ff" transform="translate(464 144)"><use href="#btn"/><text y="8">X</text></g>
+ <g data-b="3" style="color:#ffdb78" transform="translate(502 106)"><use href="#btn"/><text y="8">Y</text></g>
+</g>
+<g fill="#272d46" stroke="#8b94aa" stroke-width="2">
+ <rect data-b="8" x="229" y="119" width="32" height="16" rx="8"/>
+ <rect data-b="9" x="379" y="119" width="32" height="16" rx="8"/>
+ <circle data-b="16" cx="320" cy="116" r="25"/>
+</g>
+<path d="M238 127h14M388 127h14m-7 -6v12" fill="none" stroke="#f1f8fe" stroke-width="2"/>
+<g fill="#91ffbe" transform="translate(320 117)"><path d="M-16 -1h5v-5h5v-4h12v4h5v5h5v5h-32ZM-8 7h3v3h-3zm13 0h3v3h-3z"/><path fill="#182339" d="M-8 -2h4v3h-4zm6 0h4v3h-4zm6 0h4v3h-4z"/></g>
+<g transform="translate(234 211)"><use href="#pod"/><g id="s0"><use href="#hat"/><circle r="33" fill="none" data-b="10"/></g></g>
+<g transform="translate(406 211)"><use href="#pod"/><g id="s1"><use href="#hat"/><circle r="33" fill="none" data-b="11"/></g></g>
+<g fill="#7b86a3" id="led"><rect x="304" y="184" width="8" height="4" rx="2"/><rect x="316" y="184" width="8" height="4" rx="2"/><rect x="328" y="184" width="8" height="4" rx="2"/></g>
+</svg>
+
+        <p id="demoFlag" hidden>DÉMO · APPUIS SIMULÉS</p>
+      </div>
+      <p class="notice" id="message" aria-live="polite">Connecte ta manette, puis appuie sur un bouton.</p>
+      <noscript>Active JavaScript pour lancer le test.</noscript>
+    </div>
+    <div class="panel">
+      <div class="row cap"><h2>Appuis en direct</h2><button id="reset" type="button" disabled><span aria-hidden="true">↺ </span>Effacer</button></div>
+      <div class="values">
+        <div><small>Dernier bouton</small><strong id="last">—</strong></div>
+        <div><small>Nb d’appuis</small><strong id="hits">0</strong></div>
+        <div><small>Maintien</small><strong id="held">0.0 s</strong></div>
+      </div>
+      <p class="tip" id="action">Garde un bouton enfoncé. Le compteur doit augmenter une seule fois par appui.</p>
+      <div id="raw" hidden></div>
+      <div id="axes">
+        <div class="meters"><label>L2 <meter min="0" max="1" value="0"></meter><span>—</span></label><label>R2 <meter min="0" max="1" value="0"></meter><span>—</span></label></div>
+        <div class="axis-row"><div><small>Stick gauche</small><output>—</output></div><div><small>Stick droit</small><output>—</output></div></div>
+        <button type="button" id="rest" disabled>Tester le retour au centre · 2 s</button>
+        <p id="result" aria-live="polite">Relâche les deux sticks avant le test.</p>
+      </div>
+    </div>
+  </section>
+  <div class="below">Test gratuit dans ce navigateur. La compatibilité avec chaque jeu ou application peut varier.</div>
+  <section id="duo" class="promo" aria-labelledby="titleApp">
+    <div class="promoCopy">
+      <span class="eyebrow">Game OverTime <b>/</b> 8 consoles</span>
+      <h2 id="titleApp">Et si on jouait à deux ?</h2>
+      <p>Sur Android, une seule manette suffit pour jouer à deux avec Game OverTime. Lance un jeu NES ou Super NES compatible avec le mode deux joueurs.</p>
+      <details class="duo-guide" open>
+        <summary>Avec une manette</summary>
+        <p>Connecte ta manette. Dans l’appli, ouvre <strong>Pause → Jouer à deux · téléphone + manette</strong>. Le joueur 1 utilise l’écran tactile, le joueur 2 la manette. Choisis ensuite le mode deux joueurs dans le jeu.</p>
+      </details>
+      <details class="duo-guide">
+        <summary>Avec deux manettes</summary>
+        <p>Associe les deux manettes au même téléphone. Dans le test en haut de page, sélectionne chaque manette à tour de rôle pour vérifier ses boutons. Dans Game OverTime, ouvre la pause pour voir qui contrôle J1 et J2, puis lance le mode deux joueurs du jeu.</p>
+      </details>
+      <p class="sub">Appli Android payante, sans publicité. Seul Ziri Nova est inclus à la première installation. Pour le jeu à deux, ajoute tes propres jeux compatibles obtenus légalement.</p>
+    </div>
+    <div class="actions">
+      <a id="play" href="https://play.google.com/store/apps/details?id=app.cartouche.player" target="_blank" rel="noopener noreferrer">Voir le prix sur Google Play <span aria-hidden="true">↗</span></a>
+      <div id="returnBox" hidden aria-live="polite">
+        <p>Ce test t’a décidé à acheter Game OverTime ?</p>
+        <small>Réponse facultative, comptée sans identifiant. Ce bouton ne lance aucun achat.</small>
+        <button id="report" type="button">Oui, je viens de l’acheter</button>
+        <button id="skip" type="button">Fermer</button>
+      </div>
+      <p id="thanks" hidden role="status">Merci pour ton retour !</p>
+      <a id="discover" href="../game-overtime/?lang=fr#salon">Voir les commandes en jeu →</a>
+    </div>
+  </section>
+  <section class="faq" id="aide">
+    <h2>Ta manette sur Android</h2>
+    <details open><summary>Comment tester ma manette Bluetooth ou USB ?</summary>
+      <p>Active le mode association de la manette. Dans les réglages Bluetooth du téléphone, choisis son nom. En USB, utilise un câble de données et un adaptateur compatible si nécessaire. Reviens ici, touche la page et presse un bouton de la manette.</p>
+      <p>Si rien ne se passe, quitte le navigateur intégré à l’appli qui a ouvert le lien et essaie la page dans Chrome. Ferme les autres jeux et reconnecte la manette. Une absence de réponse ne suffit pas pour conclure à une panne.</p>
+    </details>
+    <details><summary>Un seul appui est compté deux fois. Que faire ?</summary>
+      <p>Efface les compteurs. Appuie une fois, maintiens deux secondes et relâche. Le compteur de cette touche devrait rester à 1. S’il augmente, coupe le mode turbo si ta manette en a un et refais le test. Compare en USB et en Bluetooth si possible. Un appui très bref entre deux images peut passer inaperçu.</p>
+      <p>Les lettres illustrent des positions. Sur certaines manettes, A et B sont inversés. En mode brut, fie-toi aux numéros de bouton.</p>
+    </details>
+    <details><summary>Comment lire le test de dérive des sticks ?</summary>
+      <p>Fais un tour complet avec chaque stick, puis lâche-les. Lance le test sans y toucher. Chaque valeur indique le plus grand écart à zéro observé sur un axe pendant deux secondes, en pourcentage de sa course. Répète le test. Un petit écart peut être absorbé par la zone morte du jeu. Il n’existe pas ici de seuil de panne universel.</p>
+    </details>
+    <details id="privacy"><summary>Quelles données quittent mon appareil ?</summary>
+      <p>Le modèle de manette, les touches, les axes et les résultats restent ici. Le compteur OVNIS.APP reçoit uniquement des catégories d’actions, comme l’ouverture du test et le clic vers la boutique. Il conserve les totaux par jour sur 31 jours et des journaux de synthèse limités en taille, sans identifiant de visiteur. Les liens vers Google Play peuvent inclure le nom de la campagne.</p>
+      <p>Au retour de Google Play, tu peux signaler que ce test t’a décidé à acheter l’appli. Seul un oui volontaire incrémente le compteur de réponses. La page n’a pas accès à ta commande. Pour comparer le parcours aux ventes, le serveur enregistre des relevés horodatés des totaux. Ils sont plus fréquents pour les 12 premiers clics vers Play et les 12 premières réponses de la journée.</p>
+      <p>Le choix de refus est partagé avec les vitrines OVNIS dans ce navigateur. Les signaux « Ne pas me suivre » et Global Privacy Control sont respectés.</p>
+      <button type="button" id="toggle" hidden></button>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><a href="../game-overtime/?lang=fr">← Game OverTime</a><a href="#privacy">Mesure d’audience</a><a href="mailto:ovnis.app@gmail.com">Contact</a></footer>
+</body>
+</html>
