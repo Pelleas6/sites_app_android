@@ -31,15 +31,28 @@ def persist():
     with open(file + ".tmp", 'w', encoding='utf-8') as f:
         json.dump(days, f, separators=(',', ':'))
     os.replace(file + ".tmp", file)
+def progress():
+    # Bound extra aggregate snapshots even if traffic grows or someone floods the endpoint.
+    with lock:
+        today = date().isoformat()
+        data = days.get(today, {})
+        return (today, min(12,data.get('shop',0)), min(12,data.get('report',0)))
 def snapshot():
     with lock:
         persist()
         block = {d: days[d] for d in sorted(days)[-7:]}
-        print(json.dumps({'at':dt.datetime.now(paris).isoformat(timespec='minutes'),'days':block},separators=(',',':')), flush=True)
+        print(json.dumps({'at':dt.datetime.now(paris).isoformat(timespec='seconds'),'days':block},separators=(',',':')), flush=True)
 def tick():
+    # On a fixed grid, emit a daily summary only if relevant totals changed or an hour passed.
+    last = progress()
+    due = time.monotonic() + 3600
     while True:
-        time.sleep(3600)
-        snapshot()
+        time.sleep(10)
+        current = progress()
+        if current != last or time.monotonic() >= due:
+            snapshot()
+            last = current
+            due = time.monotonic() + 3600
 class Handler(http.server.BaseHTTPRequestHandler):
     server_version = 'Aggregate'
     sys_version = ''
@@ -62,7 +75,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if body: self.wfile.write(body)
     def do_GET(self):
         if self.path == PREFIX+'health':
-            return self.answer(200,b'{"ok":true,"version":2}')
+            return self.answer(200,b'{"ok":true,"version":3}')
         self.answer(404)
     def do_POST(self):
         if self.path != PREFIX+'event' or self.headers.get('Origin') != HOST:
