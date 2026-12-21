@@ -44,12 +44,12 @@ assert not any('.dir_' in k for day in m.days.values() for k in day)
 assert req('/events',b'open.home.unknown.en')==400
 assert req('/events',b'open.home.dir_ignlab.en')==400
 bucket=m.days[m.date().isoformat()]
-for ev in ('open','start','shop','report'):
+for ev in ('open','start','shop','report','video','finish','tryvid'):
     before=bucket[ev]
-    for src in ('ignlab','toolalt','nstools','referral'):
+    for src in (*m.DIRECTORIES,'referral'):
         assert req('/events',(ev+'.press.'+src+'.en').encode())==204
-    assert bucket[ev]==before+4
-    assert bucket[ev+'.referral']==bucket[ev+'.press']==bucket[ev+'.en']==4
+    assert bucket[ev]==before+len(m.DIRECTORIES)+1
+    assert bucket[ev+'.referral']==bucket[ev+'.press']==bucket[ev+'.en']==len(m.DIRECTORIES)+1
     assert all(bucket[ev+'.dir_'+s]==1 for s in m.DIRECTORIES)
     assert not any(ev+'.'+s in bucket for s in m.DIRECTORIES)
 assert req('/events',b'demo.press.toolalt.en')==204

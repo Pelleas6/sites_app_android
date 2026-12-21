@@ -29,6 +29,8 @@ function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false,re
 const pad=(index=0,mapping='standard')=>({index,connected:true,mapping,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]});
 for(const [host,source] of [
  ['launch.ignlab.net','ignlab'],['toolalternatives.com','toolalt'],['www.nosignuptools.com','nstools'],
+    ['game-nav.com','gamenav'],['ggatlas.app','ggatlas'],['keyboardtester.click','keytest'],
+    ['toolatlas.io','tatlas'],['pcgamingtools.com','pctools'],
  ['nosignuptools.com.invalid','referral'],['www.google.fr','search'],['padclair.srv1768682.hstgr.cloud','inside']
 ]){
  const referrer='https://'+host+'/some/path?x=private';
@@ -36,7 +38,7 @@ for(const [host,source] of [
  b.id('play').click({isTrusted:true,button:0});
  assert.deepEqual(b.sent,['open','start','shop']);
  assert(!b.id('play').href.includes('private'));
- if(['ignlab','toolalt','nstools'].includes(source))
+ if(['ignlab','toolalt','nstools','gamenav','ggatlas','keytest','tatlas','pctools'].includes(source))
    assert.equal(new URL(b.id('play').href).searchParams.get('utm_content'),'home-en-referral');
  for(const prefs of [{test:true},{dnt:true},{denied:true},{from:'legacy'}])
    assert.deepEqual(run({referrer,...prefs}).sent,[]);
@@ -98,3 +100,10 @@ for(const pref of [{test:true},{dnt:true},{denied:true}]){
  const b=run(pref);visit(b);assert(b.id('returnBox').hidden);assert.deepEqual(b.sent,[]);
 }
 console.log("Passed: demo/standard, hold, release, sticks, triggers, reset, interrupted sampling, multiple pads, raw mode, disconnect, UTM, privacy, deduplication, fallback and optional reply (closed, accepted, expired, disabled).");
+
+for (const opts of [{},{test:true},{dnt:true},{from:'legacy'}]){
+ const a=run(opts);
+ for(let i=0;i<2;i++){a.id('clip').playing();a.id('clip').ended();a.id('tryclip').click();}
+ assert.deepEqual(a.sent,Object.keys(opts).length?[]:['open','video','finish','tryvid']);
+}
+console.log('OK: video starts, ends, return to test, no duplicates or QA activity');

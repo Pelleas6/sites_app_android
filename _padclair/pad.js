@@ -26,7 +26,9 @@
   const directories = new Map([
     ['launch.ignlab.net','ignlab'],
     ['toolalternatives.com','toolalt'],
-    ['nosignuptools.com','nstools']
+    ['nosignuptools.com','nstools'],
+    ['game-nav.com','gamenav'],['ggatlas.app','ggatlas'],['keyboardtester.click','keytest'],
+    ['toolatlas.io','tatlas'],['pcgamingtools.com','pctools']
   ]);
   const origin = (detail=false) => {
     const from = page.searchParams.get('from');
@@ -49,6 +51,11 @@
       headers:{'Content-Type':'text/plain'},body:[name,section,origin(true),language].join('.')
     }).catch(()=>{});
   };
+  if ($('clip')) {
+    $('clip').addEventListener('playing', () => measure('video'));
+    $('clip').addEventListener('ended', () => measure('finish'));
+    $('tryclip').addEventListener('click', () => measure('tryvid'));
+  }
   const build = (base,store) => {
     const address = new URL(base);
     if (store && !optOut && !testing && origin()!=='legacy') {

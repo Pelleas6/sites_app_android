@@ -11,7 +11,8 @@ written={}
 def save(f,s):
     p=out/f
     p.parent.mkdir(parents=True,exist_ok=True)
-    p.write_text(s)
+    if isinstance(s,bytes): p.write_bytes(s)
+    else: p.write_text(s)
     written[f]=s
 def link(href,txt): return f'<a href="{href}">{txt}</a>'
 def sub(page,left,right,value):
@@ -25,6 +26,9 @@ for i,copy in enumerate([fr,en]):
     lang=['fr','en'][i]
     def t(a,b):return (a,b)[i]
     labels=[('home','Test complet','All controls'),('drift','Drift des sticks','Stick drift'),('press','Double appui','Double inputs'),('used','Manette d’occasion','Used controller')]
+    for ext in ['mp4','jpg']:
+        asset=f'media/press-{lang}.{ext}'
+        save(asset,Path(asset).read_bytes())
     for part,paths in routes.items():
         path=paths[i]
         url=host+path
@@ -62,8 +66,8 @@ for i,copy in enumerate([fr,en]):
         page=page.replace('Game OverTime <b>/</b> 8 consoles'.upper(),t('À découvrir · Application payante','Featured paid app'))
         page=page.replace('<span class="eyebrow">Game OverTime', '<span class="eyebrow">Game OverTime')
         page=re.sub(r'<a id="discover".*?</a>','<a id="discover" href="#test">'+t('Revenir au test ↑','Back to the test ↑')+'</a>',page)
-        page=page.replace('Le compteur OVNIS.APP reçoit uniquement des catégories d’actions, comme l’ouverture du test et le clic vers la boutique.', 'PadClair compte les pages ouvertes, la catégorie de provenance, les tests, les clics boutique, les réponses et les partages. Aucun résultat de test ni adresse de provenance complète ne figure dans ces compteurs.').replace('Le choix de refus est partagé avec les vitrines OVNIS dans ce navigateur.', 'Ton choix de mesure reste sur ce site dans ce navigateur.')
-        page=page.replace('The OVNIS.APP counter only receives categories such as page views and store clicks.', 'PadClair counts page views, source categories, tests, store clicks, replies and shares. These counters do not include test results or full referring addresses.').replace('Your opt-out is shared with the OVNIS pages in this browser.', 'Your opt-out stays on this site in this browser.')
+        page=page.replace('Le compteur OVNIS.APP reçoit uniquement des catégories d’actions, comme l’ouverture du test et le clic vers la boutique.', 'PadClair compte les pages ouvertes, la catégorie de provenance, les tests, les lectures et fins de vidéo, les retours au test, les clics boutique, les réponses et les partages. Aucun résultat de test ni adresse de provenance complète ne figure dans ces compteurs.').replace('Le choix de refus est partagé avec les vitrines OVNIS dans ce navigateur.', 'Ton choix de mesure reste sur ce site dans ce navigateur.')
+        page=page.replace('The OVNIS.APP counter only receives categories such as page views and store clicks.', 'PadClair counts page views, source categories, tests, video starts and completions, returns to the tester, store clicks, replies and shares. These counters do not include test results or full referring addresses.').replace('Your opt-out is shared with the OVNIS pages in this browser.', 'Your opt-out stays on this site in this browser.')
         page=page.replace('Utilise les boutons','Utilise les boutons')
         page=sub(page,'<footer','</body>',f'''<footer class="wrap">{link(routes['home'][i],'PadClair')}{link('#privacy',t('Mesure d’audience','Analytics'))}{link('#test',t('Retour au test ↑','Back to test ↑'))}</footer>
 ''')
@@ -85,6 +89,19 @@ for i,copy in enumerate([fr,en]):
             for k,a,b in labels[1:]:
                 method+=f'<a href="{routes[k][i]}"><strong>{t(a,b)} ↗</strong><span>{copy[k][2]}</span></a>'
             method+='</div></section>'
+        if part in ('home','press'):
+            cta=t('Voir la vidéo','Watch video')
+            page=page.replace('<div class="shortcuts">',f'<div class="shortcuts"><a class="help watch" href="#video">▶ {cta} · 16 s</a>')
+            question=t('Un appui, deux actions ?', 'One press, two actions?')
+            caption=t('Remets le compteur à zéro. Maintiens un bouton pendant deux secondes, puis relâche-le. Le compteur doit rester à 1. S’il monte encore, désactive le mode turbo et refais le test.', 'Reset the counter. Hold one button for two seconds, then release it. The count should stay at 1. If it keeps climbing, turn off turbo mode and try again.')
+            clip=f'''<section id="video" aria-labelledby="clip-title">
+  <video id="clip" aria-labelledby="clip-title" aria-describedby="clip-text" controls playsinline preload="none" width="540" height="960" poster="/media/press-{lang}.jpg" src="/media/press-{lang}.mp4"></video>
+  <div><p class="eyebrow"><i></i>{t('Démonstration','Walkthrough')} · 16 s</p>
+  <h2 id="clip-title">{question}</h2><p id="clip-text">{caption}</p>
+  <a id="tryclip" href="#test">{t('Tester ma manette','Test my controller')} ↑</a>
+  <a class="clip-file" href="/media/press-{lang}.mp4">{t('Ouvrir le MP4','Open MP4')} ↗</a></div>
+</section>'''
+            method=clip+method if part=='press' else method+clip
         page=page.replace('  <section id="duo"',method+'\n  <section id="duo"')
         page=page.replace('augmenter de un.', 'augmenter d’une unité.').replace('Aucun résultat de test ni adresse de provenance complète ne figure dans ces compteurs.', 'Ces compteurs ne contiennent ni résultats de test ni adresses de provenance complètes.')
         save(path[1:]+'index.html',page)
