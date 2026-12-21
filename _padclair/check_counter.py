@@ -11,6 +11,10 @@ def req(path,content=None,org=m.HOST):
     except urllib.error.HTTPError as ex: return ex.code
 assert req('/pad/v1/health') == 200 and req('/pad/v1/stats') == 404
 assert m.progress()[1:]==(0,0)
+assert req('/events',b'qa:shop.used.search.fr')==200
+assert req('/events',b'qa:report.home.direct.en')==200
+assert req('/events',b'qa:shop.used.person.en')==400
+assert not m.days
 for k in sorted(m.EVENTS):assert req('/events',(k+'.home.search.fr').encode())==204,k
 assert m.days[m.date().isoformat()]['shop.search']==1
 assert req('/events',b'shop.used.person.en')==400

@@ -7,7 +7,7 @@ fr={
 ('Vérifie la répétabilité','Recommence après avoir relâché le stick depuis la droite puis depuis la gauche. Fais ensuite la même chose avec le stick droit. Le tableau conserve les trois dernières mesures sur cette page.'),
 ('Lis les résultats','Si X vaut −4 % et Y vaut +2 %, le maximum retenu à cet instant est 4 %. Une pointe isolée ne mesure pas une dérive continue. Observe aussi si l’axe reste décalé dans le même sens au repos.'),
 ('Compare dans le jeu','Essaie plusieurs réglages de zone morte dans ton jeu. Monte d’un cran à la fois jusqu’à supprimer le mouvement involontaire. Garde le réglage le plus bas qui convient et vérifie que les petits mouvements sont toujours détectés.'))),
-'press':('Test de double appui · Bouton de manette qui se répète','Un appui, <em>deux actions ?</em>','Maintiens une touche deux secondes, puis relâche-la. Le compteur de cette touche devrait augmenter de un.',(
+'press':('Test de double appui · Bouton de manette qui se répète','Un appui, <em>deux actions ?</em>','Maintiens une touche deux secondes, puis relâche-la. Le compteur de cette touche devrait augmenter d’une unité.',(
 ('Repars à zéro','Appuie sur une touche pour connecter la manette. Relâche tout, puis touche Effacer. Si tu as plusieurs manettes, sélectionne la bonne avant de commencer.'),
 ('Compte dix pressions','Presse dix fois la même touche, lentement et complètement. Attends environ une seconde entre les appuis. Vérifie le total de cette touche, puis recommence en maintenant une seule pression pendant deux secondes.'),
 ('Isole le problème','Un appui continu doit rester à un. S’il en donne plusieurs, désactive le mode turbo ou les macros si ta manette en propose. Refais la même série en USB et en Bluetooth dans le même navigateur.'),

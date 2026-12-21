@@ -90,6 +90,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.headers.get_content_type() != 'text/plain' or self.headers.get('Transfer-Encoding') or self.headers.get('Content-Length') not in {str(n) for n in range(10,31)}:
             return self.answer(400)
         raw = self.rfile.read(int(self.headers['Content-Length'])).decode('latin1')
+        # Control path for the public QA page. It never writes to the collection.
+        if raw.startswith('qa:') and valid(raw[3:]):
+            return self.answer(200,b'{"counted":false,"valid":true}')
         if not valid(raw):
             return self.answer(400)
         event,page,source,lang = raw.split('.')

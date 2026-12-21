@@ -19,4 +19,10 @@ for(const url of ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', 
 }
 out.textContent=n+' / 64 largeurs conformes · '+passed+' / 8 parcours vérifiés';
 f.remove()
+for(const test of ['open.home.search.fr','shop.used.direct.en','report.drift.referral.fr']){
+ const resp=await fetch('/events',{method:'POST',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:'qa:'+test});
+ if(!resp.ok){out.textContent+=' · Mesure indisponible '+resp.status;return}
+ const check=await resp.json();if(check.counted!==false || check.valid!==true){out.textContent+=' · Mesure à revoir';return}
+}
+out.textContent+=' · 3 contrôles de mesure sans comptage'
 })().catch(err=>{document.querySelector('output').textContent='Échec du contrôle '+err.message})

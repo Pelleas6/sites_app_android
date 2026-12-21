@@ -86,7 +86,7 @@ for i,copy in enumerate([fr,en]):
                 method+=f'<a href="{routes[k][i]}"><strong>{t(a,b)} ↗</strong><span>{copy[k][2]}</span></a>'
             method+='</div></section>'
         page=page.replace('  <section id="duo"',method+'\n  <section id="duo"')
-        page=page.replace('Le compteur de cette touche devrait','Le compteur de cette touche devrait')
+        page=page.replace('augmenter de un.', 'augmenter d’une unité.').replace('Aucun résultat de test ni adresse de provenance complète ne figure dans ces compteurs.', 'Ces compteurs ne contiennent ni résultats de test ni adresses de provenance complètes.')
         save(path[1:]+'index.html',page)
 save('pad.js',Path('pad.js').read_text())
 save('pad.css',Path('pad.css').read_text())
