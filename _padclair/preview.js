@@ -1,7 +1,15 @@
 (async()=>{
 const f=document.querySelector('iframe'),out=document.querySelector('output'),t=document.querySelector('tbody');
 const params=new URLSearchParams(location.search);
-if(params.get('view')==='mobile'){document.querySelector('table').hidden=true;out.textContent='Aperçu mobile réel · 393 px · sans comptage';f.removeAttribute('height');f.width=393;f.height=820;f.style.cssText='position:static;display:block;margin:20px auto;border:7px solid #33425a;border-radius:24px;max-width:100%;';f.src=(params.get('lang')==='en'?'/en/':'/')+'?audience_test=1';return;}
+const info=document.querySelector('#qaInfo');
+if(params.get('view')==='mobile'){
+ const target=(params.get('lang')==='en'?'/en/':'/')+'?audience_test=1';
+ document.title='PadClair';
+ if(innerWidth<=520){location.replace(target);return;}
+ f.hidden=false;f.title='PadClair';f.removeAttribute('height');f.width=393;f.height=820;
+ document.body.style.margin='0';f.style.cssText='position:static;display:block;margin:20px auto;border:7px solid #33425a;border-radius:24px;max-width:100%;';f.src=target;return;
+}
+info.hidden=false;f.hidden=false;
 let n=0,passed=0,clips=0;
 for(const url of ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', '/double-appui-manette/', '/en/double-input-test/', '/tester-manette-occasion/', '/en/used-controller-check/']){
  const r=t.insertRow(); r.insertCell().textContent=url;
