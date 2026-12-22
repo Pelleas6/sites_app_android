@@ -120,6 +120,12 @@ for i,copy in enumerate([fr,en]):
             method=clip+method if part=='press' else method+clip
         page=page.replace('  <section id="duo"',method+'\n  <section id="duo"')
         page=page.replace('augmenter de un.', 'augmenter d’une unité.').replace('Aucun résultat de test ni adresse de provenance complète ne figure dans ces compteurs.', 'Ces compteurs ne contiennent ni résultats de test ni adresses de provenance complètes.')
+        feedback=f'''<details class="method feedback" id="feedback"><summary>{t("Un souci ou une idée ? Ton avis compte.","A problem or an idea? Tell us.")}</summary>
+        <p>{t("Retour facultatif et privé pour améliorer PadClair. Il n’est pas publié. Ne saisis pas ton nom, ton e-mail, ton numéro de téléphone ou d’autres informations personnelles.","Optional private feedback to improve PadClair. It is not published. Do not enter your name, email, phone number or other personal information.")}</p>
+        <label>{t("Ton retour","Your feedback")} <select id="feedbackTopic"><option value="" disabled selected>{t("Choisir un sujet","Choose a topic")}</option>{''.join(f'<option value="{v}">{t(a,b)}</option>' for v,a,b in [('works','Tout fonctionne','Everything works'),('connection','Manette non détectée','Controller not detected'),('buttons','Boutons ou doubles appuis','Buttons or double inputs'),('sticks','Sticks ou gâchettes','Sticks or triggers'),('missing','Fonction manquante','Missing feature'),('other','Autre','Other')])}</select></label>
+        <label>{t("Commentaire facultatif (280 caractères)","Optional comment (280 characters)")} <textarea id="feedbackMessage" maxlength="280" rows="3" placeholder="{t('Ex. modèle de manette et problème rencontré', 'e.g. controller model and issue')}"></textarea></label>
+        <button type="button" id="feedbackSend">{t("Envoyer mon retour privé","Send private feedback")}</button><p id="feedbackStatus" role="status" aria-live="polite"></p></details>'''
+        page=page.replace('</main>',feedback+'\n</main>')
         save(path[1:]+'index.html',page)
 save('pad.js',Path('pad.js').read_text())
 save('pad.css',Path('pad.css').read_text())

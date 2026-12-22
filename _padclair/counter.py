@@ -3,6 +3,7 @@ import collections
 import http.server
 import json
 import os
+import re
 import time
 import datetime as dt
 import threading
@@ -85,7 +86,23 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.path in {'/metrics-health',PREFIX+'health'}:
             return self.answer(200,b'{"ok":true,"version":6}')
         self.answer(404)
+    def feedback(self):
+        try:
+            n=int(self.headers.get('Content-Length',0))
+            if self.headers.get_content_type()!='application/json' or self.headers.get('Transfer-Encoding') or not 1<=n<=1600: return self.answer(400)
+            d=json.loads(self.rfile.read(n))
+            if set(d)!={'lang','topic','message','qa'} or d['lang'] not in {'fr','en'} or d['topic'] not in {'works','connection','buttons','sticks','missing','other'} or type(d['qa'])!=bool or type(d['message'])!=str or len(d['message'])>280: return self.answer(400)
+        except (ValueError,TypeError,KeyError): return self.answer(400)
+        if d['qa']: return self.answer(200,b'{"saved":false}')
+        minute=int(time.monotonic()//60)
+        if Handler.minute!=minute: Handler.minute=minute;Handler.counts.clear()
+        if self.counts['feedback']>=10: return self.answer(429)
+        self.counts['feedback']+=1
+        d.pop('qa');d['message']=re.sub(r'[^\s@]+@[^\s@]+|\+?\d[\d .()-]{7,}\d','[redacted]',d['message'])
+        print(json.dumps({'feedback':d},ensure_ascii=True),flush=True)
+        self.answer(204)
     def do_POST(self):
+        if self.path=='/feedback' and self.headers.get('Origin')==HOST: return self.feedback()
         if self.path != '/events' or self.headers.get('Origin') != HOST:
             return self.answer(403)
         if self.headers.get_content_type() != 'text/plain' or self.headers.get('Transfer-Encoding') or self.headers.get('Content-Length') not in {str(n) for n in range(10,31)}:

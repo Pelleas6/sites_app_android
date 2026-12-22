@@ -4,7 +4,7 @@ const code=fs.readFileSync(process.argv[2]||"pad.js","utf8");
 const root='https://padclair.srv1768682.hstgr.cloud/';
 function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false,referrer='',from='',source='direct',section='home',sharing='none'}={}){
  const byId={},events={},sent=[],dirs=[],vals=[],meters=[],storage={};
- let now=10,pads=[],task;const shared=[];
+ let now=10,pads=[],task;const shared=[],feedbacks=[];
  const el=()=>{const state=new Set();return {textContent:'',disabled:false,hidden:false,attrs:{},
    nextElementSibling:{},dataset:{},replaceChildren(...args){this.list=args;},
    getAttribute(k){return this.attrs[k]},removeAttribute(k){delete this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},
@@ -26,9 +26,9 @@ function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false,re
     navigator:{...(sharing==='native'?{share:async v=>{shared.push(v)}}:{}),...(sharing==='clip'?{clipboard:{writeText:async v=>{shared.push(v)}}}:{}),doNotTrack:dnt?'1':'0',getGamepads:no?undefined:()=>{if(fail)throw Error('disabled');return pads;}},
     localStorage:{getItem:k=>{if(denied)throw Error('unavailable');return storage[k]},setItem:(k,v)=>storage[k]=v},
     performance:{now:()=>now},setTimeout:f=>task=f,requestAnimationFrame:f=>task=f,clearTimeout(){},cancelAnimationFrame(){},
-    fetch:async (url,options)=>{assert.equal(url,'/events');const event=options.body.split('.')[0];assert.match(event,/^[a-z]+$/);assert.equal(options.body,[event,section,source,lang].join('.'));sent.push(event);return {ok:true}}};
+    fetch:async (url,options)=>{if(url==='/feedback'){feedbacks.push(JSON.parse(options.body));return {ok:true,status:test?200:204}} assert.equal(url,'/events');const event=options.body.split('.')[0];assert.match(event,/^[a-z]+$/);assert.equal(options.body,[event,section,source,lang].join('.'));sent.push(event);return {ok:true}}};
  vm.runInNewContext(code,env);
- return {id,sent,dirs,meters,vals,doc,events,shared,sellerField,set(p){pads=p;events.gamepadconnected()},step(ms=16){now+=ms;task()}};
+ return {id,sent,dirs,meters,vals,doc,events,shared,sellerField,feedbacks,set(p){pads=p;events.gamepadconnected()},step(ms=16){now+=ms;task()}};
 }
 const pad=(index=0,mapping='standard')=>({index,connected:true,mapping,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]});
 for(const [host,source] of [
@@ -130,4 +130,16 @@ console.log('OK: video starts, ends, return to test, no duplicates or QA activit
  const home=run({sharing:'clip'});await home.id('share').onclick();
  assert.equal(home.shared[0],root+'?from=shared');
  console.log('OK: used-controller invitation, FR/EN, native and clipboard sharing, and opt-out');
+})().catch(err=>{console.error(err);process.exitCode=1;});
+
+(async()=>{
+ const a=run({dnt:true});a.id('feedbackTopic').value='buttons';a.id('feedbackMessage').value='Double appui';
+ await a.id('feedbackSend').onclick({isTrusted:false});assert.equal(a.feedbacks.length,0);
+ await a.id('feedbackSend').onclick({isTrusted:true});await a.id('feedbackSend').onclick({isTrusted:true});
+ assert.deepEqual(a.feedbacks,[{lang:'fr',topic:'buttons',message:'Double appui',qa:false}]);
+ assert.deepEqual(a.sent,[]);assert(a.id('feedbackSend').disabled);
+ const b=run({test:true,lang:'en'});b.id('feedbackTopic').value='missing';b.id('feedbackMessage').value='QA';
+ await b.id('feedbackSend').onclick({isTrusted:true});assert.deepEqual(b.feedbacks,[{lang:'en',topic:'missing',message:'QA',qa:true}]);
+ const c=run();c.id('feedbackTopic').value='unknown';c.id('feedbackMessage').value='invalid';await c.id('feedbackSend').onclick({isTrusted:true});assert.equal(c.feedbacks.length,0);
+ console.log('OK: voluntary private feedback in both languages and QA separation');
 })().catch(err=>{console.error(err);process.exitCode=1;});

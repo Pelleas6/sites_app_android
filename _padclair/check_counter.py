@@ -4,8 +4,8 @@ os.environ['COUNT_DIR']=tmp.name
 import counter as m
 sv=http.server.HTTPServer(('127.0.0.1',0),m.Handler)
 threading.Thread(target=sv.serve_forever,daemon=True).start()
-def req(path,content=None,org=m.HOST):
-    r=urllib.request.Request('http://127.0.0.1:%s'%sv.server_port + path, data=content,headers={'Origin':org,'Content-Type':'text/plain;charset=UTF-8'})
+def req(path,content=None,org=m.HOST,mime='text/plain;charset=UTF-8'):
+    r=urllib.request.Request('http://127.0.0.1:%s'%sv.server_port + path, data=content,headers={'Origin':org,'Content-Type':mime})
     try:
         with urllib.request.urlopen(r) as res: return res.status
     except urllib.error.HTTPError as ex: return ex.code
@@ -58,3 +58,23 @@ assert req('/events',b'demo.press.toolalt.en')==204
 assert 'demo.dir_toolalt' not in bucket
 print('OK: referral includes each directory once and excludes QA, no extra totals')
 print('OK: daily totals, opt-in report category, bounded snapshots, validation and expiry')
+
+# Feedback is voluntary, private and separate from acquisition metrics.
+feedback={'lang':'fr','topic':'buttons','message':'Le bouton B se répète. Testeur@example.com','qa':True}
+def send_feedback(data=feedback,org=m.HOST):
+    return req('/feedback',json.dumps(data,ensure_ascii=False).encode(),org,'application/json')
+previous=json.dumps(m.days,sort_keys=True)
+assert send_feedback()==200
+assert send_feedback(dict(feedback,topic='unknown'))==400
+assert send_feedback(dict(feedback,message='x'*281))==400
+assert send_feedback(dict(feedback,email='private@example.com'))==400
+assert send_feedback(feedback,'https://invalid.invalid')==403
+assert req('/feedback')==404
+buf=io.StringIO()
+with contextlib.redirect_stdout(buf):
+    assert send_feedback(dict(feedback,qa=False))==204
+record=json.loads(buf.getvalue())
+assert record['feedback']['topic']=='buttons' and record['feedback']['lang']=='fr'
+assert 'répète' in record['feedback']['message'] and 'example.com' not in record['feedback']['message']
+assert json.dumps(m.days,sort_keys=True)==previous
+print('OK: private feedback, explicit categories, redacted email, no public read, no analytics contamination')

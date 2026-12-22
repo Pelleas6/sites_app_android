@@ -161,6 +161,21 @@
     sheet.onclick=e=>{if(e.isTrusted){measure('print');window.print();}};
     reflect();
   }
+  const feedbackButton=$('feedbackSend');
+  if(feedbackButton){
+    const topics=['works','connection','buttons','sticks','missing','other'];
+    feedbackButton.onclick=async(e)=>{
+      if(!e.isTrusted||feedbackButton.disabled)return;
+      const topic=$('feedbackTopic').value,field=$('feedbackMessage'),message=field.value.trim(),status=$('feedbackStatus');
+      if(!topics.includes(topic)||message.length>280){status.textContent=tr('Choisis un sujet et limite le message à 280 caractères.','Choose a topic and keep the message under 280 characters.');return;}
+      feedbackButton.disabled=true;
+      try{
+        const response=await fetch('/feedback',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:language,topic,message,qa:Boolean(testing)})});
+        if(!response.ok)throw Error('feedback');
+        field.value='';status.textContent=testing?tr('Test du formulaire validé (non enregistré).','Feedback form checked (not recorded).'):tr('Merci ! Ton retour privé a été transmis.','Thank you! Your private feedback was sent.');
+      }catch{feedbackButton.disabled=false;status.textContent=tr('Le retour n’a pas pu être envoyé. Réessaie plus tard.','Feedback could not be sent. Please try again later.');}
+    };
+  }
   const trials=[];
   const model = Array.from(document.querySelectorAll('[data-b]'));
   const axes = [...document.querySelectorAll('.axis-row output')];
