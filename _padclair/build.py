@@ -54,7 +54,10 @@ for i,copy in enumerate([fr,en]):
         page=re.sub('id="lang" href="[^"]+"',f'id="lang" href="{paths[1-i]}"',page)
         tabs=''.join('<a '+('aria-current="page" ' if k==part else '')+'href="'+routes[k][i]+'">'+t(a,b)+'</a>' for k,a,b in labels)
         page=page.replace('<div class="hero">',f'<nav class="tabs" aria-label="{t("Tests","Checks")}">{tabs}</nav>\n  <div class="hero">')
-        page=sub(page,'<h1>','</div>\n    <div class="shortcuts">',f'<h1>{heading}</h1>\n      <p class="intro">{desc}</p>\n    ')
+        quick=t(('Connecte en USB/BT','Appuie','Observe'),('Connect USB/BT','Press','Check'))
+        quick_html='<ol class="quick-start" aria-label="'+t('Démarrage rapide','Quick start')+'">'+''.join(f'<li><span>{n}</span>{label}</li>' for n,label in enumerate(quick,1))+'</ol>'
+        page=sub(page,'<h1>','</div>\n    <div class="shortcuts">',f'<h1>{heading}</h1>\n      <p class="intro">{desc}</p>\n      {quick_html}\n    ')
+        page=re.sub(r'<a class="help" href="#aide">.*?</a>',f'<a class="help connect" href="#aide">{t("Aide connexion ↓","Connection help ↓")}</a>',page)
         tip=t('Mode d’emploi ↓','Steps ↓') if steps else t('Guide des tests ↓','More checks ↓')
         page=re.sub(r'<a class="help two".*?</a>',f'<a class="help two" href="#method">{tip}</a>',page)
         page=page.replace('id="result" aria-live="polite"', 'id="result" aria-live="polite"')

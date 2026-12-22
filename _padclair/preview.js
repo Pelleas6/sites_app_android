@@ -1,5 +1,7 @@
 (async()=>{
 const f=document.querySelector('iframe'),out=document.querySelector('output'),t=document.querySelector('tbody');
+const params=new URLSearchParams(location.search);
+if(params.get('view')==='mobile'){document.querySelector('table').hidden=true;out.textContent='Aperçu mobile réel · 393 px · sans comptage';f.removeAttribute('height');f.width=393;f.height=820;f.style.cssText='position:static;display:block;margin:20px auto;border:7px solid #33425a;border-radius:24px;max-width:100%;';f.src=(params.get('lang')==='en'?'/en/':'/')+'?audience_test=1';return;}
 let n=0,passed=0,clips=0;
 for(const url of ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', '/double-appui-manette/', '/en/double-input-test/', '/tester-manette-occasion/', '/en/used-controller-check/']){
  const r=t.insertRow(); r.insertCell().textContent=url;
@@ -10,8 +12,9 @@ for(const url of ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', 
    f.width=w;const gap=d.documentElement.scrollWidth-d.documentElement.clientWidth;
    r.insertCell().textContent=gap>0?'+'+gap:'OK';if(gap<=0)n++;
  }
+ const start=d.querySelector('.quick-start'),help=d.querySelector('.help.connect');
  const demo=d.querySelector('#demo');demo.click();
- let valid=d.querySelector('#demoFlag').hidden===false && !!feedback && d.querySelector('#feedbackTopic').options.length===7 && d.querySelector('#feedbackMessage').maxLength===280;
+ let valid=d.querySelector('#demoFlag').hidden===false && !!start && start.children.length===3 && !!help && help.hash==='#aide' && !!feedback && d.querySelector('#feedbackTopic').options.length===7 && d.querySelector('#feedbackMessage').maxLength===280;
  demo.click();valid=valid&&d.querySelector('#demoFlag').hidden&&d.querySelector('#play').href==='https://play.google.com/store/apps/details?id=app.cartouche.player'&&d.querySelectorAll('.tabs a').length===4&&[...d.querySelectorAll('.tabs a')].every(a=>a.href.includes('audience_test=1'))&&!d.querySelector('a[href*="game-overtime"]');
  if(url.includes('drift')){
    const panels=d.querySelectorAll('.tune');
