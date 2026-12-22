@@ -201,10 +201,13 @@
     $('rest').disabled=!latest || raw || latest.axes.length<4 || !!demo;
     uncover();
   }
+  function clearTrials(){
+    trials.length=0;$('trials').hidden=true;$('trials').textContent='';
+  }
   function setMode(pad){
     const key = pad ? (demo?'demo':'live-'+pad.index+'-'+pad.mapping+'-'+pad.buttons.length+'-'+pad.axes.length) : 'idle';
     if(key===active)return;
-    if(active && active!==key){trials.length=0;$('trials').hidden=true;}
+    if(active)clearTrials();
     active=key;latest=pad;raw=!!pad && pad.mapping!=='standard';
     document.body.classList.toggle('live',!!pad&&!demo);
     document.body.classList.toggle('sim',!!demo);
@@ -320,7 +323,7 @@
     sample={since:performance.now(),max:[0,0]};
     $('rest').disabled=true;$('result').textContent=tr('Mesure en cours… Ne touche pas les sticks.','Measuring… Leave the sticks alone.');
   };
-  $('reset').onclick=()=>{trials.length=0;$('trials').hidden=true;clear();down=latest?.buttons.map(k=>k.pressed)??[];
+  $('reset').onclick=()=>{clearTrials();clear();down=latest?.buttons.map(k=>k.pressed)??[];
     if(!raw)for(const node of model)node.classList.toggle('lit',!!down[Number(node.dataset.b)]);
   };
   $('devices').onchange=e=>{selection=Number(e.target.value);poll();};
@@ -330,7 +333,11 @@
     poll();
   };
   window.addEventListener('gamepadconnected',poll);
-  window.addEventListener('gamepaddisconnected',()=>{active='';poll();});
+  window.addEventListener('gamepaddisconnected',event=>{
+    // A hidden tab skips polling, and another controller can reuse the same index.
+    if(document.hidden && event.gamepad.index===selection)clearTrials();
+    poll();
+  });
   document.addEventListener('visibilitychange',()=>{
     returnCheck();
     if(document.hidden){stop();demo=0;latest=null;active='';clear();}

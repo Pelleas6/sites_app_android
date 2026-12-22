@@ -28,9 +28,35 @@ function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false,re
     performance:{now:()=>now},setTimeout:f=>task=f,requestAnimationFrame:f=>task=f,clearTimeout(){},cancelAnimationFrame(){},
     fetch:async (url,options)=>{if(url==='/feedback'){feedbacks.push(JSON.parse(options.body));return {ok:true,status:test?200:204}} assert.equal(url,'/events');const event=options.body.split('.')[0];assert.match(event,/^[a-z]+$/);assert.equal(options.body,[event,section,source,lang].join('.'));sent.push(event);return {ok:true}}};
  vm.runInNewContext(code,env);
- return {id,sent,dirs,meters,vals,doc,events,shared,sellerField,feedbacks,set(p){pads=p;events.gamepadconnected()},step(ms=16){now+=ms;task()}};
+ return {id,sent,dirs,meters,vals,doc,events,shared,sellerField,feedbacks,set(p){pads=p;events.gamepadconnected()},disconnect(p,removed){pads=p;events.gamepaddisconnected({gamepad:removed})},step(ms=16){now+=ms;task()}};
 }
 const pad=(index=0,mapping='standard')=>({index,connected:true,mapping,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]});
+for(const lang of ['fr','en']){
+ const b=run({lang,test:true}),first=pad(),other=pad(1);
+ const centre=()=>{b.id('rest').onclick();for(let j=0;j<127;j++)b.step();assert.equal(b.id('trials').hidden,false)};
+ first.axes[0]=.23;
+ b.set([first,other]);centre();
+ const previous=b.id('trials').textContent;
+ assert.match(previous,/23%/);
+ b.disconnect([first,null],other);
+ assert.equal(b.id('trials').textContent,previous);
+ assert.equal(b.id('trials').hidden,false);
+ b.disconnect([],first);
+ assert.equal(b.id('trials').hidden,true,lang+' stale result on disconnect');
+ b.set([pad()]);
+ assert.equal(b.id('trials').hidden,true);
+ centre();
+ assert.doesNotMatch(b.id('trials').textContent,/23%/);
+ b.set([first,other]);b.disconnect([null,other],first);
+ assert.equal(b.id('trials').hidden,true);
+ centre();
+ b.doc.hidden=true;b.events.visibilitychange();
+ b.disconnect([],other);
+ b.doc.hidden=false;b.events.visibilitychange();
+ assert.equal(b.id('trials').hidden,true,lang+' stale result after resume');
+ assert.deepEqual(b.sent,[]);
+}
+console.log('OK: FR/EN selected and secondary controller disconnect, replacement, reconnect, hidden tab and QA');
 for(const [host,source] of [
  ['launch.ignlab.net','ignlab'],['toolalternatives.com','toolalt'],['www.nosignuptools.com','nstools'],
     ['game-nav.com','gamenav'],['ggatlas.app','ggatlas'],['keyboardtester.click','keytest'],
