@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-product="eight">
+<html lang="en" data-product="eight" data-static-en="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,7 +42,7 @@
     setTimeout(showPage, 2200);
   </script>
   <script src="../arcade/anglais.js?v=2026122201" defer></script>
-  <script src="../arcade/langue.js?v=2026122202" defer></script>
+  <script src="../arcade/langue.js?v=2026122203" defer></script>
   <script src="../arcade/ui.js?v=2026122201" defer></script>
   <script src="site.js?v=2026122201" defer></script>
   <script src="../arcade/tactile.js?v=2026122201" defer></script>
@@ -54,20 +54,20 @@
   <script src="../metrics/audience.js?v=2026122201" defer></script>
 </head>
 <body>
-  <a class="skip" href="#accueil">Aller au contenu</a>
+  <a class="skip" href="#accueil"><!--fr-copy:Aller%20au%20contenu-->Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/ovni.png" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
-      <nav class="nav-main" aria-label="Navigation principale"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
+      <a class="wordmark" href="#accueil" aria-label="Game OverTime home" data-fr-copy-aria-label="Game OverTime, accueil"><img src="assets/ovni.png" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
+      <nav class="nav-main" aria-label="Main navigation" data-fr-copy-aria-label="Navigation principale"><a href="#consoles">Consoles</a><a href="#salon"><!--fr-copy:En%20jeu-->Gameplay</a><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i><!--fr-copy:D%C3%A9fis-->Challenges</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
       <div class="nav-actions">
         <div class="languages" role="group" aria-label="Langue du site" data-languages hidden>
           <button type="button" data-language="fr" lang="fr" aria-label="Français" title="Français">FR</button>
           <button type="button" data-language="en" lang="en" aria-label="English" title="English">EN</button>
         </div>
-        <a class="android-link" data-store="menu" href="https://play.google.com/store/apps/details?id=app.cartouche.player" aria-label="Voir sur Google Play"><i class="ico android-icon" aria-hidden="true"></i><span class="alert-label">Google Play</span></a>
+        <a class="android-link" data-store="menu" href="https://play.google.com/store/apps/details?id=app.cartouche.player" aria-label="Get it on Google Play" data-fr-copy-aria-label="Voir sur Google Play"><i class="ico android-icon" aria-hidden="true"></i><span class="alert-label">Google Play</span></a>
         <details class="mobile-nav">
-          <summary aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
-          <nav aria-label="Menu mobile"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="menu">Voir sur Google Play</a></nav>
+          <summary aria-label="Navigation menu" data-fr-copy-aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
+          <nav aria-label="Mobile menu" data-fr-copy-aria-label="Menu mobile"><a href="#consoles">Consoles</a><a href="#salon"><!--fr-copy:En%20jeu-->Gameplay</a><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i><!--fr-copy:D%C3%A9fis-->Challenges</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="menu"><!--fr-copy:Voir%20sur%20Google%20Play-->Get it on Google Play</a></nav>
         </details>
       </div>
     </div>
@@ -76,50 +76,47 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art">
         <div class="hero-stage">
-          <img src="assets/pilote-1080.webp"
-            srcset="assets/pilote-720.webp 720w, assets/pilote-1080.webp 1080w, assets/pilote-1536.webp 1536w"
-            sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
-            width="1536" height="1024" alt="Le pilote vert de Game OverTime te tend son téléphone." fetchpriority="high">
-          <a class="hero-clip" href="assets/decouverte-8.mp4" data-href-en="assets/decouverte-8-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir Game OverTime en action, démo de 48 secondes">
+          <img src="assets/pilote-1080.webp" srcset="assets/pilote-720.webp 720w, assets/pilote-1080.webp 1080w, assets/pilote-1536.webp 1536w" sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw" width="1536" height="1024" alt="Game OverTime’s green pilot holds out a phone." fetchpriority="high" data-fr-copy-alt="Le pilote vert de Game OverTime te tend son téléphone.">
+          <a class="hero-clip" href="assets/decouverte-8-en.mp4?v=2" data-href-en="assets/decouverte-8-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Watch Game OverTime in action in a 48-second demo" data-fr-copy-aria-label="Voir Game OverTime en action, démo de 48 secondes" data-href-fr="assets/decouverte-8.mp4">
             <video id="extrait" muted loop playsinline preload="none" poster="assets/ecran-8.webp" src="assets/ecran-8.mp4" width="560" height="344" aria-hidden="true" tabindex="-1"></video>
           </a>
-          <button type="button" class="loop-switch" aria-controls="extrait" aria-label="Lire l’aperçu animé" hidden></button>
+          <button type="button" class="loop-switch" aria-controls="extrait" aria-label="Play animated preview" hidden data-fr-copy-aria-label="Lire l’aperçu animé"></button>
         </div>
       </div>
-      <a class="defis-shortcut" href="#consoles"><i class="ico pad-icon" aria-hidden="true"></i>Voir les consoles<span aria-hidden="true">↓</span></a>
+      <a class="defis-shortcut" href="#consoles"><i class="ico pad-icon" aria-hidden="true"></i><!--fr-copy:Voir%20les%20consoles-->See consoles<span aria-hidden="true">↓</span></a>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i> Émulateur <span aria-hidden="true">/</span> Android</p>
-          <h1 id="hero-title">8 consoles <span class="pixel hero-pixel">dans ta poche.</span></h1>
-          <p class="hero-lead">De la Game Boy à la GameCube, ajoute tes jeux sur Android. Tu as cinq minutes ? Reprends ta partie, même sans réseau.</p>
-          <p class="offer">4,79 € en France · Achat unique · Sans compte</p>
+          <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i><!--fr-copy:%20%C3%89mulateur%20--> Emulator <span aria-hidden="true">/</span> Android</p>
+          <h1 id="hero-title">8 consoles <span class="pixel hero-pixel"><!--fr-copy:dans%20ta%20poche.-->in your pocket.</span></h1>
+          <p class="hero-lead"><!--fr-copy:De%20la%20Game%20Boy%20%C3%A0%20la%20GameCube%2C%20ajoute%20tes%20jeux%20sur%20Android.%20Tu%20as%20cinq%20minutes%20%3F%20Reprends%20ta%20partie%2C%20m%C3%AAme%20sans%20r%C3%A9seau.-->From Game Boy to GameCube, bring your games to Android. Got five minutes? Pick up where you left off, even offline.</p>
+          <p class="offer"><!--fr-copy:4%2C79%20%E2%82%AC%20en%20France%20%C2%B7%20Achat%20unique%20%C2%B7%20Sans%20compte-->One-time purchase · No account · €4.79 in France</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="accueil"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a>
-            <a class="btn btn-outline watch-demo" href="assets/decouverte-8.mp4" data-href-en="assets/decouverte-8-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir la démo de Game OverTime, 48 secondes"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb">Voir la </span>démo · 48 s</span></a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="accueil"><i class="ico android-icon" aria-hidden="true"></i><!--fr-copy:Voir%20sur%20Google%20Play-->Get it on Google Play</a>
+            <a class="btn btn-outline watch-demo" href="assets/decouverte-8-en.mp4?v=2" data-href-en="assets/decouverte-8-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Watch the 48-second Game OverTime demo" data-fr-copy-aria-label="Voir la démo de Game OverTime, 48 secondes" data-href-fr="assets/decouverte-8.mp4"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb"><!--fr-copy:Voir%20la%20-->Watch the </span><!--fr-copy:d%C3%A9mo%20%C2%B7%2048%20s-->demo · 48 s</span></a>
           </div>
-          <p class="hero-note">Importe tes jeux. <a class="starter-link" href="#jeux">Un jeu de démonstration est inclus à la première installation.</a></p>
+          <p class="hero-note"><!--fr-copy:Importe%20tes%20jeux.%20-->Import your games. <a class="starter-link" href="#jeux"><!--fr-copy:Un%20jeu%20de%20d%C3%A9monstration%20est%20inclus%20%C3%A0%20la%20premi%C3%A8re%20installation.-->A demo game is included on first install.</a></p>
         </div>
       </div>
     </section>
     <div class="ribbon">
-      <ul class="wrap" aria-label="Les atouts de Game OverTime">
-        <li><i class="ico heart-icon" aria-hidden="true"></i>Sans publicité</li>
-        <li><i class="ico offline-icon" aria-hidden="true"></i>Hors connexion</li>
-        <li><i class="ico bluetooth-icon" aria-hidden="true"></i>Manette Bluetooth</li>
-        <li><i class="ico flag-icon" aria-hidden="true"></i>Sauvegardes</li>
+      <ul class="wrap" aria-label="Game OverTime features" data-fr-copy-aria-label="Les atouts de Game OverTime">
+        <li><i class="ico heart-icon" aria-hidden="true"></i><!--fr-copy:Sans%20publicit%C3%A9-->Ad-free</li>
+        <li><i class="ico offline-icon" aria-hidden="true"></i><!--fr-copy:Hors%20connexion-->Play offline</li>
+        <li><i class="ico bluetooth-icon" aria-hidden="true"></i><!--fr-copy:Manette%20Bluetooth-->Bluetooth controller</li>
+        <li><i class="ico flag-icon" aria-hidden="true"></i><!--fr-copy:Sauvegardes-->Game saves</li>
       </ul>
     </div>
     <section class="shelf section" id="consoles" aria-labelledby="shelf-title">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2 id="shelf-title">Choisis ta <span class="pixel">console.</span></h2>
-            <p>Ouvre une fiche pour voir les formats et les commandes.</p>
+            <h2 id="shelf-title"><!--fr-copy:Choisis%20ta%20-->Pick your <span class="pixel">console.</span></h2>
+            <p><!--fr-copy:Ouvre%20une%20fiche%20pour%20voir%20les%20formats%20et%20les%20commandes.-->Open a console to see its file formats and controls.</p>
           </div>
           <div id="finder" role="search" hidden>
-            <label for="filter">Rechercher une console ou une extension de fichier</label>
-            <input id="filter" type="search" placeholder="Console ou format (.gba)" autocomplete="off" spellcheck="false">
-            <button type="button" class="reset" aria-label="Effacer la recherche" hidden><i class="ico close-icon" aria-hidden="true"></i></button>
+            <label for="filter"><!--fr-copy:Rechercher%20une%20console%20ou%20une%20extension%20de%20fichier-->Search by console or file extension</label>
+            <input id="filter" type="search" placeholder="Console or format (.gba)" autocomplete="off" spellcheck="false" data-fr-copy-placeholder="Console ou format (.gba)">
+            <button type="button" class="reset" aria-label="Clear search" hidden data-fr-copy-aria-label="Effacer la recherche"><i class="ico close-icon" aria-hidden="true"></i></button>
           </div>
         </div>
         <p id="matches" role="status"></p>
@@ -128,213 +125,213 @@
           <details class="console-card coral" data-system="n64">
             <summary>
               <span class="console-art"><img src="assets/n64.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Salon</span><strong>Nintendo 64</strong></span>
+              <span class="console-label"><span class="console-family"><!--fr-copy:Salon-->Home console</span><strong>Nintendo 64</strong></span>
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>Un pas au bord du vide ou une course à fond dans le virage&nbsp;? Incline le stick pour doser ton mouvement.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.z64</code>, <code>.v64</code>, <code>.n64</code></dd></div><div><dt>Commandes</dt><dd>Stick analogique, croix, A, B, quatre directions C, L, R, Z et Start.</dd></div></dl></div>
+            <div class="hardware-data"><p><!--fr-copy:Un%20pas%20au%20bord%20du%20vide%20ou%20une%20course%20%C3%A0%20fond%20dans%20le%20virage%C2%A0%3F%20Incline%20le%20stick%20pour%20doser%20ton%20mouvement.-->Tiptoe along a ledge or lean into a tight turn. Tilt the stick a little more to pick up speed.</p><dl><div><dt><!--fr-copy:Fichiers%20de%20jeu-->Game files</dt><dd><code>.z64</code>, <code>.v64</code>, <code>.n64</code></dd></div><div><dt><!--fr-copy:Commandes-->Controls</dt><dd><!--fr-copy:Stick%20analogique%2C%20croix%2C%20A%2C%20B%2C%20quatre%20directions%20C%2C%20L%2C%20R%2C%20Z%20et%20Start.-->Analog stick, D-pad, A, B, four C buttons, L, R, Z and Start.</dd></div></dl></div>
           </details>
           <details class="console-card violet" data-system="gcm">
             <summary>
               <span class="console-art"><img src="assets/gcm.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Salon</span><strong>GameCube</strong></span>
+              <span class="console-label"><span class="console-family"><!--fr-copy:Salon-->Home console</span><strong>GameCube</strong></span>
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>Retrouve tes jeux sur disque et le stick C pour orienter la caméra. Les performances dépendent de ton téléphone et du jeu.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gcm</code>, <code>.iso</code><br><strong>Android 64 bits requis pour la GameCube.</strong></dd></div><div><dt>Commandes</dt><dd>Deux sticks, croix, A, B, X, Y, L, R, Z et Start.</dd></div></dl></div>
+            <div class="hardware-data"><p><!--fr-copy:Retrouve%20tes%20jeux%20sur%20disque%20et%20le%20stick%20C%20pour%20orienter%20la%20cam%C3%A9ra.%20Les%20performances%20d%C3%A9pendent%20de%20ton%20t%C3%A9l%C3%A9phone%20et%20du%20jeu.-->Play your disc games and use the C stick to move the camera. Performance depends on your phone and the game.</p><dl><div><dt><!--fr-copy:Fichiers%20de%20jeu-->Game files</dt><dd><code>.gcm</code>, <code>.iso</code><br><strong><!--fr-copy:Android%2064%20bits%20requis%20pour%20la%20GameCube.-->GameCube requires 64-bit Android.</strong></dd></div><div><dt><!--fr-copy:Commandes-->Controls</dt><dd><!--fr-copy:Deux%20sticks%2C%20croix%2C%20A%2C%20B%2C%20X%2C%20Y%2C%20L%2C%20R%2C%20Z%20et%20Start.-->Two sticks, D-pad, A, B, X, Y, L, R, Z and Start.</dd></div></dl></div>
           </details>
           <details class="console-card coral" data-system="nes">
             <summary>
               <span class="console-art"><img src="assets/nes.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Salon</span><strong>NES</strong></span>
+              <span class="console-label"><span class="console-family"><!--fr-copy:Salon-->Home console</span><strong>NES</strong></span>
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>Un couloir, trois plateformes et un saut au pixel près. Il reste une vie. À qui de jouer ?</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.nes</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, Start et Select.</dd></div></dl></div>
+            <div class="hardware-data"><p><!--fr-copy:Un%20couloir%2C%20trois%20plateformes%20et%20un%20saut%20au%20pixel%20pr%C3%A8s.%20Il%20reste%20une%20vie.%20%C3%80%20qui%20de%20jouer%20%3F-->One corridor, three platforms and a pixel-perfect jump. One life left. Whose turn is it?</p><dl><div><dt><!--fr-copy:Fichiers%20de%20jeu-->Game files</dt><dd><code>.nes</code></dd></div><div><dt><!--fr-copy:Commandes-->Controls</dt><dd><!--fr-copy:Croix%20directionnelle%2C%20A%2C%20B%2C%20Start%20et%20Select.-->D-pad, A, B, Start and Select.</dd></div></dl></div>
           </details>
           <details class="console-card violet" data-system="sfc">
             <summary>
               <span class="console-art"><img src="assets/sfc.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Salon</span><strong>Super NES</strong></span>
+              <span class="console-label"><span class="console-family"><!--fr-copy:Salon-->Home console</span><strong>Super NES</strong></span>
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>Le canapé du mercredi, les grandes cartes à explorer et cette combinaison de boutons que tes doigts connaissent encore.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.sfc</code> <code>.smc</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, X, Y, L, R, Start et Select.</dd></div></dl></div>
+            <div class="hardware-data"><p><!--fr-copy:Le%20canap%C3%A9%20du%20mercredi%2C%20les%20grandes%20cartes%20%C3%A0%20explorer%20et%20cette%20combinaison%20de%20boutons%20que%20tes%20doigts%20connaissent%20encore.-->Remember those afternoons on the couch? The maps felt endless, and your thumbs still know that button combo.</p><dl><div><dt><!--fr-copy:Fichiers%20de%20jeu-->Game files</dt><dd><code>.sfc</code> <code>.smc</code></dd></div><div><dt><!--fr-copy:Commandes-->Controls</dt><dd><!--fr-copy:Croix%20directionnelle%2C%20A%2C%20B%2C%20X%2C%20Y%2C%20L%2C%20R%2C%20Start%20et%20Select.-->D-pad, A, B, X, Y, L, R, Start and Select.</dd></div></dl></div>
           </details>
           <details class="console-card leaf" data-system="gb">
             <summary>
               <span class="console-art"><img src="assets/gb.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Portable</span><strong>Game Boy</strong></span>
+              <span class="console-label"><span class="console-family"><!--fr-copy:Portable-->Handheld</span><strong>Game Boy</strong></span>
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>Un écran vert, deux boutons et un monde entier dans la poche. Qui se rappelle encore le chemin du premier niveau ?</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gb</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, Start et Select.</dd></div></dl></div>
+            <div class="hardware-data"><p><!--fr-copy:Un%20%C3%A9cran%20vert%2C%20deux%20boutons%20et%20un%20monde%20entier%20dans%20la%20poche.%20Qui%20se%20rappelle%20encore%20le%20chemin%20du%20premier%20niveau%20%3F-->A green screen, two buttons and a whole world in your pocket. Can you still find your way through the first level?</p><dl><div><dt><!--fr-copy:Fichiers%20de%20jeu-->Game files</dt><dd><code>.gb</code></dd></div><div><dt><!--fr-copy:Commandes-->Controls</dt><dd><!--fr-copy:Croix%20directionnelle%2C%20A%2C%20B%2C%20Start%20et%20Select.-->D-pad, A, B, Start and Select.</dd></div></dl></div>
           </details>
           <details class="console-card rose" data-system="gbc">
             <summary>
               <span class="console-art"><img src="assets/gbc.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Portable</span><strong>Game Boy Color</strong></span>
+              <span class="console-label"><span class="console-family"><!--fr-copy:Portable-->Handheld</span><strong>Game Boy Color</strong></span>
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>La couleur change tout. Cette forêt que tu traversais sur un petit écran se remplit soudain de nuances.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gbc</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, Start et Select.</dd></div></dl></div>
+            <div class="hardware-data"><p><!--fr-copy:La%20couleur%20change%20tout.%20Cette%20for%C3%AAt%20que%20tu%20traversais%20sur%20un%20petit%20%C3%A9cran%20se%20remplit%20soudain%20de%20nuances.-->A splash of color changes everything. Suddenly you can see every shade of green in that familiar forest.</p><dl><div><dt><!--fr-copy:Fichiers%20de%20jeu-->Game files</dt><dd><code>.gbc</code></dd></div><div><dt><!--fr-copy:Commandes-->Controls</dt><dd><!--fr-copy:Croix%20directionnelle%2C%20A%2C%20B%2C%20Start%20et%20Select.-->D-pad, A, B, Start and Select.</dd></div></dl></div>
           </details>
           <details class="console-card aqua" data-system="gba">
             <summary>
               <span class="console-art"><img src="assets/gba.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Portable</span><strong>Game Boy Advance</strong></span>
+              <span class="console-label"><span class="console-family"><!--fr-copy:Portable-->Handheld</span><strong>Game Boy Advance</strong></span>
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>Une console à tenir en largeur, deux gâchettes sous les index et un décor qui défile jusqu’au fond du train.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gba</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, A, B, L, R, Start et Select.</dd></div></dl></div>
+            <div class="hardware-data"><p><!--fr-copy:Une%20console%20%C3%A0%20tenir%20en%20largeur%2C%20deux%20g%C3%A2chettes%20sous%20les%20index%20et%20un%20d%C3%A9cor%20qui%20d%C3%A9file%20jusqu%E2%80%99au%20fond%20du%20train.-->A wide screen, a shoulder button under each index finger and a whole train ride to beat the next level.</p><dl><div><dt><!--fr-copy:Fichiers%20de%20jeu-->Game files</dt><dd><code>.gba</code></dd></div><div><dt><!--fr-copy:Commandes-->Controls</dt><dd><!--fr-copy:Croix%20directionnelle%2C%20A%2C%20B%2C%20L%2C%20R%2C%20Start%20et%20Select.-->D-pad, A, B, L, R, Start and Select.</dd></div></dl></div>
           </details>
           <details class="console-card gold" data-system="nds">
             <summary>
               <span class="console-art"><img src="assets/nds.webp" width="180" height="110" loading="lazy" alt=""></span>
-              <span class="console-label"><span class="console-family">Portable</span><strong>Nintendo DS</strong></span>
+              <span class="console-label"><span class="console-family"><!--fr-copy:Portable-->Handheld</span><strong>Nintendo DS</strong></span>
               <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
             </summary>
-            <div class="hardware-data"><p>Un indice en haut, une action en bas. Retrouve les jeux qui te faisaient jongler entre deux écrans.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.nds</code></dd></div><div><dt>Commandes</dt><dd>Deux écrans, zone tactile, croix directionnelle, A, B, X, Y, L, R, Start et Select.</dd></div></dl></div>
+            <div class="hardware-data"><p><!--fr-copy:Un%20indice%20en%20haut%2C%20une%20action%20en%20bas.%20Retrouve%20les%20jeux%20qui%20te%20faisaient%20jongler%20entre%20deux%20%C3%A9crans.-->A clue on the top screen, a move on the bottom one. Play the games that kept you watching both.</p><dl><div><dt><!--fr-copy:Fichiers%20de%20jeu-->Game files</dt><dd><code>.nds</code></dd></div><div><dt><!--fr-copy:Commandes-->Controls</dt><dd><!--fr-copy:Deux%20%C3%A9crans%2C%20zone%20tactile%2C%20croix%20directionnelle%2C%20A%2C%20B%2C%20X%2C%20Y%2C%20L%2C%20R%2C%20Start%20et%20Select.-->Dual screens, touch controls, D-pad, A, B, X, Y, L, R, Start and Select.</dd></div></dl></div>
           </details>
         </div>
       </div>
-      <p class="other-edition">Tu cherches une autre console ? <a href="../game-overtime-siga/#consoles">Mega Drive, Dreamcast et 3 autres consoles <span aria-hidden="true">→</span></a></p>
+      <p class="other-edition"><!--fr-copy:Tu%20cherches%20une%20autre%20console%C2%A0%3F%20-->Looking for another console? <a href="../game-overtime-siga/en.html#consoles" data-href-fr="../game-overtime-siga/#consoles" data-href-en="../game-overtime-siga/en.html#consoles"><!--fr-copy:Mega%20Drive%2C%20Dreamcast%20et%203%20autres%20consoles%20-->Mega Drive, Dreamcast and 3 more consoles <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="preview-strip wrap" aria-labelledby="preview-title" id="demo">
       <div class="preview-copy">
-        <h2 id="preview-title">Ta collection, <span class="pixel">à portée de main.</span></h2>
-        <p>Un dossier suffit. Retrouve tes jeux par leur jaquette et relance ta dernière partie.</p>
-        <a class="btn btn-outline watch-demo" href="assets/decouverte-8.mp4" data-href-en="assets/decouverte-8-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir la démo de Game OverTime, 48 secondes"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb">Voir la </span>démo · 48 s</span></a>
-        <a href="assets/guide-consoles.webp" class="gallery-link" data-lightbox="Les huit consoles de Game OverTime" data-href-en="assets/guide-consoles-en.png">Voir les 8 consoles dans l’appli <i class="ico zoom-icon" aria-hidden="true"></i></a>
+        <h2 id="preview-title"><!--fr-copy:Ta%20collection%2C%20-->Your collection, <span class="pixel"><!--fr-copy:%C3%A0%20port%C3%A9e%20de%20main.-->ready to play.</span></h2>
+        <p><!--fr-copy:Un%20dossier%20suffit.%20Retrouve%20tes%20jeux%20par%20leur%20jaquette%20et%20relance%20ta%20derni%C3%A8re%20partie.-->Choose a folder, find a game by its cover and jump back into your last session.</p>
+        <a class="btn btn-outline watch-demo" href="assets/decouverte-8-en.mp4?v=2" data-href-en="assets/decouverte-8-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Watch the 48-second Game OverTime demo" data-fr-copy-aria-label="Voir la démo de Game OverTime, 48 secondes" data-href-fr="assets/decouverte-8.mp4"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb"><!--fr-copy:Voir%20la%20-->Watch the </span><!--fr-copy:d%C3%A9mo%20%C2%B7%2048%20s-->demo · 48 s</span></a>
+        <a href="assets/guide-consoles-en.png" class="gallery-link" data-lightbox="All eight Game OverTime consoles" data-href-en="assets/guide-consoles-en.png" data-fr-copy-data-lightbox="Les huit consoles de Game OverTime" data-href-fr="assets/guide-consoles.webp"><!--fr-copy:Voir%20les%208%20consoles%20dans%20l%E2%80%99appli%20-->See all 8 consoles in the app <i class="ico zoom-icon" aria-hidden="true"></i></a>
       </div>
       <div class="snapshots">
-          <a href="assets/guide-add.webp" data-href-en="assets/guide-add-en.png" data-lightbox="Ajoute ton dossier">
-            <img src="assets/guide-add.webp" data-src-en="assets/guide-add-en.png" loading="lazy" decoding="async" alt="">
-            <span><b aria-hidden="true">01</b> Ajoute ton dossier</span>
+          <a href="assets/guide-add-en.png" data-href-en="assets/guide-add-en.png" data-lightbox="Add your folder" data-fr-copy-data-lightbox="Ajoute ton dossier" data-href-fr="assets/guide-add.webp">
+            <img src="assets/guide-add-en.png" data-src-en="assets/guide-add-en.png" loading="lazy" decoding="async" alt="" data-src-fr="assets/guide-add.webp">
+            <span><b aria-hidden="true">01</b><!--fr-copy:%20Ajoute%20ton%20dossier--> Add your folder</span>
           </a>
-          <a href="assets/guide-covers.png" data-href-en="assets/guide-covers-en.png" data-lightbox="Choisis ta jaquette">
-            <img src="assets/guide-covers.png" data-src-en="assets/guide-covers-en.png" loading="lazy" decoding="async" alt="">
-            <span><b aria-hidden="true">02</b> Choisis ta jaquette</span>
+          <a href="assets/guide-covers-en.png" data-href-en="assets/guide-covers-en.png" data-lightbox="Choose your cover art" data-fr-copy-data-lightbox="Choisis ta jaquette" data-href-fr="assets/guide-covers.png">
+            <img src="assets/guide-covers-en.png" data-src-en="assets/guide-covers-en.png" loading="lazy" decoding="async" alt="" data-src-fr="assets/guide-covers.png">
+            <span><b aria-hidden="true">02</b><!--fr-copy:%20Choisis%20ta%20jaquette--> Choose your cover art</span>
           </a>
-          <a href="assets/guide-resume-fr.webp" data-href-en="assets/guide-resume-en.webp" data-lightbox="Reprends ta partie">
-            <img src="assets/guide-resume-fr.webp" data-src-en="assets/guide-resume-en.webp" loading="lazy" decoding="async" alt="">
-            <span><b aria-hidden="true">03</b> Reprends ta partie</span>
+          <a href="assets/guide-resume-en.webp" data-href-en="assets/guide-resume-en.webp" data-lightbox="Resume your game" data-fr-copy-data-lightbox="Reprends ta partie" data-href-fr="assets/guide-resume-fr.webp">
+            <img src="assets/guide-resume-en.webp" data-src-en="assets/guide-resume-en.webp" loading="lazy" decoding="async" alt="" data-src-fr="assets/guide-resume-fr.webp">
+            <span><b aria-hidden="true">03</b><!--fr-copy:%20Reprends%20ta%20partie--> Resume your game</span>
           </a>
       </div>
     </section>
-    <section class="living section" id="salon" aria-label="Les façons de jouer">
+    <section class="living section" id="salon" aria-label="Ways to play" data-fr-copy-aria-label="Les façons de jouer">
       <div class="wrap tv-showcase">
-        <article class="feature-slide" id="tv-panel" data-label="Télé">
-          <figure class="tactile-demo scene-tv" aria-label="Extrait de jeu · Super NES · Yoshi’s Island">
-            <button type="button" class="tactile-stage" aria-label="Agrandir le téléphone · Super NES · Yoshi’s Island" aria-description="La même partie de Yoshi’s Island défile sur les deux écrans. La croix et les boutons de la Super NES restent sur le téléphone." disabled>
+        <article class="feature-slide" id="tv-panel" data-label="TV" data-fr-copy-data-label="Télé">
+          <figure class="tactile-demo scene-tv" aria-label="Gameplay · Super NES · Yoshi’s Island" data-fr-copy-aria-label="Extrait de jeu · Super NES · Yoshi’s Island">
+            <button type="button" class="tactile-stage" aria-label="Enlarge phone view · Super NES · Yoshi’s Island" aria-description="Yoshi’s Island plays on both screens. The Super NES D-pad and buttons stay on the phone." disabled data-fr-copy-aria-label="Agrandir le téléphone · Super NES · Yoshi’s Island" data-fr-copy-aria-description="La même partie de Yoshi’s Island défile sur les deux écrans. La croix et les boutons de la Super NES restent sur le téléphone.">
               <span class="tactile-phone">
-                <video id="tv-video" width="1404" height="648" muted loop playsinline preload="none" data-poster="assets/tele-snes.webp" aria-label="La même partie de Yoshi’s Island défile sur les deux écrans. La croix et les boutons de la Super NES restent sur le téléphone."></video>
+                <video id="tv-video" width="1404" height="648" muted loop playsinline preload="none" data-poster="assets/tele-snes.webp" aria-label="Yoshi’s Island plays on both screens. The Super NES D-pad and buttons stay on the phone." data-fr-copy-aria-label="La même partie de Yoshi’s Island défile sur les deux écrans. La croix et les boutons de la Super NES restent sur le téléphone."></video>
               </span>
               <span class="tv-display" aria-hidden="true"><canvas width="808" height="620" data-crop="308 14 808 620"></canvas></span>
             </button>
             <figcaption>
-              <span class="tactile-meta"><i class="ico tv-icon" aria-hidden="true"></i><strong>Super NES</strong> · Mise en situation</span>
-              <button type="button" class="tactile-toggle" aria-controls="tv-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+              <span class="tactile-meta"><i class="ico tv-icon" aria-hidden="true"></i><strong>Super NES</strong><!--fr-copy:%20%C2%B7%20Mise%20en%20situation--> · Setup preview</span>
+              <button type="button" class="tactile-toggle" aria-controls="tv-video" hidden><i aria-hidden="true"></i><span><!--fr-copy:Lire-->Play</span></button>
             </figcaption>
           </figure>
           <div class="feature-copy">
-            <h2>Le jeu sur la <span class="pixel accent-peach">télé.</span></h2>
-            <p>Quand ton téléphone détecte un second écran compatible, ouvre <strong>Pause → Activer le mode TV</strong>.</p>
-            <p>La partie s’affiche sur la télé. Ton téléphone sert de manette. En simple recopie d’écran, les touches apparaissent aussi sur la télé.</p>
+            <h2><!--fr-copy:Le%20jeu%20sur%20la%20-->Play on your <span class="pixel accent-peach"><!--fr-copy:t%C3%A9l%C3%A9.-->TV.</span></h2>
+            <p><!--fr-copy:Quand%20ton%20t%C3%A9l%C3%A9phone%20d%C3%A9tecte%20un%20second%20%C3%A9cran%20compatible%2C%20ouvre%20-->When your phone detects a compatible second screen, open <strong><!--fr-copy:Pause%20%E2%86%92%20Activer%20le%20mode%20TV-->Pause → Enable TV mode</strong>.</p>
+            <p><!--fr-copy:La%20partie%20s%E2%80%99affiche%20sur%20la%20t%C3%A9l%C3%A9.%20Ton%20t%C3%A9l%C3%A9phone%20sert%20de%20manette.%20En%20simple%20recopie%20d%E2%80%99%C3%A9cran%2C%20les%20touches%20apparaissent%20aussi%20sur%20la%20t%C3%A9l%C3%A9.-->The game appears on your TV and your phone becomes the controller. With screen mirroring, the buttons also appear on your TV.</p>
           </div>
-          <a class="text-link" href="assets/tele-snes.mp4" data-tactile="Super NES · Yoshi’s Island">Agrandir le téléphone <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <a class="text-link" href="assets/tele-snes.mp4" data-tactile="Super NES · Yoshi’s Island"><!--fr-copy:Agrandir%20le%20t%C3%A9l%C3%A9phone%20-->Enlarge phone view <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
       </div>
       <div class="wrap play-carousel">
-        <div class="feature-picker" role="tablist" aria-label="Choisir une fonctionnalité" hidden></div>
+        <div class="feature-picker" role="tablist" aria-label="Choose a feature" hidden data-fr-copy-aria-label="Choisir une fonctionnalité"></div>
 
-        <article class="feature-slide" id="hand-panel" data-label="Tactile">
-          <figure class="tactile-demo scene-hand" aria-label="Extrait de jeu · Game Boy Advance · Hajime no Ippo">
-            <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Game Boy Advance · Hajime no Ippo" aria-description="Un échange sur le ring dans Hajime no Ippo. La croix et les boutons de la Game Boy Advance s’éclairent à chaque appui sur le téléphone." disabled>
+        <article class="feature-slide" id="hand-panel" data-label="Touch" data-fr-copy-data-label="Tactile">
+          <figure class="tactile-demo scene-hand" aria-label="Gameplay · Game Boy Advance · Hajime no Ippo" data-fr-copy-aria-label="Extrait de jeu · Game Boy Advance · Hajime no Ippo">
+            <button type="button" class="tactile-stage" aria-label="Enlarge clip · Game Boy Advance · Hajime no Ippo" aria-description="The boxers trade punches in Hajime no Ippo. The Game Boy Advance D-pad and buttons light up with each tap." disabled data-fr-copy-aria-label="Agrandir l’extrait · Game Boy Advance · Hajime no Ippo" data-fr-copy-aria-description="Un échange sur le ring dans Hajime no Ippo. La croix et les boutons de la Game Boy Advance s’éclairent à chaque appui sur le téléphone.">
               <span class="tactile-phone">
-                <video id="tactile-video" width="1404" height="648" muted loop playsinline preload="none" poster="assets/tactile-gba.webp" aria-label="Un échange sur le ring dans Hajime no Ippo. La croix et les boutons de la Game Boy Advance s’éclairent à chaque appui sur le téléphone."></video>
+                <video id="tactile-video" width="1404" height="648" muted loop playsinline preload="none" poster="assets/tactile-gba.webp" aria-label="The boxers trade punches in Hajime no Ippo. The Game Boy Advance D-pad and buttons light up with each tap." data-fr-copy-aria-label="Un échange sur le ring dans Hajime no Ippo. La croix et les boutons de la Game Boy Advance s’éclairent à chaque appui sur le téléphone."></video>
               </span>
             </button>
             <figcaption>
               <span class="tactile-meta"><i class="ico pocket-icon" aria-hidden="true"></i><strong>Game Boy Advance</strong> · Hajime no Ippo</span>
-              <button type="button" class="tactile-toggle" aria-controls="tactile-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+              <button type="button" class="tactile-toggle" aria-controls="tactile-video" hidden><i aria-hidden="true"></i><span><!--fr-copy:Lire-->Play</span></button>
             </figcaption>
           </figure>
           <div class="feature-copy">
-            <h2>Joue du bout <span class="pixel accent-peach">des doigts.</span></h2>
-            <p>Sur <strong>Game Boy Advance</strong>, les touches s’éclairent sous tes pouces. Pour jouer en portrait ou en paysage, ouvre <strong>Pause → Orientation de l’écran</strong>.</p>
-            <p>Sur Nintendo DS, ton doigt remplace le stylet sur l’écran du bas.</p>
+            <h2><!--fr-copy:Joue%20du%20bout%20-->At your <span class="pixel accent-peach"><!--fr-copy:des%20doigts.-->fingertips.</span></h2>
+            <p><!--fr-copy:Sur%20-->On <strong>Game Boy Advance</strong><!--fr-copy:%2C%20les%20touches%20s%E2%80%99%C3%A9clairent%20sous%20tes%20pouces.%20Pour%20jouer%20en%20portrait%20ou%20en%20paysage%2C%20ouvre%20-->, the buttons light up under your thumbs. To switch between portrait and landscape, open <strong><!--fr-copy:Pause%20%E2%86%92%20Orientation%20de%20l%E2%80%99%C3%A9cran-->Pause → Screen orientation</strong>.</p>
+            <p><!--fr-copy:Sur%20Nintendo%20DS%2C%20ton%20doigt%20remplace%20le%20stylet%20sur%20l%E2%80%99%C3%A9cran%20du%20bas.-->On Nintendo DS, use your finger as a stylus on the lower screen.</p>
           </div>
-          <a class="text-link" href="assets/tactile-gba.mp4" data-tactile="Game Boy Advance · Hajime no Ippo">Agrandir l’extrait <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <a class="text-link" href="assets/tactile-gba.mp4" data-tactile="Game Boy Advance · Hajime no Ippo"><!--fr-copy:Agrandir%20l%E2%80%99extrait%20-->Enlarge clip <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
 
         <article class="feature-slide" id="bluetooth-panel" data-label="Bluetooth">
-          <figure class="tactile-demo scene-pad" aria-label="Extrait de jeu · Nintendo 64 · Pokémon Stadium">
+          <figure class="tactile-demo scene-pad" aria-label="Gameplay · Nintendo 64 · Pokémon Stadium" data-fr-copy-aria-label="Extrait de jeu · Nintendo 64 · Pokémon Stadium">
             <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
               <defs>
-                <clipPath id="pad-shape" clipPathUnits="objectBoundingBox">
-                  <path transform="scale(0.001041666667 0.001851851852)" d="M129 450 Q122 395 181 218 Q190 169 220 141 Q222 113 246 89 Q254 61 327 67 Q343 65 355 96 L388 117 L603 97 Q613 68 636 48 Q644 24 697 28 Q724 27 733 54 L755 81 Q831 122 815 215 Q850 406 806 452 Q750 498 697 433 L655 355 Q599 385 545 342 L499 347 Q445 426 366 364 Q353 361 335 392 Q244 540 192 527 Q137 522 129 450Z"/>
-                </clipPath>
+                <clippath id="pad-shape" clippathunits="objectBoundingBox">
+                  <path transform="scale(0.001041666667 0.001851851852)" d="M129 450 Q122 395 181 218 Q190 169 220 141 Q222 113 246 89 Q254 61 327 67 Q343 65 355 96 L388 117 L603 97 Q613 68 636 48 Q644 24 697 28 Q724 27 733 54 L755 81 Q831 122 815 215 Q850 406 806 452 Q750 498 697 433 L655 355 Q599 385 545 342 L499 347 Q445 426 366 364 Q353 361 335 392 Q244 540 192 527 Q137 522 129 450Z"></path>
+                </clippath>
               </defs>
             </svg>
-            <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Nintendo 64 · Pokémon Stadium" aria-description="La séquence d’ouverture de Pokémon Stadium tourne sur le téléphone. Une manette Bluetooth est illustrée au premier plan." disabled>
+            <button type="button" class="tactile-stage" aria-label="Enlarge clip · Nintendo 64 · Pokémon Stadium" aria-description="The Pokémon Stadium intro plays on a phone with an illustrated Bluetooth controller in front." disabled data-fr-copy-aria-label="Agrandir l’extrait · Nintendo 64 · Pokémon Stadium" data-fr-copy-aria-description="La séquence d’ouverture de Pokémon Stadium tourne sur le téléphone. Une manette Bluetooth est illustrée au premier plan.">
               <span class="tactile-phone">
-                <video id="bluetooth-video" width="960" height="720" muted loop playsinline preload="none" data-poster="assets/manette-n64.webp" aria-label="La séquence d’ouverture de Pokémon Stadium tourne sur le téléphone. Une manette Bluetooth est illustrée au premier plan."></video>
+                <video id="bluetooth-video" width="960" height="720" muted loop playsinline preload="none" data-poster="assets/manette-n64.webp" aria-label="The Pokémon Stadium intro plays on a phone with an illustrated Bluetooth controller in front." data-fr-copy-aria-label="La séquence d’ouverture de Pokémon Stadium tourne sur le téléphone. Une manette Bluetooth est illustrée au premier plan."></video>
               </span>
               <span class="tactile-accessory" aria-hidden="true"><img src="assets/manette-bluetooth.webp" alt="" loading="lazy" width="960" height="540"></span>
             </button>
             <figcaption>
-              <span class="tactile-meta"><i class="ico bluetooth-icon" aria-hidden="true"></i><strong>Nintendo 64</strong> · Mise en situation</span>
-              <button type="button" class="tactile-toggle" aria-controls="bluetooth-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+              <span class="tactile-meta"><i class="ico bluetooth-icon" aria-hidden="true"></i><strong>Nintendo 64</strong><!--fr-copy:%20%C2%B7%20Mise%20en%20situation--> · Setup preview</span>
+              <button type="button" class="tactile-toggle" aria-controls="bluetooth-video" hidden><i aria-hidden="true"></i><span><!--fr-copy:Lire-->Play</span></button>
             </figcaption>
           </figure>
           <div class="feature-copy">
-            <h2>Ta manette <span class="pixel accent-peach">Bluetooth.</span></h2>
-            <p>Dans <strong>Réglages → Manette Bluetooth</strong>, touche «&nbsp;Rechercher une manette&nbsp;» et associe-la au téléphone. En jeu, déplace-toi avec la croix ou le stick gauche.</p>
-            <p>Si la manette se déconnecte, le jeu se met en pause et les touches tactiles réapparaissent.</p>
+            <h2><!--fr-copy:Ta%20manette%20-->Pair your <span class="pixel accent-peach"><!--fr-copy:Bluetooth.-->controller.</span></h2>
+            <p><!--fr-copy:Dans%20-->In <strong><!--fr-copy:R%C3%A9glages%20%E2%86%92%20Manette%20Bluetooth-->Settings → Bluetooth controller</strong><!--fr-copy:%2C%20touche%20%C2%AB%C2%A0Rechercher%20une%20manette%C2%A0%C2%BB%20et%20associe-la%20au%20t%C3%A9l%C3%A9phone.%20En%20jeu%2C%20d%C3%A9place-toi%20avec%20la%20croix%20ou%20le%20stick%20gauche.-->, tap “Find a controller” and pair it with your phone. Use the D-pad or left stick to move.</p>
+            <p><!--fr-copy:Si%20la%20manette%20se%20d%C3%A9connecte%2C%20le%20jeu%20se%20met%20en%20pause%20et%20les%20touches%20tactiles%20r%C3%A9apparaissent.-->If your controller disconnects, the game pauses and touch controls return.</p>
           </div>
-          <a class="text-link" href="assets/manette-n64.mp4" data-tactile="Nintendo 64 · Pokémon Stadium">Agrandir l’extrait <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <a class="text-link" href="assets/manette-n64.mp4" data-tactile="Nintendo 64 · Pokémon Stadium"><!--fr-copy:Agrandir%20l%E2%80%99extrait%20-->Enlarge clip <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
 
-        <article class="feature-slide" id="fullscreen-panel" data-label="Plein écran">
-          <figure class="tactile-demo scene-full" aria-label="Extrait de jeu · Super NES · Yoshi’s Island">
-            <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Super NES · Yoshi’s Island" aria-description="Yoshi saute de plateforme en plateforme au-dessus des nuages. L’image de la Super NES reste centrée sur le téléphone, sans touches tactiles." disabled>
+        <article class="feature-slide" id="fullscreen-panel" data-label="Full screen" data-fr-copy-data-label="Plein écran">
+          <figure class="tactile-demo scene-full" aria-label="Gameplay · Super NES · Yoshi’s Island" data-fr-copy-aria-label="Extrait de jeu · Super NES · Yoshi’s Island">
+            <button type="button" class="tactile-stage" aria-label="Enlarge clip · Super NES · Yoshi’s Island" aria-description="Yoshi jumps between platforms above the clouds. The Super NES game stays centered on the phone with the touch controls hidden." disabled data-fr-copy-aria-label="Agrandir l’extrait · Super NES · Yoshi’s Island" data-fr-copy-aria-description="Yoshi saute de plateforme en plateforme au-dessus des nuages. L’image de la Super NES reste centrée sur le téléphone, sans touches tactiles.">
               <span class="tactile-phone">
-                <video id="fullscreen-video" width="938" height="720" muted loop playsinline preload="none" data-poster="assets/plein-ecran-snes.webp" aria-label="Yoshi saute de plateforme en plateforme au-dessus des nuages. L’image de la Super NES reste centrée sur le téléphone, sans touches tactiles."></video>
+                <video id="fullscreen-video" width="938" height="720" muted loop playsinline preload="none" data-poster="assets/plein-ecran-snes.webp" aria-label="Yoshi jumps between platforms above the clouds. The Super NES game stays centered on the phone with the touch controls hidden." data-fr-copy-aria-label="Yoshi saute de plateforme en plateforme au-dessus des nuages. L’image de la Super NES reste centrée sur le téléphone, sans touches tactiles."></video>
               </span>
             </button>
             <figcaption>
               <span class="tactile-meta"><i class="ico pocket-icon" aria-hidden="true"></i><strong>Super NES</strong> · Yoshi’s Island</span>
-              <button type="button" class="tactile-toggle" aria-controls="fullscreen-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+              <button type="button" class="tactile-toggle" aria-controls="fullscreen-video" hidden><i aria-hidden="true"></i><span><!--fr-copy:Lire-->Play</span></button>
             </figcaption>
           </figure>
           <div class="feature-copy">
-            <h2>Ton téléphone en <span class="pixel accent-peach">plein écran.</span></h2>
-            <p>Dès que tu connectes ta manette, <strong>Plein écran automatique</strong> masque les touches tactiles. Le jeu prend toute la hauteur du téléphone et garde les proportions de la Super NES.</p>
-            <p>Pour retrouver les boutons, appuie sur Retour puis sur «&nbsp;Afficher les commandes tactiles&nbsp;».</p>
+            <h2><!--fr-copy:Ton%20t%C3%A9l%C3%A9phone%20en%20-->Play in <span class="pixel accent-peach"><!--fr-copy:plein%20%C3%A9cran.-->full screen.</span></h2>
+            <p><!--fr-copy:D%C3%A8s%20que%20tu%20connectes%20ta%20manette%2C%20-->When you connect a controller, <strong><!--fr-copy:Plein%20%C3%A9cran%20automatique-->Automatic full screen</strong><!--fr-copy:%20masque%20les%20touches%20tactiles.%20Le%20jeu%20prend%20toute%20la%20hauteur%20du%20t%C3%A9l%C3%A9phone%20et%20garde%20les%20proportions%20de%20la%20Super%20NES.--> hides the touch controls. The game fills the height of your phone and keeps the original Super NES aspect ratio.</p>
+            <p><!--fr-copy:Pour%20retrouver%20les%20boutons%2C%20appuie%20sur%20Retour%20puis%20sur%20%C2%AB%C2%A0Afficher%20les%20commandes%20tactiles%C2%A0%C2%BB.-->To bring the buttons back, press Back and choose “Show touch controls”.</p>
           </div>
-          <a class="text-link" href="assets/plein-ecran-snes.mp4" data-tactile="Super NES · Yoshi’s Island">Agrandir l’extrait <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <a class="text-link" href="assets/plein-ecran-snes.mp4" data-tactile="Super NES · Yoshi’s Island"><!--fr-copy:Agrandir%20l%E2%80%99extrait%20-->Enlarge clip <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
 
-        <article class="feature-slide" id="editor-panel" data-label="Boutons">
-          <figure class="tactile-demo scene-portrait" aria-label="Éditeur de commandes · Game Boy">
-            <button type="button" class="tactile-stage" aria-label="Agrandir l’éditeur · Game Boy · Réglage des touches" aria-description="Le téléphone est en portrait. Un agrandissement montre la croix de la Game Boy qui bouge et change de taille dans l’éditeur." disabled>
+        <article class="feature-slide" id="editor-panel" data-label="Buttons" data-fr-copy-data-label="Boutons">
+          <figure class="tactile-demo scene-portrait" aria-label="Control editor · Game Boy" data-fr-copy-aria-label="Éditeur de commandes · Game Boy">
+            <button type="button" class="tactile-stage" aria-label="Enlarge editor · Game Boy · Button layout" aria-description="The phone is in portrait mode. A close-up shows the Game Boy D-pad moving down and the A button getting bigger." disabled data-fr-copy-aria-label="Agrandir l’éditeur · Game Boy · Réglage des touches" data-fr-copy-aria-description="Le téléphone est en portrait. Un agrandissement montre la croix de la Game Boy qui bouge et change de taille dans l’éditeur.">
               <span class="tactile-phone">
-                <video id="editor-video" width="648" height="1314" muted loop playsinline preload="none" data-poster="assets/editeur-gb.webp" data-poster-en="assets/editeur-gb-en.webp" data-size-en="540 960" aria-label="Le téléphone est en portrait. Un agrandissement montre la croix de la Game Boy qui bouge et change de taille dans l’éditeur."></video>
+                <video id="editor-video" width="648" height="1314" muted loop playsinline preload="none" data-poster="assets/editeur-gb.webp" data-poster-en="assets/editeur-gb-en.webp" data-size-en="540 960" aria-label="The phone is in portrait mode. A close-up shows the Game Boy D-pad moving down and the A button getting bigger." data-fr-copy-aria-label="Le téléphone est en portrait. Un agrandissement montre la croix de la Game Boy qui bouge et change de taille dans l’éditeur."></video>
               </span>
               <span class="phone-detail" aria-hidden="true"><canvas width="648" height="694" data-crop="0 620 648 694" data-crop-en="0 438 540 522"></canvas></span>
             </button>
             <figcaption>
-              <span class="tactile-meta"><i class="ico pad-icon" aria-hidden="true"></i><strong>Game Boy</strong> · Réglage des touches</span>
-              <button type="button" class="tactile-toggle" aria-controls="editor-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+              <span class="tactile-meta"><i class="ico pad-icon" aria-hidden="true"></i><strong>Game Boy</strong><!--fr-copy:%20%C2%B7%20R%C3%A9glage%20des%20touches--> · Button layout</span>
+              <button type="button" class="tactile-toggle" aria-controls="editor-video" hidden><i aria-hidden="true"></i><span><!--fr-copy:Lire-->Play</span></button>
             </figcaption>
           </figure>
           <div class="feature-copy">
-            <h2>Les boutons sous <span class="pixel accent-peach">tes pouces.</span></h2>
-            <p>Ouvre <strong>Pause → Régler les boutons</strong>. Fais glisser la croix là où ton pouce se pose naturellement, puis ajuste sa taille avec les touches − et +.</p>
-            <p>Enregistre ta disposition. Chaque console garde ses réglages en portrait et en paysage.</p>
+            <h2><!--fr-copy:Les%20boutons%20sous%20-->Put the buttons <span class="pixel accent-peach"><!--fr-copy:tes%20pouces.-->within reach.</span></h2>
+            <p><!--fr-copy:Ouvre%20-->Open <strong><!--fr-copy:Pause%20%E2%86%92%20R%C3%A9gler%20les%20boutons-->Pause → Adjust buttons</strong><!--fr-copy:.%20Fais%20glisser%20la%20croix%20l%C3%A0%20o%C3%B9%20ton%20pouce%20se%20pose%20naturellement%2C%20puis%20ajuste%20sa%20taille%20avec%20les%20touches%20%E2%88%92%20et%20%2B.-->. Drag the D-pad to where your thumb rests. Select the A button and tap + to make it bigger.</p>
+            <p><!--fr-copy:Enregistre%20ta%20disposition.%20Chaque%20console%20garde%20ses%20r%C3%A9glages%20en%20portrait%20et%20en%20paysage.-->Save your layout. Each console remembers your portrait and landscape settings.</p>
           </div>
-          <a class="text-link" href="assets/editeur-gb.mp4" data-href-en="assets/editeur-gb-en.mp4" data-tactile="Game Boy · Réglage des touches">Agrandir l’éditeur <i class="ico zoom-icon" aria-hidden="true"></i></a>
+          <a class="text-link" href="assets/editeur-gb-en.mp4" data-href-en="assets/editeur-gb-en.mp4" data-tactile="Game Boy · Button layout" data-fr-copy-data-tactile="Game Boy · Réglage des touches" data-href-fr="assets/editeur-gb.mp4"><!--fr-copy:Agrandir%20l%E2%80%99%C3%A9diteur%20-->Enlarge editor <i class="ico zoom-icon" aria-hidden="true"></i></a>
         </article>
 
 
-        <div class="feature-arrows" role="group" aria-label="Parcourir les fonctionnalités" hidden>
-          <button class="feature-prev" type="button" aria-label="Fonctionnalité précédente"></button>
-          <button class="feature-next" type="button" aria-label="Fonctionnalité suivante"></button>
+        <div class="feature-arrows" role="group" aria-label="Browse features" hidden data-fr-copy-aria-label="Parcourir les fonctionnalités">
+          <button class="feature-prev" type="button" aria-label="Previous feature" data-fr-copy-aria-label="Fonctionnalité précédente"></button>
+          <button class="feature-next" type="button" aria-label="Next feature" data-fr-copy-aria-label="Fonctionnalité suivante"></button>
         </div>
         <span class="feature-status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -344,64 +341,62 @@
       <div class="wrap">
         <div class="android-panel">
           <div class="android-copy">
-            <h2 id="android-title">Disponible sur <span class="pixel">Google Play</span></h2>
-            <p>Un seul achat pour les 8 consoles, sans abonnement ni publicité. Le prix de ton pays s’affiche sur Google Play.</p>
-            <div class="end-actions"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="android"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a></div>
+            <h2 id="android-title"><!--fr-copy:Disponible%20sur%20-->Available on <span class="pixel">Google Play</span></h2>
+            <p><!--fr-copy:Un%20seul%20achat%20pour%20les%208%20consoles%2C%20sans%20abonnement%20ni%20publicit%C3%A9.%20Le%20prix%20de%20ton%20pays%20s%E2%80%99affiche%20sur%20Google%20Play.-->One purchase covers all 8 consoles. No subscription or ads. Check Google Play for the price in your country.</p>
+            <div class="end-actions"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="android"><i class="ico android-icon" aria-hidden="true"></i><!--fr-copy:Voir%20sur%20Google%20Play-->Get it on Google Play</a></div>
           </div>
-          <img class="salon-art" fetchpriority="low" loading="lazy" src="../arcade/salon.webp" width="960" height="640" alt="Les deux pilotes OVNI jouent côte à côte dans le salon.">
-          <figure class="phone-qr"><img loading="lazy" src="assets/mobile.png" data-qr="assets/mobile-qr.png" width="135" height="135" alt="Code QR vers la section Android de cette page"><figcaption>Continuer sur mobile</figcaption></figure>
+          <img class="salon-art" fetchpriority="low" loading="lazy" src="../arcade/salon.webp" width="960" height="640" alt="The two UFO pilots play side by side in the living room." data-fr-copy-alt="Les deux pilotes OVNI jouent côte à côte dans le salon.">
+          <figure class="phone-qr"><img loading="lazy" src="assets/mobile.png" data-qr="assets/mobile-qr.png" width="135" height="135" alt="QR code linking to the Android section of this page" data-fr-copy-alt="Code QR vers la section Android de cette page"><figcaption><!--fr-copy:Continuer%20sur%20mobile-->Continue on your phone</figcaption></figure>
         </div>
       </div>
     </section>
     <section class="defis wrap" id="defis" data-edition="saut" aria-labelledby="defis-title" hidden>
       <div class="section-head">
-        <h2 id="defis-title">À toi de <span class="pixel">jouer.</span></h2>
-        <p>Parcours variés et quiz du jour, sans installation.</p>
+        <h2 id="defis-title"><!--fr-copy:%C3%80%20toi%20de%20-->Time to <span class="pixel"><!--fr-copy:jouer.-->play.</span></h2>
+        <p><!--fr-copy:Parcours%20vari%C3%A9s%20et%20quiz%20du%20jour%2C%20sans%20installation.-->Try a new course or take the daily quiz. Play right here in your browser.</p>
       </div>
       <div class="cartridges">
           <button type="button" class="cartridge" data-launch="saut" aria-haspopup="dialog">
-            <img src="../arcade/saut-680.webp" srcset="../arcade/saut-680.webp 680w, ../arcade/saut-1120.webp 1120w"
-              sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
-            <span class="game-tag">Mini-jeu · 40 s</span>
-            <strong class="pixel">Saut orbital</strong>
-            <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Jouer</span></span>
+            <img src="../arcade/saut-680.webp" srcset="../arcade/saut-680.webp 680w, ../arcade/saut-1120.webp 1120w" sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
+            <span class="game-tag"><!--fr-copy:Mini-jeu%20%C2%B7%2040%20s-->Mini-game · 40 s</span>
+            <strong class="pixel"><!--fr-copy:Saut%20orbital-->Orbital Jump</strong>
+            <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span><!--fr-copy:Jouer-->Play</span></span>
           </button>
           <button type="button" class="cartridge" data-launch="quiz" aria-haspopup="dialog">
-            <img src="../arcade/quiz-680.webp" srcset="../arcade/quiz-680.webp 680w, ../arcade/quiz-1120.webp 1120w"
-              sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
+            <img src="../arcade/quiz-680.webp" srcset="../arcade/quiz-680.webp 680w, ../arcade/quiz-1120.webp 1120w" sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
             <span class="game-tag">5 questions</span>
-            <strong class="pixel">Quiz rétro</strong>
-            <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Lancer le quiz</span></span>
+            <strong class="pixel"><!--fr-copy:Quiz%20r%C3%A9tro-->Retro quiz</strong>
+            <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span><!--fr-copy:Lancer%20le%20quiz-->Start quiz</span></span>
           </button>
       </div>
     </section>
     <section class="manual section" id="appli" aria-labelledby="manual-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="manual-title">Ta première <span class="pixel accent-cyan">partie.</span></h2>
-          <p>Touche une jaquette pour jouer. Reprends ta partie quand tu veux.</p>
+          <h2 id="manual-title"><!--fr-copy:Ta%20premi%C3%A8re%20-->Your first <span class="pixel accent-cyan"><!--fr-copy:partie.-->game.</span></h2>
+          <p><!--fr-copy:Touche%20une%20jaquette%20pour%20jouer.%20Reprends%20ta%20partie%20quand%20tu%20veux.-->Tap a cover to play. Pick up where you left off anytime.</p>
         </div>
         <div class="manual-layout">
           <div class="guide-choices">
-            <details name="guide" class="guide-entry" data-guide="importer" data-art="assets/importer.webp" data-art-alt="Trois cartouches à étiquette OVNI dans un coffret bleu translucide." open>
-              <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Ajoute tes propres jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Dans <strong>Ajouter</strong>, touche « Rechercher mes jeux » ou choisis un dossier. L’appli classe tes fichiers par console et regroupe les copies identiques. Extrais les archives ZIP avant l’importation.</p><a href="assets/guide-add.webp" data-href-en="assets/guide-add-en.png" data-lightbox="Ajouter un jeu · Capture de l’application">Voir l’écran d’ajout</a><span class="fr-guide-extra"> · <a href="assets/importer-affiche.webp" data-lightbox="Rechercher et importer tes jeux">Agrandir la fiche illustrée</a></span></div>
+            <details name="guide" class="guide-entry" data-guide="importer" data-art="assets/importer.webp" data-art-alt="Three cartridges with UFO labels in a translucent blue case." open data-fr-copy-data-art-alt="Trois cartouches à étiquette OVNI dans un coffret bleu translucide.">
+              <summary><i class="ico cart-icon" aria-hidden="true"></i><span><!--fr-copy:Ajoute%20tes%20propres%20jeux-->Add your own games</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p><!--fr-copy:Dans%20-->In <strong><!--fr-copy:Ajouter-->Add</strong><!--fr-copy:%2C%20touche%20%C2%AB%C2%A0Rechercher%20mes%20jeux%C2%A0%C2%BB%20ou%20choisis%20un%20dossier.%20L%E2%80%99appli%20classe%20tes%20fichiers%20par%20console%20et%20regroupe%20les%20copies%20identiques.%20Extrais%20les%20archives%20ZIP%20avant%20l%E2%80%99importation.-->, tap “Scan for games” or choose a folder. The app sorts your files by console and groups identical copies. Unzip any ZIP files before importing.</p><a href="assets/guide-add-en.png" data-href-en="assets/guide-add-en.png" data-lightbox="Add a game · App screenshot" data-fr-copy-data-lightbox="Ajouter un jeu · Capture de l’application" data-href-fr="assets/guide-add.webp"><!--fr-copy:Voir%20l%E2%80%99%C3%A9cran%20d%E2%80%99ajout-->View the Add screen</a><span class="fr-guide-extra"> · <a href="assets/importer-affiche.webp" data-lightbox="Find and import your games" data-fr-copy-data-lightbox="Rechercher et importer tes jeux"><!--fr-copy:Agrandir%20la%20fiche%20illustr%C3%A9e-->Enlarge the illustrated guide</a></span></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="consoles" data-art="assets/collection.webp" data-art-alt="Une Super NES et sa manette derrière une Game Boy et une Game Boy Advance violette.">
-              <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Choisis ta console</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Ouvre <strong>Consoles</strong> pour retrouver tes jeux par machine. Sélectionne une console, puis touche le titre auquel tu veux jouer.</p><a href="assets/guide-consoles.webp" data-href-en="assets/guide-consoles-en.png" data-lightbox="Les consoles · Capture de l’application">Voir l’écran des consoles</a></div>
+            <details name="guide" class="guide-entry" data-guide="consoles" data-art="assets/collection.webp" data-art-alt="A Super NES and its controller behind a Game Boy and a purple Game Boy Advance." data-fr-copy-data-art-alt="Une Super NES et sa manette derrière une Game Boy et une Game Boy Advance violette.">
+              <summary><i class="ico pad-icon" aria-hidden="true"></i><span><!--fr-copy:Choisis%20ta%20console-->Pick your console</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p><!--fr-copy:Ouvre%20-->Open <strong>Consoles</strong><!--fr-copy:%20pour%20retrouver%20tes%20jeux%20par%20machine.%20S%C3%A9lectionne%20une%20console%2C%20puis%20touche%20le%20titre%20auquel%20tu%20veux%20jouer.--> to browse your games by system. Choose a console, then tap a game to play.</p><a href="assets/guide-consoles-en.png" data-href-en="assets/guide-consoles-en.png" data-lightbox="Consoles · App screenshot" data-fr-copy-data-lightbox="Les consoles · Capture de l’application" data-href-fr="assets/guide-consoles.webp"><!--fr-copy:Voir%20l%E2%80%99%C3%A9cran%20des%20consoles-->View the Consoles screen</a></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="jaquettes" data-art="assets/jaquettes.webp" data-art-alt="Trois jaquettes illustrées avec un phénix, une soucoupe et une voiture de course.">
-              <summary><i class="ico box-icon" aria-hidden="true"></i><span>Choisis ta jaquette</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Le nom t’échappe, mais tu reconnaîtrais la boîte entre mille. Ouvre Jaquettes, agrandis l’aperçu et choisis ton édition. L’image reste sur ton téléphone.</p><a href="assets/guide-covers.png" data-href-en="assets/guide-covers-en.png" data-lightbox="Choisir une jaquette · Capture de l’application">Voir l’écran des jaquettes</a><span class="fr-guide-extra"> · <a href="assets/jaquettes-affiche.webp" data-lightbox="Associer une jaquette à son jeu">Agrandir la fiche illustrée</a></span></div>
+            <details name="guide" class="guide-entry" data-guide="jaquettes" data-art="assets/jaquettes.webp" data-art-alt="Three illustrated covers featuring a phoenix, a flying saucer and a race car." data-fr-copy-data-art-alt="Trois jaquettes illustrées avec un phénix, une soucoupe et une voiture de course.">
+              <summary><i class="ico box-icon" aria-hidden="true"></i><span><!--fr-copy:Choisis%20ta%20jaquette-->Choose your cover art</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p><!--fr-copy:Le%20nom%20t%E2%80%99%C3%A9chappe%2C%20mais%20tu%20reconna%C3%AEtrais%20la%20bo%C3%AEte%20entre%20mille.%20Ouvre%20Jaquettes%2C%20agrandis%20l%E2%80%99aper%C3%A7u%20et%20choisis%20ton%20%C3%A9dition.%20L%E2%80%99image%20reste%20sur%20ton%20t%C3%A9l%C3%A9phone.-->Can’t remember the title? You’d know the box anywhere. Open Covers, zoom in and pick your edition. The image stays on your phone.</p><a href="assets/guide-covers-en.png" data-href-en="assets/guide-covers-en.png" data-lightbox="Choose cover art · App screenshot" data-fr-copy-data-lightbox="Choisir une jaquette · Capture de l’application" data-href-fr="assets/guide-covers.png"><!--fr-copy:Voir%20l%E2%80%99%C3%A9cran%20des%20jaquettes-->View the Covers screen</a><span class="fr-guide-extra"> · <a href="assets/jaquettes-affiche.webp" data-lightbox="Match cover art to a game" data-fr-copy-data-lightbox="Associer une jaquette à son jeu"><!--fr-copy:Agrandir%20la%20fiche%20illustr%C3%A9e-->Enlarge the illustrated guide</a></span></div>
             </details>
-            <details name="guide" class="guide-entry" data-guide="reprendre" data-art="assets/reprendre.webp" data-art-alt="Une cartouche violette flotte au-dessus d’un point de sauvegarde doré.">
-              <summary><i class="ico flag-icon" aria-hidden="true"></i><span>Reprends ta partie</span><i class="fold-sign" aria-hidden="true"></i></summary>
-              <div class="guide-text"><p>Tu t’arrêtes devant le château&nbsp;? Ouvre Pause et choisis «&nbsp;Sauvegarder la partie&nbsp;». Depuis l’accueil, retrouve ton dernier jeu. Pour revenir à l’endroit enregistré, choisis «&nbsp;Charger ma sauvegarde&nbsp;» dans Pause.</p><a href="assets/guide-resume-fr.webp" data-href-en="assets/guide-resume-en.webp" data-lightbox="Bibliothèque · Capture de l’application">Voir la bibliothèque</a><span class="fr-guide-extra"> · <a href="assets/reprendre-affiche.webp" data-lightbox="Retrouver ta dernière partie">Agrandir la fiche illustrée</a></span></div>
+            <details name="guide" class="guide-entry" data-guide="reprendre" data-art="assets/reprendre.webp" data-art-alt="A purple cartridge floats above a golden save point." data-fr-copy-data-art-alt="Une cartouche violette flotte au-dessus d’un point de sauvegarde doré.">
+              <summary><i class="ico flag-icon" aria-hidden="true"></i><span><!--fr-copy:Reprends%20ta%20partie-->Resume your game</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p><!--fr-copy:Tu%20t%E2%80%99arr%C3%AAtes%20devant%20le%20ch%C3%A2teau%C2%A0%3F%20Ouvre%20Pause%20et%20choisis%20%C2%AB%C2%A0Sauvegarder%20la%20partie%C2%A0%C2%BB.%20Depuis%20l%E2%80%99accueil%2C%20retrouve%20ton%20dernier%20jeu.%20Pour%20revenir%20%C3%A0%20l%E2%80%99endroit%20enregistr%C3%A9%2C%20choisis%20%C2%AB%C2%A0Charger%20ma%20sauvegarde%C2%A0%C2%BB%20dans%20Pause.-->Stopping just outside the castle? Open Pause and choose “Save game”. Next time, open your last game from the home screen and choose “Load saved game” in the pause menu.</p><a href="assets/guide-resume-en.webp" data-href-en="assets/guide-resume-en.webp" data-lightbox="Library · App screenshot" data-fr-copy-data-lightbox="Bibliothèque · Capture de l’application" data-href-fr="assets/guide-resume-fr.webp"><!--fr-copy:Voir%20la%20biblioth%C3%A8que-->View the Library screen</a><span class="fr-guide-extra"> · <a href="assets/reprendre-affiche.webp" data-lightbox="Find your last game" data-fr-copy-data-lightbox="Retrouver ta dernière partie"><!--fr-copy:Agrandir%20la%20fiche%20illustr%C3%A9e-->Enlarge the illustrated guide</a></span></div>
             </details>
           </div>
-          <a class="guide-art" id="guide-art" href="assets/importer.webp" data-lightbox="Ajoute tes propres jeux" aria-label="Agrandir la fiche illustrée sur l’importation des jeux">
-            <img id="guide-picture" src="assets/importer.webp" width="900" height="549" loading="lazy" alt="Trois cartouches à étiquette OVNI dans un coffret bleu translucide.">
+          <a class="guide-art" id="guide-art" href="assets/importer.webp" data-lightbox="Add your own games" aria-label="Enlarge the illustrated guide to importing games" data-fr-copy-aria-label="Agrandir la fiche illustrée sur l’importation des jeux" data-fr-copy-data-lightbox="Ajoute tes propres jeux">
+            <img id="guide-picture" src="assets/importer.webp" width="900" height="549" loading="lazy" alt="Three cartridges with UFO labels in a translucent blue case." data-fr-copy-alt="Trois cartouches à étiquette OVNI dans un coffret bleu translucide.">
             <span class="enlarge"><i class="ico zoom-icon" aria-hidden="true"></i></span>
           </a>
         </div>
@@ -412,22 +407,22 @@
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="faq-title">Avant de <span class="pixel">jouer.</span></h2>
-          <a class="contact-link" href="mailto:ovnis.app@gmail.com"><i class="ico mail-icon" aria-hidden="true"></i>Contacter l’équipe</a>
+          <h2 id="faq-title"><!--fr-copy:Avant%20de%20-->Before you <span class="pixel"><!--fr-copy:jouer.-->play.</span></h2>
+          <a class="contact-link" href="mailto:ovnis.app@gmail.com"><i class="ico mail-icon" aria-hidden="true"></i><!--fr-copy:Contacter%20l%E2%80%99%C3%A9quipe-->Contact the team</a>
         </div>
         <div class="questions">
           <details id="aide-play">
-            <summary>Comment accéder à l’appli ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <summary><!--fr-copy:Comment%20acc%C3%A9der%20%C3%A0%20l%E2%80%99appli%C2%A0%3F-->How do I get the app?<i class="fold-sign" aria-hidden="true"></i></summary>
             <div>
-              <p>Game OverTime – Émulateur (8 consoles) est disponible sur <a href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="faq">Google Play</a>. Ouvre la fiche sur ton appareil Android pour voir le prix et acheter l’appli.</p>
-              <p>Si tu as besoin d’aide, <a href="mailto:ovnis.app@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20Game%20OverTime%20%E2%80%93%20Game%20Boy%20et%20GameCube&amp;body=Bonjour%2C%0A%0AJe%20ne%20parviens%20pas%20%C3%A0%20ouvrir%20Game%20OverTime%20sur%20Google%20Play.%20Voici%20le%20message%20affich%C3%A9%20sur%20mon%20t%C3%A9l%C3%A9phone%C2%A0%3A%0A%0A" data-href-en="mailto:ovnis.app@gmail.com?subject=Game%20OverTime%20access%20%E2%80%93%20Game%20Boy%20and%20GameCube&amp;body=Hello%2C%0A%0AI%E2%80%99m%20having%20trouble%20opening%20Game%20OverTime%20on%20Google%20Play.%20Here%E2%80%99s%20the%20message%20I%20see%20on%20my%20phone.%0A%0A">écris à l’équipe</a> en précisant le message qui s’affiche sur ton appareil.</p>
+              <p><!--fr-copy:Game%20OverTime%20%E2%80%93%20%C3%89mulateur%20%288%20consoles%29%20est%20disponible%20sur%20-->Game OverTime – Émulateur (8 consoles) is available on <a href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="faq">Google Play</a><!--fr-copy:.%20Ouvre%20la%20fiche%20sur%20ton%20appareil%20Android%20pour%20voir%20le%20prix%20et%20acheter%20l%E2%80%99appli.-->. Open the listing on your Android device to see the price and buy the app.</p>
+              <p><!--fr-copy:Si%20tu%20as%20besoin%20d%E2%80%99aide%2C%20-->If you need help, <a href="mailto:ovnis.app@gmail.com?subject=Game%20OverTime%20access%20%E2%80%93%20Game%20Boy%20and%20GameCube&amp;body=Hello%2C%0A%0AI%E2%80%99m%20having%20trouble%20opening%20Game%20OverTime%20on%20Google%20Play.%20Here%E2%80%99s%20the%20message%20I%20see%20on%20my%20phone.%0A%0A" data-href-en="mailto:ovnis.app@gmail.com?subject=Game%20OverTime%20access%20%E2%80%93%20Game%20Boy%20and%20GameCube&amp;body=Hello%2C%0A%0AI%E2%80%99m%20having%20trouble%20opening%20Game%20OverTime%20on%20Google%20Play.%20Here%E2%80%99s%20the%20message%20I%20see%20on%20my%20phone.%0A%0A" data-href-fr="mailto:ovnis.app@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20Game%20OverTime%20%E2%80%93%20Game%20Boy%20et%20GameCube&amp;body=Bonjour%2C%0A%0AJe%20ne%20parviens%20pas%20%C3%A0%20ouvrir%20Game%20OverTime%20sur%20Google%20Play.%20Voici%20le%20message%20affich%C3%A9%20sur%20mon%20t%C3%A9l%C3%A9phone%C2%A0%3A%0A%0A"><!--fr-copy:%C3%A9cris%20%C3%A0%20l%E2%80%99%C3%A9quipe-->contact the team</a><!--fr-copy:%20en%20pr%C3%A9cisant%20le%20message%20qui%20s%E2%80%99affiche%20sur%20ton%20appareil.--> and include the message you see on your device.</p>
             </div>
           </details>
           <details id="jeux">
-            <summary>Un jeu est-il inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <summary><!--fr-copy:Un%20jeu%20est-il%20inclus%C2%A0%3F-->Does the app come with a game?<i class="fold-sign" aria-hidden="true"></i></summary>
             <div class="starter-game">
-              <a class="starter-cover" href="../arcade/ziri-nova.jpg" data-lightbox="Ziri Nova · Version 1.14.0" aria-label="Agrandir la jaquette de Ziri Nova">
-                <img src="../arcade/ziri-nova.jpg" alt="Ziri Nova, un petit pilote vert dans sa soucoupe parmi les étoiles." width="480" height="600" loading="lazy">
+              <a class="starter-cover" href="../arcade/ziri-nova.jpg" data-lightbox="Ziri Nova · Version 1.14.0" aria-label="Enlarge the Ziri Nova cover" data-fr-copy-aria-label="Agrandir la jaquette de Ziri Nova">
+                <img src="../arcade/ziri-nova.jpg" alt="Ziri Nova, a little green pilot in a flying saucer among the stars." width="480" height="600" loading="lazy" data-fr-copy-alt="Ziri Nova, un petit pilote vert dans sa soucoupe parmi les étoiles.">
                 <i class="ico zoom-icon" aria-hidden="true"></i>
               </a>
               <div class="starter-title">
@@ -435,60 +430,60 @@
                 <span>NES · 1.14.0</span>
               </div>
               <div class="starter-text">
-                <p><strong>Oui, la version 1.14.0 inclut Ziri Nova dès la première installation.</strong> Touche sa jaquette dans la bibliothèque pour piloter ta soucoupe et récolter les 40 étoiles.</p>
-                <p>Si tu mets l’appli à jour, ta bibliothèque reste intacte et le jeu n’est pas ajouté. Pour importer tes propres jeux, ouvre le menu Ajouter.</p>
-                <p><a href="#consoles">Voir les formats acceptés</a></p>
+                <p><strong><!--fr-copy:Oui%2C%20la%20version%201.14.0%20inclut%20Ziri%20Nova%20d%C3%A8s%20la%20premi%C3%A8re%20installation.-->Yes. Version 1.14.0 includes Ziri Nova when you first install the app.</strong><!--fr-copy:%20Touche%20sa%20jaquette%20dans%20la%20biblioth%C3%A8que%20pour%20piloter%20ta%20soucoupe%20et%20r%C3%A9colter%20les%2040%20%C3%A9toiles.--> Tap its cover in your library to fly your saucer and collect all 40 stars.</p>
+                <p><!--fr-copy:Si%20tu%20mets%20l%E2%80%99appli%20%C3%A0%20jour%2C%20ta%20biblioth%C3%A8que%20reste%20intacte%20et%20le%20jeu%20n%E2%80%99est%20pas%20ajout%C3%A9.%20Pour%20importer%20tes%20propres%20jeux%2C%20ouvre%20le%20menu%20Ajouter.-->An update keeps your library intact and does not add the game. Open the Add menu to import your own games.</p>
+                <p><a href="#consoles"><!--fr-copy:Voir%20les%20formats%20accept%C3%A9s-->See supported formats</a></p>
               </div>
             </div>
           </details>
           <details id="telephone">
-            <summary>Mon téléphone est-il compatible ?<i class="fold-sign" aria-hidden="true"></i></summary>
-            <div><p><strong>Android 64 bits requis pour la GameCube.</strong></p><p>Game OverTime nécessite Android 8 ou une version plus récente. La fluidité dépend du téléphone et du jeu, en particulier pour la Nintendo 64 et la GameCube.</p></div>
+            <summary><!--fr-copy:Mon%20t%C3%A9l%C3%A9phone%20est-il%20compatible%C2%A0%3F-->Will it work on my phone?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p><strong><!--fr-copy:Android%2064%20bits%20requis%20pour%20la%20GameCube.-->GameCube requires 64-bit Android.</strong></p><p><!--fr-copy:Game%20OverTime%20n%C3%A9cessite%20Android%208%20ou%20une%20version%20plus%20r%C3%A9cente.%20La%20fluidit%C3%A9%20d%C3%A9pend%20du%20t%C3%A9l%C3%A9phone%20et%20du%20jeu%2C%20en%20particulier%20pour%20la%20Nintendo%2064%20et%20la%20GameCube.-->Game OverTime requires Android 8 or later. Performance depends on your phone and the game, especially for Nintendo 64 and GameCube.</p></div>
           </details>
           <details id="manette">
-            <summary>Faut-il une manette ou une connexion ?<i class="fold-sign" aria-hidden="true"></i></summary>
-            <div><p>Tu peux jouer hors ligne avec les touches à l’écran. La manette Bluetooth est facultative. Internet sert à rechercher d’autres jaquettes.</p></div>
+            <summary><!--fr-copy:Faut-il%20une%20manette%20ou%20une%20connexion%C2%A0%3F-->Do I need a controller or an internet connection?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p><!--fr-copy:Tu%20peux%20jouer%20hors%20ligne%20avec%20les%20touches%20%C3%A0%20l%E2%80%99%C3%A9cran.%20La%20manette%20Bluetooth%20est%20facultative.%20Internet%20sert%20%C3%A0%20rechercher%20d%E2%80%99autres%20jaquettes.-->You can play offline using the touch controls. A Bluetooth controller is optional. You’ll need internet access to search for more cover art.</p></div>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="mobile-action" hidden><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="mobile"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a></div>
+  <div class="mobile-action" hidden><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="mobile"><i class="ico android-icon" aria-hidden="true"></i><!--fr-copy:Voir%20sur%20Google%20Play-->Get it on Google Play</a></div>
   <footer class="footer">
     <div class="wrap">
       <div class="footer-top">
-        <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/ovni.png" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
-        <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/retro-emulator/">Confidentialité</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="https://www.youtube.com/@Ovnis.android">YouTube</a><a href="../game-overtime-siga/">Voir Pixel Rétro</a></nav>
+        <a class="wordmark" href="#accueil" aria-label="Game OverTime home" data-fr-copy-aria-label="Game OverTime, accueil"><img src="assets/ovni.png" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
+        <nav aria-label="Useful links" data-fr-copy-aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/retro-emulator/"><!--fr-copy:Confidentialit%C3%A9-->Privacy</a><a href="mailto:ovnis.app@gmail.com"><!--fr-copy:Assistance-->Support</a><a href="https://www.youtube.com/@Ovnis.android">YouTube</a><a href="../game-overtime-siga/en.html" data-href-fr="../game-overtime-siga/" data-href-en="../game-overtime-siga/en.html"><!--fr-copy:Voir%20Pixel%20R%C3%A9tro-->Explore Pixel Rétro</a></nav>
       </div>
-      <p>Game OverTime est un émulateur indépendant, non affilié à Nintendo ni approuvé par Nintendo. Seul Ziri Nova est inclus à la première installation. Les autres jeux de la démo viennent d’une collection personnelle. Les défis sont propres au site. Pour ajouter tes jeux, utilise des fichiers compatibles obtenus légalement.</p>
+      <p><!--fr-copy:Game%20OverTime%20est%20un%20%C3%A9mulateur%20ind%C3%A9pendant%2C%20non%20affili%C3%A9%20%C3%A0%20Nintendo%20ni%20approuv%C3%A9%20par%20Nintendo.%20Seul%20Ziri%20Nova%20est%20inclus%20%C3%A0%20la%20premi%C3%A8re%20installation.%20Les%20autres%20jeux%20de%20la%20d%C3%A9mo%20viennent%20d%E2%80%99une%20collection%20personnelle.%20Les%20d%C3%A9fis%20sont%20propres%20au%20site.%20Pour%20ajouter%20tes%20jeux%2C%20utilise%20des%20fichiers%20compatibles%20obtenus%20l%C3%A9galement.-->Game OverTime is an independent emulator. Nintendo has no affiliation with Game OverTime and does not endorse it. Only Ziri Nova is included when you first install the app. The other games in the demo come from a personal collection. The challenges are exclusive to this website. To add your own games, use legally obtained files in a supported format.</p>
     </div>
   </footer>
 
 
   <dialog class="modal arcade-window" id="playroom" aria-labelledby="arcade-title">
     <div class="machine-head">
-      <h2 id="arcade-title" tabindex="-1">Saut orbital</h2>
-      <button type="button" class="arc-key" id="arc-audio" aria-pressed="false">Son <span>OFF</span></button>
+      <h2 id="arcade-title" tabindex="-1"><!--fr-copy:Saut%20orbital-->Orbital Jump</h2>
+      <button type="button" class="arc-key" id="arc-audio" aria-pressed="false"><!--fr-copy:Son%20-->Sound <span>OFF</span></button>
       <button type="button" class="arc-key" id="pause" hidden>Pause</button>
-      <button type="button" class="close-modal" aria-label="Fermer le défi" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button>
+      <button type="button" class="close-modal" aria-label="Close challenge" data-dismiss data-fr-copy-aria-label="Fermer le défi"><i class="ico close-icon" aria-hidden="true"></i></button>
     </div>
     <div id="play-game" hidden>
       <div class="hud">
-        <span id="lives" role="img" aria-label="3 vies"><i></i><i></i><i></i></span>
-        <span id="pace" role="meter" aria-label="Vitesse" aria-valuemin="1" aria-valuemax="2.2" aria-valuenow="1.0" data-gear="1">×1,0</span>
+        <span id="lives" role="img" aria-label="3 lives" data-fr-copy-aria-label="3 vies"><i></i><i></i><i></i></span>
+        <span id="pace" role="meter" aria-label="Speed" aria-valuemin="1" aria-valuemax="2.2" aria-valuenow="1.0" data-gear="1" data-fr-copy-aria-label="Vitesse"><!--fr-copy:%C3%971%2C0-->×1.0</span>
         <strong class="pixel" id="points">0 pts</strong>
         <span id="remaining">40 s</span>
       </div>
       <div class="machine-screen">
-        <canvas id="scene" width="384" height="208" aria-label="Mini-jeu Saut orbital" aria-describedby="rules"></canvas>
+        <canvas id="scene" width="384" height="208" aria-label="Orbital Jump mini-game" aria-describedby="rules" data-fr-copy-aria-label="Mini-jeu Saut orbital"></canvas>
         <div id="pause-overlay" hidden>
-          <strong class="pixel" id="ready">En pause</strong>
-          <button type="button" class="btn btn-primary" id="unpause">Reprendre</button>
+          <strong class="pixel" id="ready"><!--fr-copy:En%20pause-->Paused</strong>
+          <button type="button" class="btn btn-primary" id="unpause"><!--fr-copy:Reprendre-->Resume</button>
         </div>
       </div>
-      <div class="game-controls"><button type="button" data-do="jump"><span aria-hidden="true">↑</span> Sauter</button></div>
-      <p id="rules">Saute par-dessus les cristaux. Deux appuis pour les tours. Reste au sol sous les soucoupes.<small>Espace pour sauter · P pour la pause</small></p>
+      <div class="game-controls"><button type="button" data-do="jump"><span aria-hidden="true">↑</span><!--fr-copy:%20Sauter--> Jump</button></div>
+      <p id="rules"><!--fr-copy:Saute%20par-dessus%20les%20cristaux.%20Deux%20appuis%20pour%20les%20tours.%20Reste%20au%20sol%20sous%20les%20soucoupes.-->Jump over crystals. Tap twice to clear towers. Stay on the ground under flying saucers.<small><!--fr-copy:Espace%20pour%20sauter%20%C2%B7%20P%20pour%20la%20pause-->Space to jump · P to pause</small></p>
     </div>
     <div id="play-quiz" hidden>
       <div class="round-info"><span id="round-no"></span><span id="total-correct"></span></div>
@@ -509,78 +504,78 @@
       </div>
       <p id="best"></p>
       <div class="result-actions">
-        <button type="button" class="btn btn-outline" id="replay">Rejouer</button>
+        <button type="button" class="btn btn-outline" id="replay"><!--fr-copy:Rejouer-->Play again</button>
         <button type="button" class="btn btn-outline" id="switch-mode"></button>
-        <button type="button" class="linkish" id="challenge">Défier un ami</button>
-        <button type="button" class="linkish" id="review" aria-controls="mistakes" aria-expanded="false" hidden>Mes erreurs</button>
-        <button type="button" class="linkish" id="same-track" hidden>Même parcours</button>
+        <button type="button" class="linkish" id="challenge"><!--fr-copy:D%C3%A9fier%20un%20ami-->Challenge a friend</button>
+        <button type="button" class="linkish" id="review" aria-controls="mistakes" aria-expanded="false" hidden><!--fr-copy:Mes%20erreurs-->My mistakes</button>
+        <button type="button" class="linkish" id="same-track" hidden><!--fr-copy:M%C3%AAme%20parcours-->Same course</button>
         <div id="mistakes" hidden></div>
         <span id="sent" role="status"></span>
-        <input id="share-copy" readonly hidden aria-label="Copier le défi">
+        <input id="share-copy" readonly hidden aria-label="Copy challenge" data-fr-copy-aria-label="Copier le défi">
       </div>
       <div class="result-android">
         <p>Game OverTime · 8 Consoles</p>
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="defi"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a>
-        <a href="../game-overtime-siga/#defis" id="other-game">Découvrir Turbo Azur <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="defi"><i class="ico android-icon" aria-hidden="true"></i><!--fr-copy:Voir%20sur%20Google%20Play-->Get it on Google Play</a>
+        <a href="../game-overtime-siga/en.html#defis" id="other-game" data-href-fr="../game-overtime-siga/#defis" data-href-en="../game-overtime-siga/en.html#defis"><!--fr-copy:D%C3%A9couvrir%20Turbo%20Azur%20-->Try Turbo Azur <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </dialog>
 
   <dialog id="console-dialog" class="modal hardware-dialog" aria-labelledby="console-title">
-    <div class="modal-tools"><button class="close-modal" type="button" aria-label="Fermer la fiche console" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button></div>
+    <div class="modal-tools"><button class="close-modal" type="button" aria-label="Close console details" data-dismiss data-fr-copy-aria-label="Fermer la fiche console"><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div class="hardware-top"><img id="detail-image" alt="" width="260" height="175"><div><p id="detail-family" class="detail-family"></p><h2 id="console-title"></h2></div></div>
     <div id="detail-copy"></div>
-    <div class="console-pagination"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="console"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
+    <div class="console-pagination"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="console"><i class="ico android-icon" aria-hidden="true"></i><!--fr-copy:Voir%20sur%20Google%20Play-->Get it on Google Play</a><button id="next-console" class="btn btn-outline" type="button"><!--fr-copy:Console%20suivante-->Next console</button></div>
   </dialog>
 
   <dialog id="media-dialog" class="modal media-dialog" aria-labelledby="media-title">
-    <div class="media-head"><h2 id="media-title"></h2><button class="close-modal" data-dismiss type="button" aria-label="Fermer l’aperçu"><i class="ico close-icon" aria-hidden="true"></i></button></div>
+    <div class="media-head"><h2 id="media-title"></h2><button class="close-modal" data-dismiss type="button" aria-label="Close preview" data-fr-copy-aria-label="Fermer l’aperçu"><i class="ico close-icon" aria-hidden="true"></i></button></div>
     <div id="film-stage">
       <div id="media-content"></div>
-      <div id="film-bar" role="group" aria-label="Lecture de la démo" hidden>
-        <button type="button" id="film-toggle" aria-label="Lire la démo"></button>
+      <div id="film-bar" role="group" aria-label="Demo playback" hidden data-fr-copy-aria-label="Lecture de la démo">
+        <button type="button" id="film-toggle" aria-label="Play demo" data-fr-copy-aria-label="Lire la démo"></button>
         <span id="film-time" aria-hidden="true">0:00</span>
-        <input type="range" id="film-seek" aria-label="Position dans la vidéo" value="0" min="0" max="48" step="0.1">
+        <input type="range" id="film-seek" aria-label="Video position" value="0" min="0" max="48" step="0.1" data-fr-copy-aria-label="Position dans la vidéo">
         <span aria-hidden="true">0:48</span>
-        <button type="button" id="film-volume" aria-label="Couper le son">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
-            <path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
-            <path class="mute" d="m15 9 6 6m-6 0 6-6"/>
+        <button type="button" id="film-volume" aria-label="Mute" data-fr-copy-aria-label="Couper le son">
+          <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"></path>
+            <path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"></path>
+            <path class="mute" d="m15 9 6 6m-6 0 6-6"></path>
           </svg>
         </button>
-        <button type="button" id="film-screen" aria-label="Passer en plein écran">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-            <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
-            <path class="contract" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
+        <button type="button" id="film-screen" aria-label="Enter full screen" data-fr-copy-aria-label="Passer en plein écran">
+          <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path>
+            <path class="contract" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"></path>
           </svg>
         </button>
       </div>
-      <div class="film-action"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="demo"><i class="ico android-icon" aria-hidden="true"></i>Voir sur Google Play</a></div>
+      <div class="film-action"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.cartouche.player" data-store="demo"><i class="ico android-icon" aria-hidden="true"></i><!--fr-copy:Voir%20sur%20Google%20Play-->Get it on Google Play</a></div>
     </div>
-    <p id="video-error" hidden>La vidéo ne se charge pas. <a href="#salon" data-dismiss>Voir les commandes en jeu</a></p>
-    <nav id="film-chapters" aria-label="Chapitres de la vidéo" hidden>
-      <button type="button" data-start="0">Début</button>
+    <p id="video-error" hidden><!--fr-copy:La%20vid%C3%A9o%20ne%20se%20charge%20pas.%20-->The video couldn’t load. <a href="#salon" data-dismiss><!--fr-copy:Voir%20les%20commandes%20en%20jeu-->See the in-game controls</a></p>
+    <nav id="film-chapters" aria-label="Video chapters" hidden data-fr-copy-aria-label="Chapitres de la vidéo">
+      <button type="button" data-start="0"><!--fr-copy:D%C3%A9but-->Intro</button>
       <button type="button" data-start="4">Collection</button>
       <button type="button" data-start="12">Consoles</button>
-      <button type="button" data-start="20">Réglages</button>
-      <button type="button" data-start="32">En jeu</button>
+      <button type="button" data-start="20"><!--fr-copy:R%C3%A9glages-->Settings</button>
+      <button type="button" data-start="32"><!--fr-copy:En%20jeu-->Gameplay</button>
       <button type="button" data-start="42">Ziri Nova</button>
     </nav>
-    <p id="film-description" hidden>Sur Android, une partie de Yoshi’s Island laisse place à un combat de boxe. Le joueur parcourt ses jaquettes, en choisit une et ouvre la grille des huit consoles. Après les écrans de Pokémon Stadium et de Zelda, il change les couleurs, déplace la croix et agrandit le bouton A. Les commandes s’éclairent sous ses doigts. La vidéo se termine par un aperçu de Ziri Nova dans la version 1.14.0.</p>
+    <p id="film-description" hidden><!--fr-copy:Sur%20Android%2C%20une%20partie%20de%20Yoshi%E2%80%99s%20Island%20laisse%20place%20%C3%A0%20un%20combat%20de%20boxe.%20Le%20joueur%20parcourt%20ses%20jaquettes%2C%20en%20choisit%20une%20et%20ouvre%20la%20grille%20des%20huit%20consoles.%20Apr%C3%A8s%20les%20%C3%A9crans%20de%20Pok%C3%A9mon%20Stadium%20et%20de%20Zelda%2C%20il%20change%20les%20couleurs%2C%20d%C3%A9place%20la%20croix%20et%20agrandit%20le%20bouton%20A.%20Les%20commandes%20s%E2%80%99%C3%A9clairent%20sous%20ses%20doigts.%20La%20vid%C3%A9o%20se%20termine%20par%20un%20aper%C3%A7u%20de%20Ziri%20Nova%20dans%20la%20version%201.14.0.-->On Android, the demo cuts from Yoshi’s Island to a boxing match. The player scrolls through their library, browses cover art and opens the eight-console grid. After Pokémon Stadium and Zelda, they explore the color options, move the Game Boy D-pad and enlarge the A button. Controls light up with every tap. The demo ends with a preview of Ziri Nova in version 1.14.0.</p>
   </dialog>
   <dialog class="modal alerte-dialog" id="alerte-dialog" aria-labelledby="alerte-titre">
     <div class="media-head">
       <img src="assets/ovni.png" width="46" height="46" alt="">
       <h2 id="alerte-titre">Game OverTime <span class="pixel">8 Consoles</span></h2>
-      <button class="close-modal" data-dismiss type="button" aria-label="Fermer"><i class="ico close-icon" aria-hidden="true"></i></button>
+      <button class="close-modal" data-dismiss type="button" aria-label="Close" data-fr-copy-aria-label="Fermer"><i class="ico close-icon" aria-hidden="true"></i></button>
     </div>
     <div id="retrait-zone" data-edition="8-consoles" hidden>
-      <h3>Me désinscrire de 8 Consoles</h3>
-      <p>Tu ne recevras plus d’e-mails pour cette édition. Tes choix pour les autres applications resteront inchangés.</p>
-      <button class="btn btn-primary" type="button">Confirmer ma désinscription</button>
+      <h3><!--fr-copy:Me%20d%C3%A9sinscrire%20de%208%20Consoles-->Unsubscribe from 8 Consoles</h3>
+      <p><!--fr-copy:Tu%20ne%20recevras%20plus%20d%E2%80%99e-mails%20pour%20cette%20%C3%A9dition.%20Tes%20choix%20pour%20les%20autres%20applications%20resteront%20inchang%C3%A9s.-->You’ll stop receiving emails about this edition. Your choices for the other apps will stay the same.</p>
+      <button class="btn btn-primary" type="button"><!--fr-copy:Confirmer%20ma%20d%C3%A9sinscription-->Confirm unsubscribe</button>
       <p role="status" tabindex="-1"></p>
-      <a href="mailto:ovnis.app@gmail.com?subject=Retrait%208%20Consoles" data-href-en="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%208%20Consoles">Contacter l’équipe</a>
+      <a href="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%208%20Consoles" data-href-en="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%208%20Consoles" data-href-fr="mailto:ovnis.app@gmail.com?subject=Retrait%208%20Consoles"><!--fr-copy:Contacter%20l%E2%80%99%C3%A9quipe-->Contact the team</a>
     </div>
   </dialog>
 </body>

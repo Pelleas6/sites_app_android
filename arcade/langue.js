@@ -38,21 +38,24 @@
   const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (!node.parentElement.closest('script,style,noscript,svg,[data-languages]')) {
-      bind(node.data, v => { node.data = v; });
+      const marker = node.previousSibling;
+      const fr = root.hasAttribute('data-static-en') && marker?.nodeType === Node.COMMENT_NODE && marker.data.startsWith('fr-copy:')
+        ? decodeURIComponent(marker.data.slice(8)) : node.data;
+      bind(fr, v => { node.data = v; });
     }
   }
   for (const attr of ['aria-label','aria-description','title','alt','placeholder','data-lightbox',
     'data-label','data-tactile','data-art-alt','content','aria-valuetext']) {
     document.querySelectorAll('[' + attr + ']').forEach(element => {
-      bind(element.getAttribute(attr), v => element.setAttribute(attr, v));
+      bind(element.getAttribute('data-fr-copy-' + attr) ?? element.getAttribute(attr), v => element.setAttribute(attr, v));
     });
   }
   for (const el of document.querySelectorAll('[data-href-en]')) {
-    const fr = el.getAttribute('href');
+    const fr = el.getAttribute('data-href-fr') ?? el.getAttribute('href');
     bindings.push(en => el.setAttribute('href', en ? el.dataset.hrefEn : fr));
   }
   for (const el of document.querySelectorAll('[data-src-en]')) {
-    const fr = el.getAttribute('src');
+    const fr = el.getAttribute('data-src-fr') ?? el.getAttribute('src');
     bindings.push(en => el.setAttribute('src', en ? el.dataset.srcEn : fr));
   }
   const buttons = document.querySelectorAll('[data-language]');
@@ -127,3 +130,4 @@
   apply(initialLanguage());
   root.classList.remove('language-pending');
 })();
+
