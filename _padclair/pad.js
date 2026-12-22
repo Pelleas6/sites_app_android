@@ -28,7 +28,8 @@
     ['toolalternatives.com','toolalt'],
     ['nosignuptools.com','nstools'],
     ['game-nav.com','gamenav'],['ggatlas.app','ggatlas'],['keyboardtester.click','keytest'],
-    ['toolatlas.io','tatlas'],['pcgamingtools.com','pctools']
+    ['toolatlas.io','tatlas'],['pcgamingtools.com','pctools'],
+    ['techtools.cz','techtools'],['freenosignup.com','freens']
   ]);
   const origin = (detail=false) => {
     const from = page.searchParams.get('from');
@@ -123,21 +124,30 @@
     forgetTrip();
     $('thanks').hidden=false;
   };
-  $('share').onclick=async () => {
+  const shareLink = async (seller=false) => {
     const url=root+(optOut?'':'?from=shared');
+    const button=$(seller?'shareSeller':'share');
+    const message=seller?tr('Bonjour, peux-tu vérifier la manette avec PadClair et me partager les résultats avant l’achat ?', 'Hi, could you check the controller with PadClair and share the results with me before purchase?'):'';
+    const copyText=message?message+' '+url:url;
     try{
-      if(navigator.share) await navigator.share({title:document.title,url});
-      else {
-        await navigator.clipboard.writeText(url);
-        $('share').textContent=tr('Lien copié','Link copied');
+      if(navigator.share) {
+        const data={title:document.title,url};
+        if(message)data.text=message;
+        await navigator.share(data);
+      } else {
+        await navigator.clipboard.writeText(copyText);
+        button.textContent=seller?tr('Message copié','Message copied'):tr('Lien copié','Link copied');
       }
       measure('share');
     }catch(error){
       if(error.name==='AbortError')return;
-      $('copy').hidden=false;
-      const field=$('copy').querySelector('input');field.value=url;field.select();
+      const panel=$(seller?'copySeller':'copy');
+      panel.hidden=false;
+      const field=panel.querySelector('input');field.value=copyText;field.select();
     }
   };
+  $('share').onclick=()=>shareLink();
+  if(section==='used' && $('shareSeller')) $('shareSeller').onclick=()=>shareLink(true);
   const sheet = $('print');
   if (sheet && document.body.dataset.page === 'used') {
     const checks=Array.from(document.querySelectorAll('.inspect'));

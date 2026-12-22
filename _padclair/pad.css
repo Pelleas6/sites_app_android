@@ -161,3 +161,6 @@ nav.tabs{height:auto;justify-content:flex-start;gap:8px;display:flex;flex-wrap:w
 .tune [data-result=ok]{background:var(--lime);color:#082732}
 .tune p{color:var(--lime);font-weight:bold}.tune small{color:var(--minor)}
 @media(max-width:780px){.tunes{grid-template-columns:minmax(0,1fr)}}
+
+#copySeller{margin:12px 0}#copySeller label{display:grid;gap:6px}#copySeller input{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;color:inherit;background:var(--base)}
+@media print{#copySeller,.seller-hint{display:none!important}}

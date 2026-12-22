@@ -38,6 +38,8 @@ with contextlib.redirect_stdout(buf):
 out=json.loads(buf.getvalue())
 assert set(out)=={'at','days'} and out['days']==m.days
 assert all(key.split('.')[0] in m.EVENTS for day in out['days'].values() for key in day)
+assert req('/events',b'qa:report.drift.techtools.fr')==200
+assert req('/events',b'qa:report.drift.freens.fr')==200
 assert req('/events',b'qa:report.drift.ignlab.fr')==200
 assert req('/events',b'qa:checked.press.nstools.en')==200
 assert not any('.dir_' in k for day in m.days.values() for k in day)
