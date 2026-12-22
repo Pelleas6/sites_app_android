@@ -60,7 +60,7 @@
   const locale = document.querySelector('meta[property="og:locale"]');
   const text = (fr, en) => root.lang === 'en' ? en : fr;
   const edition = url => {
-    const lang = forced();
+    const lang = valid(root.lang) ? root.lang : forced();
     if (valid(lang)) url.searchParams.set('lang', lang);
     return url;
   };
