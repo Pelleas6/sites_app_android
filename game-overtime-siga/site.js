@@ -1,32 +1,6 @@
 "use strict";
 const filmText = window.gameLanguage?.text ?? (fr => fr);
 
-const invite = document.getElementById("invitation");
-const copy = document.getElementById("copy-email");
-const feedback = invite.querySelector(".copy-feedback");
-const email = invite.querySelector(".address strong").textContent;
-for (const link of document.querySelectorAll("[data-request]")) {
-  // A mailto: link stays functional when JS or <dialog> is unavailable.
-  if (!invite.showModal) continue;
-  link.addEventListener("click", event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    feedback.textContent = "";
-    invite.showModal();
-  });
-}
-if (navigator.clipboard && navigator.clipboard.writeText) {
-  copy.hidden = false;
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      feedback.textContent = filmText("Adresse copiée.", "Email address copied.");
-    } catch {
-      feedback.textContent = filmText("Sélectionne l’adresse ci-dessus pour la copier.", "Select the email address above to copy it.");
-    }
-  });
-}
-
 (() => {
   const preview = document.getElementById("extrait");
   const loopButton = document.querySelector(".loop-switch");
