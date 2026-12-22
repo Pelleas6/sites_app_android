@@ -15,7 +15,7 @@
   const dialog = byId('alerte-dialog'), withdrawal = byId('retrait-zone');
   const form = byId('alerte-form'), email = byId('alerte-email'), marketing = byId('alerte-offres');
   const status = byId('alerte-statut'), again = byId('autre-alerte');
-  if (!location.pathname.replace(/index\.html$/,'').endsWith('/'+folder+'/')) {
+  if (!location.pathname.replace(/(?:index|en)\.html$/,'').endsWith('/'+folder+'/')) {
     if (status) status.textContent = tr('Cette page ne correspond pas à l’édition demandée. Contacte ovnis.app@gmail.com.', 'This page is for a different edition. Email ovnis.app@gmail.com for help.');
     return;
   }
@@ -82,6 +82,7 @@
         launch:'Préviens-moi par e-mail dès que Game OverTime – '+label+' sera disponible sur Google Play.',
         offers:choice?'Je souhaite aussi recevoir par e-mail les nouveautés et les offres d’OVNIS.APP pour '+label+'.':''
       });
+      document.dispatchEvent(new Event('got-alert-saved'));
       form.reset();
       form.hidden=true;
       status.className='ok';
@@ -107,6 +108,7 @@
       if(e.button!==0||e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return;
       e.preventDefault();
       if (dialog.open)return;
+      link.closest('dialog[open]')?.close();
       place.style.minHeight=place.offsetHeight+'px';
       zone.append(container);
       withdrawal.hidden=true;

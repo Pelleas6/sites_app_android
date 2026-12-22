@@ -102,3 +102,19 @@ l’adresse des pages pour les essais manuels sans collecte. Vérifier la naviga
 entre éditions, les deux QR et les liens de défi, deux bilans successifs, les
 liens Play et la désactivation dans deux onglets. Ne transmettre aucun message
 lors du contrôle des liens e-mail.
+
+## Game OverTime · Parcours de téléchargement
+
+- Les événements « cta_accueil », « cta_menu », « cta_mobile », « cta_console »,
+  « cta_demo », « cta_defi », « cta_faq » et « cta_android » ventilent les clics
+  par emplacement. Sur Pixel Rétro ces clics ouvrent le formulaire de sortie.
+  Ne pas les additionner aux clics boutique, qui restent mesurés séparément.
+- « video_complete » indique que la démo principale a atteint la fin. Le joueur
+  peut avoir avancé jusqu’au dernier chapitre. Les boucles sont exclues.
+- « alert_registered » compte une demande acceptée par le service de sortie.
+  Le compteur ignore l’adresse, le choix des offres et le contenu du formulaire.
+  Ce total ne dénombre ni des personnes uniques ni les messages délivrés.
+- Utiliser les champs « daily » et « windows » du rapport JSON privé. Comparer
+  les clics vers Play et les demandes acceptées pour 100 vues de chaque site,
+  à provenance comparable sur des semaines complètes. Vérifier les achats dans
+  Play Console. Un changement simultané des deux pages ne constitue pas un test A/B.

@@ -29,6 +29,7 @@ function showConsole(index) {
   document.getElementById("detail-copy").replaceChildren(...Array.from(data.children, (child) => child.cloneNode(true)));
   document.getElementById("next-console").hidden = consoles.filter(item => !item.hidden).length < 2;
   if (!consoleDialog.open) consoleDialog.showModal();
+  document.dispatchEvent(new CustomEvent("console-show", {detail: card.dataset.system}));
   consoleDialog.scrollTop = 0;
 }
 
@@ -64,7 +65,7 @@ function setupPlayCarousel(carousel) {
 
   // Un seul délai, réinitialisé après chaque navigation ou reprise.
   function canAdvance() {
-    return inView && !pressing && !document.hidden &&
+    return !matchMedia('(prefers-reduced-motion: reduce)').matches && inView && !pressing && !document.hidden &&
       !slides[current].hasAttribute("data-clip-paused") &&
       !document.querySelector("dialog[open]") && !carousel.querySelector(":focus-visible");
   }
@@ -267,6 +268,7 @@ function filterConsoles() {
   reset.hidden = !field.value;
   for (const card of consoles) card.hidden = !here.some(system => system.card === card);
   matches.replaceChildren();
+  document.dispatchEvent(new CustomEvent("console-filter", {detail: q && here.length === 1 && !elsewhere.length ? here[0].id : null}));
   otherEdition.hidden = false;
   if (!q) return;
   if (!results.length) {

@@ -15,7 +15,8 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 PAGES = ('nintendo', 'sega', 'sega-credits', 'anatomias')
-REPEAT = {'store_click', 'test_click', 'email_prepare', 'contact_click', 'quiz_result', 'quiz_store_click', 'video_open'}
+PLACES = {'cta_' + k for k in 'accueil android console defi demo faq menu mobile'.split()}
+REPEAT = PLACES | {'video_complete', 'alert_registered', 'store_click', 'test_click', 'email_prepare', 'contact_click', 'quiz_result', 'quiz_store_click', 'video_open'}
 EVENTS = {'view', 'google_play_click', 'engaged_10s', 'scroll_50', 'scroll_90'} | REPEAT
 SOURCES = {'instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook', 'direct', 'internal', 'other', 'android', 'ovnis-site'}
 MEDIA = ('paid', 'organic', 'share', 'qr', 'referral', 'video', 'social')
@@ -211,7 +212,9 @@ class Handler(BaseHTTPRequestHandler):
             seq = body.get('seq')
             if seq is not None and (event not in REPEAT or type(seq) is not int or not 1 <= seq <= 100000):
                 return self.respond(400)
-            if (event.startswith('quiz_') and page != 'anatomias') or (event == 'email_prepare' and page != 'sega'):
+            if (event.startswith('quiz_') and page != 'anatomias') or (event in ('email_prepare', 'alert_registered') and page != 'sega'):
+                return self.respond(400)
+            if (event in PLACES or event == 'video_complete') and page not in ('nintendo', 'sega'):
                 return self.respond(400)
             if source not in SOURCES:
                 source = 'other'

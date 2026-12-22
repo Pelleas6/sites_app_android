@@ -32,7 +32,11 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
   const loopButton = document.querySelector(".loop-switch");
   const bounds = preview.getBoundingClientRect();
   let visible = !("IntersectionObserver" in window) || (bounds.bottom > 0 && bounds.top < window.innerHeight);
-  let pausedByUser = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let pausedByUser = motion.matches || !!navigator.connection?.saveData;
+  motion.addEventListener?.('change', e => {
+    if (e.matches) { pausedByUser = true; syncLoop(); }
+  });
   let failed = false;
 
   function label(button, value) {

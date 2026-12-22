@@ -49,7 +49,11 @@
     const refreshMirror = canvas && mirror(clip, canvas);
     const frenchSize = [clip.width, clip.height];
     const poster = () => tr(clip.dataset.poster, clip.dataset.posterEn || clip.dataset.poster);
-    let pausedByUser = false;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let pausedByUser = motion.matches || !!navigator.connection?.saveData;
+    motion.addEventListener?.('change', e => {
+      if (e.matches) { pausedByUser = true; sync(); }
+    });
     let visible = !('IntersectionObserver' in window);
     let failed = false;
 
@@ -173,7 +177,7 @@
       nearby.disconnect();
       players.forEach(player => player.prepare());
     }, {rootMargin:'200px 0px'});
-    nearby.observe(panels[0].closest('.play-carousel'));
+    nearby.observe(panels[0].closest('section'));
   }
   const syncAll = () => players.forEach(player => player.sync());
   document.addEventListener('visibilitychange', syncAll);

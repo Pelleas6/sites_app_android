@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en" data-product="pixel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070e21">
+  <title data-fr="Émulateur Mega Drive et Dreamcast sur Android | Pixel Rétro">Mega Drive, Genesis and Dreamcast emulator for Android | Pixel Rétro</title>
+  <meta name="description" content="Play your Mega Drive, Game Gear, Master System, Saturn and Dreamcast games on Android. Watch the demo and get the Google Play link at launch." data-fr="Retrouve tes jeux Mega Drive, Game Gear, Master System, Saturn et Dreamcast sur Android. Regarde la démo et reçois le lien Google Play à la sortie.">
+  <link rel="canonical" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/en.html">
+  <link rel="alternate" hreflang="fr" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/?lang=fr">
+  <link rel="alternate" hreflang="en" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://pelleas6.github.io/sites_app_android/game-overtime-siga/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Game OverTime">
+  <meta property="og:title" content="Mega Drive, Genesis and Dreamcast emulator for Android | Pixel Rétro" data-fr="Émulateur Mega Drive et Dreamcast sur Android | Pixel Rétro">
+  <meta name="twitter:title" content="Mega Drive, Genesis and Dreamcast emulator for Android | Pixel Rétro" data-fr="Émulateur Mega Drive et Dreamcast sur Android | Pixel Rétro">
+  <meta property="og:description" content="Play your Mega Drive, Game Gear, Master System, Saturn and Dreamcast games on Android. Watch the demo and get the Google Play link at launch." data-fr="Retrouve tes jeux Mega Drive, Game Gear, Master System, Saturn et Dreamcast sur Android. Regarde la démo et reçois le lien Google Play à la sortie.">
+  <meta property="og:url" content="https://pelleas6.github.io/sites_app_android/game-overtime-siga/en.html">
+  <meta property="og:image" content="https://pelleas6.github.io/sites_app_android/game-overtime-siga/assets/partage-arcade.jpg">
+  <meta property="og:image:alt" content="Game OverTime’s blue pilot shows a retro racing game on a phone at sunset." data-fr="Le pilote bleu de Game OverTime présente une course rétro sur un téléphone, au coucher du soleil.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="../game-overtime/assets/jersey.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../game-overtime/assets/cartouche-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../arcade/base.css?v=2026122201">
+  <link rel="stylesheet" href="style.css?v=2026122201">
+  <link rel="stylesheet" href="../metrics/audience.css?v=2026122201">
+  <link rel="stylesheet" href="../arcade/defis.css?v=2026122201">
+  <link rel="stylesheet" href="../arcade/alertes.css?v=2026122201">
+  <link rel="stylesheet" href="../arcade/tactile.css?v=2026122201">
+  <link rel="stylesheet" href="../arcade/langue.css?v=2026122201">
+  <link rel="stylesheet" href="../arcade/parcours.css?v=2026122201">
+  <script>
+    document.documentElement.classList.add('language-pending');
+    function showPage() { document.documentElement.classList.remove('language-pending'); }
+    document.addEventListener('DOMContentLoaded', showPage, {once:true});
+    setTimeout(showPage, 2200);
+  </script>
+  <script src="../arcade/anglais.js?v=2026122201" defer></script>
+  <script src="../arcade/langue.js?v=2026122201" defer></script>
+  <script src="../arcade/ui.js?v=2026122201" defer></script>
+  <script src="site.js?v=2026122201" defer></script>
+  <script src="../arcade/tactile.js?v=2026122201" defer></script>
+  <script src="questions.js?v=2026122201" defer></script>
+  <script src="../arcade/jeux.js?v=2026122201" defer></script>
+  <script src="../arcade/defis.js?v=2026122201" defer></script>
+  <script src="../arcade/alertes.js?v=2026122201" defer></script>
+  <script src="../arcade/parcours.js?v=2026122201" defer></script>
+  <script src="../metrics/audience.js?v=2026122201" defer></script>
+</head>
+<body>
+  <a class="skip" href="#accueil">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
+      <nav class="nav-main" aria-label="Navigation principale"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#appli">Guide</a><a href="#faq">FAQ</a></nav>
+      <div class="nav-actions">
+        <div class="languages" role="group" aria-label="Langue du site" data-languages hidden>
+          <button type="button" data-language="fr" lang="fr" aria-label="Français" title="Français">FR</button>
+          <button type="button" data-language="en" lang="en" aria-label="English" title="English">EN</button>
+        </div>
+        <a class="android-link" data-store="menu" href="#android" data-alerte><i class="ico mail-icon" aria-hidden="true"></i><span class="alert-label">Alerte</span></a>
+        <details class="mobile-nav">
+          <summary aria-label="Menu de navigation"><i class="ico menu-icon" aria-hidden="true"></i></summary>
+          <nav aria-label="Menu mobile"><a href="#consoles">Consoles</a><a href="#salon">En jeu</a><a href="#defis" class="to-challenges" hidden><i class="ico alien-icon" aria-hidden="true"></i>Défis</a><a href="#appli">Guide</a><a href="#faq">FAQ</a><a href="#android" data-store="menu" data-alerte>Recevoir le lien à la sortie</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="accueil">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art">
+        <div class="hero-stage">
+          <img src="assets/pilote-1080.webp"
+            srcset="assets/pilote-720.webp 720w, assets/pilote-1080.webp 1080w, assets/pilote-1536.webp 1536w"
+            sizes="(max-width: 760px) min(100vw, 540px), (min-width: 1680px) 1030px, 62vw"
+            width="1536" height="1024" alt="Le pilote bleu de Game OverTime te tend son téléphone." fetchpriority="high">
+          <a class="hero-clip" href="assets/decouverte-pixel.mp4" data-href-en="assets/decouverte-pixel-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir Pixel Rétro en action, démo de 45 secondes">
+            <video id="extrait" muted loop playsinline preload="none" poster="assets/ecran-pixel.webp" src="assets/ecran-pixel.mp4" width="560" height="344" aria-hidden="true" tabindex="-1"></video>
+          </a>
+          <button type="button" class="loop-switch" aria-controls="extrait" aria-label="Lire l’aperçu animé" hidden></button>
+        </div>
+      </div>
+      <a class="defis-shortcut" href="#consoles"><i class="ico pad-icon" aria-hidden="true"></i>Voir les consoles<span aria-hidden="true">↓</span></a>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-tag"><i class="ico pad-icon" aria-hidden="true"></i> Pixel Rétro <span aria-hidden="true">/</span> 5 consoles</p>
+          <h1 id="hero-title">Tes années <span class="pixel hero-pixel">arcade.</span></h1>
+          <p class="hero-lead">De la Mega Drive à la Dreamcast, retrouve tes jeux sur Android. Place les touches sous tes pouces ou connecte ta manette.</p>
+          <p class="offer">Appli payante · Sans pub · Alerte gratuite</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#android" data-store="accueil" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Recevoir le lien à la sortie</a>
+            <a class="btn btn-outline watch-demo" href="assets/decouverte-pixel.mp4" data-href-en="assets/decouverte-pixel-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir la démo de Pixel Rétro, 45 secondes"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb">Voir la </span>démo · 45 s</span></a>
+          </div>
+          <p class="hero-note">Importe tes jeux. <a class="starter-link" href="#jeux">Un jeu de démonstration est inclus à la première installation.</a></p>
+        </div>
+      </div>
+    </section>
+    <div class="ribbon">
+      <ul class="wrap" aria-label="Les atouts de Game OverTime">
+        <li><i class="ico heart-icon" aria-hidden="true"></i>Sans publicité</li>
+        <li><i class="ico offline-icon" aria-hidden="true"></i>Hors connexion</li>
+        <li><i class="ico bluetooth-icon" aria-hidden="true"></i>Manette Bluetooth</li>
+        <li><i class="ico flag-icon" aria-hidden="true"></i>Sauvegardes</li>
+      </ul>
+    </div>
+    <section class="shelf section" id="consoles" aria-labelledby="shelf-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="shelf-title">Choisis ta <span class="pixel">console.</span></h2>
+            <p>Ouvre une fiche pour voir les formats et les commandes.</p>
+          </div>
+          <div id="finder" role="search" hidden>
+            <label for="filter">Rechercher une console ou une extension de fichier</label>
+            <input id="filter" type="search" placeholder="Console ou format (.chd)" autocomplete="off" spellcheck="false">
+            <button type="button" class="reset" aria-label="Effacer la recherche" hidden><i class="ico close-icon" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <p id="matches" role="status"></p>
+        <div id="selected-console" hidden></div>
+        <div class="console-shelf">
+          <details class="console-card coral" data-system="sms">
+            <summary>
+              <span class="console-art"><img src="assets/sms.webp" width="180" height="110" loading="lazy" alt=""></span>
+              <span class="console-label"><span class="console-family">Salon</span><strong>Master System</strong></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
+            </summary>
+            <div class="hardware-data"><p>Les premières grandes aventures en 8 bits, des sauts précis et cette dernière vie qui change tout.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.sms</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, 1, 2 et Start.</dd></div></dl></div>
+          </details>
+          <details class="console-card gold" data-system="md">
+            <summary>
+              <span class="console-art"><img src="assets/md.webp" width="180" height="110" loading="lazy" alt=""></span>
+              <span class="console-label"><span class="console-family">Salon</span><strong>Mega Drive</strong></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
+            </summary>
+            <div class="hardware-data"><p>Du rythme, de la vitesse et des parties que l’on n’oublie pas. Retrouve l’ambiance 16 bits de ton enfance.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.md</code> <code>.gen</code> <code>.smd</code> <code>.bin (en-tête SEGA)</code></dd></div><div><dt>Commandes</dt><dd>Croix, A, B, C, X, Y, Z, Mode et Start.</dd></div></dl></div>
+          </details>
+          <details class="console-card aqua" data-system="gg">
+            <summary>
+              <span class="console-art"><img src="assets/gg.webp" width="180" height="110" loading="lazy" alt=""></span>
+              <span class="console-label"><span class="console-family">Portable</span><strong>Game Gear</strong></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
+            </summary>
+            <div class="hardware-data"><p>La couleur dans la poche. Retrouve les commandes et les jeux de cette console portable.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gg</code></dd></div><div><dt>Commandes</dt><dd>Croix directionnelle, 1, 2 et Start.</dd></div></dl></div>
+          </details>
+          <details class="console-card violet" data-system="sat">
+            <summary>
+              <span class="console-art"><img src="assets/sat.webp" width="180" height="110" loading="lazy" alt=""></span>
+              <span class="console-label"><span class="console-family">Salon</span><strong>Sega Saturn</strong></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
+            </summary>
+            <div class="hardware-data"><p>Le passage aux disques, les salles d’arcade et les premières aventures en 3D.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.iso</code> <code>.cue avec pistes</code> <code>.chd</code></dd></div><div><dt>Commandes</dt><dd>Croix, A, B, C, X, Y, Z, L, R et Start.</dd></div></dl></div>
+          </details>
+          <details class="console-card rose" data-system="dc">
+            <summary>
+              <span class="console-art"><img src="assets/dc.webp" width="180" height="110" loading="lazy" alt=""></span>
+              <span class="console-label"><span class="console-family">Salon</span><strong>Dreamcast</strong></span>
+              <span class="card-plus" aria-hidden="true"><i class="ico plus-icon"></i></span>
+            </summary>
+            <div class="hardware-data"><p>Une nouvelle génération de jeux et de sensations d’arcade. La résolution est réglable avant le lancement.</p><dl><div><dt>Fichiers de jeu</dt><dd><code>.gdi avec pistes</code> <code>.cdi</code> <code>.cue avec pistes</code> <code>.chd</code></dd></div><div><dt>Commandes</dt><dd>Stick, croix, A, B, X, Y, gâchettes et Start.</dd></div></dl></div>
+          </details>
+        </div>
+      </div>
+      <p class="other-edition">Tu cherches une autre console ? <a href="../game-overtime/#consoles">Game Boy, Super NES et 6 autres consoles <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="preview-strip wrap" aria-labelledby="preview-title" id="demo">
+      <div class="preview-copy">
+        <h2 id="preview-title">Ta collection, <span class="pixel">à portée de main.</span></h2>
+        <p>Un dossier suffit. Retrouve tes jeux par leur jaquette et relance ta dernière partie.</p>
+        <a class="btn btn-outline watch-demo" href="assets/decouverte-pixel.mp4" data-href-en="assets/decouverte-pixel-en.mp4?v=2" data-film aria-haspopup="dialog" aria-label="Voir la démo de Pixel Rétro, 45 secondes"><i class="ico play-icon" aria-hidden="true"></i><span><span class="watch-verb">Voir la </span>démo · 45 s</span></a>
+        
+      </div>
+      <div class="snapshots">
+          <a href="assets/guide-add.webp" data-href-en="assets/guide-add-en.webp" data-lightbox="Ajoute ton dossier">
+            <img src="assets/guide-add.webp" data-src-en="assets/guide-add-en.webp" loading="lazy" decoding="async" alt="">
+            <span><b aria-hidden="true">01</b> Ajoute ton dossier</span>
+          </a>
+          <a href="assets/guide-covers.webp" data-href-en="assets/guide-covers-en.webp" data-lightbox="Choisis ta jaquette">
+            <img src="assets/guide-covers.webp" data-src-en="assets/guide-covers-en.webp" loading="lazy" decoding="async" alt="">
+            <span><b aria-hidden="true">02</b> Choisis ta jaquette</span>
+          </a>
+          <a href="assets/guide-resume-fr.webp" data-href-en="assets/guide-resume-en.webp" data-lightbox="Reprends ta partie">
+            <img src="assets/guide-resume-fr.webp" data-src-en="assets/guide-resume-en.webp" loading="lazy" decoding="async" alt="">
+            <span><b aria-hidden="true">03</b> Reprends ta partie</span>
+          </a>
+      </div>
+    </section>
+    <section class="living section" id="salon" aria-label="Les façons de jouer">
+      <div class="wrap tv-showcase">
+        <article class="feature-slide" id="tv-panel" data-label="Télé">
+          <figure class="tactile-demo scene-tv" aria-label="Extrait de jeu · Game Gear · Mega Man">
+            <button type="button" class="tactile-stage" aria-label="Agrandir le téléphone · Game Gear · Mega Man" aria-description="La même partie de Mega Man défile sur les deux écrans. La croix et les boutons de la Game Gear restent sur le téléphone." disabled>
+              <span class="tactile-phone">
+                <video id="tv-video" width="1404" height="648" muted loop playsinline preload="none" data-poster="assets/tele-gg.webp" aria-label="La même partie de Mega Man défile sur les deux écrans. La croix et les boutons de la Game Gear restent sur le téléphone."></video>
+              </span>
+              <span class="tv-display" aria-hidden="true"><canvas width="784" height="588" data-crop="324 24 784 588"></canvas></span>
+            </button>
+            <figcaption>
+              <span class="tactile-meta"><i class="ico tv-icon" aria-hidden="true"></i><strong>Game Gear</strong> · Mise en situation</span>
+              <button type="button" class="tactile-toggle" aria-controls="tv-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+            </figcaption>
+          </figure>
+          <div class="feature-copy">
+            <h2>Le jeu sur la <span class="pixel accent-peach">télé.</span></h2>
+            <p>Ouvre <strong>Réglages → Jouer sur la télé</strong>. Avec un second écran compatible, tu suis Mega Man sur la télé et tu gardes la Game Gear sous les pouces.</p>
+            <p>En recopie d’écran, la télé affiche aussi les touches du téléphone.</p>
+          </div>
+          <a class="text-link" href="assets/tele-gg.mp4" data-tactile="Game Gear · Mega Man">Agrandir le téléphone <i class="ico zoom-icon" aria-hidden="true"></i></a>
+        </article>
+      </div>
+      <div class="wrap play-carousel">
+        <div class="feature-picker" role="tablist" aria-label="Choisir une fonctionnalité" hidden></div>
+
+        <article class="feature-slide" id="hand-panel" data-label="Tactile">
+          <figure class="tactile-demo scene-hand" aria-label="Extrait de jeu · Game Gear · Mega Man">
+            <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Game Gear · Mega Man" aria-description="Mega Man tire puis avance dans une galerie. Les commandes de la Game Gear restent visibles de chaque côté sur le téléphone." disabled>
+              <span class="tactile-phone">
+                <video id="tactile-video" width="1404" height="648" muted loop playsinline preload="none" poster="assets/tactile-game-gear.webp" aria-label="Mega Man tire puis avance dans une galerie. Les commandes de la Game Gear restent visibles de chaque côté sur le téléphone."></video>
+              </span>
+            </button>
+            <figcaption>
+              <span class="tactile-meta"><i class="ico pocket-icon" aria-hidden="true"></i><strong>Game Gear</strong> · Mega Man</span>
+              <button type="button" class="tactile-toggle" aria-controls="tactile-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+            </figcaption>
+          </figure>
+          <div class="feature-copy">
+            <h2>Joue du bout <span class="pixel accent-peach">des doigts.</span></h2>
+            <p>Sur <strong>Game Gear</strong>, tu diriges Mega Man avec la croix à gauche. À droite, les boutons <strong>1</strong> et <strong>2</strong> te permettent de sauter et de tirer.</p>
+            <p>En portrait ou en paysage, chaque console garde ses propres commandes.</p>
+          </div>
+          <a class="text-link" href="assets/tactile-game-gear.mp4" data-tactile="Game Gear · Mega Man">Agrandir l’extrait <i class="ico zoom-icon" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="feature-slide" id="bluetooth-panel" data-label="Bluetooth">
+          <figure class="tactile-demo scene-pad" aria-label="Extrait de jeu · Mega Drive · Streets of Rage 2">
+            <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+              <defs>
+                <clipPath id="pad-shape" clipPathUnits="objectBoundingBox">
+                  <path transform="scale(0.001041666667 0.001851851852)" d="M129 450 Q122 395 181 218 Q190 169 220 141 Q222 113 246 89 Q254 61 327 67 Q343 65 355 96 L388 117 L603 97 Q613 68 636 48 Q644 24 697 28 Q724 27 733 54 L755 81 Q831 122 815 215 Q850 406 806 452 Q750 498 697 433 L655 355 Q599 385 545 342 L499 347 Q445 426 366 364 Q353 361 335 392 Q244 540 192 527 Q137 522 129 450Z"/>
+                </clipPath>
+              </defs>
+            </svg>
+            <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Mega Drive · Streets of Rage 2" aria-description="Le curseur passe d’un personnage à l’autre dans Streets of Rage 2. Une manette Bluetooth est illustrée devant le téléphone." disabled>
+              <span class="tactile-phone">
+                <video id="bluetooth-video" width="940" height="720" muted loop playsinline preload="none" data-poster="assets/manette-md.webp" aria-label="Le curseur passe d’un personnage à l’autre dans Streets of Rage 2. Une manette Bluetooth est illustrée devant le téléphone."></video>
+              </span>
+              <span class="tactile-accessory" aria-hidden="true"><img src="assets/manette-siga.svg" alt="" loading="lazy" width="960" height="540"></span>
+            </button>
+            <figcaption>
+              <span class="tactile-meta"><i class="ico bluetooth-icon" aria-hidden="true"></i><strong>Mega Drive</strong> · Mise en situation</span>
+              <button type="button" class="tactile-toggle" aria-controls="bluetooth-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+            </figcaption>
+          </figure>
+          <div class="feature-copy">
+            <h2>Ta manette <span class="pixel accent-peach">Bluetooth.</span></h2>
+            <p>Axel, Blaze ou Skate&nbsp;? Choisis ton personnage à la croix, puis lance la partie. Pour associer ta manette au téléphone, ouvre <strong>Réglages → Manette Bluetooth</strong>.</p>
+            <p>Si la manette se déconnecte, le jeu se met en pause.</p>
+          </div>
+          <a class="text-link" href="assets/manette-md.mp4" data-tactile="Mega Drive · Streets of Rage 2">Agrandir l’extrait <i class="ico zoom-icon" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="feature-slide" id="fullscreen-panel" data-label="Plein écran">
+          <figure class="tactile-demo scene-full" aria-label="Extrait de jeu · Mega Drive · Streets of Rage 2">
+            <button type="button" class="tactile-stage" aria-label="Agrandir l’extrait · Mega Drive · Streets of Rage 2" aria-description="Skate se bat dans la rue. L’image de la Mega Drive reste centrée sur le téléphone, sans touches tactiles." disabled>
+              <span class="tactile-phone">
+                <video id="fullscreen-video" width="940" height="720" muted loop playsinline preload="none" data-poster="assets/plein-ecran-md.webp" aria-label="Skate se bat dans la rue. L’image de la Mega Drive reste centrée sur le téléphone, sans touches tactiles."></video>
+              </span>
+            </button>
+            <figcaption>
+              <span class="tactile-meta"><i class="ico pocket-icon" aria-hidden="true"></i><strong>Mega Drive</strong> · Streets of Rage 2</span>
+              <button type="button" class="tactile-toggle" aria-controls="fullscreen-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+            </figcaption>
+          </figure>
+          <div class="feature-copy">
+            <h2>Ton téléphone en <span class="pixel accent-peach">plein écran.</span></h2>
+            <p>Quand tu connectes ta manette, <strong>Plein écran automatique</strong> masque les touches tactiles. Le jeu prend toute la hauteur du téléphone et garde les proportions de la Mega Drive.</p>
+            <p>Pour retrouver les commandes tactiles, ouvre le menu de pause.</p>
+          </div>
+          <a class="text-link" href="assets/plein-ecran-md.mp4" data-tactile="Mega Drive · Streets of Rage 2">Agrandir l’extrait <i class="ico zoom-icon" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="feature-slide" id="editor-panel" data-label="Boutons">
+          <figure class="tactile-demo scene-edit" aria-label="Éditeur de commandes · Game Gear">
+            <button type="button" class="tactile-stage" aria-label="Agrandir l’éditeur · Game Gear · Réglage des touches" aria-description="Dans l’éditeur Game Gear, la croix change de taille et le bouton 2 se déplace sur la droite du téléphone." disabled>
+              <span class="tactile-phone">
+                <video id="editor-video" width="1404" height="648" muted loop playsinline preload="none" data-poster="assets/editeur-gg.webp" data-poster-en="assets/editeur-gg-en.webp" data-size-en="960 540" aria-label="Dans l’éditeur Game Gear, la croix change de taille et le bouton 2 se déplace sur la droite du téléphone."></video>
+              </span>
+            </button>
+            <figcaption>
+              <span class="tactile-meta"><i class="ico pad-icon" aria-hidden="true"></i><strong>Game Gear</strong> · Réglage des touches</span>
+              <button type="button" class="tactile-toggle" aria-controls="editor-video" hidden><i aria-hidden="true"></i><span>Lire</span></button>
+            </figcaption>
+          </figure>
+          <div class="feature-copy">
+            <h2>Les boutons sous <span class="pixel accent-peach">tes pouces.</span></h2>
+            <p>Dans <strong>Thèmes → Commandes tactiles</strong>, choisis la Game Gear. Fais glisser le bouton <strong>2</strong> sous ton pouce, puis ajuste la taille de la croix avec les touches − et +.</p>
+            <p>Enregistre ta disposition. Tu peux régler séparément le portrait et le paysage.</p>
+          </div>
+          <a class="text-link" href="assets/editeur-gg.mp4" data-href-en="assets/editeur-gg-en.mp4" data-tactile="Game Gear · Réglage des touches">Agrandir l’éditeur <i class="ico zoom-icon" aria-hidden="true"></i></a>
+        </article>
+
+
+        <div class="feature-arrows" role="group" aria-label="Parcourir les fonctionnalités" hidden>
+          <button class="feature-prev" type="button" aria-label="Fonctionnalité précédente"></button>
+          <button class="feature-next" type="button" aria-label="Fonctionnalité suivante"></button>
+        </div>
+        <span class="feature-status" aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </section>
+
+    <section class="android-section" id="android" aria-labelledby="android-title">
+      <div class="wrap">
+        <div class="android-panel">
+          <div class="android-copy">
+            <h2 id="android-title">Le lien dès la <span class="pixel">sortie.</span></h2>
+            <div id="alerte-place">
+              <div id="alerte-contenu" data-edition="pixel-retro">
+                <form id="alerte-form" method="post" aria-labelledby="alerte-but" hidden>
+                  <p id="alerte-but">Préviens-moi par e-mail dès que <strong>Game OverTime – Pixel Rétro</strong> sera disponible sur Google Play.</p>
+                  <label for="alerte-email">Ton adresse e-mail</label>
+                  <input id="alerte-email" type="email" placeholder="toi@exemple.fr" maxlength="254" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="alerte-but">
+                  <label class="alerte-choix"><input id="alerte-offres" type="checkbox" autocomplete="off"><span>Je souhaite aussi recevoir par e-mail les nouveautés et les offres d’OVNIS.APP pour Pixel Rétro.</span></label>
+                  <button class="btn btn-primary" type="submit"><i class="ico mail-icon" aria-hidden="true"></i>Activer mon alerte</button>
+                </form>
+                <noscript>Active JavaScript pour t’inscrire ou <a href="mailto:ovnis.app@gmail.com?subject=Alerte%20Pixel%20R%C3%A9tro" data-href-en="mailto:ovnis.app@gmail.com?subject=Launch%20alert%20for%20Pixel%20R%C3%A9tro">contacte l’équipe</a>.</noscript>
+                <div id="alerte-statut" role="status" aria-live="polite" tabindex="-1"></div>
+                <button id="autre-alerte" type="button" hidden>Inscrire une autre adresse</button>
+                <details id="alerte-donnees">
+                  <summary>Ton adresse et tes choix</summary>
+                  <p>OVNIS.APP t’écrit uniquement pour Pixel Rétro. Ton alerte prend fin dès qu’on t’envoie le lien Google Play.</p>
+                  <p>Les nouveautés et les offres sont en option. On garde ton adresse au maximum 365 jours par liste.</p>
+                  <p>Tu peux te désinscrire depuis chaque e-mail. Pour consulter, corriger ou supprimer tes données, écris-nous à <a href="mailto:ovnis.app@gmail.com?subject=Mes%20donn%C3%A9es%20%E2%80%93%20Pixel%20R%C3%A9tro" data-href-en="mailto:ovnis.app@gmail.com?subject=My%20data%20%E2%80%93%20Pixel%20R%C3%A9tro">ovnis.app@gmail.com</a>.</p>
+                </details>
+              </div>
+            </div>
+            <div class="test-access"><a href="#aide-play" data-help>Accès testeurs</a></div>
+          </div>
+          <img class="salon-art" fetchpriority="low" loading="lazy" src="../arcade/salon.webp" width="960" height="640" alt="Les deux pilotes OVNI jouent côte à côte dans le salon.">
+          <figure class="phone-qr"><img loading="lazy" src="assets/mobile.png" data-qr="assets/mobile-qr.png" width="135" height="135" alt="Code QR vers la section Android de cette page"><figcaption>Continuer sur mobile</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="defis wrap" id="defis" data-edition="turbo" aria-labelledby="defis-title" hidden>
+      <div class="section-head">
+        <h2 id="defis-title">À toi de <span class="pixel">jouer.</span></h2>
+        <p>Parcours variés et quiz du jour, sans installation.</p>
+      </div>
+      <div class="cartridges">
+          <button type="button" class="cartridge" data-launch="turbo" aria-haspopup="dialog">
+            <img src="../arcade/turbo-680.webp" srcset="../arcade/turbo-680.webp 680w, ../arcade/turbo-1120.webp 1120w"
+              sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
+            <span class="game-tag">Mini-jeu · 40 s</span>
+            <strong class="pixel">Turbo Azur</strong>
+            <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Jouer</span></span>
+          </button>
+          <button type="button" class="cartridge" data-launch="quiz" aria-haspopup="dialog">
+            <img src="../arcade/quiz-680.webp" srcset="../arcade/quiz-680.webp 680w, ../arcade/quiz-1120.webp 1120w"
+              sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
+            <span class="game-tag">5 questions</span>
+            <strong class="pixel">Quiz rétro</strong>
+            <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Lancer le quiz</span></span>
+          </button>
+      </div>
+    </section>
+    <section class="manual section" id="appli" aria-labelledby="manual-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="manual-title">Ta première <span class="pixel accent-cyan">partie.</span></h2>
+          <p>Touche une jaquette pour jouer. Reprends ta partie quand tu veux.</p>
+        </div>
+        <div class="manual-layout">
+          <div class="guide-choices">
+            <details name="guide" class="guide-entry" data-guide="importer" data-art="assets/importer-siga.svg" data-art-alt="Cartouches rétro dans un coffret aux reflets cuivrés." open>
+              <summary><i class="ico cart-icon" aria-hidden="true"></i><span>Ajoute tes propres jeux</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p>Dans <strong>Ajouter</strong>, touche « Rechercher mes jeux », ouvre un fichier ou choisis un dossier. Pour un jeu sur disque au format CUE ou GDI, garde toutes les pistes dans le même dossier que le fichier principal.</p><a href="assets/guide-add.webp" data-href-en="assets/guide-add-en.webp" data-lightbox="Ajouter un jeu · Capture de l’application">Voir l’écran d’ajout</a></div>
+            </details>
+            <details name="guide" class="guide-entry" data-guide="consoles" data-art="assets/collection-siga.svg" data-art-alt="Master System, Mega Drive, Game Gear, Saturn et Dreamcast côte à côte.">
+              <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Choisis ta console</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p>Dans Consoles, retrouve ta collection classée par machine. Sélectionne un jeu compatible pour lancer la partie.</p><a href="assets/guide-consoles.webp" data-href-en="assets/guide-consoles-en.webp" data-lightbox="Les consoles · Capture de l’application">Voir l’écran des consoles</a></div>
+            </details>
+            <details name="guide" class="guide-entry" data-guide="jaquettes" data-art="assets/jaquettes-siga.svg" data-art-alt="Trois jaquettes rétro sur un fond cuivré.">
+              <summary><i class="ico box-icon" aria-hidden="true"></i><span>Choisis ta jaquette</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p>Dans Jaquettes, recherche la couverture de ton jeu, vérifie le titre et l’édition, puis applique l’image. Elle reste sur ton téléphone.</p><a href="assets/guide-covers.webp" data-href-en="assets/guide-covers-en.webp" data-lightbox="Choisir une jaquette · Capture de l’application">Voir l’écran des jaquettes</a></div>
+            </details>
+            <details name="guide" class="guide-entry" data-guide="reprendre" data-art="assets/reprendre-siga.svg" data-art-alt="Une cartouche flotte au-dessus d’un point de sauvegarde près d’un drapeau à damier.">
+              <summary><i class="ico flag-icon" aria-hidden="true"></i><span>Reprends ta partie</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p>Retrouve ton dernier jeu dès l’accueil. Dans Bibliothèque → Gérer → Sauvegardes, exporte, importe ou supprime ta progression.</p><a href="assets/guide-resume-fr.webp" data-href-en="assets/guide-resume-en.webp" data-lightbox="Bibliothèque · Capture de l’application">Voir la bibliothèque</a></div>
+            </details>
+            <details name="guide" class="guide-entry" data-guide="commandes" data-art="assets/commandes-siga.svg" data-art-alt="Les touches de la Mega Drive autour du jeu avec un bouton en surbrillance.">
+              <summary><i class="ico pad-icon" aria-hidden="true"></i><span>Personnalise tes commandes</span><i class="fold-sign" aria-hidden="true"></i></summary>
+              <div class="guide-text"><p>Dans Thèmes → Commandes tactiles, adapte la taille et la position des touches à tes pouces. Enregistre une disposition par console.</p><a href="assets/guide-controls.webp" data-href-en="assets/guide-controls-en.webp" data-lightbox="Commandes tactiles · Capture de l’application">Voir l’éditeur de commandes</a></div>
+            </details>
+          </div>
+          <a class="guide-art" id="guide-art" href="assets/importer-siga.svg" data-lightbox="Ajoute tes propres jeux" aria-label="Agrandir la fiche illustrée sur l’importation des jeux">
+            <img id="guide-picture" src="assets/importer-siga.svg" width="900" height="549" loading="lazy" alt="Cartouches rétro dans un coffret aux reflets cuivrés.">
+            <span class="enlarge"><i class="ico zoom-icon" aria-hidden="true"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-title">Avant de <span class="pixel">jouer.</span></h2>
+          <a class="contact-link" href="mailto:ovnis.app@gmail.com"><i class="ico mail-icon" aria-hidden="true"></i>Contacter l’équipe</a>
+        </div>
+        <div class="questions">
+          <details id="aide-play">
+            <summary>Accès testeurs<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>L’alerte de sortie et le test sont indépendants. Si tu as déjà reçu ton invitation, ouvre le <a href="https://play.google.com/apps/testing/app.gameovertime.sega">lien du test sur Google Play</a> avec le compte concerné.</p><p>Tu n’as pas reçu d’invitation ? <a href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-href-en="mailto:ovnis.app@gmail.com?subject=Test%20request%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Hello%2C%0A%0AI%E2%80%99d%20like%20to%20try%20Game%20OverTime%20for%20Mega%20Drive%2C%20Game%20Gear%20and%20Dreamcast%20on%20Android.%20How%20can%20I%20join%20the%20test%3F%0A%0AThanks%21" data-request>Demande à rejoindre le test</a>. L’équipe pourra te préciser les modalités d’accès.</p></div>
+          </details>
+          <details>
+            <summary>Comment fonctionne l’alerte par e-mail ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div>
+              <p>Un e-mail avec le lien Google Play dès la sortie de <strong>Pixel Rétro</strong>. Tu reçois aussi les nouveautés et les offres si tu coches la case du <a href="#android" data-store="faq" data-alerte>formulaire d’alerte</a>.</p>
+              <p>Chaque application a sa propre liste. Tu peux te désinscrire depuis chaque e-mail ou nous écrire à <a href="mailto:ovnis.app@gmail.com?subject=Retrait%20Pixel%20R%C3%A9tro" data-href-en="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%20Pixel%20R%C3%A9tro">ovnis.app@gmail.com</a>.</p>
+              <p>Tu peux aussi adresser une réclamation à l’autorité de protection des données de ton pays.</p>
+            </div>
+          </details>
+          <details id="jeux">
+            <summary>Un jeu est-il inclus ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div class="starter-game">
+              <a class="starter-cover" href="../arcade/ziri-nova.jpg" data-lightbox="Ziri Nova · Jaquette du jeu" aria-label="Agrandir la jaquette de Ziri Nova">
+                <img src="../arcade/ziri-nova.jpg" alt="Ziri Nova, un petit pilote vert dans sa soucoupe parmi les étoiles." width="480" height="600" loading="lazy">
+                <i class="ico zoom-icon" aria-hidden="true"></i>
+              </a>
+              <div class="starter-title">
+                <h3 class="pixel">Ziri Nova</h3>
+                <span>Master System · 5 zones</span>
+              </div>
+              <div class="starter-text">
+                <p><strong>Oui, Ziri Nova est déjà dans l’appli.</strong> Dans ta bibliothèque, touche sa jaquette pour jouer sans Internet.</p>
+                <p>Pilote ta soucoupe, évite les météorites et attrape 40 étoiles.</p>
+                <p>Tu peux aussi importer tes propres jeux. <a href="#consoles">Voir les formats acceptés</a></p>
+              </div>
+            </div>
+          </details>
+          <details id="telephone">
+            <summary>Mon téléphone est-il compatible ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Game OverTime nécessite Android 8 ou une version plus récente. La fluidité dépend du téléphone et du jeu, en particulier pour la Saturn et la Dreamcast.</p></div>
+          </details>
+          <details id="manette">
+            <summary>Faut-il une manette ou une connexion ?<i class="fold-sign" aria-hidden="true"></i></summary>
+            <div><p>Tu peux jouer hors ligne avec les touches à l’écran. La manette Bluetooth est facultative. Internet sert à rechercher d’autres jaquettes.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-action" hidden><a class="btn btn-primary" href="#android" data-store="mobile" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Recevoir le lien à la sortie</a></div>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="wordmark" href="#accueil" aria-label="Game OverTime, accueil"><img src="assets/badge.webp" width="46" height="46" alt=""><span>Game Over<span>Time</span></span></a>
+        <nav aria-label="Liens utiles"><a href="https://pelleas6.github.io/Confidentialite/game-overtime-siga/">Confidentialité</a><a href="credits.html">Crédits visuels</a><a href="mailto:ovnis.app@gmail.com">Assistance</a><a href="../game-overtime/">Voir 8 Consoles</a></nav>
+      </div>
+      <p>Game OverTime est un émulateur indépendant, non affilié à SEGA ni approuvé par SEGA. Les jeux présentés dans la démo viennent d’une collection personnelle. Seul Ziri Nova est inclus. Les défis sont propres au site. Pour ajouter tes jeux, utilise des fichiers compatibles obtenus légalement.</p>
+    </div>
+  </footer>
+
+  <dialog id="invitation" class="modal request-dialog" aria-labelledby="request-title">
+    <div class="media-head"><h2 id="request-title">Rejoindre le test Android</h2><button class="close-modal" data-dismiss type="button" aria-label="Fermer"><i class="ico close-icon" aria-hidden="true"></i></button></div>
+    <div class="request-body">
+      <p>Envoie ta demande à l’équipe pour tester l’édition Mega Drive et Dreamcast. Utilise le compte Google Play que tu souhaites associer au test.</p>
+      <a class="btn btn-primary" href="mailto:ovnis.app@gmail.com?subject=Demande%20de%20test%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20tester%20Game%20OverTime%20pour%20Mega%20Drive%2C%20Game%20Gear%20et%20Dreamcast%20sur%20Android.%20Pouvez-vous%20m%E2%80%99indiquer%20comment%20rejoindre%20le%20test%C2%A0%3F%0A%0AMerci%C2%A0%21" data-href-en="mailto:ovnis.app@gmail.com?subject=Test%20request%20%E2%80%93%20Game%20OverTime%20%E2%80%93%20Pixel%20R%C3%A9tro&amp;body=Hello%2C%0A%0AI%E2%80%99d%20like%20to%20try%20Game%20OverTime%20for%20Mega%20Drive%2C%20Game%20Gear%20and%20Dreamcast%20on%20Android.%20How%20can%20I%20join%20the%20test%3F%0A%0AThanks%21"><i class="ico mail-icon" aria-hidden="true"></i>Préparer mon e-mail</a>
+      <p>Tu peux aussi écrire à</p>
+      <div class="address"><strong>ovnis.app@gmail.com</strong><button type="button" id="copy-email" hidden>Copier</button></div>
+      <span class="copy-feedback" role="status"></span>
+      <a class="contact-link" href="https://play.google.com/apps/testing/app.gameovertime.sega">Déjà invité ? Ouvrir Google Play</a>
+    </div>
+  </dialog>
+
+
+  <dialog class="modal arcade-window" id="playroom" aria-labelledby="arcade-title">
+    <div class="machine-head">
+      <h2 id="arcade-title" tabindex="-1">Turbo Azur</h2>
+      <button type="button" class="arc-key" id="arc-audio" aria-pressed="false">Son <span>OFF</span></button>
+      <button type="button" class="arc-key" id="pause" hidden>Pause</button>
+      <button type="button" class="close-modal" aria-label="Fermer le défi" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button>
+    </div>
+    <div id="play-game" hidden>
+      <div class="hud">
+        <span id="lives" role="img" aria-label="3 vies"><i></i><i></i><i></i></span>
+        <span id="pace" role="meter" aria-label="Vitesse" aria-valuemin="1" aria-valuemax="2.2" aria-valuenow="1.0" data-gear="1">×1,0</span>
+        <strong class="pixel" id="points">0 pts</strong>
+        <span id="remaining">40 s</span>
+      </div>
+      <div class="machine-screen">
+        <canvas id="scene" width="384" height="208" aria-label="Mini-jeu Turbo Azur" aria-describedby="rules"></canvas>
+        <div id="pause-overlay" hidden>
+          <strong class="pixel" id="ready">En pause</strong>
+          <button type="button" class="btn btn-primary" id="unpause">Reprendre</button>
+        </div>
+      </div>
+      <div class="game-controls"><button type="button" data-do="left"><span aria-hidden="true">←</span> Gauche</button><button type="button" data-do="right">Droite <span aria-hidden="true">→</span></button></div>
+      <p id="rules">Suis les étoiles et évite les voitures et les cônes. Un appui par voie.<small>Flèches gauche et droite · P pour la pause</small></p>
+    </div>
+    <div id="play-quiz" hidden>
+      <div class="round-info"><span id="round-no"></span><span id="total-correct"></span></div>
+      <div class="round-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="clue"><img id="clue-image" alt=""><span class="pixel" id="clue-sign" aria-hidden="true"></span></div>
+      <h3 id="prompt" tabindex="-1"></h3>
+      <div id="options" role="group" aria-labelledby="prompt"></div>
+      <div id="solution" hidden>
+        <p tabindex="-1" id="explanation"></p>
+        <button type="button" class="btn btn-primary" id="advance"></button>
+      </div>
+    </div>
+    <div id="scorecard" hidden>
+      <div class="results-banner">
+        <img id="results-art" alt="" width="680" height="340">
+        <p class="game-tag" id="award"></p>
+        <h3 class="pixel" tabindex="-1" id="final-score"></h3>
+      </div>
+      <p id="best"></p>
+      <div class="result-actions">
+        <button type="button" class="btn btn-outline" id="replay">Rejouer</button>
+        <button type="button" class="btn btn-outline" id="switch-mode"></button>
+        <button type="button" class="linkish" id="challenge">Défier un ami</button>
+        <button type="button" class="linkish" id="review" aria-controls="mistakes" aria-expanded="false" hidden>Mes erreurs</button>
+        <button type="button" class="linkish" id="same-track" hidden>Même parcours</button>
+        <div id="mistakes" hidden></div>
+        <span id="sent" role="status"></span>
+        <input id="share-copy" readonly hidden aria-label="Copier le défi">
+      </div>
+      <div class="result-android">
+        <p>Game OverTime · Pixel Rétro</p>
+        <a class="btn btn-primary" href="#android" data-store="defi" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Recevoir le lien à la sortie</a>
+        <a href="../game-overtime/#defis" id="other-game">Découvrir Saut orbital <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="console-dialog" class="modal hardware-dialog" aria-labelledby="console-title">
+    <div class="modal-tools"><button class="close-modal" type="button" aria-label="Fermer la fiche console" data-dismiss><i class="ico close-icon" aria-hidden="true"></i></button></div>
+    <div class="hardware-top"><img id="detail-image" alt="" width="260" height="175"><div><p id="detail-family" class="detail-family"></p><h2 id="console-title"></h2></div></div>
+    <div id="detail-copy"></div>
+    <div class="console-pagination"><a class="btn btn-primary" href="#android" data-store="console" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Recevoir le lien à la sortie</a><button id="next-console" class="btn btn-outline" type="button">Console suivante</button></div>
+  </dialog>
+
+  <dialog id="media-dialog" class="modal media-dialog" aria-labelledby="media-title">
+    <div class="media-head"><h2 id="media-title"></h2><button class="close-modal" data-dismiss type="button" aria-label="Fermer l’aperçu"><i class="ico close-icon" aria-hidden="true"></i></button></div>
+    <div id="film-stage">
+      <div id="media-content"></div>
+      <div id="film-bar" role="group" aria-label="Lecture de la démo" hidden>
+        <button type="button" id="film-toggle" aria-label="Lire la démo"></button>
+        <span id="film-time" aria-hidden="true">0:00</span>
+        <input type="range" id="film-seek" aria-label="Position dans la vidéo" value="0" min="0" max="45" step="0.1">
+        <span aria-hidden="true">0:45</span>
+        <button type="button" id="film-volume" aria-label="Couper le son">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+            <path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+            <path class="mute" d="m15 9 6 6m-6 0 6-6"/>
+          </svg>
+        </button>
+        <button type="button" id="film-screen" aria-label="Passer en plein écran">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+            <path class="contract" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
+          </svg>
+        </button>
+      </div>
+      <div class="film-action"><a class="btn btn-primary" href="#android" data-store="demo" data-alerte><i class="ico mail-icon" aria-hidden="true"></i>Recevoir le lien à la sortie</a></div>
+    </div>
+    <p id="video-error" hidden>La vidéo ne se charge pas. <a href="#salon" data-dismiss>Voir les commandes en jeu</a></p>
+    <nav id="film-chapters" aria-label="Chapitres de la vidéo" hidden>
+      <button type="button" data-start="0">Début</button>
+      <button type="button" data-start="3.77">Consoles</button>
+      <button type="button" data-start="7.5">Jaquettes</button>
+      <button type="button" data-start="14.07" data-resume="28.14">En jeu</button>
+      <button type="button" data-start="21.57">Réglages</button>
+      <button type="button" data-start="37.5">Ziri Nova</button>
+    </nav>
+    <p id="film-description" hidden>Sur Android, Skate traverse les rues de Streets of Rage 2 sur Mega Drive et Mega Man saute de plateforme en plateforme sur Game Gear. Le joueur parcourt les cinq consoles, choisit une jaquette et retrouve son jeu dans la bibliothèque. Une loupe montre comment il agrandit la croix directionnelle et déplace les boutons. La démo se termine sur Ziri Nova, le seul jeu inclus.</p>
+  </dialog>
+  <dialog class="modal alerte-dialog" id="alerte-dialog" aria-labelledby="alerte-titre">
+    <div class="media-head">
+      <img src="assets/badge.webp" width="46" height="46" alt="">
+      <h2 id="alerte-titre">Game OverTime <span class="pixel">Pixel Rétro</span></h2>
+      <button class="close-modal" data-dismiss type="button" aria-label="Fermer"><i class="ico close-icon" aria-hidden="true"></i></button>
+    </div>
+    <div id="alerte-zone"></div>
+    <div id="retrait-zone" hidden>
+      <h3>Me désinscrire de Pixel Rétro</h3>
+      <p>Tu ne recevras plus l’alerte ni les offres de cette édition. Tes choix pour les autres applications resteront inchangés.</p>
+      <button class="btn btn-primary" type="button">Confirmer ma désinscription</button>
+      <p role="status" tabindex="-1"></p>
+      <a href="mailto:ovnis.app@gmail.com?subject=Retrait%20Pixel%20R%C3%A9tro" data-href-en="mailto:ovnis.app@gmail.com?subject=Unsubscribe%20from%20Pixel%20R%C3%A9tro">Contacter l’équipe</a>
+    </div>
+  </dialog>
+</body>
+</html>

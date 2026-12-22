@@ -112,6 +112,22 @@ class MetricsTest(unittest.TestCase):
         for event in ('quiz_result', 'quiz_store_click', 'email_prepare', 'view'):
             self.assertEqual(self.request({**body, 'seq': 1, 'event': event})[0], 400)
 
+    def test_web_conversions(self):
+        for page in ('nintendo', 'sega'):
+            data = {'page': page, 'token': str(uuid.uuid4()), 'campaign': 'ovnis-test-' + page}
+            self.assertEqual(self.request({**data, 'event': 'view'})[0], 204)
+            expected = {'view': 1, 'video_complete': 1, 'cta_demo': 1, 'cta_mobile': 1}
+            if page == 'sega':
+                expected['alert_registered'] = 1
+            else:
+                self.assertEqual(self.request({**data, 'event': 'alert_registered'})[0], 400)
+            for i, event in enumerate(list(expected)[1:], 1):
+                for _ in range(2):
+                    self.assertEqual(self.request({**data, 'event': event, 'seq': i})[0], 204)
+            self.assertEqual(self.request({**data, 'event': 'cta_random'})[0], 400)
+            stats = self.module.snapshot()['daily']
+            self.assertEqual({row['event']: row['count'] for row in stats if row['campaign'] == data['campaign']}, expected)
+
     def test_rejects_bad_payloads(self):
         body = {'page': 'sega', 'event': 'view', 'token': str(uuid.uuid4())}
         for invalid in ({**body, 'page': 'unknown'}, {**body, 'event': 'purchase'}, {**body, 'token': 'bad'}, ['list'], {'x': 'y'}):

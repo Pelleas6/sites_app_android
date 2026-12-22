@@ -4,12 +4,19 @@
   const root = document.documentElement;
   const catalog = window.gameOverTimeEnglish;
   if (!catalog) return;
+  const landing = !!root.dataset.product;
+  // Both entry files use the same text-node dictionary. Restore FR metadata before binding.
+  if (landing) for (const el of document.querySelectorAll('head [data-fr]')) {
+    if (el.tagName === 'TITLE') el.textContent = el.dataset.fr;
+    else el.content = el.dataset.fr;
+  }
   const setting = 'ovnis.gameOverTime.language';
   const valid = value => value === 'fr' || value === 'en';
   const forced = () => new URL(location.href).searchParams.get('lang')?.toLowerCase();
   function initialLanguage() {
     const link = forced();
     if (valid(link)) return link;
+    if (landing && location.pathname.endsWith('/en.html')) return 'en';
     try {
       const preference = localStorage.getItem(setting);
       if (valid(preference)) return preference;
@@ -44,6 +51,10 @@
     const fr = el.getAttribute('href');
     bindings.push(en => el.setAttribute('href', en ? el.dataset.hrefEn : fr));
   }
+  for (const el of document.querySelectorAll('[data-src-en]')) {
+    const fr = el.getAttribute('src');
+    bindings.push(en => el.setAttribute('src', en ? el.dataset.srcEn : fr));
+  }
   const buttons = document.querySelectorAll('[data-language]');
   const group = document.querySelector('[data-languages]');
   const locale = document.querySelector('meta[property="og:locale"]');
@@ -57,6 +68,18 @@
 
   function apply(lang) {
     root.lang = lang;
+    if (landing) {
+      const current = new URL(location.href);
+      const base = current.pathname.replace(/(?:index|en)\.html$/, '');
+      const path = base + (lang === 'en' ? 'en.html' : '');
+      const url = current.origin + path;
+      document.querySelector('link[rel="canonical"]').href = url;
+      document.querySelector('meta[property="og:url"]').content = url;
+      if (current.protocol === 'https:' && current.pathname !== path && valid(forced())) {
+        current.pathname = path;
+        try { history.replaceState(history.state, '', current.href); } catch {}
+      }
+    }
     for (const write of bindings) write(lang === 'en');
     if (locale) locale.content = text('fr_FR','en_US');
     group.setAttribute('aria-label', text('Langue du site','Website language'));
@@ -71,7 +94,7 @@
     for (const a of document.querySelectorAll('a[href]')) {
       const url = new URL(a.href);
       if (url.origin === location.origin && url.pathname !== location.pathname &&
-        /\/game-overtime(?:-siga)?\/(?:index\.html|credits\.html)?$/.test(url.pathname)) {
+        /\/game-overtime(?:-siga)?\/(?:(?:index|en|credits)\.html)?$/.test(url.pathname)) {
         a.href = edition(url).href;
       }
     }

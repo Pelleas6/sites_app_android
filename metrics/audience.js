@@ -9,7 +9,7 @@
     ['/sites_app_android/game-overtime-siga/credits.html', 'sega-credits'],
     ['/sites_app_android/anatomias/', 'anatomias']
   ]);
-  const path = url => url.pathname.replace(/index\.html$/, '');
+  const path = url => url.pathname.replace(/(?:index|en)\.html$/, '');
   const key = pages.get(path(location));
   const host = document.querySelector('footer .wrap') || document.querySelector('footer') || document.querySelector('main');
   if (!key || !host) return;
@@ -125,7 +125,7 @@
   const box = document.createElement('div');
   box.className = 'audience';
   box.innerHTML = '<p class="audience-count"><span aria-hidden="true">◉</span> <span data-count>Vues indisponibles</span></p>' +
-    '<details><summary>Mesure d’audience</summary><p>OVNIS.APP compte les pages vues, la lecture, les sources et campagnes, les clics vers la fiche Google Play' + (key === 'nintendo' ? '' : ' ou le test') + ' et les demandes de préparation d’un e-mail. Pour le quiz Anatomias, seuls l’affichage du bilan et les clics vers Play sont comptés. Ni scores, ni réponses, ni contenu des e-mails ne sont transmis au compteur. Les liens peuvent transmettre le nom de la campagne à Google Play.</p>' +
+    '<details><summary>Mesure d’audience</summary><p>OVNIS.APP compte les pages vues, la lecture, les sources et campagnes, les clics vers la fiche Google Play' + (key === 'nintendo' ? '' : ' ou le test') + ' et les demandes de préparation d’un e-mail. Sur Game OverTime, le compteur distingue les boutons utilisés, les fins de démo et les alertes activées, sans recevoir les adresses. Pour le quiz Anatomias, seuls l’affichage du bilan et les clics vers Play sont comptés. Ni scores, ni réponses, ni contenu des e-mails ne sont transmis au compteur. Les liens peuvent transmettre le nom de la campagne à Google Play.</p>' +
     '<p>Aucun cookie de suivi, aucune adresse IP enregistrée par le compteur, aucun profil visiteur. Les statistiques agrégées sont conservées 13 mois sur notre serveur. Seul le total des vues est conservé au-delà. Les vues ne représentent pas des visiteurs uniques.</p>' +
     '<button type="button" data-audience-toggle></button><p>Le choix de refus reste dans ce navigateur pour les trois vitrines. La mesure respecte « Ne pas me suivre » et Global Privacy Control. <a href="mailto:ovnis.app@gmail.com">Nous contacter</a></p></details>';
   host.append(box);
@@ -201,7 +201,7 @@
   addEventListener('online', () => { if (!disabled) { refresh(); start(); } });
   const audienceCopy = [
     [box.querySelector('summary'), 'Site analytics'],
-    [box.querySelector('details p'), 'OVNIS.APP measures page views, reading time, traffic sources, campaigns, clicks to Google Play' + (key === 'nintendo' ? '' : ' or the test page') + ' and requests to draft an email. For the Anatomias quiz, we only count result views and clicks to Google Play. The counter never receives your scores, answers or email contents. Links may pass the campaign name to Google Play.'],
+    [box.querySelector('details p'), 'OVNIS.APP measures page views, reading time, traffic sources, campaigns, clicks to Google Play' + (key === 'nintendo' ? '' : ' or the test page') + ' and requests to draft an email. On Game OverTime we also count button clicks by position, demo completions and successful alerts without collecting email addresses. For the Anatomias quiz, we only count result views and clicks to Google Play. The counter never receives your scores, answers or email contents. Links may pass the campaign name to Google Play.'],
     [box.querySelector('details p:nth-of-type(2)'), 'The counter uses no tracking cookies, stores no IP addresses and creates no visitor profiles. We keep aggregate statistics on our server for 13 months. After that, we only keep the total view count. Views can include repeat visits.'],
     [box.querySelector('details p:last-child').firstChild, 'Opting out applies to all three sites in this browser. We respect Do Not Track and Global Privacy Control. '],
     [box.querySelector('details a'), 'Contact us']
@@ -265,6 +265,9 @@
     const link = event.target.closest('a[href]');
     if (!event.isTrusted || !link || box.contains(link)) return;
     if (link.hasAttribute('data-film')) send('video_open', true);
+    if (link.dataset.store && (key === 'nintendo' || key === 'sega')) {
+      send('cta_' + link.dataset.store, true);
+    }
     // Opening the invitation dialog is not a request to prepare an email.
     if (event.defaultPrevented) return;
     let url;
@@ -279,6 +282,14 @@
       } else if (url.pathname.startsWith('/apps/testing/')) send('test_click', true);
     }
   }
+  // Only the main film, not looping clips. A replay counts when it ends again.
+  document.addEventListener('ended', event => {
+    if (event.isTrusted && event.target.matches?.('.film-dialog #media-content video')) send('video_complete', true);
+  }, true);
+  if (key === 'sega') document.getElementById('alerte-form')?.addEventListener('submit', event => {
+    if (event.isTrusted && !event.target.closest('dialog')) send('cta_android', true);
+  });
+  if (key === 'sega') document.addEventListener('got-alert-saved', () => send('alert_registered', true));
   document.addEventListener('click', record);
   document.addEventListener('auxclick', e => { if (e.button === 1) record(e); });
   window.ovnisAudience = Object.freeze({edition, challenge, quizResult() {
