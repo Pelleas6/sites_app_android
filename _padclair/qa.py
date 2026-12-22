@@ -34,6 +34,8 @@ with sync_playwright() as pw:
         p.locator('#demo').click()
         assert not p.locator('#demoFlag').is_visible()
         if k=='used':
+            assert p.locator('#shareSeller').is_visible()
+            assert p.locator('#shareSeller').inner_text() in ('Envoyer le test au vendeur','Share the test with the seller')
             for c in p.locator('.inspect').all():c.check()
             assert p.locator('#completed').inner_text().startswith('4 / 4')
             if path==langs[0]:p.pdf(path='qa-sheet.pdf',format='A4',margin={x:'12mm' for x in ('top','right','bottom','left')})

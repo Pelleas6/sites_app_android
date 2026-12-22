@@ -82,7 +82,7 @@ for i,copy in enumerate([fr,en]):
                 check=f'<label><input type="checkbox" class="inspect"> {t("Vérifié","Checked")}</label>' if part=='used' else ''
                 method+=f'<li><h3>{name}</h3><p>{step}</p>{check}</li>\n'
             method+='</ol>'
-            if part=='used':method+=f'''<div class="sheet"><span id="completed" role="status">0 / 4</span><button type="button" id="print">{t("Imprimer ou enregistrer en PDF","Print or save as PDF")}</button></div><p class="paper">PadClair · {t("Contrôle manuel, sans certification","Manual inspection, not a certificate")} · {url}</p>'''
+            if part=='used':method+=f'''<div class="sheet"><span id="completed" role="status">0 / 4</span><button type="button" id="print">{t("Imprimer ou enregistrer en PDF","Print or save as PDF")}</button><button type="button" id="shareSeller">{t("Envoyer le test au vendeur","Share the test with the seller")}</button></div><div id="copySeller" hidden><label>{t("Message à copier","Message to copy")} <input readonly></label></div><p class="seller-hint">{t("Envoie une invitation prête à partager, sans transmettre tes résultats ni tes coordonnées.","Share a ready-to-send test invitation, without including your results or contact details.")}</p><p class="paper">PadClair · {t("Contrôle manuel, sans certification","Manual inspection, not a certificate")} · {url}</p>'''
             method+='</section>'
         else:
             method='<section class="method" id="method"><h2>'+t('Que veux-tu vérifier ?','What do you want to check?')+'</h2><div class="more">'

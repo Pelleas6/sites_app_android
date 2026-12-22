@@ -2,35 +2,41 @@
 const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
 const code=fs.readFileSync(process.argv[2]||"pad.js","utf8");
 const root='https://padclair.srv1768682.hstgr.cloud/';
-function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false,referrer='',from='',source='direct'}={}){
+function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false,referrer='',from='',source='direct',section='home',sharing='none'}={}){
  const byId={},events={},sent=[],dirs=[],vals=[],meters=[],storage={};
- let now=10,pads=[],task;
+ let now=10,pads=[],task;const shared=[];
  const el=()=>{const state=new Set();return {textContent:'',disabled:false,hidden:false,attrs:{},
    nextElementSibling:{},dataset:{},replaceChildren(...args){this.list=args;},
    getAttribute(k){return this.attrs[k]},removeAttribute(k){delete this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},
    classList:{toggle:(k,on)=>on?state.add(k):state.delete(k),remove:k=>state.delete(k),contains:k=>state.has(k)},
    addEventListener(k,f){this[k]=f;}}};
  const id=k=>byId[k]??=el();
+ const sellerField={value:'',selected:false,select(){this.selected=true;}};
+ id('copySeller').hidden=true;id('copySeller').querySelector=()=>sellerField;
+ id('copy').hidden=true;id('copy').querySelector=()=>({value:'',select(){}});
  id('play').href='https://play.google.com/store/apps/details?id=app.cartouche.player';
  id('returnBox').hidden=id('thanks').hidden=true;
  id('lang').href=root+'en.html';id('discover').href=new URL('../game-overtime/?lang=fr#salon',root).href;
  for(let i=0;i<17;i++){const e=el();e.dataset.b=String(i);dirs.push(e);}
  for(let i=0;i<2;i++){vals.push(el());meters.push(el());}
  const doc={hidden:false,referrer,documentElement:{lang},getElementById:id,querySelectorAll:q=>({'meter':meters,'[data-b]':dirs,'.axis-row output':vals}[q]||[]),body:el(),addEventListener:(k,fn)=>events[k]=fn};
+ doc.body.dataset.page=section;
  const window={addEventListener:(k,fn)=>events[k]=fn};
- const env={document:doc,window,URL,URLSearchParams,Option:class{},location:new URL(root+'?email=private'+(test?'&audience_test=1':'')+(from?'&from='+from:'')),
-    navigator:{doNotTrack:dnt?'1':'0',getGamepads:no?undefined:()=>{if(fail)throw Error('disabled');return pads;}},
+ const env={document:doc,window,URL,URLSearchParams,Option:class{},location:new URL(root+(section==='used'?(lang==='fr'?'tester-manette-occasion/':'en/used-controller-check/'):'')+'?email=private'+(test?'&audience_test=1':'')+(from?'&from='+from:'')),
+    navigator:{...(sharing==='native'?{share:async v=>{shared.push(v)}}:{}),...(sharing==='clip'?{clipboard:{writeText:async v=>{shared.push(v)}}}:{}),doNotTrack:dnt?'1':'0',getGamepads:no?undefined:()=>{if(fail)throw Error('disabled');return pads;}},
     localStorage:{getItem:k=>{if(denied)throw Error('unavailable');return storage[k]},setItem:(k,v)=>storage[k]=v},
     performance:{now:()=>now},setTimeout:f=>task=f,requestAnimationFrame:f=>task=f,clearTimeout(){},cancelAnimationFrame(){},
-    fetch:async (url,options)=>{assert.equal(url,'/events');const event=options.body.split('.')[0];assert.match(event,/^[a-z]+$/);assert.equal(options.body,[event,'home',source,lang].join('.'));sent.push(event);return {ok:true}}};
+    fetch:async (url,options)=>{assert.equal(url,'/events');const event=options.body.split('.')[0];assert.match(event,/^[a-z]+$/);assert.equal(options.body,[event,section,source,lang].join('.'));sent.push(event);return {ok:true}}};
  vm.runInNewContext(code,env);
- return {id,sent,dirs,meters,vals,doc,events,set(p){pads=p;events.gamepadconnected()},step(ms=16){now+=ms;task()}};
+ return {id,sent,dirs,meters,vals,doc,events,shared,sellerField,set(p){pads=p;events.gamepadconnected()},step(ms=16){now+=ms;task()}};
 }
 const pad=(index=0,mapping='standard')=>({index,connected:true,mapping,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]});
 for(const [host,source] of [
  ['launch.ignlab.net','ignlab'],['toolalternatives.com','toolalt'],['www.nosignuptools.com','nstools'],
     ['game-nav.com','gamenav'],['ggatlas.app','ggatlas'],['keyboardtester.click','keytest'],
     ['toolatlas.io','tatlas'],['pcgamingtools.com','pctools'],
+ ['techtools.cz','techtools'],['www.freenosignup.com','freens'],
+ ['techtools.cz.invalid','referral'],['freenosignup.com.invalid','referral'],
  ['nosignuptools.com.invalid','referral'],['www.google.fr','search'],['padclair.srv1768682.hstgr.cloud','inside']
 ]){
  const referrer='https://'+host+'/some/path?x=private';
@@ -38,7 +44,7 @@ for(const [host,source] of [
  b.id('play').click({isTrusted:true,button:0});
  assert.deepEqual(b.sent,['open','start','shop']);
  assert(!b.id('play').href.includes('private'));
- if(['ignlab','toolalt','nstools','gamenav','ggatlas','keytest','tatlas','pctools'].includes(source))
+ if(['ignlab','toolalt','nstools','gamenav','ggatlas','keytest','tatlas','pctools','techtools','freens'].includes(source))
    assert.equal(new URL(b.id('play').href).searchParams.get('utm_content'),'home-en-referral');
  for(const prefs of [{test:true},{dnt:true},{denied:true},{from:'legacy'}])
    assert.deepEqual(run({referrer,...prefs}).sent,[]);
@@ -107,3 +113,21 @@ for (const opts of [{},{test:true},{dnt:true},{from:'legacy'}]){
  assert.deepEqual(a.sent,Object.keys(opts).length?[]:['open','video','finish','tryvid']);
 }
 console.log('OK: video starts, ends, return to test, no duplicates or QA activity');
+
+(async()=>{
+ const fr=run({section:'used',sharing:'native'});
+ await fr.id('shareSeller').onclick();
+ assert.match(fr.shared[0].text,/vendeur|manette/i);
+ assert.equal(fr.shared[0].url,root+'tester-manette-occasion/?from=shared');
+ assert.deepEqual(fr.sent,['open','share']);
+ const en=run({lang:'en',section:'used',sharing:'clip',dnt:true});
+ await en.id('shareSeller').onclick();
+ assert.match(en.shared[0],/controller/i);
+ assert.match(en.shared[0],/https:\/\/padclair\.srv1768682\.hstgr\.cloud\/en\/used-controller-check\/$/);
+ assert(!en.shared[0].includes('private'));assert.deepEqual(en.sent,[]);
+ const fallback=run({section:'used'});await fallback.id('shareSeller').onclick();
+ assert(!fallback.id('copySeller').hidden);assert(fallback.sellerField.selected);assert.match(fallback.sellerField.value,/https:/);assert.deepEqual(fallback.sent,['open']);
+ const home=run({sharing:'clip'});await home.id('share').onclick();
+ assert.equal(home.shared[0],root+'?from=shared');
+ console.log('OK: used-controller invitation, FR/EN, native and clipboard sharing, and opt-out');
+})().catch(err=>{console.error(err);process.exitCode=1;});

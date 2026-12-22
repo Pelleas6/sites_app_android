@@ -12,7 +12,7 @@ HOST = 'https://padclair.srv1768682.hstgr.cloud'
 PREFIX = '/pad/v1/'
 EVENTS = {'open','demo','start','shop','report','print','checked','share','centre','guide','video','finish','tryvid'}
 PAGES = {'home','drift','press','used'}
-DIRECTORIES = {'ignlab','toolalt','nstools','gamenav','ggatlas','keytest','tatlas','pctools'}
+DIRECTORIES = {'ignlab','toolalt','nstools','gamenav','ggatlas','keytest','tatlas','pctools','techtools','freens'}
 SOURCES = {'direct','search','inside','shared','referral'} | DIRECTORIES
 def valid(raw):
     parts = raw.split('.')
