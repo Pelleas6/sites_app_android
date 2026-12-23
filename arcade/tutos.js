@@ -60,7 +60,8 @@
           <h3>${title}</h3><p>${help}</p>
           <div class="help-links"><button type="button" class="help-copy">${tr('Copier le lien','Copy link')}</button>
           <a download href="${media(n)}.mp4">${tr('Télécharger la vidéo','Download video')}</a>
-          <a href="https://www.youtube.com/playlist?list=${playlist}" target="_blank" rel="noopener noreferrer">${tr('Playlist YouTube','YouTube playlist')} · ${sega?'SEGA':'Nintendo'} ↗</a></div>
+          <a href="https://www.youtube.com/playlist?list=${playlist}" target="_blank" rel="noopener noreferrer">${tr('Playlist YouTube','YouTube playlist')} · ${sega?'SEGA':'Nintendo'} ↗</a>
+          <a href="${root}Game-OverTime-Guide-${en?'EN':'FR'}.pdf" download>${tr('Fiche pratique PDF','Quick guide PDF')}</a></div>
           <span role="status" class="help-status"></span>
         </div>
       </div>
