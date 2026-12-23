@@ -38,35 +38,38 @@
     index = n;
     en = document.documentElement.lang.startsWith('en');
     const menus = steps[Number(en)], [title, help, parts] = menus[n];
-    const edition = sega ? 'SEGA · Pixel Rétro' : 'Nintendo · 8 consoles';
+    const edition = sega ? 'Game OverTime – Pixel Rétro' : 'Game OverTime';
+    const family = sega ? tr('5 consoles SEGA', '5 SEGA consoles') : tr('8 consoles Nintendo', '8 Nintendo consoles');
+    const other = sega ? 'Game OverTime' : 'Game OverTime – Pixel Rétro';
+    const otherFamily = sega ? tr('8 consoles Nintendo', '8 Nintendo consoles') : tr('5 consoles SEGA', '5 SEGA consoles');
     const playlist = sega ? tr('PLR_lgnWXWvJM', 'PLOKRo6IUq8J4') : tr('PLR9nzosCNxgQ', 'PLCnLsX2rwYTI');
     const mode = tr('Aide et tutoriels','Help and tutorials');
     const share = new URL(location.pathname, location.origin);
     share.searchParams.set('lang',en?'en':'fr');
     share.hash = 'aide-' + slugs[n];
-    const subject = encodeURIComponent('Game OverTime · '+edition+' · '+title);
+    const subject = encodeURIComponent(edition+' · '+title);
     const mailBody = encodeURIComponent(tr('Bonjour,\n\nJe bloque à cette étape : ','Hello,\n\nI am stuck at this step: ')+'\n'+share.href+tr('\n\nModèle du téléphone et version Android : ','\n\nPhone and Android version: '));
     const clock = s => '0:' + String(s).padStart(2,'0');
     hub.innerHTML = `
-      <div class="help-top"><div><p>GAME OVERTIME &nbsp; / &nbsp; ${edition}</p><h2 id="help-title">${mode}</h2></div>
+      <div class="help-top"><div><div class="help-brand"><img width="56" height="56" alt="" src="${sega?'assets/badge.webp':'assets/ovni.png'}?v=23d"><div><strong>${edition}</strong><small>${family}</small></div></div><h2 id="help-title">${mode}</h2></div>
       <span>${tr('5 vidéos de 60 secondes','5 one-minute videos')}</span></div>
       <div class="help-grid">
         <nav class="help-nav" aria-label="${mode}">${menus.map((item,k)=>`
-        <a href="#aide-${slugs[k]}" ${k===n?'aria-current="true"':''}><img loading="lazy" decoding="async" width="104" height="59" alt="" src="${media(k)}.jpg">
+        <a href="#aide-${slugs[k]}" ${k===n?'aria-current="true"':''}><img loading="lazy" decoding="async" width="104" height="59" alt="" src="${media(k)}.jpg?v=23d">
         <span><small>0${k+1} &nbsp; / &nbsp; 1:00</small>${item[0]}</span></a>`).join('')}</nav>
         <div class="help-view" tabindex="-1">
-          <video controls playsinline preload="none" width="1280" height="720" poster="${media(n)}.jpg" aria-label="${title}" src="${media(n)}.mp4"></video>
+          <video controls playsinline preload="none" width="1280" height="720" poster="${media(n)}.jpg?v=23d" aria-label="${edition} · ${title}" src="${media(n)}.mp4?v=23d"></video>
           <div class="help-times" aria-label="${tr('Chapitres','Chapters')}">${parts.map(([time,name])=>`<button type="button" data-time="${time}"><b>${clock(time)}</b> ${name}</button>`).join('')}</div>
           <h3>${title}</h3><p>${help}</p>
           <div class="help-links"><button type="button" class="help-copy">${tr('Copier le lien','Copy link')}</button>
-          <a download href="${media(n)}.mp4">${tr('Télécharger la vidéo','Download video')}</a>
-          <a href="https://www.youtube.com/playlist?list=${playlist}" target="_blank" rel="noopener noreferrer">${tr('Playlist YouTube','YouTube playlist')} · ${sega?'SEGA':'Nintendo'} ↗</a>
-          <a href="${root}Game-OverTime-Guide-${en?'EN':'FR'}.pdf" download>${tr('Fiche pratique PDF','Quick guide PDF')}</a></div>
+          <a download href="${media(n)}.mp4?v=23d">${tr('Télécharger la vidéo','Download video')}</a>
+          <a href="https://www.youtube.com/playlist?list=${playlist}" target="_blank" rel="noopener noreferrer">${tr('Playlist YouTube','YouTube playlist')} · ${edition} ↗</a>
+          <a href="${root}Game-OverTime-Guide-${en?'EN':'FR'}.pdf?v=23d" download>${tr('Fiche pratique PDF','Quick guide PDF')}</a></div>
           <span role="status" class="help-status"></span>
         </div>
       </div>
       <div class="help-foot"><span>${tr('Toujours bloqué ?','Still stuck?')} <a href="mailto:ovnis.app@gmail.com?subject=${subject}&body=${mailBody}">${tr('Contacter l’équipe','Contact us')}</a></span>
-       <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}?lang=${en?'en':'fr'}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${sega?'Nintendo · 8 consoles':'SEGA · Pixel Rétro'} →</a>
+       <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}?lang=${en?'en':'fr'}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${other} →<small>${otherFamily}</small></a>
       </div>`;
     player = hub.querySelector('video');
     let counted = false;
