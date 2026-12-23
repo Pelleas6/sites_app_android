@@ -1,0 +1,28 @@
+#got-help,.help-view{scroll-margin-top:94px}
+#got-help{--ice:#6ff4da;--soft:#c7d7e9;--line:#364464;color:#fff;text-align:left;margin-bottom:clamp(54px,7vw,100px);font-family:inherit}
+#got-help *{box-sizing:border-box}
+#got-help .help-top,#got-help .help-foot,#got-help .help-links,#got-help .help-times{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#got-help .help-top{margin:0 0 24px;align-items:end}
+#got-help .help-top p,#got-help .help-nav small{display:block;color:var(--ice);letter-spacing:.1em;font:700 12px/1.5 system-ui,sans-serif;margin:0 0 6px;text-transform:uppercase}
+#got-help .help-top h2{color:#fff;font-size:clamp(32px,4.2vw,58px);letter-spacing:-.04em;line-height:1.04;margin:0;text-wrap:balance}
+#got-help .help-top>span{font-size:15px;color:var(--soft)}
+#got-help .help-grid{display:grid;grid-template-columns: minmax(270px, .87fr) minmax(0,1.63fr);gap:clamp(15px,2.4vw,36px);align-items:start}
+#got-help .help-nav{display:grid;gap:10px}
+#got-help .help-nav a{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:12px;background:#111730;text-decoration:none;color:#f6fbff;font-size:clamp(15px,1.28vw,19px);font-weight:650;line-height:1.25}
+#got-help .help-nav a:hover,#got-help .help-nav a[aria-current]{background:#102c39;border-color:var(--ice)}
+#got-help img{width:32%;max-width:116px;height:auto;aspect-ratio:16/9;border-radius:8px;display:block}
+#got-help .help-view{min-width:0}
+#got-help .help-view video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:none;position:static;inset:auto;border-radius:17px;border:1px solid var(--line);background:#07101a}
+#got-help .help-times,#got-help .help-links{justify-content:flex-start;gap:8px 14px;margin:12px 0}
+#got-help button,#got-help .help-links a,#got-help .help-foot a,.guide-text a[data-tutorial-link]{font:650 15px/1.4 system-ui,sans-serif;color:var(--ice);cursor:pointer;text-underline-offset:3px}
+#got-help button{border:0;background:none;padding:10px 0;letter-spacing:normal;text-transform:none;text-align:left}
+#got-help button[data-time]{padding:9px 11px;background:#16253c;color:#fff;border-radius:8px;font-size:14px}
+#got-help button[data-time] b{color:var(--ice);font-variant-numeric:tabular-nums;margin-right:4px}
+#got-help button:hover{text-decoration:underline}
+#got-help .help-view h3{margin:22px 0 8px;color:#fff;font-size:clamp(21px,2.1vw,30px);letter-spacing:-.035em;line-height:1.15}
+#got-help .help-view p,#got-help .help-foot{margin:0;color:var(--soft);font-size:17px;line-height:1.55}
+#got-help .help-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+#got-help .help-status{overflow-wrap:anywhere;color:var(--ice)}
+#got-help a:focus-visible,#got-help button:focus-visible{outline:3px solid #fcdf63;outline-offset:3px}
+.guide-text a[data-tutorial-link]{display:block;width:fit-content;margin-top:14px;color:#80ebff}
+@media(max-width:800px){#got-help .help-grid{display:flex;flex-direction:column;align-items:stretch;gap:24px}#got-help .help-nav{gap:7px}#got-help .help-nav a{padding:9px 11px}#got-help img{width:25%;max-width:96px}#got-help .help-nav small{font-size:11px;margin-bottom:3px}#got-help .help-view video{border-radius:11px}#got-help .help-view p{font-size:16px}#got-help .help-times{gap:6px}#got-help button[data-time]{font-size:13px}}

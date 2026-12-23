@@ -158,7 +158,7 @@
   let token, viewPromise, visibleAt = 0, visibleMs = 0, seq = 0;
   const sent = new Set();
   let generation = 0;
-  const post = async (event, sequence, epoch) => {
+  const post = async (event, sequence, epoch, eventCampaign = campaign) => {
     for (const delay of [0, 1000, 4000]) {
       if (delay) await new Promise(resolve => setTimeout(resolve, delay));
       if (disabled || testing || epoch !== generation) return false;
@@ -168,7 +168,7 @@
         const response = await fetch(endpoint + '/collect', {
           signal: abort.signal, method: 'POST', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer',
           headers: {'Content-Type': 'text/plain'},
-          body: JSON.stringify({page: key, event, token, source, campaign, medium, seq: sequence})
+          body: JSON.stringify({page: key, event, token, source, campaign: eventCampaign, medium, seq: sequence})
         });
         if (response.ok) return true;
         if (response.status < 500 && response.status !== 408) break;
@@ -177,12 +177,12 @@
     }
     return false;
   };
-  function send(event, repeat = false) {
+  function send(event, repeat = false, eventCampaign = campaign) {
     if (!viewPromise || disabled || (!repeat && sent.has(event))) return;
     if (!repeat) sent.add(event);
     const sequence = repeat ? ++seq : undefined;
     const epoch = generation;
-    viewPromise.then(ok => ok && post(event, sequence, epoch));
+    viewPromise.then(ok => ok && post(event, sequence, epoch, eventCampaign));
   }
   function start() {
     if (disabled || document.visibilityState !== 'visible') return;
@@ -292,7 +292,12 @@
   if (key === 'sega') document.addEventListener('got-alert-saved', () => send('alert_registered', true));
   document.addEventListener('click', record);
   document.addEventListener('auxclick', e => { if (e.button === 1) record(e); });
-  window.ovnisAudience = Object.freeze({edition, challenge, quizResult() {
+  window.ovnisAudience = Object.freeze({edition, challenge, tutorial(event, clip) {
+    if ((event !== 'video_open' && event !== 'video_complete') ||
+        !/^[ns]-(?:fr|en)-(?:import|commandes|sauvegardes|jaquettes|guide)$/.test(clip)) return;
+    if (key !== (clip.startsWith('n-') ? 'nintendo' : 'sega')) return;
+    send(event, true, 'ovnis-tuto-' + clip);
+  }, quizResult() {
     if (key === 'anatomias') send('quiz_result', true);
   }});
   applyChoice();
