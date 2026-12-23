@@ -38,7 +38,8 @@
     index = n;
     en = document.documentElement.lang.startsWith('en');
     const menus = steps[Number(en)], [title, help, parts] = menus[n];
-    const edition = sega ? 'Pixel Rétro' : tr('8 consoles', '8 consoles');
+    const edition = sega ? 'SEGA · Pixel Rétro' : 'Nintendo · 8 consoles';
+    const playlist = sega ? tr('PLR_lgnWXWvJM', 'PLOKRo6IUq8J4') : tr('PLR9nzosCNxgQ', 'PLCnLsX2rwYTI');
     const mode = tr('Aide et tutoriels','Help and tutorials');
     const share = new URL(location.pathname, location.origin);
     share.searchParams.set('lang',en?'en':'fr');
@@ -58,12 +59,13 @@
           <div class="help-times" aria-label="${tr('Chapitres','Chapters')}">${parts.map(([time,name])=>`<button type="button" data-time="${time}"><b>${clock(time)}</b> ${name}</button>`).join('')}</div>
           <h3>${title}</h3><p>${help}</p>
           <div class="help-links"><button type="button" class="help-copy">${tr('Copier le lien','Copy link')}</button>
-          <a download href="${media(n)}.mp4">${tr('Télécharger la vidéo','Download video')}</a></div>
+          <a download href="${media(n)}.mp4">${tr('Télécharger la vidéo','Download video')}</a>
+          <a href="https://www.youtube.com/playlist?list=${playlist}" target="_blank" rel="noopener noreferrer">${tr('Playlist YouTube','YouTube playlist')} · ${sega?'SEGA':'Nintendo'} ↗</a></div>
           <span role="status" class="help-status"></span>
         </div>
       </div>
       <div class="help-foot"><span>${tr('Toujours bloqué ?','Still stuck?')} <a href="mailto:ovnis.app@gmail.com?subject=${subject}&body=${mailBody}">${tr('Contacter l’équipe','Contact us')}</a></span>
-       <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}?lang=${en?'en':'fr'}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${sega?'8 consoles':'Pixel Rétro'} →</a>
+       <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}?lang=${en?'en':'fr'}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${sega?'Nintendo · 8 consoles':'SEGA · Pixel Rétro'} →</a>
       </div>`;
     player = hub.querySelector('video');
     let counted = false;
