@@ -10,6 +10,7 @@ window.gameOverTimeEnglish = Object.freeze({
   "Android 64 bits requis pour la GameCube.": "GameCube requires 64-bit Android.",
   "Un seul achat pour les 8 consoles, sans abonnement ni publicité. Le prix de ton pays s’affiche sur Google Play.": "One purchase covers all 8 consoles. No subscription or ads. Check Google Play for the price in your country.",
   "Importe tes jeux.": "Import your games.",
+  "Android 8+ · Jeux commerciaux non inclus.": "Android 8+ · Commercial games not included.",
   "Un jeu de démonstration est inclus à la première installation.": "A demo game is included on first install.",
   "Le jeu sur la": "Play on your",
   "télé.": "TV.",
