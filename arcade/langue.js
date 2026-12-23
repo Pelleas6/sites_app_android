@@ -85,6 +85,8 @@
     }
     for (const write of bindings) write(lang === 'en');
     if (locale) locale.content = text('fr_FR','en_US');
+    const share = document.querySelector('meta[property="og:image"]');
+    if (share && landing) share.content = share.content.replace(/partage-arcade(?:-en)?\.jpg/, text('partage-arcade.jpg', 'partage-arcade-en.jpg'));
     group.setAttribute('aria-label', text('Langue du site','Website language'));
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.language === lang));
