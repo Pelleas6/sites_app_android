@@ -25,6 +25,8 @@
   if (sega) {
     steps[0][0][1] += ' Pour un disque CUE ou GDI, garde toutes les pistes dans le même dossier.';
     steps[1][0][1] += ' For CUE or GDI discs, keep all tracks in the same folder.';
+    steps[0][2][1] += ' Avec BlastEm, les anciens états instantanés Master System, Mega Drive et Game Gear ne sont pas compatibles : exporter conserve une copie, sans la convertir.';
+    steps[1][2][1] += ' With BlastEm, old Master System, Mega Drive and Game Gear save states are incompatible: exporting keeps a copy, but does not convert it.';
   }
   const linkIndex = () => slugs.indexOf(location.hash.slice(6));
   const selected = () => location.hash.startsWith('#aide-') ? Math.max(0, linkIndex()) : 0;
@@ -69,7 +71,7 @@
         </div>
       </div>
       <div class="help-foot"><span>${tr('Toujours bloqué ?','Still stuck?')} <a href="mailto:ovnis.app@gmail.com?subject=${subject}&body=${mailBody}">${tr('Contacter l’équipe','Contact us')}</a></span>
-       <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}?lang=${en?'en':'fr'}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${other} →<small>${otherFamily}</small></a>
+       <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}${en?'en.html':''}?lang=${en?'en':'fr'}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${other} →<small>${otherFamily}</small></a>
       </div>`;
     player = hub.querySelector('video');
     let counted = false;
