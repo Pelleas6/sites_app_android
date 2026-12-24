@@ -16,7 +16,7 @@
   function initialLanguage() {
     const link = forced();
     if (valid(link)) return link;
-    if (landing && location.pathname.endsWith('/en.html')) return 'en';
+    if (landing) return location.pathname.endsWith('/en.html') ? 'en' : 'fr';
     try {
       const preference = localStorage.getItem(setting);
       if (valid(preference)) return preference;
@@ -69,6 +69,16 @@
   };
   window.gameLanguage = Object.freeze({text, edition});
 
+  function switchHref(lang) {
+    const url = new URL(location.href);
+    url.pathname = url.pathname.replace(/(?:index|en)\.html$/, '') + (lang === 'en' ? 'en.html' : '');
+    url.searchParams.delete('lang');
+    return url.href;
+  }
+  function refreshLanguageLinks() {
+    if (!landing) return;
+    for (const button of buttons) if (button.tagName === 'A') button.href = switchHref(button.dataset.language);
+  }
   function apply(lang) {
     root.lang = lang;
     if (landing) {
@@ -89,14 +99,19 @@
     if (share && landing) share.content = share.content.replace(/partage-arcade(?:-en)?\.jpg/, text('partage-arcade.jpg', 'partage-arcade-en.jpg'));
     group.setAttribute('aria-label', text('Langue du site','Website language'));
     for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.language === lang));
+      if (button.tagName === 'A') {
+        if (button.dataset.language === lang) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      } else button.setAttribute('aria-pressed', String(button.dataset.language === lang));
     }
+    refreshLanguageLinks();
     updateEditionLinks();
     group.hidden = false;
     document.dispatchEvent(new Event('game-language'));
   }
   function updateEditionLinks() {
     for (const a of document.querySelectorAll('a[href]')) {
+      if (a.hasAttribute('data-language')) continue;
       const url = new URL(a.href);
       if (url.origin === location.origin && url.pathname !== location.pathname &&
         /\/game-overtime(?:-siga)?\/(?:(?:index|en|credits)\.html)?$/.test(url.pathname)) {
@@ -105,15 +120,27 @@
     }
   }
 
+  if (landing) window.addEventListener('hashchange', refreshLanguageLinks);
   for (const button of buttons) {
-    button.addEventListener('click', () => {
+    if (landing && button.tagName === 'A') {
+      const refresh = () => { button.href = switchHref(button.dataset.language); };
+      button.addEventListener('pointerdown', refresh);
+      button.addEventListener('contextmenu', refresh);
+    }
+    button.addEventListener('click', event => {
       const lang = button.dataset.language;
       if (!valid(lang)) return;
+      if (button.tagName === 'A') {
+        button.href = switchHref(lang);
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+        event.preventDefault();
+      }
       try { localStorage.setItem(setting, lang); } catch { /* Preference stays in this link. */ }
       const url = new URL(location.href);
       url.searchParams.set('lang', lang);
       try { history.replaceState(history.state, '', url.href); } catch { /* Local file preview. */ }
       if (root.lang === lang) {
+        refreshLanguageLinks();
         updateEditionLinks();
         return;
       }
