@@ -129,6 +129,12 @@ for i,copy in enumerate([fr,en]):
         <label>{t("Commentaire facultatif (280 caractères)","Optional comment (280 characters)")} <textarea id="feedbackMessage" maxlength="280" rows="3" placeholder="{t('Ex. modèle de manette et problème rencontré', 'e.g. controller model and issue')}"></textarea></label>
         <button type="button" id="feedbackSend">{t("Envoyer mon retour privé","Send private feedback")}</button><p id="feedbackStatus" role="status" aria-live="polite"></p></details>'''
         page=page.replace('</main>',feedback+'\n</main>')
+        # The paid app is separate from the free diagnostic; move its card after help and feedback.
+        promo_start=page.index('  <section id="duo"')
+        promo_end=page.index('</section>',promo_start)+len('</section>')
+        promo_card=page[promo_start:promo_end]
+        page=page[:promo_start]+page[promo_end:]
+        page=page.replace('</main>',promo_card+'\n</main>',1)
         save(path[1:]+'index.html',page)
 save('pad.js',Path('pad.js').read_text())
 save('pad.css',Path('pad.css').read_text())
