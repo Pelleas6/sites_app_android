@@ -51,6 +51,8 @@
     share.hash = 'aide-' + slugs[n];
     const subject = encodeURIComponent(edition+' · '+title);
     const mailBody = encodeURIComponent(tr('Bonjour,\n\nJe bloque à cette étape : ','Hello,\n\nI am stuck at this step: ')+'\n'+share.href+tr('\n\nModèle du téléphone et version Android : ','\n\nPhone and Android version: '));
+    const otherSearch = new URLSearchParams({lang: en ? 'en' : 'fr'});
+    if (new URLSearchParams(location.search).get('audience_test') === '1') otherSearch.set('audience_test','1');
     const clock = s => '0:' + String(s).padStart(2,'0');
     hub.innerHTML = `
       <div class="help-top"><div><div class="help-brand"><img width="56" height="56" alt="" src="${sega?'assets/badge.webp':'assets/ovni.png'}?v=23d"><div><strong>${edition}</strong><small>${family}</small></div></div><h2 id="help-title">${mode}</h2></div>
@@ -71,7 +73,7 @@
         </div>
       </div>
       <div class="help-foot"><span>${tr('Toujours bloqué ?','Still stuck?')} <a href="mailto:ovnis.app@gmail.com?subject=${subject}&body=${mailBody}">${tr('Contacter l’équipe','Contact us')}</a></span>
-       <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}${en?'en.html':''}?lang=${en?'en':'fr'}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${other} →<small>${otherFamily}</small></a>
+       <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}${en?'en.html':''}?${otherSearch.toString()}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${other} →<small>${otherFamily}</small></a>
       </div>`;
     player = hub.querySelector('video');
     let counted = false;
