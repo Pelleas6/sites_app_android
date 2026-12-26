@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="../arcade/base.css?v=2026122201">
   <link rel="stylesheet" href="style.css?v=2026122201">
   <link rel="stylesheet" href="../metrics/audience.css?v=2026122201">
-  <link rel="stylesheet" href="../arcade/defis.css?v=2026122201">
+  <link rel="stylesheet" href="../arcade/defis.css?v=20261226c">
   <link rel="stylesheet" href="../arcade/alertes.css?v=2026122201">
   <link rel="stylesheet" href="../arcade/tactile.css?v=2026122201">
   <link rel="stylesheet" href="../arcade/langue.css?v=20261224b">
@@ -42,14 +42,15 @@
     setTimeout(showPage, 2200);
   </script>
   <link rel="stylesheet" href="../arcade/tutos.css?v=20261223d">
-  <script src="../arcade/anglais.js?v=20261226a" defer></script>
+  <script src="../arcade/anglais.js?v=20261226c" defer></script>
   <script src="../arcade/langue.js?v=20261224b" defer></script>
   <script src="../arcade/ui.js?v=2026122201" defer></script>
   <script src="site.js?v=2026122203" defer></script>
   <script src="../arcade/tactile.js?v=2026122201" defer></script>
-  <script src="questions.js?v=2026122201" defer></script>
-  <script src="../arcade/jeux.js?v=2026122201" defer></script>
-  <script src="../arcade/defis.js?v=2026122201" defer></script>
+  <script src="questions.js?v=20261226c" defer></script>
+  <script src="../arcade/azur.js?v=20261226c" defer></script>
+  <script src="../arcade/jeux.js?v=20261226c" defer></script>
+  <script src="../arcade/defis.js?v=20261226c" defer></script>
   <script src="../arcade/alertes.js?v=2026122201" defer></script>
   <script src="../arcade/parcours.js?v=2026122201" defer></script>
   <script src="../arcade/tutos.js?v=20261226b" defer></script>
@@ -334,20 +335,20 @@
     <section class="defis wrap" id="defis" data-edition="turbo" aria-labelledby="defis-title" hidden>
       <div class="section-head">
         <h2 id="defis-title">À toi de <span class="pixel">jouer.</span></h2>
-        <p>Parcours variés et quiz du jour, sans installation.</p>
+        <p>Un nouveau quiz chaque jour, sans installation.</p>
       </div>
       <div class="cartridges">
           <button type="button" class="cartridge" data-launch="turbo" aria-haspopup="dialog">
-            <img src="../arcade/turbo-680.webp" srcset="../arcade/turbo-680.webp 680w, ../arcade/turbo-1120.webp 1120w"
+            <img src="../arcade/images/turbo-azur-680.webp" srcset="../arcade/images/turbo-azur-680.webp 680w, ../arcade/images/turbo-azur-1120.webp 1120w"
               sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
-            <span class="game-tag">Mini-jeu · 40 s</span>
+            <span class="game-tag">Course · 40 s</span>
             <strong class="pixel">Turbo Azur</strong>
             <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Jouer</span></span>
           </button>
           <button type="button" class="cartridge" data-launch="quiz" aria-haspopup="dialog">
-            <img src="../arcade/quiz-680.webp" srcset="../arcade/quiz-680.webp 680w, ../arcade/quiz-1120.webp 1120w"
+            <img src="../arcade/images/quiz-borne-680.webp" srcset="../arcade/images/quiz-borne-680.webp 680w, ../arcade/images/quiz-borne-1120.webp 1120w"
               sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
-            <span class="game-tag">5 questions</span>
+            <span class="game-tag">SEGA · 5 questions</span>
             <strong class="pixel">Quiz rétro</strong>
             <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Lancer le quiz</span></span>
           </button>
@@ -465,6 +466,7 @@
         <span id="remaining">40 s</span>
       </div>
       <div class="machine-screen">
+        <div id="sector" aria-hidden="true"></div>
         <canvas id="scene" width="384" height="208" aria-label="Mini-jeu Turbo Azur" aria-describedby="rules"></canvas>
         <div id="pause-overlay" hidden>
           <strong class="pixel" id="ready">En pause</strong>
@@ -472,13 +474,14 @@
         </div>
       </div>
       <div class="game-controls"><button type="button" data-do="left"><span aria-hidden="true">←</span> Gauche</button><button type="button" data-do="right">Droite <span aria-hidden="true">→</span></button></div>
-      <p id="rules">Suis les étoiles et évite les voitures et les cônes. Un appui par voie.<small>Flèches gauche et droite · P pour la pause</small></p>
+      <p id="rules">Touche à gauche ou à droite pour changer de voie. Attrape les étoiles et évite les obstacles.<small>Flèches gauche et droite · P pour la pause</small></p>
     </div>
     <div id="play-quiz" hidden>
       <div class="round-info"><span id="round-no"></span><span id="total-correct"></span></div>
       <div class="round-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="clue"><img id="clue-image" alt=""><span class="pixel" id="clue-sign" aria-hidden="true"></span></div>
+      <div class="clue"><span id="quiz-topic"></span><img id="clue-image" alt=""><span class="pixel" id="clue-sign" aria-hidden="true"></span></div>
       <h3 id="prompt" tabindex="-1"></h3>
+      <button type="button" class="arc-key" id="lifeline" aria-label="Éliminer une mauvaise réponse, une fois par série">Joker 50/50</button>
       <div id="options" role="group" aria-labelledby="prompt"></div>
       <div id="solution" hidden>
         <p tabindex="-1" id="explanation"></p>
@@ -492,6 +495,7 @@
         <h3 class="pixel" tabindex="-1" id="final-score"></h3>
       </div>
       <p id="best"></p>
+      <div id="breakdown" hidden></div>
       <div class="result-actions">
         <button type="button" class="btn btn-outline" id="replay">Rejouer</button>
         <button type="button" class="btn btn-outline" id="switch-mode"></button>

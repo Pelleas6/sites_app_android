@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game OverTime · Essai des défis</title>
+<style>
+  body{margin:0;background:#252932;color:#fff;font:14px system-ui}
+  header{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;padding:.55rem}
+  a{color:#93e5ff}button{font:inherit;cursor:pointer;padding:.3rem .5rem}
+  iframe{border:0;display:block;margin:auto;transform-origin:top center}
+  output{display:block;color:#ffdea9;padding:0 .55rem .5rem}
+</style>
+<header>
+  <a href="?">Nintendo FR</a> <a href="?lang=en">Nintendo EN</a>
+  <a href="?pixel">SEGA FR</a> <a href="?pixel&lang=en">SEGA EN</a>
+  <button id="check" disabled>Tester 50 questions</button>
+</header>
+<output>Chargement</output>
+<iframe title="Aperçu des défis" width="360" height="780"></iframe>
+<script>
+  const frame=document.querySelector('iframe');
+  const statusText=document.querySelector('output');
+  const params=new URLSearchParams(location.search);
+  const pixel=params.has('pixel'), english=params.get('lang')==='en';
+  const base='../game-overtime'+(pixel?'-siga':'')+'/'+(english?'en.html':'')+'?audience_test=1';
+  const sizes=[[320,568],[360,780],[390,844],[430,932],[800,360],[768,1024],[1366,800]];
+  const check=document.getElementById('check');
+  function resize(w,h){
+    frame.width=w;frame.height=h;
+    const space=document.documentElement.clientWidth;
+    frame.style.marginLeft=(space-w)/2+'px';
+    frame.style.transform='scale('+Math.min(1,space/w)+')';
+  }
+  for(const size of sizes){
+    const button=document.createElement('button');
+    button.textContent=size.join(' × ');
+    button.onclick=()=>resize(...size);
+    document.querySelector('header').append(button);
+  }
+  const preview=()=>frame.src=base+'&screen='+Date.now()+'#defis';
+  frame.addEventListener('load',()=>{
+    check.disabled=false;
+    const d=frame.contentDocument;
+    if(!d?.querySelector('#lifeline')){statusText.textContent='Version du quiz introuvable';return}
+    if(!statusText.dataset.test)statusText.textContent=(pixel?'SEGA':'Nintendo')+(english?' EN':' FR');
+    d.getElementById('defis').scrollIntoView({block:'start',behavior:'instant'});
+  });
+  const assert=(ok,message)=>{if(!ok)throw Error(message)};
+  check.onclick=async()=>{
+    check.disabled=true;
+    statusText.dataset.test='yes';
+    statusText.textContent='Vérification en cours';
+    const d=frame.contentDocument, w=frame.contentWindow;
+    const $=s=>d.querySelector(s);
+    const questions=(english?w.retroQuestionsEN:w.retroQuestions).flat();
+    const seen=new Set(), errors=new Set();
+    function bounds(selectors){
+      for(const size of sizes){
+        resize(...size);
+        for(const e of d.querySelectorAll(selectors)){
+          const rect=e.getBoundingClientRect();
+          if(!rect.width)continue;
+          if(rect.left< -1 || rect.right>d.documentElement.clientWidth+1 || e.scrollWidth>e.clientWidth+2)
+            errors.add((e.id||e.className)+' '+size[0]);
+        }
+      }
+      resize(360,780);
+    }
+    try{
+      assert(!$('#playroom').open && $('#options').childElementCount===0,'Recharger la page avant les essais');
+      await d.fonts.ready;
+      await Promise.all([...d.querySelectorAll('.cartridge img')].map(img=>img.decode()));
+      bounds('.cartridge,.launch-action,.cartridge strong');
+      $('[data-launch="quiz"]').click();
+      for(let n=0;n<50;n++){
+        const prompt=$('#prompt').textContent;
+        const card=questions.find(q=>q[1]===prompt);
+        assert(card&&!seen.has(prompt),'Question ambiguë ou répétée · '+prompt);
+        seen.add(prompt);
+        const buttons=[...d.querySelectorAll('.option')];
+        assert(buttons.length===3,'Nombre de réponses');
+        if(!card[0].startsWith('@'))await $('#clue-image').decode();
+        const correct=buttons.find(btn=>btn.lastChild.textContent===card[2][0]);
+        assert(correct,'Réponse absente');
+        if(n%5===0){
+          assert(!$('#lifeline').disabled,'Joker non réinitialisé');
+          $('#lifeline').click();
+          assert(!correct.disabled && buttons.filter(btn=>btn.disabled).length===1,'Joker invalide');
+        }
+        assert($('#lifeline').disabled,'Joker réutilisable');
+        bounds('#playroom,.machine-head,#prompt,.option,#lifeline');
+        const wrong=n%5===2;
+        (wrong?buttons.find(btn=>btn!==correct):correct).click();
+        assert(correct.classList.contains('correct') && !$('#solution').hidden,'Correction manquante');
+        bounds('#playroom,#explanation,#advance,.option');
+        $('#advance').click();
+        if(n%5===4){
+          assert($('#final-score').textContent==='4 / 5','Score incorrect');
+          $('#review').click();
+          assert(d.querySelectorAll('#mistakes article').length===1,'Bilan des erreurs');
+          bounds('#playroom,#scorecard,.result-actions button');
+          if(n<49)$('#replay').click();
+        }
+      }
+      statusText.textContent=seen.size+' questions · 10 séries · '+sizes.length+' formats · '+(errors.size?'Débordements → '+[...errors].join(', '):'Tous les contrôles sont passés');
+    }catch(error){statusText.textContent='Échec après '+seen.size+' questions · '+error.message}
+    finally{resize(360,780);preview()}
+  };
+  preview();
+</script>
+</html>

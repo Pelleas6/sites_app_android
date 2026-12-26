@@ -562,6 +562,7 @@
     const items=course(runner,seed), particles=[];
     let t=0, h=0, velocity=0, jumps=0, immunity=0, target=0, lane=0, lives=3, bonus=0, displayed=-1;
     let streak=0, popup=null;
+    const hd=runner?null:window.azurScene?.(canvas,draw);
     const score=()=>floor(t*10)+bonus+(t>=END?lives*100:0);
     const finish=distance(END);
     const remaining = item => item.world-distance(t);
@@ -584,7 +585,7 @@
       } else {
         const gain=(++streak%5===0) ? 100 : 50;
         bonus+=gain;
-        popup={text:gain===100 ? 'COMBO +100' : '+50', x,y,time:t,color:gain===100?'#93ffdb':'#fff49a'};
+        popup={text:gain===100 ? 'COMBO +100' : '+50', x,y,time:t,combo:gain===100,color:gain===100?'#93ffdb':'#fff49a'};
         sound('star');
       }
       burst(x,y,!item.hazard);
@@ -714,8 +715,7 @@
         box(c,'#d9ffff',x+dx-1,base+1,3,n-3);
       }
     }
-    function draw(){
-      const d=distance(t);
+    function drawLegacy(d){
       if(runner)drawRunner(d);else drawRace(d);
       for(const p of particles){
         c.globalAlpha=min(1,p.life*5);
@@ -738,6 +738,10 @@
       box(c,'#090527',0,H-4,W,4);
       box(c,runner?'#c5ff53':'#56eeff',0,H-4,W*t/END,4);
       for(let i=1;i<4;i++) box(c,'#110e2a',W*i/4-1,H-4,2,4);
+    }
+    function draw(){
+      const d=distance(t);
+      if(!hd || !hd({t,d,finish,lane,immunity,items,particles,popup}))drawLegacy(d);
       const points=score();
       if(points!==displayed) {
         displayed=points;

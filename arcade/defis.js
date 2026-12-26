@@ -27,6 +27,10 @@
   const progress = Array.from(room.querySelectorAll('.round-track i'));
   const options = byId('options');
   const next = byId('advance');
+  const lifeline = byId('lifeline');
+  const topic = byId('quiz-topic');
+  const clueBox = topic.parentElement;
+  byId('round-no').after(lifeline);
   const question = byId('prompt');
   const explanation = byId('explanation');
   const share = byId('challenge');
@@ -94,8 +98,8 @@
   function focusOn(element) {
     element.focus({preventScroll:true});
   }
-  // Same public round for all players arriving that day. Five disjoint
-  // rounds per pack with one card from each of five categories.
+  // One card from each of five categories. Never send answers or a player ID.
+  // Freeze the first five entries of every deck for links shared before v2.
   function shuffled(items, seed) {
     const list = items.slice();
     let x = Math.imul(seed+17, 0x9e3779b1) >>> 0;
@@ -107,13 +111,43 @@
     return list;
   }
   let pack = startOfDay, index = 0, correct = 0, round = 0;
-  let cards, inQuiz = false, answered = false;
+  let cards, inQuiz = false, answered = false, legacy = false;
+  let jokerAt = -1, picks = [], streak = 0, longest = 0;
   function pickCards() {
     return tr(window.retroQuestions, window.retroQuestionsEN).map((group, i) => {
-      const choices = shuffled(group,Math.floor(pack/5)+i*991);
-      return choices[(pack+round)%5];
+      if (legacy) return shuffled(group.slice(0,5), Math.floor(pack/5)+i*991)[(pack+round)%5];
+      // Alternate close-ups and silhouettes. Each ten-round cycle covers all 50 cards.
+      const offset = (pack + round) % 10;
+      const half = ((offset + i) % 2) * 5;
+      const seed = Math.floor(pack/10)*41 + i*991 + half;
+      return shuffled(group.slice(half,half+5),seed)[Math.floor(offset/2)];
     });
   }
+  function labels() {
+    const groups = tr(['Silhouette','Jeux cultes','Matériel','Culture rétro','En pratique'],
+      ['Silhouette','Classics','Hardware','Retro trivia','Hands-on']);
+    if (cards[index][5]) groups[0] = tr('Gros plan','Close-up');
+    if (index===4 && /^@[^.]/.test(cards[index][0])) groups[4] = tr('Dernier défi','Final challenge');
+    topic.textContent = groups[index];
+    lifeline.disabled = answered || jokerAt >= 0;
+    lifeline.textContent = jokerAt < 0 ? tr('Joker 50/50','50/50 lifeline') : tr('Joker utilisé','Lifeline used');
+    lifeline.setAttribute('aria-label', jokerAt < 0 ?
+      tr('Joker 50/50, éliminer une mauvaise réponse une fois par série','50/50 lifeline, remove one wrong answer per round') :
+      lifeline.textContent);
+    byId('total-correct').setAttribute('aria-label', tr('Bonnes réponses, ','Correct answers, ')+correct+'/5');
+  }
+  const orderFor = answers => shuffled(answers, pack*13+round*5+index);
+  lifeline.onclick = () => {
+    if (jokerAt>=0 || answered || !inQuiz) return;
+    jokerAt=index;
+    const answers=cards[index][2];
+    const remove=answers[1+(pack+round+index)%2];
+    const wrong=options.children[orderFor(answers).indexOf(remove)];
+    wrong.classList.add('out');
+    wrong.disabled=true;
+    labels();
+    focusOn(options.querySelector('button:not(:disabled)'));
+  };
   function verdictText(hit, answer) {
     return hit ? tr('Bien vu ! ', 'Nice one! ') :
       tr('La bonne réponse était « ' + answer + ' ». ', 'The correct answer was “' + answer + '”. ');
@@ -128,7 +162,9 @@
     changeView('quiz', tr('Quiz rétro', 'Retro quiz'));
     if (!inQuiz) {
       cards = pickCards();
-      correct = 0;
+      correct = streak = longest = 0;
+      jokerAt = -1;
+      picks = [];
       index = 0;
       progress.forEach(e=>e.className='');
       inQuiz = true;
@@ -139,24 +175,34 @@
     }
   }
   function showQuestion() {
-    const [clue, text, choices, , alternative] = cards[index];
+    const [clue, text, choices, , alternative, zoom] = cards[index];
     answered = false;
     roundLabel();
+    labels();
     byId('total-correct').textContent = correct + ' / 5';
     progress[index].className = 'active';
     const img = byId('clue-image'), symbol = byId('clue-sign');
     const hasImage = !clue.startsWith('@');
+    img.onerror = null;
+    img.removeAttribute('src');
     img.hidden = !hasImage;
-    img.parentElement.classList.toggle('mystery', !!alternative);
+    clueBox.className = 'clue' + (zoom?' detail':alternative?' mystery':'');
+    if(zoom) {
+      img.style.setProperty('--fx', zoom[0]+'%');
+      img.style.setProperty('--fy', zoom[1]+'%');
+    }
     symbol.setAttribute('aria-hidden','true');
-    symbol.textContent = alternative ? '?' : hasImage ? '' : clue.slice(1);
+    symbol.textContent = hasImage ? '' : clue.slice(1);
     question.textContent = text;
     if (hasImage) {
       img.alt = alternative || '';
       img.onerror = () => {
+        if (cards[index][0]!==clue) return;
         img.hidden = true;
-        symbol.textContent = '?';
+        clueBox.className = 'clue fallback';
+        symbol.textContent = answered && alternative ? choices[0] : tr('Indice','Clue');
         if (alternative) question.textContent = alternative + ' ' + text;
+        question.removeAttribute('aria-describedby');
       };
       img.src = 'assets/' + clue + '.webp';
     }
@@ -167,7 +213,7 @@
     else question.removeAttribute('aria-describedby');
     options.replaceChildren();
     byId('solution').hidden = true;
-    const order = shuffled(choices, pack*13+round*5+index);
+    const order = orderFor(choices);
     order.forEach((value,i) => {
       const btn = document.createElement('button'), letter = document.createElement('span');
       btn.type = 'button';
@@ -182,14 +228,18 @@
     focusOn(question);
   }
   function choose(button, hit, answerIndex) {
-    if (answered) return;
+    if (answered || button.disabled) return;
     answered = true;
+    picks[index] = Array.from(options.children).indexOf(button);
+    streak = hit ? streak+1 : 0;
+    longest = Math.max(longest,streak);
     const [, , answers, reason, mystery] = cards[index];
     if (mystery) {
       const img = byId('clue-image');
-      img.parentElement.classList.remove('mystery');
+      clueBox.classList.remove('mystery','detail');
+      clueBox.classList.add('revealed');
       img.alt = answers[0];
-      byId('clue-sign').textContent = '';
+      byId('clue-sign').textContent = img.hidden ? answers[0] : '';
     }
     for (const b of options.children) {
       b.setAttribute('aria-disabled','true');
@@ -203,6 +253,7 @@
       button.classList.add('wrong');
       button.firstChild.textContent = '×';
     }
+    labels();
     sound(hit ? 'correct' : 'wrong');
     byId('total-correct').textContent = correct + ' / 5';
     progress[index].className = hit ? 'hit' : 'miss';
@@ -225,8 +276,9 @@
       ['Premier essai','En route','Sur la bonne piste','Bon réflexe','Presque parfait','Sans faute !'],
       ['First try','Off the mark','On the right track','Nice work','Almost perfect','Perfect score!']
     )[correct];
-    showScore('quiz',correct,award,'#quiz-'+pack+'-'+round);
-    if (++round === 5) { round = 0; pack = (pack + 5) % 100000; }
+    showScore('quiz',correct,award,(legacy?'#quiz-':'#quiz-v2-')+pack+'-'+round);
+    if (legacy) {legacy=false; pack=startOfDay; round=0;}
+    else if (++round===10) {round=0;pack=(pack+10)%100000;}
   };
 
   let game, state = 'idle', frame = 0, previous = 0, countdown = 0;
@@ -359,7 +411,21 @@
     focusOn(title);
   });
   room.addEventListener('keydown',e=>{
-    if (room.dataset.view!=='game' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (room.dataset.view==='quiz') {
+      if (e.repeat || e.isComposing) return;
+      const key=e.key.toLowerCase();
+      const choice='abc'.includes(key) ? 'abc'.indexOf(key) : '123'.indexOf(key);
+      if (!answered && choice>=0) {
+        e.preventDefault();
+        options.children[choice]?.click();
+      } else if (answered && key==='enter' && e.target===explanation) {
+        e.preventDefault();
+        next.click();
+      }
+      return;
+    }
+    if (room.dataset.view!=='game') return;
     if (e.key.toLowerCase()==='p') {
       e.preventDefault();
       if (!e.repeat) state==='paused'?unpause():suspend();
@@ -390,6 +456,14 @@
     const record = previousBest !== null && score > previousBest;
     const cover = (quiz ? quizButton : gameButton).querySelector('img');
     byId('results-art').src = cover.currentSrc || cover.src;
+    const breakdown = byId('breakdown');
+    breakdown.hidden = !quiz;
+    if (quiz) {
+      breakdown.replaceChildren();
+      const summary=tr('Meilleure série · ','Best streak · ')+longest+
+        (jokerAt<0?tr('   /   Sans joker','   /   No lifeline'):tr('   /   Joker utilisé','   /   Lifeline used'));
+      breakdown.append(document.createTextNode(summary));
+    }
     review.hidden = !quiz || correct===5;
     byId('same-track').hidden = quiz;
     room.dataset.result = type;
@@ -404,7 +478,10 @@
         const item = document.createElement('article');
         const q = document.createElement('h4'), a = document.createElement('strong');
         q.textContent = (i+1) + '. ' + (art.startsWith('@') ? art.slice(1)+' · ' : '') + prompt;
-        a.textContent = answers[0];
+        const chosen = shuffled(answers,pack*13+round*5+i)[picks[i]];
+        const miss = document.createElement('p');
+        miss.textContent = tr('Ton choix · ','Your answer · ')+chosen;
+        a.textContent = tr('Réponse · ','Answer · ')+answers[0];
         item.append(q);
         if (!art.startsWith('@')) {
           const image = new Image();
@@ -412,7 +489,7 @@
           image.src = 'assets/' + art + '.webp';
           item.append(image);
         }
-        item.append(a,document.createTextNode(reason));
+        item.append(miss,a,document.createTextNode(reason));
         mistakes.append(item);
       });
     }
@@ -477,13 +554,14 @@
       return;
     }
     cards = pickCards();
+    labels();
     const [clue, text, answers, reason, alt] = cards[index];
     const img = byId('clue-image');
     roundLabel();
     question.textContent = (img.hidden && alt ? alt + ' ' : '') + text;
     if (alt) img.alt = answered ? answers[0] : alt;
     if (clue.startsWith('@')) byId('clue-sign').textContent = clue.slice(1);
-    const order = shuffled(answers, pack*13+round*5+index);
+    const order = orderFor(answers);
     Array.from(options.children).forEach((btn, i) => { btn.lastChild.textContent = order[i]; });
     if (answered) {
       explanation.firstElementChild.textContent = verdictText(progress[index].classList.contains('hit'), answers[0]);
@@ -503,12 +581,14 @@
   }
   function directChallenge() {
     if (room.open) return;
-    const quiz = /^#quiz(?:-(\d{1,5})-([0-4]))?$/.exec(location.hash);
+    const modern = /^#quiz-v2-(\d{1,5})-([0-9])$/.exec(location.hash);
+    const quiz = modern || /^#quiz(?:-(\d{1,5})-([0-4]))?$/.exec(location.hash);
     const race = /^#arcade(?:-(\d{1,5}))?$/.exec(location.hash);
     if (!quiz && !race) return;
     section.scrollIntoView({block:'start',behavior:'instant'});
     if (quiz && !quizButton.hidden) {
       if (quiz[1]) {
+        legacy = !modern;
         pack = Number(quiz[1]);
         round = Number(quiz[2]);
         inQuiz = false;

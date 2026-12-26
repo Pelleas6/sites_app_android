@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="../arcade/base.css?v=2026122201">
   <link rel="stylesheet" href="style.css?v=2026122201">
   <link rel="stylesheet" href="../metrics/audience.css?v=2026122201">
-  <link rel="stylesheet" href="../arcade/defis.css?v=2026122201">
+  <link rel="stylesheet" href="../arcade/defis.css?v=20261226c">
   <link rel="stylesheet" href="../arcade/alertes.css?v=2026122201">
   <link rel="stylesheet" href="../arcade/tactile.css?v=2026122201">
   <link rel="stylesheet" href="../arcade/langue.css?v=20261224b">
@@ -42,14 +42,14 @@
     setTimeout(showPage, 2200);
   </script>
   <link rel="stylesheet" href="../arcade/tutos.css?v=20261223d">
-  <script src="../arcade/anglais.js?v=20261226a" defer></script>
+  <script src="../arcade/anglais.js?v=20261226c" defer></script>
   <script src="../arcade/langue.js?v=20261224b" defer></script>
   <script src="../arcade/ui.js?v=2026122201" defer></script>
   <script src="site.js?v=2026122201" defer></script>
   <script src="../arcade/tactile.js?v=2026122201" defer></script>
-  <script src="questions.js?v=2026122201" defer></script>
-  <script src="../arcade/jeux.js?v=2026122201" defer></script>
-  <script src="../arcade/defis.js?v=2026122201" defer></script>
+  <script src="questions.js?v=20261226c" defer></script>
+  <script src="../arcade/jeux.js?v=20261226c" defer></script>
+  <script src="../arcade/defis.js?v=20261226c" defer></script>
   <script src="../arcade/alertes.js?v=2026122201" defer></script>
   <script src="../arcade/parcours.js?v=2026122201" defer></script>
   <script src="../arcade/tutos.js?v=20261226b" defer></script>
@@ -355,18 +355,18 @@
     <section class="defis wrap" id="defis" data-edition="saut" aria-labelledby="defis-title" hidden>
       <div class="section-head">
         <h2 id="defis-title"><!--fr-copy:%C3%80%20toi%20de%20-->Time to <span class="pixel"><!--fr-copy:jouer.-->play.</span></h2>
-        <p><!--fr-copy:Parcours%20vari%C3%A9s%20et%20quiz%20du%20jour%2C%20sans%20installation.-->Try a new course or take the daily quiz. Play right here in your browser.</p>
+        <p><!--fr-copy:Un%20nouveau%20quiz%20chaque%20jour%2C%20sans%20installation.-->A new quiz every day. Play right here.</p>
       </div>
       <div class="cartridges">
           <button type="button" class="cartridge" data-launch="saut" aria-haspopup="dialog">
-            <img src="../arcade/saut-680.webp" srcset="../arcade/saut-680.webp 680w, ../arcade/saut-1120.webp 1120w" sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
-            <span class="game-tag"><!--fr-copy:Mini-jeu%20%C2%B7%2040%20s-->Mini-game · 40 s</span>
+            <img src="../arcade/images/saut-orbital-680.webp" srcset="../arcade/images/saut-orbital-680.webp 680w, ../arcade/images/saut-orbital-1120.webp 1120w" sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
+            <span class="game-tag"><!--fr-copy:Plateforme%20%C2%B7%2040%20s-->Platformer · 40 s</span>
             <strong class="pixel"><!--fr-copy:Saut%20orbital-->Orbital Jump</strong>
             <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span><!--fr-copy:Jouer-->Play</span></span>
           </button>
           <button type="button" class="cartridge" data-launch="quiz" aria-haspopup="dialog">
-            <img src="../arcade/quiz-680.webp" srcset="../arcade/quiz-680.webp 680w, ../arcade/quiz-1120.webp 1120w" sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
-            <span class="game-tag">5 questions</span>
+            <img src="../arcade/images/quiz-manette-680.webp" srcset="../arcade/images/quiz-manette-680.webp 680w, ../arcade/images/quiz-manette-1120.webp 1120w" sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
+            <span class="game-tag">Nintendo · 5 questions</span>
             <strong class="pixel"><!--fr-copy:Quiz%20r%C3%A9tro-->Retro quiz</strong>
             <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span><!--fr-copy:Lancer%20le%20quiz-->Start quiz</span></span>
           </button>
@@ -491,8 +491,9 @@
     <div id="play-quiz" hidden>
       <div class="round-info"><span id="round-no"></span><span id="total-correct"></span></div>
       <div class="round-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="clue"><img id="clue-image" alt=""><span class="pixel" id="clue-sign" aria-hidden="true"></span></div>
+      <div class="clue"><span id="quiz-topic"></span><img id="clue-image" alt=""><span class="pixel" id="clue-sign" aria-hidden="true"></span></div>
       <h3 id="prompt" tabindex="-1"></h3>
+      <button type="button" class="arc-key" id="lifeline" aria-label="Remove one wrong answer, once per round" data-fr-copy-aria-label="Éliminer une mauvaise réponse, une fois par série"><!--fr-copy:Joker%2050%2F50-->50/50 lifeline</button>
       <div id="options" role="group" aria-labelledby="prompt"></div>
       <div id="solution" hidden>
         <p tabindex="-1" id="explanation"></p>
@@ -506,6 +507,7 @@
         <h3 class="pixel" tabindex="-1" id="final-score"></h3>
       </div>
       <p id="best"></p>
+      <div id="breakdown" hidden></div>
       <div class="result-actions">
         <button type="button" class="btn btn-outline" id="replay"><!--fr-copy:Rejouer-->Play again</button>
         <button type="button" class="btn btn-outline" id="switch-mode"></button>
