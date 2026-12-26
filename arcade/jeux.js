@@ -561,8 +561,8 @@
     const traffic=runner?null:[car('#247aff','#66f4ff','#2f3588',false),car('#f59126','#ffe173','#b84524',false)];
     const items=course(runner,seed), particles=[];
     let t=0, h=0, velocity=0, jumps=0, immunity=0, target=0, lane=0, lives=3, bonus=0, displayed=-1;
-    let streak=0, popup=null;
-    const hd=runner?null:window.azurScene?.(canvas,draw);
+    let streak=0, popup=null, queuedUntil=-1;
+    const hd=(runner?window.orbitScene:window.azurScene)?.(canvas,draw);
     const score=()=>floor(t*10)+bonus+(t>=END?lives*100:0);
     const finish=distance(END);
     const remaining = item => item.world-distance(t);
@@ -592,7 +592,12 @@
     }
     function action(command) {
       if(runner) {
-        if(command!=='jump'||jumps===2) return;
+        if(command!=='jump') return;
+        if(jumps===2){
+          // A tap just before touchdown launches the next jump from the floor.
+          if(velocity<0) queuedUntil=t+.08;
+          return;
+        }
         // A quick double tap and a late second tap can both clear a tower.
         velocity=jumps++===0 ? 287 : sqrt(max(0,2*670*(103-h)));
         sound('jump');
@@ -607,7 +612,11 @@
       if (runner) {
         h+=velocity*dt-335*dt*dt;
         velocity-=670*dt;
-        if(h<=0){h=0;velocity=0;jumps=0;}
+        if(h<=0){
+          h=0;velocity=0;jumps=0;
+          if(queuedUntil>=t) action('jump');
+          queuedUntil=-1;
+        }
       } else lane+=clamp(target-lane,-7*dt,7*dt);
       for(const item of items) {
         if(item.done || item.at<t-.5 || item.at>t+.45) continue;
@@ -741,7 +750,7 @@
     }
     function draw(){
       const d=distance(t);
-      if(!hd || !hd({t,d,finish,lane,immunity,items,particles,popup}))drawLegacy(d);
+      if(!hd || !hd({t,d,finish,h,velocity,jumps,lane,immunity,items,particles,popup}))drawLegacy(d);
       const points=score();
       if(points!==displayed) {
         displayed=points;

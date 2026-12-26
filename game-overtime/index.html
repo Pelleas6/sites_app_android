@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="../arcade/base.css?v=2026122201">
   <link rel="stylesheet" href="style.css?v=2026122201">
   <link rel="stylesheet" href="../metrics/audience.css?v=2026122201">
-  <link rel="stylesheet" href="../arcade/defis.css?v=20261226d">
+  <link rel="stylesheet" href="../arcade/defis.css?v=20261226p">
   <link rel="stylesheet" href="../arcade/alertes.css?v=2026122201">
   <link rel="stylesheet" href="../arcade/tactile.css?v=2026122201">
   <link rel="stylesheet" href="../arcade/langue.css?v=20261224b">
@@ -48,7 +48,8 @@
   <script src="site.js?v=2026122201" defer></script>
   <script src="../arcade/tactile.js?v=2026122201" defer></script>
   <script src="questions.js?v=20261226d" defer></script>
-  <script src="../arcade/jeux.js?v=20261226c" defer></script>
+  <script src="../arcade/orbital.js?v=20261226p" defer></script>
+  <script src="../arcade/jeux.js?v=20261226p" defer></script>
   <script src="../arcade/defis.js?v=20261226d" defer></script>
   <script src="../arcade/alertes.js?v=2026122201" defer></script>
   <script src="../arcade/parcours.js?v=2026122201" defer></script>
@@ -362,14 +363,14 @@
       </div>
       <div class="cartridges">
           <button type="button" class="cartridge" data-launch="saut" aria-haspopup="dialog">
-            <img src="../arcade/images/saut-orbital-680.webp" srcset="../arcade/images/saut-orbital-680.webp 680w, ../arcade/images/saut-orbital-1120.webp 1120w"
+            <img src="../arcade/images/saut-orbital-680.webp?v=20261226p" srcset="../arcade/images/saut-orbital-680.webp?v=20261226p 680w, ../arcade/images/saut-orbital-1120.webp?v=20261226p 1120w"
               sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
             <span class="game-tag">Plateforme · 40 s</span>
             <strong class="pixel">Saut orbital</strong>
             <span class="launch-action"><i class="ico play-icon" aria-hidden="true"></i><span>Jouer</span></span>
           </button>
           <button type="button" class="cartridge" data-launch="quiz" aria-haspopup="dialog">
-            <img src="../arcade/images/quiz-manette-680.webp" srcset="../arcade/images/quiz-manette-680.webp 680w, ../arcade/images/quiz-manette-1120.webp 1120w"
+            <img src="../arcade/images/quiz-manette-680.webp?v=20261226p" srcset="../arcade/images/quiz-manette-680.webp?v=20261226p 680w, ../arcade/images/quiz-manette-1120.webp?v=20261226p 1120w"
               sizes="(max-width: 700px) 90vw, (max-width: 1480px) 44vw, 646px" width="1120" height="560" alt="" loading="lazy">
             <span class="game-tag">Nintendo · 5 questions</span>
             <strong class="pixel">Quiz rétro</strong>
@@ -484,6 +485,7 @@
         <span id="remaining">40 s</span>
       </div>
       <div class="machine-screen">
+        <div id="sector" aria-hidden="true"></div>
         <canvas id="scene" width="384" height="208" aria-label="Mini-jeu Saut orbital" aria-describedby="rules"></canvas>
         <div id="pause-overlay" hidden>
           <strong class="pixel" id="ready">En pause</strong>

@@ -16,13 +16,13 @@
   position:relative;isolation:isolate;text-align:left;overflow:hidden;
   display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
   padding:var(--space);gap:.72rem;min-height:10.4rem;aspect-ratio:2;width:100%;
-  background:#060b19;color:white;border:1px solid #ffffff30;border-radius:1rem;
+  background:#060b19;color:white;border:1px solid #9396d95c;border-radius:1rem;
   box-shadow:0 .6rem 1.4rem #01030b38;transition:border-color .22s,transform .22s,box-shadow .22s;
 }
 .cartridge[data-launch=quiz]{--highlight:#ffd6a2}
 .cartridge img,.cartridge::before,.cartridge::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cartridge img{z-index:-3;object-fit:cover;object-position:72% center;transition:scale .55s ease-out}
-.cartridge::before{content:"";z-index:-2;background:linear-gradient(90deg,#030816eb 0%,#030714bc 26%,#04091865 46%,transparent 66%)}
+.cartridge::before{content:"";z-index:-2;background:linear-gradient(90deg,#05051ad9 0%,#040519cb 25%,#0708256b 43%,transparent 59%)}
 .cartridge::after{content:"";z-index:-1;background:linear-gradient(145deg,#c7e9ff09,transparent 30%,transparent 80%,#02071755)}
 .game-tag{font-size:.77rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;line-height:1.2;color:var(--highlight,var(--accent))}
 .cartridge .game-tag{font-size:clamp(.66rem,3.35cqw,.9rem);text-shadow:0 1px 5px #050613}
@@ -30,7 +30,7 @@
 .cartridge[data-launch=turbo] strong{transform:skewX(-9deg);transform-origin:0 85%}
 .cartridge[data-launch=turbo]::after{background:radial-gradient(ellipse 17% 18% at 89% 47%,#ff351676,transparent),linear-gradient(126deg,transparent 46%,#ffc56416,transparent 64%);animation:headlights 3.6s ease-in-out infinite alternate}
 @keyframes headlights{from{opacity:.15}to{opacity:1}}
-.launch-action{display:inline-flex;align-items:center;gap:.56rem;min-height:clamp(2.65rem,9cqw,3.1rem);padding:.5rem clamp(.8rem,4cqw,1.35rem);line-height:1.15;font-size:clamp(.92rem,4.4cqw,1.1rem);font-weight:700;color:#080e1c;background:var(--highlight);border-radius:.5rem;margin-top:clamp(.2rem,2.25cqw,.85rem);box-shadow:0 3px 14px #0003}
+.launch-action{display:inline-flex;align-items:center;gap:.56rem;min-height:clamp(2.65rem,9cqw,3.1rem);padding:.5rem clamp(.8rem,4cqw,1.35rem);line-height:1.15;font-size:clamp(.92rem,4.4cqw,1.1rem);font-weight:700;color:#080e1c;background:var(--highlight);border-radius:.45rem;margin-top:clamp(.2rem,2.25cqw,.85rem);box-shadow:0 3px 14px #0003}
 .launch-action .ico{width:.68em;height:.8em;mask:none;-webkit-mask:none;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor}
 @media(hover:hover){
   .cartridge:hover{border-color:var(--highlight);transform:translateY(-3px);box-shadow:0 .9rem 2rem #01030d70}
@@ -267,57 +267,87 @@ html:has(#playroom[open]){overflow:hidden}
   [data-result=game] .result-actions{gap:.4rem;padding:.5rem .75rem .4rem}
 }
 
-/* Turbo Azur. The canvas follows this box in both orientations. */
-[data-product=pixel] #playroom[data-view=game]{width:min(60rem,calc(100% - 1rem),calc((100dvh - 16rem)*1.95));background:#0b1020}
-[data-product=pixel] #play-game .machine-screen{width:100%;aspect-ratio:1.9;isolation:isolate;overflow:hidden}
-[data-product=pixel] #scene{height:100%;max-height:none;min-height:0;image-rendering:auto;object-fit:fill}
-[data-product=pixel] .hud{padding:.68rem 1rem;background:#0a101d;line-height:1;font-variant-numeric:tabular-nums}
-[data-product=pixel] .hud #points{color:#ffdc91;letter-spacing:0;font-size:1.32rem}
-[data-product=pixel] .hud #remaining{color:#fff;font-size:1.08rem}
-[data-product=pixel] #lives{gap:.32rem}
-[data-product=pixel] #lives i{width:1.08rem;height:1.08rem;mask:none;-webkit-mask:none;background:#ff655f;clip-path:polygon(50% 94%,6% 51%,1% 35%,4% 19%,14% 10%,27% 7%,40% 10%,50% 21%,60% 10%,73% 7%,86% 10%,96% 19%,99% 35%,94% 51%)}
-[data-product=pixel] #lives i.lost{background:#37465b}
+/* Adaptive canvases share the same HUD. */
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #playroom[data-view=game]{width:min(60rem,calc(100% - 1rem),calc((100dvh - 16rem)*1.95));background:#0b1020}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #play-game .machine-screen{width:100%;aspect-ratio:1.9;isolation:isolate;overflow:hidden}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #scene{height:100%;max-height:none;min-height:0;image-rendering:auto;object-fit:fill}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) .hud{padding:.68rem 1rem;background:#0a101d;line-height:1;font-variant-numeric:tabular-nums}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) .hud #points{color:#ffdc91;letter-spacing:0;font-size:1.32rem}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) .hud #remaining{color:#fff;font-size:1.08rem}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #lives{gap:.32rem}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #lives i{width:1.08rem;height:1.08rem;mask:none;-webkit-mask:none;background:#ff655f;clip-path:polygon(50% 94%,6% 51%,1% 35%,4% 19%,14% 10%,27% 7%,40% 10%,50% 21%,60% 10%,73% 7%,86% 10%,96% 19%,99% 35%,94% 51%)}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #lives i.lost{background:#37465b}
 #sector{pointer-events:none;position:absolute;inset:.8rem auto auto .85rem;font-size:clamp(.65rem,1.08vw,.84rem);line-height:1.1;letter-spacing:.1em;white-space:pre;text-transform:uppercase;font-weight:700;color:white;border-left:3px solid var(--accent);padding:.38rem .6rem;background:linear-gradient(90deg,#03071cd4,#03071c41);text-shadow:0 1px 5px #05112b}
 #sector:empty{display:none}
-[data-product=pixel] #ready{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.13;text-shadow:0 .12em .65em #060a16}
-[data-product=pixel] #pause-overlay{gap:1rem;background:linear-gradient(#05081833,#0408158a 48%,#0105105e)}
-[data-product=pixel] #pause-overlay.countdown{background:transparent;align-content:start;padding-top:4.2%}
-[data-product=pixel] #pause-overlay.countdown #ready{color:white;font-size:clamp(3rem,8vw,5.25rem);line-height:1.2;font-variant-numeric:tabular-nums;transform:skewX(-9deg);text-shadow:0 3px 0 #258baa,0 5px 16px #011321;animation:throttle .73s ease-out infinite}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #ready{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.13;text-shadow:0 .12em .65em #060a16}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #pause-overlay{gap:1rem;background:linear-gradient(#05081833,#0408158a 48%,#0105105e)}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #pause-overlay.countdown{background:transparent;align-content:start;padding-top:4.2%}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #pause-overlay.countdown #ready{color:white;font-size:clamp(3rem,8vw,5.25rem);line-height:1.2;font-variant-numeric:tabular-nums;transform:skewX(-9deg);text-shadow:0 3px 0 #258baa,0 5px 16px #011321;animation:throttle .73s ease-out infinite}
 @keyframes throttle{0%{opacity:.45;scale:1.24}20%,80%{opacity:1;scale:1}100%{opacity:.86;scale:.94}}
-[data-product=pixel] #unpause{min-height:3rem;padding-inline:1.6rem;box-shadow:none}
-[data-product=pixel] .game-controls{margin:.85rem 1rem .7rem}
-[data-product=pixel] .game-controls button{max-width:22rem;min-height:3.3rem;background:linear-gradient(180deg,#1d3046,#142339);border-color:#6bf2ff60;box-shadow:0 2px 0 #050917;color:#d9faff;font-size:1.08rem}
-[data-product=pixel] .game-controls button span{font-size:1.5rem;color:var(--accent)}
-[data-product=pixel] .game-controls button:is(.pressed,:active){background:#265975;border-color:var(--accent);transform:translateY(2px);box-shadow:none}
-[data-product=pixel] #rules{font-size:.94rem;color:#c1cee1}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #unpause{min-height:3rem;padding-inline:1.6rem;box-shadow:none}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls{margin:.85rem 1rem .7rem}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls button{max-width:22rem;min-height:3.3rem;background:linear-gradient(180deg,#1d3046,#142339);border-color:#6bf2ff60;box-shadow:0 2px 0 #050917;color:#d9faff;font-size:1.08rem}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls button span{font-size:1.5rem;color:var(--accent)}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls button:is(.pressed,:active){background:#265975;border-color:var(--accent);transform:translateY(2px);box-shadow:none}
+:is([data-product=pixel],.orbit-ready[data-product=eight]) #rules{font-size:.94rem;color:#c1cee1}
 @media(min-height:501px) and (max-width:790px), (min-height:501px) and (max-height:641px){
-  [data-product=pixel] #playroom[data-view=game]{width:min(47rem,calc(100vw - .85rem));max-height:calc(100dvh - 1rem)}
-  [data-product=pixel] #play-game .machine-screen{aspect-ratio:auto;height:min(109vw,calc(100dvh - 17.5rem));min-height:11rem}
-  [data-product=pixel] .game-controls{margin:.8rem .75rem;gap:.7rem}
-  [data-product=pixel] .game-controls button{min-height:3.65rem;gap:.58rem}
-  [data-product=pixel] .hud{padding:.68rem .8rem}
-  [data-product=pixel] .hud #points{font-size:1.16rem}
-  [data-product=pixel] #pause-overlay.countdown{padding-top:12%}
-  [data-product=pixel] #rules{padding:0 .72rem .9rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #playroom[data-view=game]{width:min(47rem,calc(100vw - .85rem));max-height:calc(100dvh - 1rem)}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #play-game .machine-screen{aspect-ratio:auto;height:min(109vw,calc(100dvh - 17.5rem));min-height:11rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls{margin:.8rem .75rem;gap:.7rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls button{min-height:3.65rem;gap:.58rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .hud{padding:.68rem .8rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .hud #points{font-size:1.16rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #pause-overlay.countdown{padding-top:12%}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #rules{padding:0 .72rem .9rem}
   #sector{top:.55rem;left:.55rem}
 }
 @media(max-height:500px) and (orientation:landscape){
-  [data-product=pixel] #playroom[data-view=game]{width:min(99vw,222dvh);max-height:99dvh}
-  [data-product=pixel] #play-game .machine-screen{height:calc(98dvh - 2.7rem);aspect-ratio:auto}
-  [data-product=pixel] .hud{padding:.36rem .9rem;background:linear-gradient(#020715e6,#02071550,transparent)}
-  [data-product=pixel] .hud #points,[data-product=pixel] .hud #remaining{font-size:1rem}
-  [data-product=pixel] #sector{display:none}
-  [data-product=pixel] .game-controls{margin:0;left:.3rem;right:.3rem;bottom:.6rem}
-  [data-product=pixel] .game-controls button{font-size:0;gap:0;max-width:12%;min-height:2.9rem;opacity:.84;background:#0e233ac4}
-  [data-product=pixel] .game-controls button span{font-size:1.8rem}
-  [data-product=pixel] #rules{display:none}
-  [data-product=pixel] #pause-overlay.countdown{padding-top:5%}
-  [data-product=pixel] #ready{font-size:1.5rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #playroom[data-view=game]{width:min(99vw,222dvh);max-height:99dvh}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #play-game .machine-screen{height:calc(98dvh - 2.7rem);aspect-ratio:auto}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .hud{padding:.36rem .9rem;background:linear-gradient(#020715e6,#02071550,transparent)}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .hud #points,:is([data-product=pixel],.orbit-ready[data-product=eight]) .hud #remaining{font-size:1rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #sector{display:none}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls{margin:0;left:.3rem;right:.3rem;bottom:.6rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls button{font-size:0;gap:0;max-width:12%;min-height:2.9rem;opacity:.84;background:#0e233ac4}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls button span{font-size:1.8rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #rules{display:none}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #pause-overlay.countdown{padding-top:5%}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) #ready{font-size:1.5rem}
 }
 @media(max-width:370px){
-  [data-product=pixel] .machine-head{padding-inline:.5rem;gap:.3rem}
-  [data-product=pixel] .machine-head h2{font-size:1rem}
-  [data-product=pixel] .game-controls button{font-size:.96rem}
-  [data-product=pixel] .hud #points{font-size:1.04rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .machine-head{padding-inline:.5rem;gap:.3rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .machine-head h2{font-size:1rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .game-controls button{font-size:.96rem}
+  :is([data-product=pixel],.orbit-ready[data-product=eight]) .hud #points{font-size:1.04rem}
 }
 @media(prefers-reduced-motion:reduce){.cartridge:hover,.cartridge:active{transform:none}.cartridge:hover img{scale:1}}
+
+/* Keep the ground and the high stars visible even with the controls on screen. */
+.orbit-ready[data-product=eight] #play-game .machine-screen{background:#121238}
+.orbit-ready[data-product=eight] #sector{font-size:clamp(.65rem,1.1vw,.86rem);letter-spacing:.08em}
+.orbit-ready[data-product=eight] #playroom .game-controls button{
+  background:linear-gradient(180deg,#c8ff58,#ade636);color:#141720;
+  border-color:#e4ff93;box-shadow:0 3px 0 #668f23;font-weight:800;
+}
+.orbit-ready[data-product=eight] #playroom .game-controls button:is(.pressed,:active){
+  background:#e4ffac;transform:translateY(2px);box-shadow:0 1px 0 #588221
+}
+.orbit-ready[data-product=eight] .game-controls button span{color:#121522;font-size:1.55rem}
+.orbit-ready[data-product=eight] #pause-overlay.countdown #ready{text-shadow:0 3px 0 #628623,0 5px 16px #011321;transform:none}
+@media(min-height:501px) and (max-width:790px), (min-height:501px) and (max-height:641px){
+ .orbit-ready[data-product=eight] #play-game .machine-screen{height:min(91vw,calc(100dvh - 17.4rem))}
+ .orbit-ready[data-product=eight] .game-controls button{max-width:none;min-height:3.55rem}
+ .orbit-ready[data-product=eight] #rules{font-size:.92rem;line-height:1.32}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .orbit-ready[data-product=eight] #playroom .game-controls button{
+   height:clamp(2rem,11dvh,3rem);min-height:0;width:clamp(2.65rem,13dvh,4.2rem);
+   flex:none;aspect-ratio:1;padding:0;border-radius:.64rem;
+   background:#171337d9;border:1.5px solid var(--accent);box-shadow:none
+ }
+ .orbit-ready[data-product=eight] .game-controls button span{font-size:1.6rem;color:var(--accent)}
+ .orbit-ready[data-product=eight] .game-controls{right:.68rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .cartridge[data-launch=turbo]::after,#playroom #pause-overlay.countdown #ready{animation:none}
+}

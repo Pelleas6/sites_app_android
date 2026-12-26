@@ -18,7 +18,7 @@
         img.decoding='async';
         img.onload=()=>ok(img);
         img.onerror=fail;
-        img.src=new URL(file+'.webp',baseURL).href;
+        img.src=new URL(file+'.webp?v=20261226p',baseURL).href;
       })
     )).then(images=>{
       art=images;
@@ -192,9 +192,9 @@
       if(ink){c.fillStyle=ink;c.fill()}
     }
     function sky(t,night) {
-      const w=max(1170,horizon*4.48),h=w/3;
+      const w=max(1170,horizon*4.15),h=w/3;
       const left=bound(mid-w*(.491-.00043*bend)+28*sin(.24*t),W-w,0);
-      const top=min(0,horizon-h*.672);
+      const top=min(0,max(-h*.161,horizon-h*.745));
       c.fillStyle='#081529';c.fillRect(0,0,W,H);
       if(night<1)c.drawImage(art[0],left,top,w,h);
       if(night>0){
@@ -205,12 +205,12 @@
       // Water level is below the roadway on the elevated coastal viaduct.
       c.fillStyle=stops(c.createLinearGradient(0,top+h*.80,0,top+h),'#06163400','#0a203e');
       c.fillRect(0,top+h*.80,W,H);
-      if(night<.99)light(kit.gold,left+w*.382,top+h*.645,170,98,.24*(1-night));
+      if(night<.99)light(kit.gold,left+w*.382,top+h*.704,170,98,.24*(1-night));
       if(night>.2&&!calm.matches){
         c.fillStyle='#fffbe1';
         for(let j=0;j<34;j++){
           c.globalAlpha=night*(.45+.4*sin(t*3+j));
-          c.fillRect(left+w*(.57+j*.012),top+h*(.692+.022*cos(j*53)),2,1.8);
+          c.fillRect(left+w*(.57+j*.012),top+h*(.731+.021*cos(j*53)),2,1.8);
         }
         c.globalAlpha=1;
       }
