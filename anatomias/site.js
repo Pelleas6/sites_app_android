@@ -308,6 +308,8 @@
   const review = $('#review');
   const replay = $('#replay');
   const invite = $('#quiz-invite');
+  const pitch = invite.querySelector('p');
+  const revisionPitch = pitch.textContent;
   const explain = $('#explain');
   const vessel = $('.vessel');
   const lens = $('.lens');
@@ -421,6 +423,9 @@
     const errors = round.filter((item, i) => item.correct !== picks[i]);
     const score = round.length - errors.length;
     const perfect = errors.length === 0;
+    pitch.textContent = perfect && round.length === 5
+      ? 'Envie d’un autre défi ? Dans l’appli, explore le corps en 3D et poursuis les quiz hors ligne.'
+      : revisionPitch;
     if (key !== 'review' && key !== 'daily') {
       records[key] = Math.max(score, records[key] || 0);
       save();

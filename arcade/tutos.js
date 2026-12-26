@@ -6,6 +6,13 @@
   const sega = document.documentElement.dataset.product === 'pixel';
   const slugs = ['import', 'commandes', 'sauvegardes', 'jaquettes', 'guide'];
   const original = location.hash;
+  // Keep the edition's Play link across redraws. audience.js tags it on load
+  // and when preferences change. Only the existing store_click event applies.
+  const store = document.querySelector('.hero-actions a[data-store="accueil"]')?.cloneNode(false);
+  if (store) {
+    store.removeAttribute('data-store');
+    store.referrerPolicy = 'no-referrer';
+  }
   const steps = [
     [
       ['Mon jeu ne s’affiche pas', 'Extrais ton ZIP. Dans Ajouter, touche « Rechercher mes jeux » et autorise l’accès aux fichiers. Reviens ensuite à l’accueil.', [[5, 'Fichier ZIP'], [20, 'Recherche'], [45, 'Manette Bluetooth']]],
@@ -75,6 +82,16 @@
       <div class="help-foot"><span>${tr('Toujours bloqué ?','Still stuck?')} <a href="mailto:ovnis.app@gmail.com?subject=${subject}&body=${mailBody}">${tr('Contacter l’équipe','Contact us')}</a></span>
        <a href="${sega?'../game-overtime/':'../game-overtime-siga/'}${en?'en.html':''}?${otherSearch.toString()}#aide-${slugs[n]}">${tr('Voir le guide','View guide')} · ${other} →<small>${otherFamily}</small></a>
       </div>`;
+    if (store) {
+      const offer = document.createElement('div');
+      offer.className = 'hero-actions';
+      store.textContent = tr('Voir sur Google Play', 'View on Google Play');
+      store.setAttribute('aria-label', store.textContent + ' · ' + edition + ' · ' + family);
+      const detail = document.createElement('small');
+      detail.textContent = family + tr(' · Achat unique', ' · One-time purchase');
+      offer.append(store, detail);
+      hub.querySelector('.help-links').before(offer);
+    }
     player = hub.querySelector('video');
     let counted = false;
     player.addEventListener('playing', () => {

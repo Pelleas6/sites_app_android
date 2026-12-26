@@ -97,7 +97,8 @@
     }
     url.search = clean.toString();
     if (!disabled) {
-      const place = link.dataset.store || (link.closest('header') ? 'menu' : link.closest('#scorecard') ? 'defi'
+      const place = link.dataset.store || (link.closest('#got-help') ? 'tuto' : link.closest('header') ? 'menu'
+        : link.closest('#scorecard') ? 'defi'
         : link.closest('#console-dialog') ? 'console' : link.closest('#media-dialog') ? 'demo'
         : link.closest('#android') ? 'android' : 'accueil');
       const tags = campaignTags(place);
