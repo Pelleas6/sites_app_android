@@ -226,7 +226,11 @@
       !api?tr('Ouvre cette page dans un navigateur compatible avec les manettes.','Open this page in a browser with gamepad support.'):
       seenPad?tr('Manette déconnectée. Rebranche-la et presse une touche.','Disconnected. Reconnect and press any button.'):idle;
     clear();
-    if(pad&&!demo){seenPad=true;measure('start');}
+    if(pad&&!demo){
+      down=pad.buttons.map(k=>!!k.pressed);
+      if(!raw)for(const node of model)node.classList.toggle('lit',!!down[Number(node.dataset.b)]);
+      seenPad=true;measure('start');
+    }
     if(demo) {
       $('action').textContent=tr('Simulation d’un appui maintenu, de la croix et des gâchettes. Les chiffres sont fictifs.','Simulating a hold, D-pad and triggers. All values are illustrative.');
       $('result').textContent=tr('Mesure réservée à une manette connectée.','Connect a controller for a real reading.');
@@ -300,6 +304,9 @@
   function stop(){
     clearTimeout(timer);cancelAnimationFrame(frame);
   }
+  function suspend(){
+    stop();demo=0;latest=null;active='';clearTrials();clear();
+  }
   function poll(){
     stop(); if(document.hidden)return;
     let all=[];
@@ -340,10 +347,10 @@
   });
   document.addEventListener('visibilitychange',()=>{
     returnCheck();
-    if(document.hidden){stop();demo=0;latest=null;active='';clear();}
+    if(document.hidden){suspend();}
     else {measure('open');poll();}
   });
-  window.addEventListener('pagehide',stop);
+  window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',poll);
   poll();
 })();

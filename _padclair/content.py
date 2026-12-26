@@ -3,8 +3,8 @@ routes={'home':('/','/en/'),'drift':('/test-drift-manette/','/en/stick-drift-tes
 fr={
 'home':('Test de manette en ligne sur Android et PC · Bluetooth et USB','Teste ta <em>manette.</em>','Teste les boutons, gâchettes, doubles appuis et le drift des sticks. Gratuit, sans compte ni installation.',()),
 'drift':('Test de drift de manette · Mesurer le retour au centre','Un stick qui <em>dévie ?</em>','Mesure le décalage quand tu lâches les sticks. Compare les trois derniers essais sur le même appareil.',(
-('Pars du repos','Pose la manette sur une table. Fais un tour lent avec le stick gauche, relâche-le et lance la mesure de deux secondes. Laisse la manette immobile.'),
-('Vérifie la répétabilité','Recommence après avoir relâché le stick depuis la droite puis depuis la gauche. Fais ensuite la même chose avec le stick droit. Le tableau conserve les trois dernières mesures sur cette page.'),
+('Pars du repos','Pose la manette sur une table. Bouge puis relâche les deux sticks. Lance la mesure et laisse-les immobiles deux secondes.'),
+('Vérifie la répétabilité','Refais l’essai deux fois, en relâchant les sticks depuis d’autres directions. Compare les trois lignes, colonne Gauche puis Droite.'),
 ('Lis les résultats','Si X vaut −4 % et Y vaut +2 %, le maximum retenu à cet instant est 4 %. Une pointe isolée ne mesure pas une dérive continue. Observe aussi si l’axe reste décalé dans le même sens au repos.'),
 ('Compare dans le jeu','Essaie plusieurs réglages de zone morte dans ton jeu. Monte d’un cran à la fois jusqu’à supprimer le mouvement involontaire. Garde le réglage le plus bas qui convient et vérifie que les petits mouvements sont toujours détectés.'))),
 'press':('Test de double appui · Bouton de manette qui se répète','Un appui, <em>deux actions ?</em>','Maintiens une touche deux secondes, puis relâche-la. Le compteur de cette touche devrait augmenter d’une unité.',(
@@ -20,8 +20,8 @@ fr={
 en={
 'home':('Gamepad tester online for Android and PC · USB and Bluetooth','Test your <em>controller.</em>','Check buttons, triggers, double inputs and stick drift in your browser. Free, no signup or installation.',()),
 'drift':('Stick drift test · Check joystick centring online','Does your stick <em>drift?</em>','Check your sticks at rest. Compare the last three readings on the same device.',(
-('Start at rest','Place the pad on a flat surface. Slowly rotate the left stick once and let it go. Start the two-second check and keep your hands off.'),
-('Repeat the test','Release the stick from the right and then from the left. Run another test after each release. Try the same sequence on the right stick. This page keeps your last three readings.'),
+('Start at rest','Place the pad on a flat surface. Move and release both sticks. Start the check and leave them untouched for two seconds.'),
+('Repeat the test','Repeat twice, releasing both sticks from different directions. Compare the three rows, one column at a time.'),
 ('Read each result','If X is −4% and Y is +2%, the larger absolute offset at that instant is 4%. A single spike is different from constant drift. Check whether a resting axis stays off-centre in the same direction.'),
 ('Check your game','Increase the game’s dead zone one step at a time until unwanted movement stops. Keep the lowest setting that works and make sure small intentional movements still register.'))),
 'press':('Controller double input test · Check repeated button presses','One press, <em>two actions?</em>','Hold a button for two seconds and release it. Its counter should go up by one.',(

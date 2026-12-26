@@ -28,7 +28,7 @@ function run({lang='fr',dnt=false,fail=false,no=false,test=false,denied=false,re
     performance:{now:()=>now},setTimeout:f=>task=f,requestAnimationFrame:f=>task=f,clearTimeout(){},cancelAnimationFrame(){},
     fetch:async (url,options)=>{if(url==='/feedback'){feedbacks.push(JSON.parse(options.body));return {ok:true,status:test?200:204}} assert.equal(url,'/events');const event=options.body.split('.')[0];assert.match(event,/^[a-z]+$/);assert.equal(options.body,[event,section,source,lang].join('.'));sent.push(event);return {ok:true}}};
  vm.runInNewContext(code,env);
- return {id,sent,dirs,meters,vals,doc,events,shared,sellerField,feedbacks,set(p){pads=p;events.gamepadconnected()},disconnect(p,removed){pads=p;events.gamepaddisconnected({gamepad:removed})},step(ms=16){now+=ms;task()}};
+ return {id,sent,dirs,meters,vals,doc,events,shared,sellerField,feedbacks,set(p){pads=p;events.gamepadconnected()},replace(p){pads=p},disconnect(p,removed){pads=p;events.gamepaddisconnected({gamepad:removed})},step(ms=16){now+=ms;task()}};
 }
 const pad=(index=0,mapping='standard')=>({index,connected:true,mapping,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]});
 for(const lang of ['fr','en']){
@@ -169,3 +169,26 @@ console.log('OK: video starts, ends, return to test, no duplicates or QA activit
  const c=run();c.id('feedbackTopic').value='unknown';c.id('feedbackMessage').value='invalid';await c.id('feedbackSend').onclick({isTrusted:true});assert.equal(c.feedbacks.length,0);
  console.log('OK: voluntary private feedback in both languages and QA separation');
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+// A held input at initial detection, after switching controllers or after a reset
+// is a baseline state, not a counted new press. A hidden/replaced pad must not
+// retain another device's three trial rows. These tests are offline and QA-only.
+let regressionPassed=0, regressionFailed=[];
+for(const lang of ['fr','en']){
+ const scenarios={
+  'held at first detection'(){const b=run({lang,test:true}),p=pad();p.buttons[0].pressed=true;b.set([p]);assert.equal(b.id('hits').textContent,'0');assert(b.dirs[0].classList.contains('lit'));assert.deepEqual(b.sent,[])},
+  'next genuine press'(){const b=run({lang,test:true}),p=pad();p.buttons[0].pressed=true;b.set([p]);p.buttons[0].pressed=false;b.step();p.buttons[0].pressed=true;b.step();assert.equal(b.id('hits').textContent,'1')},
+  'reset while held'(){const b=run({lang,test:true}),p=pad();b.set([p]);p.buttons[0].pressed=true;b.step();b.id('reset').onclick();b.step();assert.equal(b.id('hits').textContent,'0');assert(b.dirs[0].classList.contains('lit'))},
+  'raw controller held'(){const b=run({lang,test:true}),p=pad(0,'');p.buttons[3].pressed=true;b.set([p]);assert.equal(b.id('hits').textContent,'0');assert.match(b.id('raw').textContent,/B3/);assert(!b.dirs[3].classList.contains('lit'))},
+  'selected controller changed while held'(){const b=run({lang,test:true}),p=pad(),q=pad(1);q.buttons[2].pressed=true;b.set([p,q]);b.id('devices').onchange({target:{value:'1'}});assert.equal(b.id('hits').textContent,'0');assert(b.dirs[2].classList.contains('lit'))},
+  'reconnection held'(){const b=run({lang,test:true}),p=pad(),q=pad();b.set([p]);b.disconnect([],p);q.buttons[0].pressed=true;b.set([q]);assert.equal(b.id('hits').textContent,'0')},
+  'resume with held button'(){const b=run({lang,test:true}),p=pad();b.set([p]);b.doc.hidden=true;b.events.visibilitychange();p.buttons[0].pressed=true;b.doc.hidden=false;b.events.visibilitychange();assert.equal(b.id('hits').textContent,'0');assert(b.dirs[0].classList.contains('lit'))},
+  'replacement with same index while hidden'(){const b=run({lang,test:true}),p=pad(),q=pad();p.axes[0]=.23;b.set([p]);b.id('rest').onclick();for(let i=0;i<127;i++)b.step();assert.match(b.id('trials').textContent,/23%/);b.doc.hidden=true;b.events.visibilitychange();b.replace([q]);b.doc.hidden=false;b.events.visibilitychange();assert(b.id('trials').hidden);assert.doesNotMatch(b.id('trials').textContent,/23%/)},
+  'pagehide and restore'(){const b=run({lang,test:true}),p=pad();p.axes[0]=.23;b.set([p]);b.id('rest').onclick();for(let i=0;i<127;i++)b.step();b.events.pagehide();p.buttons[0].pressed=true;b.events.pageshow();assert(b.id('trials').hidden);assert.equal(b.id('hits').textContent,'0')},
+  'normal demo'(){const b=run({lang,test:true});b.id('demo').onclick();b.step();assert(!b.id('demoFlag').hidden);assert(b.id('rest').disabled);assert.deepEqual(b.sent,[])}
+ };
+ for(const [name,check] of Object.entries(scenarios)){try{check();regressionPassed++}catch(e){regressionFailed.push(lang+' '+name+': '+e.message)}}
+}
+console.log('Controller state regression: '+regressionPassed+'/'+(regressionPassed+regressionFailed.length));
+for(const failure of regressionFailed) console.error(failure);
+if(regressionFailed.length)process.exitCode=1;
