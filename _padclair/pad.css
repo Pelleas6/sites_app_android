@@ -171,3 +171,33 @@ nav.tabs{height:auto;justify-content:flex-start;gap:8px;display:flex;flex-wrap:w
 .quick-start{list-style:none;padding:0;margin:13px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.81rem;font-weight:650;color:#d4deef}.quick-start li{display:flex;align-items:center;gap:6px;white-space:nowrap}.quick-start span{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:8px;background:#1a4144;border:1px solid #477e79;color:#a6fce8;font-size:.78rem;font-weight:800}.hero .shortcuts .connect{padding:10px 15px;border-radius:11px;background:var(--lime);color:#082a27;text-decoration:none;min-height:44px;justify-content:center;box-shadow:0 3px #3d786b}.hero .shortcuts .connect:hover{background:#a6ffe3}.hero .shortcuts .watch,.hero .shortcuts .two{padding:7px 12px;border:1px solid #3c5971;border-radius:11px;text-decoration:none;justify-content:center}.hero .shortcuts{gap:7px}.more a:hover{background:#1b2c3d}.more a::before{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#1b3c44;color:var(--lime);font-weight:800;font-size:1.13rem;margin-bottom:12px}.more a:nth-child(1)::before{content:'◎'}.more a:nth-child(2)::before{content:'↻'}.more a:nth-child(3)::before{content:'✓'}.feedback summary{padding:4px 0}.feedback select{max-width:100%}
 @media (max-width:780px){.quick-start{margin-top:10px;gap:6px 9px;font-size:.74rem}.quick-start span{min-width:20px;height:20px;border-radius:6px}.hero .shortcuts{gap:6px;margin-top:12px}.hero .shortcuts .connect,.hero .shortcuts .watch,.hero .shortcuts .two{font-size:.79rem;min-height:40px;padding:8px 11px}.hero .shortcuts .connect{order:-1}.more a::before{margin-bottom:7px;width:30px;height:30px}}
 @media (max-width:350px){.quick-start{font-size:.71rem;gap:6px 8px}.hero .shortcuts .connect,.hero .shortcuts .watch,.hero .shortcuts .two{font-size:.74rem;padding:7px 8px}}
+
+/* Keep the diagnosis shortcuts aligned, readable and in their DOM tab order. */
+.hero > div:first-child{min-width:0}
+.hero .shortcuts,.hero .shortcuts:has(.watch){
+  display:grid;grid-template-columns:minmax(0,1fr);
+  align-items:stretch;gap:8px;min-width:0;
+  flex:0 0 clamp(190px,24vw,240px)
+}
+.hero .shortcuts .help{
+  width:100%;min-width:0;min-height:44px;margin:0;
+  padding:10px 12px;line-height:1.25;text-align:center;
+  justify-content:center;overflow-wrap:anywhere;box-shadow:none
+}
+.hero .shortcuts .connect{order:0}
+@media(min-width:781px){
+  .bench{grid-template-columns:minmax(0,1.51fr) minmax(0,1fr)}
+}
+@media(min-width:781px) and (max-width:980px){
+  .bench{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
+@media(max-width:780px){
+  .hero .shortcuts,.hero .shortcuts:has(.watch){
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;margin-top:16px;gap:8px
+  }
+  .hero .shortcuts:has(>a:nth-child(3)) > a:last-child{grid-column:1/-1}
+  .hero .shortcuts .help{font-size:.84rem;padding:10px 8px}
+  .bench{grid-template-columns:minmax(0,1fr)}
+}
+.stage{min-width:0}
