@@ -190,6 +190,7 @@
     if(zoom) {
       img.style.setProperty('--fx', zoom[0]+'%');
       img.style.setProperty('--fy', zoom[1]+'%');
+      img.style.setProperty('--magnify', (zoom[2] || 180)+'%');
     }
     symbol.setAttribute('aria-hidden','true');
     symbol.textContent = hasImage ? '' : clue.slice(1);
