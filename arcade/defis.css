@@ -339,6 +339,14 @@ html:has(#playroom[open]){overflow:hidden}
  .orbit-ready[data-product=eight] .game-controls button{max-width:none;min-height:3.55rem}
  .orbit-ready[data-product=eight] #rules{font-size:.92rem;line-height:1.32}
 }
+/* Allow another line of instructions and keyboard hints on narrow displays. */
+@media(min-height:501px) and (max-width:540px){
+ [data-product=pixel] #play-game .machine-screen{max-height:calc(100dvh - 20.25rem)}
+ .orbit-ready[data-product=eight] #play-game .machine-screen{max-height:calc(100dvh - 19rem)}
+}
+@media(min-height:501px) and (max-width:540px) and (pointer:coarse){
+ :is([data-product=pixel],.orbit-ready[data-product=eight]) #play-game .machine-screen{max-height:calc(100dvh - 18rem)}
+}
 @media(max-height:500px) and (orientation:landscape){
  .orbit-ready[data-product=eight] #playroom .game-controls button{
    height:clamp(2rem,11dvh,3rem);min-height:0;width:clamp(2.65rem,13dvh,4.2rem);
