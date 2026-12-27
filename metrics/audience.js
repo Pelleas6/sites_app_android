@@ -176,9 +176,10 @@
     count.title = tr('Vues mesurées depuis le ' + since + '. Les consultations de test sont exclues.',
       'Views since ' + since + '. Test visits are excluded.');
   }
-  let readId = 0;
+  let readId = 0, lastRead = 0;
   async function refresh() {
     const id = ++readId;
+    lastRead = Date.now();
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), 8000);
     try {
@@ -195,6 +196,12 @@
     finally { clearTimeout(timer); if (id === readId) paintCounter(); }
   }
   el('[data-retry]')?.addEventListener('click', refresh);
+  // A visitor can spend several minutes playing before reaching the footer.
+  if (storePage && window.IntersectionObserver) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && Date.now() - lastRead >= 60000) refresh();
+    }).observe(box);
+  }
   const uuid = () => crypto.randomUUID?.() || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g,
     c => (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16));
   const visitorKey = page => 'ovnis.reach.' + page;
@@ -326,7 +333,11 @@
   addEventListener('storage', e => { if (!e.key || e.key === preference) syncChoice(); });
   addEventListener('pageshow', e => { if (e.persisted) { syncChoice(); if (storePage || !disabled) refresh(); } });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') { syncChoice(); start(); }
+    if (document.visibilityState === 'visible') {
+      syncChoice();
+      if (storePage && Date.now() - lastRead >= 60000) refresh();
+      start();
+    }
     else {
       if (visibleAt) visibleMs += performance.now() - visibleAt;
       visibleAt = 0;
