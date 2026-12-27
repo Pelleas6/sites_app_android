@@ -46,6 +46,150 @@ RATE_MINUTE = 0
 RATE_SECRET = secrets.token_bytes(32)
 
 
+# The two storefronts have separate, random, first-party browser keys. No key
+# appears in the report, in a link, or in the 395-day aggregate event series.
+APPS = {'nintendo': 'app.cartouche.player', 'sega': 'app.gameovertime.sega'}
+ARCADE = {'game_start', 'game_result', 'retro_start', 'retro_result'}
+EVENTS.update(ARCADE)
+STEPS = ('engaged_10s', 'video_open', 'video_complete', 'game_start', 'game_result',
+         'retro_start', 'retro_result', 'store_click')
+VIA = ('game_start', 'retro_start', 'video_open', 'game_result', 'retro_result', 'video_complete', 'engaged_10s')
+BITS = {k: 1 << i for i, k in enumerate((*STEPS, *('play_after_' + k for k in VIA)))}
+DB.executescript('''
+CREATE TABLE IF NOT EXISTS reach (
+  page TEXT, day TEXT, visitor BLOB, source TEXT, medium TEXT, campaign TEXT,
+  lang TEXT, views INTEGER, stages INTEGER, PRIMARY KEY(page,day,visitor)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS reach_docs (
+  token TEXT, page TEXT, day TEXT, visitor BLOB, expires INTEGER, PRIMARY KEY(token,page)
+) WITHOUT ROWID;
+''')
+DB.execute('INSERT OR IGNORE INTO meta VALUES (?,?)', ('unique_start', dt.datetime.now(TZ).isoformat()))
+DB.commit()
+START = DB.execute("SELECT value FROM meta WHERE key='unique_start'").fetchone()[0]
+
+
+def trim_visits(now):
+    DB.execute('DELETE FROM reach_docs WHERE expires <= ?', (int(now.timestamp()),))
+    # Two consecutive 28-day periods ending before yesterday, plus yesterday and today.
+    DB.execute('DELETE FROM reach WHERE day < ?', ((now.date() - dt.timedelta(days=57)).isoformat(),))
+
+
+def visit(day, now, body, page, event, token, source, medium, campaign):
+    if page not in APPS:
+        return
+    if event == 'view':
+        raw = body.get('visitor')
+        if not raw:
+            return  # Legacy views cannot supply unique visitors.
+        code = hashlib.blake2b((page + ':' + raw).encode(), digest_size=16).digest()
+        DB.execute('INSERT INTO reach VALUES (?,?,?,?,?,?,?,1,0) ON CONFLICT DO UPDATE SET views=views+1',
+                   (page, day, code, source, medium if medium in MEDIA else 'unknown',
+                    campaign, body.get('lang', 'unknown')))
+        DB.execute('INSERT INTO reach_docs VALUES (?,?,?,?,?)', (token, page, day, code, now + 86400))
+    elif event in BITS:
+        flags = BITS[event]
+        if event == 'store_click':
+            for stage in body.get('after', []):
+                flags |= BITS['play_after_' + stage] | BITS[stage]
+        DB.execute('''UPDATE reach SET stages=stages|? WHERE page=? AND (day,visitor) IN
+                      (SELECT day,visitor FROM reach_docs WHERE token=? AND page=? AND expires>?)''',
+                   (flags, page, token, page, now))
+
+
+def period(start, end):
+    return {'from': start.isoformat(), 'through': end.isoformat(),
+            'measured_from': max(start.isoformat(), START[:10]), 'full_coverage': start.isoformat() > START[:10]}
+
+
+def funnel(page, dates):
+    # First measured entrance in this window. One contribution per browser,
+    # even when it came through multiple campaigns, days, languages or tabs.
+    if dates['through'] < START[:10]:
+        return None
+    data = DB.execute('''SELECT visitor,source,medium,campaign,lang,views,stages
+        FROM reach WHERE page=? AND day BETWEEN ? AND ? ORDER BY day''',
+                      (page, dates['from'], dates['through']))
+    people = {}
+    for who, src, med, campaign, lang, hits, flags in data:
+        entry = people.setdefault(who, [(src, med, campaign, lang), 0, 0, 0])
+        entry[1] += hits
+        entry[2] |= flags
+        entry[3] += 1
+    def blank():
+        return dict.fromkeys(('unique_visitors','eligible_views','multi_day_visitors',*BITS), 0)
+    def rate(d):
+        d['play_visitors'] = d.pop('store_click')
+        d['play_rate_pct'] = round(100 * d['play_visitors'] / d['unique_visitors'], 2) if d['unique_visitors'] else None
+        return d
+    all_visits, groups = blank(), collections.defaultdict(blank)
+    for channel, hits, flags, days in people.values():
+        for out in (all_visits, groups[channel]):
+            out['unique_visitors'] += 1
+            out['eligible_views'] += hits
+            out['multi_day_visitors'] += int(days > 1)
+            for name, mask in BITS.items():
+                out[name] += int(bool(flags & mask))
+    return {**dates, **rate(all_visits), 'by_entry': [
+        dict(source=k[0], medium=k[1], campaign=k[2], lang=k[3], **rate(v)) for k,v in sorted(groups.items())]}
+
+
+def public_count(page, today):
+    first = max(START[:10], (today - dt.timedelta(days=27)).isoformat())
+    count, current = DB.execute('''SELECT COUNT(DISTINCT visitor),
+        COUNT(CASE WHEN day=? THEN 1 END) FROM reach WHERE page=? AND day BETWEEN ? AND ?''',
+                                (today.isoformat(), page, first, today.isoformat())).fetchone()
+    return dict(unique_visitors=count, today=current, days=28, unique_from=first,
+                through=today.isoformat(), unique_since=START[:10])
+
+
+def business(now, windows):
+    summary = {'updated_at': now.isoformat(), 'unique_start': START, 'days': {}, 'closed': {}}
+    for size in (1, 7, 28):
+        delta = dt.timedelta(days=size)
+        for group, lag in (('days', 0), ('closed', 2)):
+            end = now.date() - dt.timedelta(days=lag)
+            begin = end - delta + dt.timedelta(days=1)
+            current = period(begin, end)
+            previous = period(begin - delta, end - delta)
+            stats = summary[group][str(size)] = {}
+            for page, package in APPS.items():
+                row = funnel(page, current)
+                old = funnel(page, previous)
+                stats[page] = dict(app=package, current=row, previous=old)
+                if not lag and row is not None:
+                    item = windows[str(size)]['pages'][page]
+                    for name in ('unique_visitors', 'eligible_views', 'play_visitors', 'play_rate_pct'):
+                        item[name] = row[name]
+                    item['unique_from'] = row['measured_from']
+                    item['previous_unique_visitors'] = old['unique_visitors'] if old else None
+    return summary
+
+
+def business_text(summary):
+    lines = ['','## Business · Game OverTime', '',
+             'Visiteurs uniques par navigateur et par édition depuis le ' + START[:10] + '.',
+             'Taux = visiteurs ayant cliqué vers Google Play / visiteurs uniques mesurés.',
+             'Une même personne sur plusieurs appareils peut être comptée plusieurs fois.',
+             'Ne pas sommer les journées, les éditions ou les étapes. Aucun achat déduit.', '',
+             '| Édition | Jours | Depuis | Uniques | Vues associées | 10 s | Vidéo | Jeu | Quiz | Vers Play | Taux |',
+             '|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+    for size, pages in summary['days'].items():
+        for page, values in pages.items():
+            r = values['current']
+            if r is None:
+                continue
+            fields = ('measured_from','unique_visitors','eligible_views','engaged_10s','video_open',
+                      'game_start','retro_start','play_visitors')
+            cells = [page, size, *(str(r[k]) for k in fields),
+                     str(r['play_rate_pct']) + ' %' if r['play_rate_pct'] is not None else '—']
+            lines.append('| ' + ' | '.join(cells) + ' |')
+    lines.extend(['', 'Dans latest.json, lire business.days pour le suivi provisoire et business.closed pour les périodes terminées à J−2.',
+                  'Comparer uniquement deux fenêtres couvertes. by_entry regroupe par première entrée, langue, source, support et campagne.',
+                  'play_after_* indique une étape avant un clic Play sur la même page. Les parcours peuvent se recouper.'])
+    return lines
+
+
 def atomic(path, value):
     temporary = path.with_suffix(path.suffix + '.tmp')
     temporary.write_text(value, encoding='utf-8')
@@ -86,7 +230,10 @@ def snapshot():
             old_views = sum(r['count'] for r in previous if r['page'] == page and r['event'] == 'view')
             window['pages'][page] = {**counts, 'previous_views': old_views, 'google_play_ctr_percent': round(100 * counts['google_play_click'] / counts['view'], 2) if counts['view'] else None}
         windows[str(days)] = window
+    with LOCK:
+        report = business(now, windows)
     result = {
+        "business": report,
         'schema': 2, 'updated_at': now.isoformat(), 'timezone': 'Europe/Paris',
         'since': META['since'], 'split_since': META['split_since'],
         'definitions': {
@@ -94,7 +241,11 @@ def snapshot():
             'engaged_10s': 'At least 10 seconds visible.',
             'scroll': 'One event per threshold on pages over 1.2 screens.',
             'retention': '395 days for aggregates. Lifetime views. Document tokens expire after 24 hours.',
-            'privacy': 'No scores, form fields, IPs, cookies or persistent IDs. DNT, GPC and opt-out respected.',
+            'privacy': 'Separate first-party browser keys for Game OverTime only, 90 days fixed. Site-specific digests and day-level flags for up to 58 calendar days. No scores, emails, IPs or cross-site IDs. DNT, GPC and opt-out respected.',
+            'unique_visitors': 'Distinct measured browsers per edition and window, FR/EN combined. Never sum periods or sites.',
+            'play_rate_pct': '100 x distinct visitors clicking through to Play / distinct measured visitors, null if empty. No purchases inferred.',
+            'business': 'Arrival day in Paris. First measured source/medium/campaign/language in the period. Days include today. Closed ends D-2, allowing 24 hours for actions. Only compare full_coverage periods. Missing periods are null.',
+            'play_after': 'Visitors who took this step before clicking Play in the same document. Steps overlap.',
             'quality': 'Approximate. Affected by robots and blockers.',
             'medium': 'Explicit categories only. No raw click IDs. Unclassified history stays unknown.',
             'google_play_click': 'Documents with a store click. Older clients also included test links.',
@@ -120,6 +271,7 @@ def snapshot():
         values = [page, totals.get(page, 0), stat['view'], stat['store_click'], stat['test_click'],
                   stat['email_prepare'], stat['contact_click'], stat['quiz_result'], stat['quiz_store_click']]
         lines.append('| ' + ' | '.join(map(str, values)) + ' |')
+    lines.extend(business_text(report))
     atomic(REPORT / 'latest.md', '\n'.join(lines) + '\n')
     return result
 
@@ -130,6 +282,7 @@ def maintenance():
         try:
             now = dt.datetime.now(TZ)
             with LOCK:
+                trim_visits(now)
                 DB.execute('DELETE FROM seen WHERE expires < ?', (int(time.time()),))
                 DB.execute('DELETE FROM daily WHERE day < ?', ((now.date() - dt.timedelta(days=395)).isoformat(),))
                 DB.execute('DELETE FROM daily_medium WHERE day < ?', ((now.date() - dt.timedelta(days=395)).isoformat(),))
@@ -172,11 +325,13 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/health':
             with LOCK:
                 DB.execute('SELECT 1').fetchone()
-            return self.respond(200, {'ok': True, 'schema': 2})
+            return self.respond(200, {'ok': True, 'schema': 2, 'unique_days': 28,
+                                     'report_ready': (REPORT / 'latest.json').is_file() and (REPORT / 'latest.md').is_file()})
         if path.startswith('/counter/') and path[9:] in PAGES:
             with LOCK:
                 row = DB.execute('SELECT views FROM totals WHERE page=?', (path[9:],)).fetchone()
-            return self.respond(200, {'views': row[0] if row else 0, 'since': META['split_since' if path[9:] == 'anatomias' else 'since']})
+                extra = public_count(path[9:], dt.datetime.now(TZ).date()) if path[9:] in APPS else {}
+            return self.respond(200, {'views': row[0] if row else 0, 'since': META['split_since' if path[9:] == 'anatomias' else 'since'], **extra})
         self.respond(404)
 
     def do_OPTIONS(self):
@@ -209,6 +364,16 @@ class Handler(BaseHTTPRequestHandler):
             source, campaign = body.get('source', 'direct'), body.get('campaign', '')
             if page not in PAGES or event not in EVENTS or not isinstance(token, str) or not re.fullmatch(r'[a-f0-9-]{36}', token):
                 return self.respond(400)
+            if event in ARCADE and page not in APPS:
+                return self.respond(400)
+            if 'visitor' in body and (page not in APPS or event != 'view' or not isinstance(body['visitor'], str)
+                    or not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}', body['visitor'])):
+                return self.respond(400)
+            if 'lang' in body and (event != 'view' or body['lang'] not in ('fr', 'en')):
+                return self.respond(400)
+            if 'after' in body and (event != 'store_click' or page not in APPS or not isinstance(body['after'],list)
+                    or len(body['after']) > len(VIA) or any(k not in VIA for k in body['after'])):
+                return self.respond(400)
             seq = body.get('seq')
             if seq is not None and (event not in REPEAT or type(seq) is not int or not 1 <= seq <= 100000):
                 return self.respond(400)
@@ -223,7 +388,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, KeyError, TypeError):
             return self.respond(400)
         now = int(time.time())
-        with LOCK:
+        with LOCK, DB:
             # Proxy IP used only for a short-lived abuse limit; never written to disk.
             minute = now // 60
             if minute != RATE_MINUTE:
@@ -256,6 +421,8 @@ class Handler(BaseHTTPRequestHandler):
                 if medium in MEDIA:
                     DB.execute('INSERT INTO daily_medium VALUES (?,?,?,?,?,?,1) ON CONFLICT DO UPDATE SET count=count+1',
                                (*args, medium))
+                if item == event:
+                    visit(day, now, body, page, event, token, source, medium, campaign)
                 if item == 'view':
                     DB.execute('INSERT INTO totals VALUES (?,1) ON CONFLICT(page) DO UPDATE SET views=views+1', (page,))
             DB.commit()

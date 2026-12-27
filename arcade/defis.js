@@ -230,6 +230,7 @@
   }
   function choose(button, hit, answerIndex) {
     if (answered || button.disabled) return;
+    window.ovnisAudience?.arcade?.('retro_start');
     answered = true;
     picks[index] = Array.from(options.children).indexOf(button);
     streak = hit ? streak+1 : 0;
@@ -317,6 +318,7 @@
       if (countdown <= 0) {
         overlay.hidden = true;
         state = 'running';
+        window.ovnisAudience?.arcade?.('game_start');
         sound('start');
       }
     } else if (state === 'running') {
@@ -448,6 +450,7 @@
     if (!mistakes.hidden) review.scrollIntoView({block:'start',behavior:'instant'});
   };
   function showScore(type, score, award, hash, finished=false) {
+    window.ovnisAudience?.arcade?.(type === 'quiz' ? 'retro_result' : 'game_result');
     scoreType = type;
     const quiz = type==='quiz';
     const name = quiz ? tr('Quiz rétro', 'Retro quiz') : gameTitle;

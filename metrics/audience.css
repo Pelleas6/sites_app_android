@@ -1,3 +1,16 @@
 .audience{margin-top:1.5rem;padding-top:1rem;border-top:1px solid currentColor;font:400 .82rem/1.6 system-ui,sans-serif;color:inherit;text-align:left;max-width:100%}.audience-count{display:flex;align-items:center;gap:.45rem;margin:0 0 .4rem!important;color:inherit!important;font-size:.875rem!important;font-variant-numeric:tabular-nums}.audience details{max-width:75ch}.audience summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.audience details p{font-size:.82rem!important;line-height:1.6!important;color:inherit!important;margin:.6rem 0!important}.audience button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.4rem .7rem;cursor:pointer}.audience button:disabled{cursor:default;opacity:.8}.audience a{color:inherit;text-decoration:underline}.audience button:focus-visible,.audience summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
 .audience-count[hidden]{display:none}.audience details p{text-align:left;overflow-wrap:anywhere}
+
+.footer .reach{display:flex;align-items:flex-start;column-gap:clamp(1rem,6vw,3rem);margin-bottom:1.15rem;font:inherit;font-family:inherit;font-variant-numeric:tabular-nums}
+.reach>div{display:grid;align-content:start;gap:.22rem}
+.reach>div+div{padding-inline-start:clamp(1rem,6vw,3rem);border-inline-start:1px solid var(--line,#ffffff30)}
+.reach strong{font:700 clamp(1.7rem,5vw,2.1rem)/1.08 system-ui,sans-serif;letter-spacing:-.04em;color:var(--accent,#fff)}
+.reach span{color:#f5f6ff;font-size:.95rem;font-weight:600;line-height:1.3}
+.reach small,.reach-status{color:inherit;font-size:.82rem}
+.reach-status:has(button:not([hidden])){margin-bottom:1rem}
+.reach~details summary{display:inline-block;min-height:2.5rem;padding-block:.4rem}
+.reach~details summary:before{content:'＋';color:var(--accent,#fff);margin-right:.45rem;display:inline-block;text-decoration:none}
+.reach~details[open] summary:before{content:'−'}
+.reach~details button{min-height:2.75rem}
+@media (max-width:340px){.footer .reach{column-gap:.8rem}.reach>div+div{padding-inline-start:.8rem}.reach span{font-size:.86rem}}

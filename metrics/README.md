@@ -60,7 +60,7 @@ deux actions volontaires d’une retransmission de la même action. Ces marqueur
 de déduplication expirent après 24 h. Le service ne conserve aucun score, réponse,
 contenu d’e-mail, URL, recherche, adresse IP ou agent utilisateur. L’IP contribue
 uniquement à une limite en mémoire, avec une clé aléatoire renouvelée chaque minute.
-Aucun cookie de suivi ou identifiant partagé entre pages.
+Aucun cookie de suivi. Les deux éditions de Game OverTime emploient des clés locales distinctes pour leur audience (voir ci-dessous).
 
 La notice et le bouton de refus sont accessibles en bas de page. Le refus
 `ovnisAudienceOff`, DNT et Global Privacy Control désactivent la collecte et
@@ -85,8 +85,9 @@ rapport de plus de cinq minutes est périmé. Une panne ne vaut pas audience nul
 
 Pour une mise à jour, tester le serveur puis compresser les octets de `server.py`
 avec zlib au niveau 9, encodés en base64. Remplacer le contenu encodé du point
-d’entrée Python du seul service de mesure, sans changer le reste du projet
-Compose. Conserver les volumes, le routage et les variables existantes.
+d’entrée Python du seul service de mesure (5 400 premiers caractères) et la variable
+`OVNIS_METRICS_CODE_TAIL` (suffixe restant). Conserver le reste du projet Compose,
+les volumes, le routage et les autres variables. Vérifier la décompression avant envoi.
 Vérifier la santé du conteneur, le schéma 2 de `/health`, le compteur Anatomias
 et l’actualisation des rapports avant de diffuser le nouveau script web.
 
@@ -95,6 +96,7 @@ et l’actualisation des rapports avant de diffuser le nouveau script web.
 ```sh
 python -m unittest discover -s metrics -p 'test_*.py'
 node --check metrics/audience.js
+node --test metrics/test_audience.cjs
 ```
 
 La suite serveur utilise une base temporaire. Ajouter `?audience_test=1` à
@@ -103,18 +105,60 @@ entre éditions, les deux QR et les liens de défi, deux bilans successifs, les
 liens Play et la désactivation dans deux onglets. Ne transmettre aucun message
 lors du contrôle des liens e-mail.
 
-## Game OverTime · Parcours de téléchargement
+## Game OverTime · Audience et parcours vers Google Play
 
-- Les événements « cta_accueil », « cta_menu », « cta_mobile », « cta_console »,
-  « cta_demo », « cta_defi », « cta_faq » et « cta_android » ventilent les clics
-  par emplacement. Sur Pixel Rétro ces clics ouvrent le formulaire de sortie.
-  Ne pas les additionner aux clics boutique, qui restent mesurés séparément.
-- « video_complete » indique que la démo principale a atteint la fin. Le joueur
-  peut avoir avancé jusqu’au dernier chapitre. Les boucles sont exclues.
-- « alert_registered » compte une demande acceptée par le service de sortie.
-  Le compteur ignore l’adresse, le choix des offres et le contenu du formulaire.
-  Ce total ne dénombre ni des personnes uniques ni les messages délivrés.
-- Utiliser les champs « daily » et « windows » du rapport JSON privé. Comparer
-  les clics vers Play et les demandes acceptées pour 100 vues de chaque site,
-  à provenance comparable sur des semaines complètes. Vérifier les achats dans
-  Play Console. Un changement simultané des deux pages ne constitue pas un test A/B.
+Nintendo et SEGA Pixel Rétro sont disponibles sur Google Play. Les boutons
+des deux éditions ouvrent la fiche boutique. Seuls les retraits d’anciennes
+listes restent accessibles. Les anciennes demandes enregistrées
+(`alert_registered`) ne sont plus un objectif. Conserver leur historique.
+Les compteurs par emplacement `cta_*` ventilent les sollicitations de boutons.
+Ne pas les ajouter aux clics vers la fiche.
+
+Les compteurs publics de ces deux vitrines affichent les navigateurs distincts
+aujourd’hui et sur les 28 derniers jours calendaires de Paris, journée courante
+incluse. Pendant le démarrage, afficher la date réelle de début.
+Une consultation de ces totaux en lecture seule n’enregistre aucune visite,
+même avec Global Privacy Control ou un refus. Les vues antérieures restent
+consultables dans le détail. Elles ne sont jamais transformées en personnes.
+
+Chaque navigateur éligible tire une clé aléatoire UUID v4 propre à l’édition,
+commune à FR et EN, avec une échéance fixe de 90 jours sans prolongation.
+Seule la vue transmet la clé. Stockage indisponible, tests et refus ne créent
+aucune clé de remplacement. Le retrait manuel efface les clés locales.
+Aucun rapprochement entre éditions, avec une adresse IP, une adresse e-mail,
+une commande ou une application. Seuls les paramètres de campagne publics
+peuvent aller vers Play. Une personne peut avoir plusieurs appareils et un
+navigateur peut être partagé. Les refus, blocages, expirations et effacements
+limitent la mesure.
+
+Côté serveur, une empreinte par édition sert à la déduplication. Les marqueurs
+de document expirent après 24 h. La première entrée du jour, le nombre de vues
+et les indicateurs journaliers sont purgés au-delà de 58 jours calendaires,
+avec sept sauvegardes quotidiennes. Les rapports privés de Nod ne contiennent
+que les agrégats. Les vues historiques et les autres vitrines restent distinctes.
+
+### Lecture Business
+
+Dans `shared/web-metrics/latest.json`, utiliser `business.days` pour le suivi
+provisoire et `business.closed` pour les périodes terminées à J−2, après
+expiration des documents. Fenêtres `1`, `7`, `28` par édition (`nintendo`, `sega`).
+Comparer `current` et `previous` à couverture complète (`full_coverage`).
+Une période antérieure à l’activation vaut null. Écarter un rapport de plus de cinq minutes.
+
+- `unique_visitors` dédoublonne toute la période par édition, jamais par somme
+  de jours. `eligible_views` compte les pages vues de ce périmètre et
+  `multi_day_visitors` les navigateurs vus au moins deux jours différents.
+- `play_visitors` compte les visiteurs ayant cliqué vers la fiche au moins une fois.
+  `play_rate_pct` vaut 100 × visiteurs vers Play / visiteurs uniques ou null
+  sans dénominateur. Un clic ne confirme ni ouverture de fiche, ni achat.
+- `by_entry` attribue chaque navigateur à sa première entrée observée dans la
+  fenêtre (source, support, campagne publique, langue). Il s’agit d’une répartition
+  descriptive. Distinguer paid, organic, les autres supports et les inconnus.
+- `game_start` indique le premier passage en jeu après le décompte,
+  `retro_start` la première réponse au quiz et `*_result` le bilan affiché.
+  `video_open` comprend les tutoriels, `video_complete` peut suivre une avance
+  rapide. Dans le bloc Business, tous ces indicateurs comptent des navigateurs
+  distincts. Les `play_after_*` exigent une étape avant un clic sur le même document.
+  Les parcours peuvent se recouper. Ne pas additionner ces groupes.
+- Les actions sont rattachées au jour de la vue initiale. Vérifier séparément
+  les acquisitions et les ventes dans Play Console, sans liaison individuelle.

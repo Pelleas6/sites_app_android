@@ -92,7 +92,7 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual({row['medium'] for row in report['daily'] if row['page'] == 'anatomias'}, {'share'})
         self.assertEqual(json.loads(self.request(path='/counter/anatomias')[1]),
                          {'views': 1, 'since': report['split_since']})
-        self.assertEqual(json.loads(self.request(path='/health')[1]), {'ok': True, 'schema': 2})
+        self.assertEqual(json.loads(self.request(path='/health')[1]), {'ok': True, 'schema': 2, 'unique_days': 28, 'report_ready': True})
 
     def test_separate_test_access_and_email_without_inventing_store_clicks(self):
         body = {'page': 'sega', 'token': str(uuid.uuid4()), 'medium': 'qr',
@@ -133,6 +133,89 @@ class MetricsTest(unittest.TestCase):
         for invalid in ({**body, 'page': 'unknown'}, {**body, 'event': 'purchase'}, {**body, 'token': 'bad'}, ['list'], {'x': 'y'}):
             self.assertEqual(self.request(invalid)[0], 400)
         self.assertEqual(self.request({'padding': 'x' * 1100})[0], 413)
+
+    def test_unique_browser_path_and_legacy_views(self):
+        m = self.module
+        visitor = str(uuid.uuid4())
+        def send(page, visitor, lang, medium, headers=None):
+            data = dict(page=page, token=str(uuid.uuid4()))
+            status, _ = self.request(dict(**data, event='view', visitor=visitor, lang=lang,
+                                          source='youtube', campaign='ovnis-ouverture', medium=medium), headers=headers)
+            self.assertEqual(status, 204)
+            return data
+        for headers in [{'DNT':'1'}, {'Sec-GPC':'1'}, {'User-Agent':'Googlebot'}]:
+            send('sega', visitor, 'fr', 'organic', headers)
+        self.assertEqual(json.loads(self.request(path='/counter/sega')[1])['unique_visitors'], 0)
+        first = send('nintendo', visitor, 'fr', 'organic')
+        again = send('nintendo', visitor, 'en', 'paid')
+        send('sega', visitor, 'fr', 'organic')
+        send('nintendo', str(uuid.uuid4()), 'en', 'paid')
+        for action in ('engaged_10s', 'game_start', 'game_result', 'retro_start', 'video_open'):
+            self.assertEqual(self.request(dict(**again, event=action))[0], 204)
+        for data in (first, again):
+            for seq in (1, 1, 2):
+                self.assertEqual(self.request(dict(**data, event='store_click', seq=seq,
+                     after=['game_start','retro_start'] if data == again else []))[0], 204)
+        counter = json.loads(self.request(path='/counter/nintendo')[1])
+        self.assertEqual((counter['unique_visitors'],counter['today'],counter['days']),(2,2,28))
+        self.assertGreater(counter['views'], 2)
+        self.assertEqual(json.loads(self.request(path='/counter/sega')[1])['unique_visitors'],1)
+        self.assertEqual(m.DB.execute('SELECT COUNT(DISTINCT visitor) FROM reach').fetchone()[0],3)
+        report = m.snapshot()
+        self.assertNotIn(visitor, json.dumps(report))
+        self.assertNotIn(first['token'], json.dumps(report))
+        for size in ('1','7','28'):
+            values = report['business']['days'][size]['nintendo']
+            a = values['current']
+            self.assertEqual((a['unique_visitors'],a['eligible_views'],a['play_visitors'],a['play_rate_pct']),(2,3,1,50))
+            self.assertEqual((a['play_after_game_start'],a['play_after_retro_start'],a['play_after_video_open']),(1,1,0))
+            self.assertEqual(sum(r['unique_visitors'] for r in a['by_entry']),2)
+            self.assertEqual({(r['lang'],r['medium']): r['play_visitors'] for r in a['by_entry']},
+                             {('fr','organic'):1,('en','paid'):0})
+            self.assertEqual(report['windows'][size]['pages']['nintendo']['unique_visitors'],2)
+            self.assertIsNone(values['previous'])
+            self.assertFalse(a['full_coverage'])
+        self.assertNotIn('unique_visitors', report['windows']['7']['pages']['anatomias'])
+        self.assertNotIn('unique_visitors', json.loads(self.request(path='/counter/sega-credits')[1]))
+        self.assertIn('Business', (m.REPORT/'latest.md').read_text())
+
+    def test_windows_Paris_dates_and_deletion(self):
+        m = self.module
+        # Called after the live-HTTP assertions. Test history in a savepoint.
+        now = m.dt.datetime.now(m.TZ)
+        today = now.date()
+        saved = m.START
+        m.DB.execute('SAVEPOINT roll')
+        try:
+            m.START = (now - m.dt.timedelta(days=80)).isoformat()
+            m.DB.execute('DELETE FROM reach')
+            for offset, who in [(0,'one'), (1,'one'), (6,'two'), (7,'three'), (27,'two'), (28,'four'), (57,'four'), (58,'old')]:
+                day = (today - m.dt.timedelta(days=offset)).isoformat()
+                m.DB.execute('INSERT INTO reach VALUES (?,?,?,?,?,?,?,?,?)',
+                             ('sega',day,who,'direct','unknown','','en',1,0))
+            windows = {str(size):{'pages':{'nintendo':{},'sega':{}}} for size in (1,7,28)}
+            report = m.business(now,windows)
+            self.assertEqual([report['days'][s]['sega']['current']['unique_visitors'] for s in ('1','7','28')], [1,2,3])
+            self.assertEqual(report['days']['7']['sega']['current']['multi_day_visitors'],1)
+            self.assertEqual(report['days']['28']['sega']['previous']['unique_visitors'],1)
+            self.assertEqual(report['closed']['28']['sega']['previous']['unique_visitors'],1)
+            self.assertIsNone(report['closed']['28']['nintendo']['current']['play_rate_pct'])
+            self.assertEqual(m.public_count('sega', today)['unique_visitors'],3)
+            m.trim_visits(now)
+            self.assertEqual(m.DB.execute('SELECT MIN(day) FROM reach').fetchone()[0],
+                             (today - m.dt.timedelta(days=57)).isoformat())
+        finally:
+            m.START = saved
+            m.DB.execute('ROLLBACK TO roll')
+            m.DB.execute('RELEASE roll')
+
+    def test_invalid_new_fields(self):
+        for bad in [dict(visitor='id'),dict(visitor=None),dict(visitor='example@example.com'),
+                    dict(visitor=str(uuid.uuid4()), page='anatomias'),dict(lang='other'),
+                    dict(after=['game_start']),dict(event='game_result', page='anatomias'),
+                    dict(event='store_click',after=['secret']),dict(event='store_click',after='video_open')]:
+            data = dict(page='sega', event='view', token=str(uuid.uuid4()))
+            self.assertEqual(self.request({**data,**bad})[0],400)
 
 
 if __name__ == '__main__':
