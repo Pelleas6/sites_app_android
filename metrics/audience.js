@@ -234,6 +234,77 @@
   let token, viewPromise, visibleAt = 0, visibleMs = 0, seq = 0;
   const sent = new Set(), reached = new Set();
   let generation = 0;
+  // OVNIS CTA v1: only the hero button's text changes. A sample is scoped to
+  // this document, independent of both the audience token and the browser key.
+  let offerTest, offerStarted = false;
+  function endOffer() {
+    const t = offerTest;
+    if (!t) return;
+    offerTest = null;
+    t.stop.abort();
+    if (t.text.data === t.alternative) t.text.data = t.original;
+  }
+  async function beginOffer(epoch, lang, counted) {
+    if (offerStarted || !storePage || testing || disabled || paid || source === 'internal' ||
+        /^(internal|test|qa|google[-_]?ads|youtube[-_]?ads|adwords)$/i.test(sourceTag) ||
+        /^(test|qa|internal)$/i.test(tag) ||
+        /(^|-)(ads|test|qa|internal)(-|$)/i.test(params.get('utm_campaign') || '') ||
+        location.hash || params.has('console')) return;
+    const link = document.querySelector('.hero-actions a[data-store="accueil"]');
+    const text = link && [...link.childNodes].find(n => n.nodeType === 3 && n.data.trim());
+    const product = key === 'nintendo' ? 'app.cartouche.player' : 'app.gameovertime.sega';
+    if (!text || text.data.trim() !== (lang === 'en' ? 'Get it on Google Play' : 'Voir sur Google Play') ||
+        new URL(link.href).searchParams.get('id') !== product) return;
+    offerStarted = true;
+    const url = endpoint + '/flux-test-v1';
+    const options = {credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', redirect:'error'};
+    const stop = new AbortController();
+    const t = offerTest = {
+      stop, text, original:text.data, alternative:lang === 'en' ? 'Price on Google Play' : 'Prix sur Google Play'
+    };
+    const valid = () => offerTest === t && epoch === generation && !disabled && !testing;
+    // Keep A if the user has interacted before the decision. Never block a link.
+    const cancel = () => { if (valid()) endOffer(); };
+    for (const name of ['pointerdown','keydown','focusin'])
+      document.addEventListener(name, cancel, {capture:true, passive:true, signal:stop.signal});
+    const timeout = setTimeout(cancel, 2000);
+    let status;
+    try {
+      const res = await fetch(url, {...options, signal:stop.signal});
+      if (res.ok) status = (await res.json())[key + '-' + lang];
+    } catch { /* Leave the native page unchanged. */ }
+    finally { clearTimeout(timeout); stop.abort(); }
+    if (!valid()) return;
+    if (!['a','b','test'].includes(status) || document.visibilityState !== 'visible' ||
+        document.documentElement.lang !== lang || text.data !== t.original ||
+        link.matches(':hover, :focus-within')) return endOffer();
+    const bytes = crypto.getRandomValues(new Uint8Array(17));
+    const arm = status === 'test' ? (bytes[16] < 128 ? 'a' : 'b') : status;
+    if (arm === 'b') text.data = t.alternative;
+    if (status !== 'test') return;
+    const sample = Array.from(bytes.subarray(0,16), b => b.toString(16).padStart(2,'0')).join('');
+    const channel = source === 'youtube' || source === 'direct' ? source :
+      source === 'google' || source === 'bing' ? 'search' : 'other';
+    const sent = new Set();
+    function sendOnce(event) {
+      if (!valid() || sent.has(event)) return;
+      sent.add(event);
+      counted.then(ok => {
+        if (!ok || !valid()) return;
+        return fetch(url, {...options, method:'POST', keepalive:true,
+          headers:{'Content-Type':'text/plain'},
+          body:JSON.stringify({page:key, lang, arm, event, channel, sample})});
+      }).catch(() => {});
+    }
+    sendOnce('view');
+    t.click = el => {
+      if (new URL(el.href).searchParams.get('id') !== product) return;
+      sendOnce('play');
+      if (el === link) sendOnce('hero');
+    };
+  }
+  document.addEventListener('game-language', endOffer);
+
   const post = async (event, sequence, epoch, eventCampaign = campaign, extra = {}) => {
     for (const delay of [0, 1000, 4000]) {
       if (delay) await new Promise(resolve => setTimeout(resolve, delay));
@@ -277,6 +348,7 @@
       refresh();
       return ok;
     });
+    beginOffer(epoch, lang, viewPromise).catch(endOffer);
   }
   addEventListener('online', () => { if (storePage || !disabled) refresh(); start(); });
   const audienceCopy = [
@@ -308,6 +380,7 @@
     if (!storePage) el('.audience-count').hidden = disabled;
     if ((storePage || !disabled) && !totals) refresh();
     if (disabled) {
+      endOffer();
       generation++; viewPromise = null; sent.clear(); reached.clear(); visibleAt = 0; visibleMs = 0;
       if (!signal) forgetVisitors();
     }
@@ -372,6 +445,10 @@
     } else if (url.origin === 'https://play.google.com') {
       if (url.pathname === '/store/apps/details') {
         send(link.dataset.store === 'quiz-result' ? 'quiz_store_click' : 'store_click', true);
+        if (link.dataset.store !== 'quiz-result' && offerTest) {
+          if (offerTest.click) offerTest.click(link);
+          else if (!offerTest.stop.signal.aborted) endOffer();
+        }
       } else if (url.pathname.startsWith('/apps/testing/')) send('test_click', true);
     }
   }
