@@ -1,6 +1,6 @@
 from content import routes,fr,en
 from pathlib import Path
-import re,zipfile,hashlib,html,os,json
+import re,zipfile,hashlib,html,os,json,base64
 os.chdir(Path(__file__).parent)
 host='https://padclair.srv1768682.hstgr.cloud'
 index_key='39b0ddb11031f4db94af4a0205f978d5'
@@ -45,6 +45,17 @@ for i,copy in enumerate([fr,en]):
         meta_desc=desc
         if part=='home' and lang=='fr': meta_desc='Teste ta manette Bluetooth ou USB sur Android et PC : boutons, gâchettes, doubles appuis et drift. Gratuit, sans compte ni installation.'
         if part=='used' and lang=='en': meta_desc='Check a used Bluetooth or USB controller on Android or PC before buying, with a printable checklist. Free, no account.'
+        social_meta=''
+        if part=='used':
+            social_asset=f'social/used-{lang}.png'
+            save(social_asset,base64.b64decode(Path(social_asset+'.b64').read_text().strip(),validate=True))
+            alt=t('Fiche de contrôle avant achat d’une manette d’occasion : connexion, boutons, sticks et état.', 'Used-controller buying checklist: connection, buttons, sticks and condition.')
+            social_meta=f'''  <meta property="og:image" content="{host}/{social_asset}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="{html.escape(alt,quote=True)}">
+'''
         canonical=f'''<title>{title} | PadClair</title>
   <meta name="description" content="{meta_desc}">
   <link rel="canonical" href="{url}">
@@ -55,7 +66,7 @@ for i,copy in enumerate([fr,en]):
   <meta property="og:title" content="{title} | PadClair">
   <meta property="og:description" content="{meta_desc}">
   <meta property="og:url" content="{url}">
-  <link rel="icon" href="/icon.svg">
+{social_meta}  <link rel="icon" href="/icon.svg">
   <link rel="stylesheet" href="/{css_name}">
   <script defer src="/{js_name}"></script>
 '''
