@@ -196,7 +196,7 @@ nav.tabs{height:auto;justify-content:flex-start;gap:8px;display:flex;flex-wrap:w
     grid-template-columns:repeat(2,minmax(0,1fr));
     width:100%;margin-top:16px;gap:8px
   }
-  .hero .shortcuts:has(>a:nth-child(3)) > a:last-child{grid-column:1/-1}
+  .hero .shortcuts:has(>a:nth-child(3)):not(:has(>a:nth-child(4))) > a:last-child{grid-column:1/-1}
   .hero .shortcuts .help{font-size:.84rem;padding:10px 8px}
   .bench{grid-template-columns:minmax(0,1fr)}
 }

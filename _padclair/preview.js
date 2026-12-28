@@ -40,19 +40,22 @@ for(const url of ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', 
  if(url.includes('occasion')||url.includes('used-controller')){for(const c of checks)c.click();valid=valid&&checks.length===4&&d.querySelector('#completed').textContent.startsWith('4 / 4');}
  const v=d.querySelector('#clip');
  if(v){
+   const subject=url.includes('drift')?'drift':url.includes('double-')?'press':(url.includes('occasion')||url.includes('used-controller'))?'used':'connect';
+   const expected=subject==='press'?16:24;
    const poster=new Image();poster.src=v.poster;
+   let posterOK=false;try{await poster.decode();posterOK=poster.naturalWidth===540 && poster.naturalHeight===960}catch{}
    const loaded=await new Promise(resolve=>{
      const done=x=>{clearTimeout(timer);resolve(x)};
      const timer=setTimeout(()=>done(false),10000);
      v.onloadeddata=()=>done(true);v.onerror=()=>done(false);v.preload='auto';v.load();
    });
-   if(loaded && poster.naturalWidth && v.videoWidth===540 && v.videoHeight===960 && v.duration>15 && v.duration<17 && d.querySelector('#tryclip').hash==='#test' && v.src.endsWith('-'+d.documentElement.lang+'.mp4'))clips++;
+   if(loaded && posterOK && v.videoWidth===540 && v.videoHeight===960 && Math.abs(v.duration-expected)<1 && d.querySelector('#tryclip').hash==='#test' && v.src.endsWith('/media/'+subject+'-'+d.documentElement.lang+'.mp4') && v.poster.endsWith('/media/'+subject+'-'+d.documentElement.lang+'.jpg') && d.querySelectorAll('#clip').length===1 && d.querySelectorAll('#tryclip').length===1)clips++;
    else valid=false;
- }
+ }else valid=false;
  if(valid)passed++;
  r.insertCell().textContent=valid?'OK':'Erreur';
 }
-out.textContent=n+' / 64 largeurs conformes · '+passed+' / 8 parcours vérifiés · '+clips+' / 4 vidéos décodées';
+out.textContent=n+' / 64 largeurs conformes · '+passed+' / 8 parcours vérifiés · '+clips+' / 8 vidéos décodées';
 f.remove()
 for(const test of ['open.home.search.fr','shop.used.direct.en','report.drift.referral.fr','open.home.ignlab.en','start.press.toolalt.en','shop.used.nstools.fr','video.press.gamenav.fr','finish.home.ggatlas.en','tryvid.press.keytest.fr','open.home.tatlas.en','start.home.pctools.en','open.home.techtools.en','start.home.freens.fr']){
  const resp=await fetch('/events',{method:'POST',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:'qa:'+test});

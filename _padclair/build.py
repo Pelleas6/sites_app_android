@@ -8,6 +8,12 @@ base=Path('templates')
 out=Path('public')
 out.mkdir(exist_ok=True)
 written={}
+# Each release references its actual CSS/JS contents, while retaining legacy names.
+# Cached HTML from the previous release can still request /pad.css or /pad.js.
+css_source=Path('pad.css').read_text()
+js_source=Path('pad.js').read_text()
+css_name='pad-'+hashlib.sha256(css_source.encode('utf-8')).hexdigest()[:16]+'.css'
+js_name='pad-'+hashlib.sha256(js_source.encode('utf-8')).hexdigest()[:16]+'.js'
 def save(f,s):
     p=out/f
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -26,28 +32,32 @@ for i,copy in enumerate([fr,en]):
     lang=['fr','en'][i]
     def t(a,b):return (a,b)[i]
     labels=[('home','Test complet','All controls'),('drift','Drift des sticks','Stick drift'),('press','Double appui','Double inputs'),('used','Manette d’occasion','Used controller')]
-    for ext in ['mp4','jpg']:
-        asset=f'media/press-{lang}.{ext}'
-        save(asset,Path(asset).read_bytes())
+    for subject in ['connect','drift','press','used']:
+        for ext in ['mp4','jpg']:
+            asset=f'media/{subject}-{lang}.{ext}'
+            save(asset,Path(asset).read_bytes())
     for part,paths in routes.items():
         path=paths[i]
         url=host+path
         urls.append(url)
         title,heading,desc,steps=copy[part]
         page=(base/('en.html' if i else 'index.html')).read_text()
+        meta_desc=desc
+        if part=='home' and lang=='fr': meta_desc='Teste ta manette Bluetooth ou USB sur Android et PC : boutons, gâchettes, doubles appuis et drift. Gratuit, sans compte ni installation.'
+        if part=='used' and lang=='en': meta_desc='Check a used Bluetooth or USB controller on Android or PC before buying, with a printable checklist. Free, no account.'
         canonical=f'''<title>{title} | PadClair</title>
-  <meta name="description" content="{desc}">
+  <meta name="description" content="{meta_desc}">
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="fr" href="{host+paths[0]}">
   <link rel="alternate" hreflang="en" href="{host+paths[1]}">
   <link rel="alternate" hreflang="x-default" href="{host+paths[1]}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title} | PadClair">
-  <meta property="og:description" content="{desc}">
+  <meta property="og:description" content="{meta_desc}">
   <meta property="og:url" content="{url}">
   <link rel="icon" href="/icon.svg">
-  <link rel="stylesheet" href="/pad.css">
-  <script defer src="/pad.js"></script>
+  <link rel="stylesheet" href="/{css_name}">
+  <script defer src="/{js_name}"></script>
 '''
         page=sub(page,'<title>','</head>',canonical).replace('<body>',f'<body data-page="{part}">').replace('content="no-referrer"','content="strict-origin-when-cross-origin"')
         page=sub(page,'<a class="brand"','<div class="tools">',f'<a class="brand" href="{routes["home"][i]}"><img width="34" height="34" src="/icon.svg" alt="">Pad<span>Clair</span></a>\n    ')
@@ -108,19 +118,32 @@ for i,copy in enumerate([fr,en]):
             <button type="button" id="clearTune">{t('Effacer les essais','Clear trials')}</button>
             <a href="#test">{t('Mesurer les sticks ↑','Check sticks ↑')}</a>
             <p><small>{t('Les essais restent dans cette page et disparaissent au rechargement. Aucun réglage du jeu n’est modifié. PadClair est indépendant d’Epic Games.', 'Trials stay on this page and reset on reload. No game settings are changed. PadClair is independent of Epic Games.')}</small></p></section>'''
-        if part in ('home','press'):
+        if part in ('home','drift','press','used'):
+            subject={'home':'connect','drift':'drift','press':'press','used':'used'}[part]
+            duration=16 if part=='press' else 24
             cta=t('Voir la vidéo','Watch video')
-            page=page.replace('<div class="shortcuts">',f'<div class="shortcuts"><a class="help watch" href="#video">▶ {cta} · 16 s</a>')
+            page=page.replace('<div class="shortcuts">',f'<div class="shortcuts"><a class="help watch" href="#video">▶ {cta} · {duration} s</a>')
             question=t('Un appui, deux actions ?', 'One press, two actions?')
             caption=t('Remets le compteur à zéro. Maintiens un bouton pendant deux secondes, puis relâche-le. Le compteur doit rester à 1. S’il monte encore, désactive le mode turbo et refais le test.', 'Reset the counter. Hold one button for two seconds, then release it. The count should stay at 1. If it keeps climbing, turn off turbo mode and try again.')
+            if part=='home':
+                question=t('Comment connecter ta manette ?', 'How do I connect a controller?')
+                caption=t('Connecte-la par USB ou Bluetooth, ouvre PadClair puis appuie sur une touche. Vérifie la détection dans le navigateur. Si rien ne se passe, consulte l’aide connexion.', 'Connect via USB or Bluetooth, open PadClair, then press a button. Check detection in the browser. If nothing happens, see connection help.')
+            elif part=='drift':
+                question=t('Comment vérifier le drift ?', 'How do I check stick drift?')
+                caption=t('Relâche les sticks, teste leur retour au centre, puis compare les mesures sans toucher la manette pendant le test. La mesure du navigateur est un repère, pas une calibration.', 'Release both sticks, check centring, then compare readings without touching the controller during the test. Browser measurements are a reference, not calibration.')
+            elif part=='used':
+                question=t('Que vérifier avant un achat d’occasion ?', 'What should I check before buying used?')
+                caption=t('Vérifie la connexion, les boutons, les gâchettes et les sticks avec le vendeur. Coche seulement les vérifications faites. La fiche est un aide-mémoire, pas une certification.', 'Check the connection, buttons, triggers and sticks with the seller. Tick only the checks you have completed. The checklist is a record, not a certificate.')
             clip=f'''<section id="video" aria-labelledby="clip-title">
-  <video id="clip" aria-labelledby="clip-title" aria-describedby="clip-text" controls playsinline preload="none" width="540" height="960" poster="/media/press-{lang}.jpg" src="/media/press-{lang}.mp4"></video>
-  <div><p class="eyebrow"><i></i>{t('Démonstration','Walkthrough')} · 16 s</p>
+  <video id="clip" aria-labelledby="clip-title" aria-describedby="clip-text" controls playsinline preload="none" width="540" height="960" poster="/media/{subject}-{lang}.jpg" src="/media/{subject}-{lang}.mp4"></video>
+  <div><p class="eyebrow"><i></i>{t('Démonstration','Walkthrough')} · {duration} s</p>
   <h2 id="clip-title">{question}</h2><p id="clip-text">{caption}</p>
   <a id="tryclip" href="#test">{t('Tester ma manette','Test my controller')} ↑</a>
-  <a class="clip-file" href="/media/press-{lang}.mp4">{t('Ouvrir le MP4','Open MP4')} ↗</a></div>
+  <a class="clip-file" href="/media/{subject}-{lang}.mp4">{t('Ouvrir le MP4','Open MP4')} ↗</a></div>
 </section>'''
-            method=clip+method if part=='press' else method+clip
+            if part=='home':
+                clip=clip.replace('</div>\n</section>',f'<p><a href="{routes["press"][i]}">{t("Voir aussi : test du double appui","See also: double input test")} ↗</a></p></div>\n</section>')
+            method=clip+method
         page=page.replace('  <section id="duo"',method+'\n  <section id="duo"')
         page=page.replace('augmenter de un.', 'augmenter d’une unité.').replace('Aucun résultat de test ni adresse de provenance complète ne figure dans ces compteurs.', 'Ces compteurs ne contiennent ni résultats de test ni adresses de provenance complètes.')
         feedback=f'''<details class="method feedback" id="feedback"><summary>{t("Un souci ou une idée ? Ton avis compte.","A problem or an idea? Tell us.")}</summary>
@@ -136,8 +159,10 @@ for i,copy in enumerate([fr,en]):
         page=page[:promo_start]+page[promo_end:]
         page=page.replace('</main>',promo_card+'\n</main>',1)
         save(path[1:]+'index.html',page)
-save('pad.js',Path('pad.js').read_text())
-save('pad.css',Path('pad.css').read_text())
+save('pad.js',js_source)
+save(js_name,js_source)
+save('pad.css',css_source)
+save(css_name,css_source)
 save('qa/index.html',Path('preview.html').read_text())
 save('qa.js',Path('preview.js').read_text())
 save('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {host}/sitemap.xml\n')
@@ -149,3 +174,4 @@ with zipfile.ZipFile('release.zip','w') as bundle:
         z.external_attr=0o100644<<16
         bundle.writestr(z,s,compress_type=zipfile.ZIP_DEFLATED)
 print(len(written),'files',hashlib.sha256(Path('release.zip').read_bytes()).hexdigest())
+

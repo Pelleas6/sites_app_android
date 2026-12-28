@@ -15,7 +15,7 @@ jobs:
       - name: Check and extract the exact candidate archive
         shell: bash
         run: |
-          echo '55ea5c5d6cb3f89a85a7e04f4f994c36a5028b9dcb1da1084f2ed1030fa7cffd  _padclair/release.zip' | sha256sum -c -
+          echo 'c19f182195e563a81f8c6f6e2eb93fb0a8740c69ef6b8544f68c101d0a633a69  _padclair/release.zip' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/padclair-static" "$RUNNER_TEMP/padclair-qa"
           unzip -q _padclair/release.zip -d "$RUNNER_TEMP/padclair-static"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/padclair-static" > "$RUNNER_TEMP/padclair-server.log" 2>&1 &
@@ -29,17 +29,19 @@ jobs:
           node --input-type=commonjs <<'NODE'
           const { chromium } = require('playwright');
           const fs = require('node:fs');
+          const crypto = require('node:crypto');
           const base = 'http://127.0.0.1:8765';
           const routes = ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', '/double-appui-manette/', '/en/double-input-test/', '/tester-manette-occasion/', '/en/used-controller-check/'];
           const widths = [320,350,360,375,385,392,393,414,768,780,781,981,1366];
           (async () => {
             const browser = await chromium.launch({headless:true});
-            const rows = [];
+            const rows = [], clips = [];
             try {
               for (let ri = 0; ri < routes.length; ri++) {
                 const context = await browser.newContext({viewport:{width:393,height:860}});
                 await context.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
                 const page = await context.newPage();
+                const unexpectedEvents=[]; page.on('request', request=>{if(/\/(events|feedback)(?:\?|$)/.test(request.url())) unexpectedEvents.push(request.url());});
                 for (const width of widths) {
                   await page.setViewportSize({width,height:860});
                   const response = await page.goto(base + routes[ri] + '?audience_test=1', {waitUntil:'networkidle'});
@@ -62,16 +64,38 @@ jobs:
                   if(width<=780&&b.length===3&&b[2].w<b[0].w+b[1].w)ok=false;
                   const row={route:routes[ri],width,ok,...details};
                   rows.push(row);
+                  if(width<=780&&b.length===4&&b.some(x=>Math.abs(x.w-b[0].w)>2))ok=false;
+                  row.ok=ok;
                   if ((width===393||width===1366)&&ri<4) {
                     await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/'+ri+'-'+width+'.png'});
+                  }
+                  if (width===393||width===1366) await page.locator('#video').screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/video-'+ri+'-'+width+'.png'});
+                  if (width===1366) {
+                    const expected=['connect','connect','drift','drift','press','press','used','used'][ri];
+                    const evidence=await page.evaluate(async ({expected})=>{
+                      const v=document.querySelector('#clip'), btn=document.querySelector('#tryclip'), lang=document.documentElement.lang;
+                      if(!v||!btn||document.querySelectorAll('#clip').length!==1||document.querySelectorAll('#tryclip').length!==1)throw Error('Missing/duplicate clip');
+                      if(!v.controls||!v.playsInline||v.autoplay||v.preload!=='none'||!v.getAttribute('src').endsWith(expected+'-'+lang+'.mp4')||!v.getAttribute('poster').endsWith(expected+'-'+lang+'.jpg'))throw Error('Incorrect media mapping');
+                      const poster=new Image();poster.src=v.poster;await poster.decode();if(poster.naturalWidth!==540||poster.naturalHeight!==960)throw Error('Poster dimensions');
+                      v.muted=true;v.preload='auto';v.load();await new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(Error('Load timeout')),15000);v.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});v.addEventListener('error',()=>{clearTimeout(timer);reject(Error('Media load error '+v.error?.code))},{once:true});});
+                      if(v.videoWidth!==540||v.videoHeight!==960||Math.abs(v.duration-(expected==='press'?16:24))>=1)throw Error('Duration/dimensions incorrect');
+                      await v.play();await new Promise(r=>setTimeout(r,500));if(v.currentTime<=0)throw Error('No playback progress');
+                      v.currentTime=v.duration-0.25;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Completion timeout')),10000);v.addEventListener('ended',()=>{clearTimeout(timer);resolve()},{once:true});});
+                      return {lang,expected,src:v.getAttribute('src'),poster:v.getAttribute('poster'),duration:v.duration,width:v.videoWidth,height:v.videoHeight,ended:v.ended,returnTarget:btn.hash};
+                    },{expected});
+                    await page.locator('#tryclip').click();if(!page.url().endsWith('#test')||evidence.returnTarget!=='#test'||unexpectedEvents.length)throw Error('Return control or no-count failure');
+                    const refs=await page.evaluate(()=>[document.querySelector('link[rel=stylesheet]').getAttribute('href'),document.querySelector('script[defer]').getAttribute('src')]);
+                    for(const ref of refs){const bytes=fs.readFileSync(process.env.RUNNER_TEMP+'/padclair-static'+ref);if(!ref.includes(crypto.createHash('sha256').update(bytes).digest('hex').slice(0,16)))throw Error('Asset fingerprint mismatch');}
+                    clips.push({route:routes[ri],...evidence,analyticsRequests:unexpectedEvents.length});
                   }
                 }
                 await context.close();
               }
               fs.writeFileSync(process.env.RUNNER_TEMP+'/padclair-qa/layouts.json',JSON.stringify(rows,null,2));
+              fs.writeFileSync(process.env.RUNNER_TEMP+'/padclair-qa/clips.json',JSON.stringify(clips,null,2));
               const failures=rows.filter(x=>!x.ok);
-              console.log(JSON.stringify({total:rows.length,passed:rows.length-failures.length,failures},null,2));
-              if(failures.length)process.exitCode=1;
+              console.log(JSON.stringify({total:rows.length,passed:rows.length-failures.length,clips:clips.length,failures},null,2));
+              if(failures.length||clips.length!==8)process.exitCode=1;
             } finally {await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
@@ -79,7 +103,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: padclair-7a2f86ce-browser-proof
+          name: padclair-19c38ee0-browser-proof
           path: ${{ runner.temp }}/padclair-qa/
           retention-days: 1
           if-no-files-found: warn
