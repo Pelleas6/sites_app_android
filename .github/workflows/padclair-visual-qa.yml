@@ -81,8 +81,7 @@ jobs:
                       if(!v.canPlayType('video/mp4; codecs="avc1.42E01E"'))throw Error('Browser lacks H.264 playback');
                       v.muted=true;v.preload='auto';v.load();await new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(Error('Load timeout')),15000);v.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});v.addEventListener('error',()=>{clearTimeout(timer);reject(Error('Media load error '+v.error?.code+' '+v.error?.message+' '+v.currentSrc))},{once:true});});
                       if(v.videoWidth!==540||v.videoHeight!==960||Math.abs(v.duration-(expected==='press'?16:24))>=1)throw Error('Duration/dimensions incorrect');
-                      await v.play();await new Promise(r=>setTimeout(r,500));if(v.currentTime<=0)throw Error('No playback progress');
-                      v.currentTime=v.duration-0.25;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Completion timeout')),10000);v.addEventListener('ended',()=>{clearTimeout(timer);resolve()},{once:true});});
+                      v.playbackRate=4;const completion=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Completion timeout at '+v.currentTime+' of '+v.duration)),18000);v.addEventListener('ended',()=>{clearTimeout(timer);resolve()},{once:true});});await v.play();await new Promise(r=>setTimeout(r,500));if(v.currentTime<=0)throw Error('No playback progress');await completion;
                       return {lang,expected,src:v.getAttribute('src'),poster:v.getAttribute('poster'),duration:v.duration,width:v.videoWidth,height:v.videoHeight,ended:v.ended,returnTarget:btn.hash};
                     },{expected});
                     await page.locator('#tryclip').click();if(!page.url().endsWith('#test')||evidence.returnTarget!=='#test'||unexpectedEvents.length)throw Error('Return control or no-count failure');
