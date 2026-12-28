@@ -23,6 +23,7 @@ jobs:
         run: |
           npm install --no-package-lock --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
+          google-chrome --version || npx playwright install chrome
       - name: Measure real browser layouts, with no external requests
         shell: bash
         run: |
@@ -34,7 +35,7 @@ jobs:
           const routes = ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', '/double-appui-manette/', '/en/double-input-test/', '/tester-manette-occasion/', '/en/used-controller-check/'];
           const widths = [320,350,360,375,385,392,393,414,768,780,781,981,1366];
           (async () => {
-            const browser = await chromium.launch({headless:true});
+            const browser = await chromium.launch({headless:true,channel:'chrome'});
             const rows = [], clips = [];
             try {
               for (let ri = 0; ri < routes.length; ri++) {
@@ -77,7 +78,7 @@ jobs:
                       if(!v||!btn||document.querySelectorAll('#clip').length!==1||document.querySelectorAll('#tryclip').length!==1)throw Error('Missing/duplicate clip');
                       if(!v.controls||!v.playsInline||v.autoplay||v.preload!=='none'||!v.getAttribute('src').endsWith(expected+'-'+lang+'.mp4')||!v.getAttribute('poster').endsWith(expected+'-'+lang+'.jpg'))throw Error('Incorrect media mapping');
                       const poster=new Image();poster.src=v.poster;await poster.decode();if(poster.naturalWidth!==540||poster.naturalHeight!==960)throw Error('Poster dimensions');
-                      v.muted=true;v.preload='auto';v.load();await new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(Error('Load timeout')),15000);v.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});v.addEventListener('error',()=>{clearTimeout(timer);reject(Error('Media load error '+v.error?.code))},{once:true});});
+                      if(!v.canPlayType('video/mp4; codecs="avc1.42E01E"'))throw Error('Browser lacks H.264 playback');\n                      v.muted=true;v.preload='auto';v.load();await new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(Error('Load timeout')),15000);v.addEventListener('loadeddata',()=>{clearTimeout(timer);resolve()},{once:true});v.addEventListener('error',()=>{clearTimeout(timer);reject(Error('Media load error '+v.error?.code+' '+v.error?.message+' '+v.currentSrc))},{once:true});});
                       if(v.videoWidth!==540||v.videoHeight!==960||Math.abs(v.duration-(expected==='press'?16:24))>=1)throw Error('Duration/dimensions incorrect');
                       await v.play();await new Promise(r=>setTimeout(r,500));if(v.currentTime<=0)throw Error('No playback progress');
                       v.currentTime=v.duration-0.25;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Completion timeout')),10000);v.addEventListener('ended',()=>{clearTimeout(timer);resolve()},{once:true});});
