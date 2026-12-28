@@ -15,7 +15,7 @@ jobs:
       - name: Check and extract the exact candidate archive
         shell: bash
         run: |
-          echo 'c19f182195e563a81f8c6f6e2eb93fb0a8740c69ef6b8544f68c101d0a633a69  _padclair/release.zip' | sha256sum -c -
+          echo '0a44989690cd3a86d961c8a14ca74b51d9b9f880435c352426c9c7fa33bfed08  _padclair/release.zip' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/padclair-static" "$RUNNER_TEMP/padclair-qa"
           unzip -q _padclair/release.zip -d "$RUNNER_TEMP/padclair-static"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/padclair-static" > "$RUNNER_TEMP/padclair-server.log" 2>&1 &
@@ -32,7 +32,7 @@ jobs:
           const fs = require('node:fs');
           const crypto = require('node:crypto');
           const base = 'http://127.0.0.1:8765';
-          const routes = ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', '/double-appui-manette/', '/en/double-input-test/', '/tester-manette-occasion/', '/en/used-controller-check/'];
+          const routes = ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', '/double-appui-manette/', '/en/double-input-test/', '/tester-manette-occasion/', '/en/used-controller-check/', '/manette-bluetooth-non-detectee/', '/en/controller-not-detected/'];
           const widths = [320,350,360,375,385,392,393,414,768,780,781,981,1366];
           (async () => {
             const browser = await chromium.launch({headless:true,channel:'chrome'});
@@ -45,8 +45,39 @@ jobs:
                 const unexpectedEvents=[]; page.on('request', request=>{if(/\/(events|feedback)(?:\?|$)/.test(request.url())) unexpectedEvents.push(request.url());});
                 for (const width of widths) {
                   await page.setViewportSize({width,height:860});
-                  const response = await page.goto(base + routes[ri] + '?audience_test=1', {waitUntil:'networkidle'});
+                  const response = await page.goto(base + routes[ri] + '?audience_test=1', {waitUntil:'load'});
                   if (!response?.ok()) throw Error('Route unavailable: '+routes[ri]);
+                  if(ri>=8){
+                    const d=await page.evaluate(()=>{
+                      const internal=Array.from(document.querySelectorAll('a[href]')).filter(a=>new URL(a.href).origin===location.origin);
+                      return {lang:document.documentElement.lang,scrollWidth:document.documentElement.scrollWidth,
+                        steps:document.querySelectorAll('.steps li').length,
+                        canonical:document.querySelector('link[rel=canonical]').href,
+                        flag:internal.every(a=>new URL(a.href).searchParams.get('audience_test')==='1'),
+                        counter:!!document.querySelector('script[src*="pad-"]'), sourceLinks:document.querySelectorAll('a[rel="noopener noreferrer"]').length,
+                        cta:document.querySelector('.help.connect').getBoundingClientRect().toJSON()};
+                    });
+                    const ok=d.scrollWidth<=width+1&&d.steps===5&&d.flag&&!d.counter&&d.sourceLinks===4&&d.cta.width>0&&d.cta.right<=width+1&&d.cta.x>=-1&&d.canonical.endsWith(routes[ri])&&unexpectedEvents.length===0;
+                    rows.push({route:routes[ri],width,ok,...d});
+                    if(width===393||width===1366)await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/guide-'+ri+'-'+width+'.png',fullPage:true});
+                    if(width===1366){
+                      await page.locator('.help.connect').click();if(!page.url().includes('audience_test=1')||!await page.locator('.bench').count())throw Error('Guide return failed');
+                    }
+                    continue;
+                  }
+                  if(ri<2){const a=page.locator('a[href*="not-detected"],a[href*="non-detectee"]');if(await a.count()!==1||!(await a.getAttribute('href')).includes('audience_test=1'))throw Error('Missing guide link or QA flag');}
+                  if(ri===6||ri===7){
+                    const lang=ri===6?'fr':'en', expected=ri===6?'b5fc05cb2623ffaedd7a2235f86d0090239ec85a14a5c095c8d8e53df35799e6':'bf725d761f9a9467897753ed8935c18f78f5a8852d7a43fc831149ca6a740772';
+                    const og=await page.locator('meta[property="og:image"]').getAttribute('content');
+                    if(!og.endsWith('/social/used-'+lang+'.png'))throw Error('Wrong OG image');
+                    const file=fs.readFileSync(process.env.RUNNER_TEMP+'/padclair-static/social/used-'+lang+'.png');
+                    if(crypto.createHash('sha256').update(file).digest('hex')!==expected||file.readUInt32BE(16)!==1200||file.readUInt32BE(20)!==630)throw Error('Wrong OG dimensions/hash');
+                    if(width===1366)for(const suffix of ['', '?from=shared']){
+                      const response=await context.request.get(base+routes[ri]+suffix);
+                      const html=await response.text();
+                      if(!response.ok()||!html.includes('property="og:image" content="'+og+'"')||!html.includes('rel="canonical" href="https://padclair.srv1768682.hstgr.cloud'+routes[ri]+'"'))throw Error('Public metadata mismatch');
+                    }
+                  }
                   const details = await page.evaluate(() => {
                     const box = el => {const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
                     const links = Array.from(document.querySelectorAll('.hero .shortcuts a.help'));
@@ -104,7 +135,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: padclair-19c38ee0-browser-proof
+          name: padclair-guide-preview-browser-proof
           path: ${{ runner.temp }}/padclair-qa/
           retention-days: 1
           if-no-files-found: warn
