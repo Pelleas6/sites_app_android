@@ -11,7 +11,7 @@ fr = (
         ('1. Ton téléphone ou ton PC ne voit pas la manette',
          'Charge ta manette. Active le Bluetooth et rapproche-la de ton appareil. Mets-la dans le mode d’association indiqué par son fabricant. Sur Android, ouvre les paramètres Bluetooth et cherche un nouvel appareil. Sur Windows, ouvre Paramètres, puis Bluetooth et appareils, et ajoute un appareil. Si la manette était déjà associée mais ne se reconnecte pas, oublie uniquement cette manette, puis associe-la de nouveau. Les intitulés varient selon le système.'),
         ('2. Elle apparaît connectée, mais PadClair ne la détecte pas',
-         'Ouvre le test gratuit dans un onglet au premier plan. Appuie franchement sur un bouton, puis bouge un stick. La connexion Bluetooth seule ne suffit pas toujours à rendre les commandes accessibles au navigateur. Si rien ne réagit, vérifie le mode PC ou Android prévu pour ta manette, puis essaie un autre navigateur compatible.'),
+         'Ouvre le test gratuit dans un onglet au premier plan. Appuie franchement sur un bouton, puis bouge un stick. La connexion Bluetooth seule ne suffit pas toujours à rendre les commandes accessibles au navigateur. Si rien ne réagit, vérifie le mode PC ou Android prévu pour ta manette, puis essaie un autre navigateur compatible. Sur une console portable Windows, si le stick déplace le pointeur mais que le test ne réagit pas, vérifie si l’appareil propose un mode Manette de jeu. Sur les ROG Ally, essaie temporairement ce mode dans le Centre de commande, reviens à l’onglet du test et appuie sur un bouton. Remets le mode Auto ensuite si tu utilisais des profils par jeu.'),
         ('3. Essaie aussi le câble USB',
          'Si ton modèle le permet, utilise un câble USB qui transmet des données, pas seulement la charge. Sur téléphone, le port ou l’adaptateur doit prendre en charge les accessoires USB. Si une coque gêne une manette à branchement direct, retire-la sans forcer le connecteur. Compare USB et Bluetooth, une liaison à la fois, puis recommence le test.'),
         ('4. PadClair réagit, mais pas ton jeu',
@@ -28,7 +28,7 @@ en = (
         ('1. Your phone or PC cannot find the controller',
          'Charge the controller. Turn on Bluetooth and keep the devices close together. Use the pairing mode described by the manufacturer. On Android, open Bluetooth settings and look for a new device. On Windows, open Settings, then Bluetooth & devices, and add a device. If a previously paired controller will not reconnect, remove only that controller and pair it again. Menu names vary by system.'),
         ('2. It shows as connected but PadClair cannot detect it',
-         'Open the free test in a foreground browser tab. Press a button firmly, then move a stick. Bluetooth pairing alone may not expose controller inputs to a browser. If nothing responds, check the manufacturer’s PC or Android mode, then try another compatible browser.'),
+         'Open the free test in a foreground browser tab. Press a button firmly, then move a stick. Bluetooth pairing alone may not expose controller inputs to a browser. If nothing responds, check the manufacturer’s PC or Android mode, then try another compatible browser. On a Windows handheld, if the stick moves the pointer but the test does not respond, check whether the device has a Gamepad mode. On ROG Ally devices, try it temporarily in Command Center, return to the test tab, and press a button. Switch back to Auto afterwards if you use per-game profiles.'),
         ('3. Try USB too',
          'If the controller supports it, use a USB data cable rather than a charge-only cable. A phone port or adapter must support USB accessories. If a phone case obstructs a direct plug-in controller, remove the case without forcing the connector. Compare USB and Bluetooth separately, then repeat the test.'),
         ('4. PadClair responds but your game does not',
@@ -43,12 +43,16 @@ sources = {
         ('Microsoft : résolution des problèmes Bluetooth', 'https://support.microsoft.com/fr-fr/windows/hardware/bluetooth/fix-bluetooth-problems-in-windows'),
         ('PlayStation : associer une DualSense', 'https://www.playstation.com/fr-fr/support/hardware/pair-dualsense-controller-bluetooth/'),
         ('MDN : accès du navigateur aux commandes', 'https://developer.mozilla.org/fr/docs/Web/API/Gamepad_API/Using_the_Gamepad_API'),
+        ('ASUS : questions fréquentes ROG Ally', 'https://rog.asus.com/fr/support/faq/1050046/'),
+        ('ASUS : Armoury Crate SE et modes de contrôle', 'https://rog.asus.com/fr/support/faq/1050220/'),
     ),
     'en': (
         ('Android Help: Bluetooth devices', 'https://support.google.com/android/answer/9417604?hl=en'),
         ('Microsoft: fix Bluetooth problems in Windows', 'https://support.microsoft.com/en-us/windows/hardware/bluetooth/fix-bluetooth-problems-in-windows'),
         ('PlayStation: pair your DualSense controller', 'https://www.playstation.com/en-us/support/hardware/pair-dualsense-controller-bluetooth/'),
         ('MDN: browser access to gamepad inputs', 'https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API'),
+        ('ASUS: ROG Ally frequently asked questions', 'https://rog.asus.com/us/support/faq/1050046/'),
+        ('ASUS: Armoury Crate SE and control modes', 'https://rog.asus.com/us/support/faq/1050220/'),
     )
 }
 next_steps = {
