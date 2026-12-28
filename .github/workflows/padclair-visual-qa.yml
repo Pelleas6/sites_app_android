@@ -15,7 +15,7 @@ jobs:
       - name: Check and extract the exact candidate archive
         shell: bash
         run: |
-          echo '478831e186c3ab9eaa3f976acfaa8d77c4ba5686438ee129a3e2756c191d94ac  _padclair/release.zip' | sha256sum -c -
+          echo 'a4484f3aac6baa0307b3e47ca012724e8214c1e5dc7ec80980e483bb6aae05d0  _padclair/release.zip' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/padclair-static" "$RUNNER_TEMP/padclair-qa"
           unzip -q _padclair/release.zip -d "$RUNNER_TEMP/padclair-static"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/padclair-static" > "$RUNNER_TEMP/padclair-server.log" 2>&1 &
@@ -55,11 +55,17 @@ jobs:
                         canonical:document.querySelector('link[rel=canonical]').href,
                         flag:internal.every(a=>new URL(a.href).searchParams.get('audience_test')==='1'),
                         counter:!!document.querySelector('script[src*="pad-"]'), sourceLinks:document.querySelectorAll('a[rel="noopener noreferrer"]').length,
+                        contextText:document.querySelectorAll('.steps li')[1]?.textContent,
+                        allyLinks:[...document.querySelectorAll('a[rel="noopener noreferrer"]')].map(a=>a.href).filter(h=>h.includes('rog.asus.com/')),
                         cta:document.querySelector('.help.connect').getBoundingClientRect().toJSON()};
                     });
-                    const ok=d.scrollWidth<=width+1&&d.steps===5&&d.flag&&!d.counter&&d.sourceLinks===4&&d.cta.width>0&&d.cta.right<=width+1&&d.cta.x>=-1&&d.canonical.endsWith(routes[ri])&&unexpectedEvents.length===0;
+                    const lang=ri===8?'fr':'us';
+                    const expected=ri===8?'Sur une console portable Windows, si le stick déplace le pointeur mais que le test ne réagit pas, vérifie si l’appareil propose un mode Manette de jeu. Sur les ROG Ally, essaie temporairement ce mode dans le Centre de commande, reviens à l’onglet du test et appuie sur un bouton. Remets le mode Auto ensuite si tu utilisais des profils par jeu.':'On a Windows handheld, if the stick moves the pointer but the test does not respond, check whether the device has a Gamepad mode. On ROG Ally devices, try it temporarily in Command Center, return to the test tab, and press a button. Switch back to Auto afterwards if you use per-game profiles.';
+                    const sourceOK=d.allyLinks.length===2&&['1050046','1050220'].every(id=>d.allyLinks.filter(a=>a==='https://rog.asus.com/'+lang+'/support/faq/'+id+'/').length===1);
+                    const textOK=d.contextText?.split(expected).length===2;
+                    const ok=d.scrollWidth<=width+1&&d.steps===5&&d.flag&&!d.counter&&d.sourceLinks===6&&sourceOK&&textOK&&d.cta.width>0&&d.cta.right<=width+1&&d.cta.x>=-1&&d.canonical.endsWith(routes[ri])&&unexpectedEvents.length===0;
                     rows.push({route:routes[ri],width,ok,...d});
-                    if(width===393||width===1366)await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/guide-'+ri+'-'+width+'.png',fullPage:true});
+                    if(width===320||width===393||width===1366)await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/guide-'+ri+'-'+width+'.png',fullPage:true});
                     if(width===1366){
                       await page.locator('.help.connect').click();if(!page.url().includes('audience_test=1')||!await page.locator('.bench').count())throw Error('Guide return failed');
                     }
@@ -152,7 +158,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: padclair-faq-link-browser-proof
+          name: padclair-ally-guide-browser-proof
           path: ${{ runner.temp }}/padclair-qa/
           retention-days: 1
           if-no-files-found: warn
