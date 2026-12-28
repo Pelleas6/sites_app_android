@@ -1,0 +1,85 @@
+name: PadClair isolated visual QA
+on:
+  push:
+    branches: [padclair-qa-20261228]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check and extract the exact candidate archive
+        shell: bash
+        run: |
+          echo '55ea5c5d6cb3f89a85a7e04f4f994c36a5028b9dcb1da1084f2ed1030fa7cffd  _padclair/release.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/padclair-static" "$RUNNER_TEMP/padclair-qa"
+          unzip -q _padclair/release.zip -d "$RUNNER_TEMP/padclair-static"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/padclair-static" > "$RUNNER_TEMP/padclair-server.log" 2>&1 &
+      - name: Install Chromium from Playwright
+        run: |
+          npm install --no-package-lock --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Measure real browser layouts, with no external requests
+        shell: bash
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const { chromium } = require('playwright');
+          const fs = require('node:fs');
+          const base = 'http://127.0.0.1:8765';
+          const routes = ['/', '/en/', '/test-drift-manette/', '/en/stick-drift-test/', '/double-appui-manette/', '/en/double-input-test/', '/tester-manette-occasion/', '/en/used-controller-check/'];
+          const widths = [320,350,360,375,385,392,393,414,768,780,781,981,1366];
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const rows = [];
+            try {
+              for (let ri = 0; ri < routes.length; ri++) {
+                const context = await browser.newContext({viewport:{width:393,height:860}});
+                await context.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
+                const page = await context.newPage();
+                for (const width of widths) {
+                  await page.setViewportSize({width,height:860});
+                  const response = await page.goto(base + routes[ri] + '?audience_test=1', {waitUntil:'networkidle'});
+                  if (!response?.ok()) throw Error('Route unavailable: '+routes[ri]);
+                  const details = await page.evaluate(() => {
+                    const box = el => {const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
+                    const links = Array.from(document.querySelectorAll('.hero .shortcuts a.help'));
+                    return {lang:document.documentElement.lang,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+                      shortcuts:links.map(el=>({...box(el),order:getComputedStyle(el).order,display:getComputedStyle(el).display,text:el.innerText})),
+                      bench:box(document.querySelector('.bench'))};
+                  });
+                  const b=details.shortcuts;
+                  const within=x=>x.x>=-1&&x.right<=width+1;
+                  let ok = details.scrollWidth<=width+1&&within(details.bench)&&b.length>=2&&b.every(x=>within(x)&&x.h>=43&&x.order==='0');
+                  for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++){
+                    const x=b[i],y=b[j];if(Math.min(x.right,y.right)-Math.max(x.x,y.x)>1&&Math.min(x.bottom,y.bottom)-Math.max(x.y,y.y)>1)ok=false;
+                  }
+                  if(width>=781&&b.some(x=>Math.abs(x.w-b[0].w)>2))ok=false;
+                  if(width<=780&&Math.abs(b[0].w-b[1].w)>2)ok=false;
+                  if(width<=780&&b.length===3&&b[2].w<b[0].w+b[1].w)ok=false;
+                  const row={route:routes[ri],width,ok,...details};
+                  rows.push(row);
+                  if ((width===393||width===1366)&&ri<4) {
+                    await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/'+ri+'-'+width+'.png'});
+                  }
+                }
+                await context.close();
+              }
+              fs.writeFileSync(process.env.RUNNER_TEMP+'/padclair-qa/layouts.json',JSON.stringify(rows,null,2));
+              const failures=rows.filter(x=>!x.ok);
+              console.log(JSON.stringify({total:rows.length,passed:rows.length-failures.length,failures},null,2));
+              if(failures.length)process.exitCode=1;
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
+      - name: Retain small proof bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: padclair-7a2f86ce-browser-proof
+          path: ${{ runner.temp }}/padclair-qa/
+          retention-days: 1
+          if-no-files-found: warn
