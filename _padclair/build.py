@@ -165,8 +165,21 @@ for i,copy in enumerate([fr,en]):
         <button type="button" id="feedbackSend">{t("Envoyer mon retour privé","Send private feedback")}</button><p id="feedbackStatus" role="status" aria-live="polite"></p></details>'''
         page=page.replace('</main>',feedback+'\n</main>')
         if part=='home':
-            guide_link=t('Manette Bluetooth non détectée ? Consulte le guide de connexion.', 'Bluetooth controller not detected? See the connection guide.')
-            page=page.replace('</main>',f'<section class="method"><h2>{t("Un problème de connexion ?","Connection trouble?")}</h2><p><a href="{guide.paths[i]}">{guide_link}</a></p></section>\n</main>',1)
+            guide_link=t('Guide complet : connecter ma manette →', 'Full guide: connect my controller →')
+            help_marker='id="aide"'
+            if page.count(help_marker)!=1:
+                raise ValueError('Expected exactly one connection FAQ section')
+            help_start=page.index(help_marker)
+            help_end=page.index('</section>',help_start)
+            faq=page[help_start:help_end]
+            first=faq.find('<details open>')
+            first_close=faq.find('</details>')
+            if first<0 or first_close<=first or faq.find('<details')!=first or faq.count('<details open>')!=1:
+                raise ValueError('Expected unique first open connection FAQ')
+            if guide.paths[i] in page:
+                raise ValueError('Unexpected duplicate connection guide link')
+            insert_at=help_start+first_close
+            page=page[:insert_at]+f'<p><a href="{guide.paths[i]}">{guide_link}</a></p>\n    '+page[insert_at:]
         # The paid app is separate from the free diagnostic; move its card after help and feedback.
         promo_start=page.index('  <section id="duo"')
         promo_end=page.index('</section>',promo_start)+len('</section>')
