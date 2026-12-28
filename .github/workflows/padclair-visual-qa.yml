@@ -15,7 +15,7 @@ jobs:
       - name: Check and extract the exact candidate archive
         shell: bash
         run: |
-          echo '0a44989690cd3a86d961c8a14ca74b51d9b9f880435c352426c9c7fa33bfed08  _padclair/release.zip' | sha256sum -c -
+          echo '478831e186c3ab9eaa3f976acfaa8d77c4ba5686438ee129a3e2756c191d94ac  _padclair/release.zip' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/padclair-static" "$RUNNER_TEMP/padclair-qa"
           unzip -q _padclair/release.zip -d "$RUNNER_TEMP/padclair-static"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/padclair-static" > "$RUNNER_TEMP/padclair-server.log" 2>&1 &
@@ -102,6 +102,23 @@ jobs:
                     await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/'+ri+'-'+width+'.png'});
                   }
                   if (width===393||width===1366) await page.locator('#video').screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/video-'+ri+'-'+width+'.png'});
+                  if (ri<2 && (width===393 || width===1366)) {
+                    const path=ri===0?'/manette-bluetooth-non-detectee/':'/en/controller-not-detected/';
+                    const guide=page.locator('#aide details[open]').first().locator('a[href*="'+path+'"]');
+                    if(await guide.count()!==1)throw Error('Missing context link');
+                    await page.locator('.hero a[href="#aide"]').click();
+                    if(!page.url().endsWith('#aide')||!await guide.isVisible())throw Error('Help shortcut or contextual visibility');
+                    await guide.scrollIntoViewIfNeeded();
+                    const rect=await guide.boundingBox();
+                    if(!rect||rect.x<0||rect.x+rect.width>width+1||rect.height<16)throw Error('Context link clipped');
+                    await page.locator('#aide details[open]').first().screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/faq-'+ri+'-'+width+'.png'});
+                    await guide.click();
+                    if(!page.url().includes(path)||!page.url().includes('audience_test=1')||!await page.locator('.steps').count())throw Error('Guide navigation or no-count lost');
+                    await page.locator('.help.connect').click();
+                    if(new URL(page.url()).pathname!==routes[ri]||!page.url().includes('audience_test=1')||!await page.locator('.bench').count())throw Error('Guide return failed');
+                    if(unexpectedEvents.length)throw Error('Unexpected analytics requests');
+                    console.log('Context FAQ PASS '+routes[ri]+' width '+width);
+                  }
                   if (width===1366) {
                     const expected=['connect','connect','drift','drift','press','press','used','used'][ri];
                     const evidence=await page.evaluate(async ({expected})=>{
@@ -135,7 +152,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: padclair-guide-preview-browser-proof
+          name: padclair-faq-link-browser-proof
           path: ${{ runner.temp }}/padclair-qa/
           retention-days: 1
           if-no-files-found: warn
