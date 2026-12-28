@@ -1,6 +1,7 @@
 from content import routes,fr,en
+import connection_guide as guide
 from pathlib import Path
-import re,zipfile,hashlib,html,os,json
+import re,zipfile,hashlib,html,os,json,base64
 os.chdir(Path(__file__).parent)
 host='https://padclair.srv1768682.hstgr.cloud'
 index_key='39b0ddb11031f4db94af4a0205f978d5'
@@ -45,6 +46,17 @@ for i,copy in enumerate([fr,en]):
         meta_desc=desc
         if part=='home' and lang=='fr': meta_desc='Teste ta manette Bluetooth ou USB sur Android et PC : boutons, gâchettes, doubles appuis et drift. Gratuit, sans compte ni installation.'
         if part=='used' and lang=='en': meta_desc='Check a used Bluetooth or USB controller on Android or PC before buying, with a printable checklist. Free, no account.'
+        social_meta=''
+        if part=='used':
+            social_asset=f'social/used-{lang}.png'
+            save(social_asset,base64.b64decode(Path(social_asset+'.b64').read_text().strip(),validate=True))
+            alt=t('Fiche de contrôle avant achat d’une manette d’occasion : connexion, boutons, sticks et état.', 'Used-controller buying checklist: connection, buttons, sticks and condition.')
+            social_meta=f'''  <meta property="og:image" content="{host}/{social_asset}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="{html.escape(alt,quote=True)}">
+'''
         canonical=f'''<title>{title} | PadClair</title>
   <meta name="description" content="{meta_desc}">
   <link rel="canonical" href="{url}">
@@ -55,7 +67,7 @@ for i,copy in enumerate([fr,en]):
   <meta property="og:title" content="{title} | PadClair">
   <meta property="og:description" content="{meta_desc}">
   <meta property="og:url" content="{url}">
-  <link rel="icon" href="/icon.svg">
+{social_meta}  <link rel="icon" href="/icon.svg">
   <link rel="stylesheet" href="/{css_name}">
   <script defer src="/{js_name}"></script>
 '''
@@ -152,6 +164,9 @@ for i,copy in enumerate([fr,en]):
         <label>{t("Commentaire facultatif (280 caractères)","Optional comment (280 characters)")} <textarea id="feedbackMessage" maxlength="280" rows="3" placeholder="{t('Ex. modèle de manette et problème rencontré', 'e.g. controller model and issue')}"></textarea></label>
         <button type="button" id="feedbackSend">{t("Envoyer mon retour privé","Send private feedback")}</button><p id="feedbackStatus" role="status" aria-live="polite"></p></details>'''
         page=page.replace('</main>',feedback+'\n</main>')
+        if part=='home':
+            guide_link=t('Manette Bluetooth non détectée ? Consulte le guide de connexion.', 'Bluetooth controller not detected? See the connection guide.')
+            page=page.replace('</main>',f'<section class="method"><h2>{t("Un problème de connexion ?","Connection trouble?")}</h2><p><a href="{guide.paths[i]}">{guide_link}</a></p></section>\n</main>',1)
         # The paid app is separate from the free diagnostic; move its card after help and feedback.
         promo_start=page.index('  <section id="duo"')
         promo_end=page.index('</section>',promo_start)+len('</section>')
@@ -159,6 +174,56 @@ for i,copy in enumerate([fr,en]):
         page=page[:promo_start]+page[promo_end:]
         page=page.replace('</main>',promo_card+'\n</main>',1)
         save(path[1:]+'index.html',page)
+# Editorial pages do not load the four-route counter.
+guide_js = """if(new URL(location.href).searchParams.get('audience_test')==='1'||navigator.webdriver){for(const a of document.querySelectorAll('a[href^="/"]')){const u=new URL(a.href);if(u.origin===location.origin){u.searchParams.set('audience_test','1');a.href=u.href;}}}"""
+guide_js_name='guide-'+hashlib.sha256(guide_js.encode()).hexdigest()[:16]+'.js'
+save(guide_js_name,guide_js)
+for i,copy in enumerate([guide.fr,guide.en]):
+    lang=['fr','en'][i]
+    def t(a,b):return (a,b)[i]
+    path=guide.paths[i]
+    url=host+path
+    urls.append(url)
+    title,heading,desc,steps=copy
+    esc=lambda s:html.escape(s,quote=True)
+    localized_home=routes['home'][i]
+    other=guide.paths[1-i]
+    source_links=''.join(f'<li><a href="{esc(href)}" rel="noopener noreferrer">{esc(label)}</a></li>' for label,href in guide.sources[lang])
+    step_html=''.join(f'<li><h3>{esc(name.split(". ",1)[-1] if name[:1].isdigit() else name)}</h3><p>{esc(step)}</p></li>' for name,step in steps)
+    related=''.join(f'<a href="{href}"><strong>{esc(label)} ↗</strong></a>' for label,href in guide.next_steps[lang][1:])
+    cta=t('Lancer le test gratuit','Start the free test')
+    body=f'''<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101523">
+  <title>{esc(title)} | PadClair</title>
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="fr" href="{host+guide.paths[0]}">
+  <link rel="alternate" hreflang="en" href="{host+guide.paths[1]}">
+  <link rel="alternate" hreflang="x-default" href="{host+guide.paths[0]}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{esc(title)} | PadClair">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:url" content="{url}">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/{css_name}">
+  <script defer src="/{guide_js_name}"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="{localized_home}"><img width="40" height="40" src="/icon.svg" alt="">Pad<span>Clair</span></a><div class="tools"><a id="lang" href="{other}" hreflang="{t('en','fr')}" lang="{t('en','fr')}">{t('EN','FR')}</a></div></nav></header>
+<main class="wrap">
+<nav class="tabs" aria-label="{t('Navigation','Navigation')}"><a href="{localized_home}">{t('Test complet','All controls')}</a><a href="{path}" aria-current="page">{t('Guide connexion','Connection guide')}</a></nav>
+<div class="hero"><div><p class="eyebrow"><i></i> Android &amp; PC / Bluetooth &amp; USB</p><h1>{heading}</h1><p class="intro">{esc(desc)}</p></div><div class="shortcuts"><a class="help connect" href="{localized_home}">{cta} ↗</a></div></div>
+<section class="method"><h2>{t('Vérifie la connexion étape par étape','Check the connection step by step')}</h2><ol class="steps">{step_html}</ol></section>
+<section class="method"><h2>{t('Sources officielles et documentation','Official sources and documentation')}</h2><ul>{source_links}</ul></section>
+<section class="method"><h2>{t('Poursuis le diagnostic','Continue checking')}</h2><p><a href="{localized_home}">{cta} ↗</a></p><div class="more">{related}</div></section>
+</main><footer class="wrap"><a href="{localized_home}">PadClair</a><a href="{localized_home}">{t('Retour au test','Back to the test')}</a></footer>
+</body></html>'''
+    save(path[1:]+'index.html',body)
+
 save('pad.js',js_source)
 save(js_name,js_source)
 save('pad.css',css_source)
