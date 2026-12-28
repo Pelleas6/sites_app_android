@@ -168,6 +168,12 @@ save('qa.js',Path('preview.js').read_text())
 save('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {host}/sitemap.xml\n')
 save(index_key+'.txt',index_key)
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>\n')
+# Keep the exact public Google Search Console URL-prefix verification file across builds.
+for proof in sorted(Path('verification').glob('google*.html')):
+    payload = proof.read_bytes()
+    if not re.fullmatch(r'google[a-f0-9]+\.html', proof.name) or payload.strip() != ('google-site-verification: ' + proof.name).encode('ascii'):
+        raise ValueError('Invalid Search Console verification file')
+    save(proof.name, payload)
 with zipfile.ZipFile('release.zip','w') as bundle:
     for f,s in sorted(written.items()):
         z=zipfile.ZipInfo(f,(2026,12,21,0,0,0))
