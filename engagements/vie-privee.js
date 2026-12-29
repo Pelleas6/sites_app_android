@@ -5,12 +5,9 @@
   const sheet = document.getElementById('vie-privee');
   if (!sheet || !badge || typeof sheet.showModal !== 'function') return;
   const close = sheet.querySelector('.ov-dismiss');
-  const prefs = sheet.querySelector('.ov-settings');
-  const audience = () => document.querySelector('.audience [data-audience-toggle]')?.closest('details');
   const anchor = '#vie-privee';
   const open = () => {
     if (sheet.open) return;
-    prefs.hidden = !audience();
     sheet.showModal();
     sheet.scrollTop = 0;
   };
@@ -35,14 +32,6 @@
       history.replaceState(history.state,'',location.pathname + location.search);
       if (document.activeElement === document.body) badge.focus({preventScroll:true});
     }
-  });
-  prefs.addEventListener('click', () => {
-    const d = audience();
-    if (!d) return;
-    sheet.close();
-    d.open = true;
-    d.querySelector('summary')?.focus({preventScroll:true});
-    d.scrollIntoView({block:'center',behavior:'instant'});
   });
   addEventListener('hashchange',deepLink);
   deepLink();
