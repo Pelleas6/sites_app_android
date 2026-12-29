@@ -1,5 +1,6 @@
 from content import routes,fr,en
 import connection_guide as guide
+import trigger_guide as trigger
 from pathlib import Path
 import re,zipfile,hashlib,html,os,json,base64
 os.chdir(Path(__file__).parent)
@@ -105,7 +106,10 @@ for i,copy in enumerate([fr,en]):
             method+='<ol class="steps">'
             for n,(name,step) in enumerate(steps,1):
                 check=f'<label><input type="checkbox" class="inspect"> {t("Vérifié","Checked")}</label>' if part=='used' else ''
-                method+=f'<li><h3>{name}</h3><p>{step}</p>{check}</li>\n'
+                extra = ''
+                if part=='used' and name==t('Débattement et repos','Travel and rest'):
+                    extra=f'<p><a href="{trigger.paths[i]}">{trigger.link_labels[i]}</a></p>'
+                method+=f'<li><h3>{name}</h3><p>{step}</p>{extra}{check}</li>\n' 
             method+='</ol>'
             if part=='used':method+=f'''<div class="sheet"><span id="completed" role="status">0 / 4</span><button type="button" id="print">{t("Imprimer ou enregistrer en PDF","Print or save as PDF")}</button><button type="button" id="shareSeller">{t("Partager le test avec le vendeur","Share the test with the seller")}</button></div><div id="copySeller" hidden><label>{t("Message à copier","Message to copy")} <input readonly></label></div><p class="seller-hint">{t("Partage une invitation sans tes résultats ni tes coordonnées. Demande ensuite au vendeur de te renvoyer sa fiche ou ses observations : aucun résultat n’est transmis automatiquement.","Share an invitation without your results or contact details. Ask the seller to send you their checklist or observations afterwards: results are not sent automatically.")}</p><p class="paper">PadClair · {t("Contrôle manuel, sans certification","Manual inspection, not a certificate")} · {url}</p>'''
             method+='</section>'
@@ -199,21 +203,26 @@ for i,copy in enumerate([fr,en]):
 guide_js = """if(new URL(location.href).searchParams.get('audience_test')==='1'||navigator.webdriver){for(const a of document.querySelectorAll('a[href^="/"]')){const u=new URL(a.href);if(u.origin===location.origin){u.searchParams.set('audience_test','1');a.href=u.href;}}}"""
 guide_js_name='guide-'+hashlib.sha256(guide_js.encode()).hexdigest()[:16]+'.js'
 save(guide_js_name,guide_js)
-for i,copy in enumerate([guide.fr,guide.en]):
-    lang=['fr','en'][i]
-    def t(a,b):return (a,b)[i]
-    path=guide.paths[i]
-    url=host+path
-    urls.append(url)
-    title,heading,desc,steps=copy
-    esc=lambda s:html.escape(s,quote=True)
-    localized_home=routes['home'][i]
-    other=guide.paths[1-i]
-    source_links=''.join(f'<li><a href="{esc(href)}" rel="noopener noreferrer">{esc(label)}</a></li>' for label,href in guide.sources[lang])
-    step_html=''.join(f'<li><h3>{esc(name.split(". ",1)[-1] if name[:1].isdigit() else name)}</h3><p>{esc(step)}</p></li>' for name,step in steps)
-    related=''.join(f'<a href="{href}"><strong>{esc(label)} ↗</strong></a>' for label,href in guide.next_steps[lang][1:])
-    cta=t('Lancer le test gratuit','Start the free test')
-    body=f'''<!doctype html>
+for editorial in (guide, trigger):
+    for i,copy in enumerate([editorial.fr,editorial.en]):
+        lang=['fr','en'][i]
+        def t(a,b):return (a,b)[i]
+        path=editorial.paths[i]
+        url=host+path
+        urls.append(url)
+        title,heading,desc,steps=copy
+        esc=lambda s:html.escape(s,quote=True)
+        localized_home=routes['home'][i]
+        other=editorial.paths[1-i]
+        source_links=''.join(f'<li><a href="{esc(href)}" rel="noopener noreferrer">{esc(label)}</a></li>' for label,href in editorial.sources[lang])
+        step_html=''.join(f'<li><h3>{esc(name.split(". ",1)[-1] if name[:1].isdigit() else name)}</h3><p>{esc(step)}</p></li>' for name,step in steps)
+        related=''.join(f'<a href="{href}"><strong>{esc(label)} ↗</strong></a>' for label,href in editorial.next_steps[lang][1:])
+        if editorial is guide:
+            related+=f'<a href="{trigger.paths[i]}"><strong>{esc(trigger.link_labels[i])} ↗</strong></a>'
+        nav_title=t('Guide connexion','Connection guide') if editorial is guide else trigger.labels[i]
+        section_title=t('Vérifie la connexion étape par étape','Check the connection step by step') if editorial is guide else trigger.section_titles[i]
+        cta=t('Lancer le test gratuit','Start the free test')
+        body=f'''<!doctype html>
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
@@ -222,9 +231,9 @@ for i,copy in enumerate([guide.fr,guide.en]):
   <title>{esc(title)} | PadClair</title>
   <meta name="description" content="{esc(desc)}">
   <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="fr" href="{host+guide.paths[0]}">
-  <link rel="alternate" hreflang="en" href="{host+guide.paths[1]}">
-  <link rel="alternate" hreflang="x-default" href="{host+guide.paths[0]}">
+  <link rel="alternate" hreflang="fr" href="{host+editorial.paths[0]}">
+  <link rel="alternate" hreflang="en" href="{host+editorial.paths[1]}">
+  <link rel="alternate" hreflang="x-default" href="{host+editorial.paths[0]}">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{esc(title)} | PadClair">
   <meta property="og:description" content="{esc(desc)}">
@@ -236,14 +245,14 @@ for i,copy in enumerate([guide.fr,guide.en]):
 <body>
 <header><nav class="wrap"><a class="brand" href="{localized_home}"><img width="40" height="40" src="/icon.svg" alt="">Pad<span>Clair</span></a><div class="tools"><a id="lang" href="{other}" hreflang="{t('en','fr')}" lang="{t('en','fr')}">{t('EN','FR')}</a></div></nav></header>
 <main class="wrap">
-<nav class="tabs" aria-label="{t('Navigation','Navigation')}"><a href="{localized_home}">{t('Test complet','All controls')}</a><a href="{path}" aria-current="page">{t('Guide connexion','Connection guide')}</a></nav>
+<nav class="tabs" aria-label="{t('Navigation','Navigation')}"><a href="{localized_home}">{t('Test complet','All controls')}</a><a href="{path}" aria-current="page">{nav_title}</a></nav>
 <div class="hero"><div><p class="eyebrow"><i></i> Android &amp; PC / Bluetooth &amp; USB</p><h1>{heading}</h1><p class="intro">{esc(desc)}</p></div><div class="shortcuts"><a class="help connect" href="{localized_home}">{cta} ↗</a></div></div>
-<section class="method"><h2>{t('Vérifie la connexion étape par étape','Check the connection step by step')}</h2><ol class="steps">{step_html}</ol></section>
+<section class="method"><h2>{section_title}</h2><ol class="steps">{step_html}</ol></section>
 <section class="method"><h2>{t('Sources officielles et documentation','Official sources and documentation')}</h2><ul>{source_links}</ul></section>
 <section class="method"><h2>{t('Poursuis le diagnostic','Continue checking')}</h2><p><a href="{localized_home}">{cta} ↗</a></p><div class="more">{related}</div></section>
 </main><footer class="wrap"><a href="{localized_home}">PadClair</a><a href="{localized_home}">{t('Retour au test','Back to the test')}</a></footer>
 </body></html>'''
-    save(path[1:]+'index.html',body)
+        save(path[1:]+'index.html',body)
 
 save('pad.js',js_source)
 save(js_name,js_source)
