@@ -757,3 +757,32 @@ footer nav{flex-wrap:wrap;justify-content:center;row-gap:2px}
   .go{gap:12px}
   .go .more{font-size:12px}
 }
+
+/* Un décor par aventure. La correction révèle la structure étudiée. */
+.vessel[data-scene]:not([data-scene=""]){background:transparent}
+.vessel[data-scene]:not([data-scene=""]) .lens{border-radius:5%;width:min(87%,505px);max-height:100%;mask-image:radial-gradient(ellipse 50% 50%,#000 58%,transparent 100%);background-size:204% 204%;background-position:var(--tile,1% 1%);background-image:url('atlas/defis.webp')}
+.vessel[data-scene]:not([data-scene=""]) .lens img{display:none}
+.vessel[data-scene=pizza] .lens{--tile:99% 1%}
+.vessel[data-scene=concert] .lens{--tile:1% 99%}
+.vessel[data-scene=sommet] .lens{--tile:99% 99%}
+.vessel[data-head=true] .lens{width:min(72%,396px)}
+@media(min-width:761px){
+ .portrait{width:min(44%,490px);top:44%}
+ .stage{min-height:clamp(395px,33vw,454px)}
+ .stage .layers{bottom:6%}
+}
+@media(max-width:760px){
+ .thorax button[data-view="poumons"]{left:33%;top:45%}
+ .thorax{margin-inline:0}
+ .vessel[data-scene]:not([data-scene=""]) .lens{height:100%;width:auto}
+ .vessel[data-head=true] .lens{width:auto;height:97%}
+ .portrait{width:min(100%,352px)}
+}
+@media(max-width:409px){
+ .thorax button[data-view="poumons"]{left:36%}
+ .thorax button[data-view="poumons"] span{padding:6px 8px}
+}
+@media(max-width:355px){
+ .thorax button[data-view="poumons"]{left:37%}
+ .thorax button[data-view="poumons"] span{padding:5px 6px}
+}

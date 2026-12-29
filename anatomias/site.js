@@ -110,7 +110,7 @@
     },
     coeur: {
       title: 'Le cœur', group: 'Circulation',
-      text: 'À chaque battement, deux circuits fonctionnent ensemble. Le ventricule droit envoie le sang vers les poumons. Le gauche propulse le sang riche en oxygène dans l’aorte, en direction des organes.',
+      text: 'Les valves s’ouvrent puis se referment pour empêcher le sang de revenir en arrière. Le ventricule droit l’envoie aux poumons. Le gauche propulse le sang riche en oxygène dans l’aorte, vers les organes.',
       source: 'NHLBI', url: 'https://www.nhlbi.nih.gov/health/heart/blood-flow'
     },
     cerveau: {
@@ -388,8 +388,12 @@
     render(focus);
   }
 
+  const backdrops = {'Le dernier métro':'metro', 'La première bouchée':'pizza', 'Au premier rang':'concert', 'Cap sur le sommet':'sommet'};
   function showScene(item, answered) {
-    const blood = item?.key === 'sang';
+    const backdrop = item?.scene && !answered && game.key === 'challenge' ? backdrops[item.scene] : '';
+    vessel.dataset.scene = backdrop || '';
+    vessel.dataset.head = String(!backdrop && ['muscles','squelette','nerfs'].includes(item?.key));
+    const blood = !backdrop && item?.key === 'sang';
     const mystery = !!item?.clue && !answered;
     const helped = game.hinted.has(game.position);
     vessel.classList.toggle('still', !blood);
@@ -400,7 +404,7 @@
     hint.hidden = !mystery || helped;
     clue.hidden = !mystery || !helped;
     if (!clue.hidden) clue.textContent = item.clue;
-    if (lens.hidden) return;
+    if (lens.hidden || backdrop) return;
     const url = asset(item.key);
     if (picture.getAttribute('src') !== url) {
       // Hide the previous organ while the new image decodes on a slow connection.
@@ -433,6 +437,13 @@
     $('#quiz-title').replaceChildren(words[0], emphasis);
     all('.modes [data-start]').forEach(button => button.setAttribute('aria-pressed', button.dataset.start === key));
     $('#themes').classList.toggle('active', themed);
+    const instruction = document.querySelector('.challenge-caption');
+    if (instruction) instruction.textContent = key === 'challenge'
+      ? 'Suis l’histoire en cinq questions. Après chaque réponse, découvre ce qui se passe dans ton corps.'
+      : key === 'zoom' ? 'Quel organe se cache derrière ce détail ? Demande un indice si tu hésites.'
+      : key === 'daily' ? 'Cinq questions, une explication à chaque réponse. Pour jouer dans une situation du quotidien, choisis Défi express.'
+      : key === 'review' ? 'Une autre chance de répondre aux questions qui t’ont fait hésiter.'
+      : 'Choisis ta réponse et regarde l’explication. Tu peux ouvrir une fiche sans perdre ta partie.';
   }
   function report() {
     const {key, round, picks} = game;
