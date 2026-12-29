@@ -89,14 +89,118 @@ const AnatomiasQuiz = (() => {
     ]
   };
 
+  // Each challenge follows one scene in order. Only the answer order is shuffled.
+  const references = {
+    space: ['NASA · anglais', 'https://www.nasa.gov/stem-content/stemonstration-digestion-activity/'],
+    sound: ['Cleveland Clinic · anglais', 'https://my.clevelandclinic.org/health/body/23073-cerebral-cortex'],
+    eye: ['Manuel MSD', 'https://www.msdmanuals.com/fr/accueil/troubles-oculaires/biologie-de-l-%C5%93il/structure-et-fonction-des-yeux'],
+    brain: ['Manuel MSD', 'https://www.msdmanuals.com/fr/accueil/troubles-du-cerveau-de-la-moelle-%C3%A9pini%C3%A8re-et-des-nerfs/biologie-du-syst%C3%A8me-nerveux/cerveau'],
+    kidney: ['Manuel MSD', 'https://www.msdmanuals.com/fr/accueil/troubles-du-sang/biologie-du-sang/fabrication-des-cellules-du-sang'],
+    digest: ['NIDDK · anglais', 'https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works'],
+    food: ['Manuel MSD', 'https://www.msdmanuals.com/fr/accueil/troubles-du-foie-et-de-la-v%C3%A9sicule-biliaire/maladies-vasculaires-du-foie/pr%C3%A9sentation-des-maladies-vasculaires-du-foie'],
+    heart: ['Manuel MSD', 'https://www.msdmanuals.com/fr/accueil/troubles-cardiaques-et-vasculaires/biologie-du-c%C5%93ur-et-des-vaisseaux-sanguins/biologie-du-c%C5%93ur'],
+    muscle: ['Kenhub', 'https://www.kenhub.com/fr/library/anatomie/muscle-masseter'],
+    neck: ['Cleveland Clinic · anglais', 'https://my.clevelandclinic.org/health/diseases/22278-cervical-spine'],
+    touch: ['Cleveland Clinic · anglais', 'https://my.clevelandclinic.org/health/body/22584-nerves'],
+    hear: ['NIDCD · anglais', 'https://www.nidcd.nih.gov/health/how-do-we-hear'],
+    move: ['NIDCD · anglais', 'https://www.nidcd.nih.gov/health/balance-disorders'],
+    blood: ['ASH · anglais', 'https://www.hematology.org/resources/patients/blood-basics'],
+    air: ['NHLBI · anglais', 'https://www.nhlbi.nih.gov/health/lungs/breathing-benefits']
+  };
+  const scenes = [
+    ['Le dernier métro', [
+      ['oeil', 'eye', 'Du panneau au loin, tu passes au plan sur ton téléphone. Que fait ton cristallin ?',
+        'Il se bombe', 'Il s’aplatit', 'Il se décolore', 'Il pivote',
+        'Pour lire de près, les muscles ciliaires permettent au cristallin de s’arrondir. Il dévie alors davantage la lumière pour garder le plan net.'],
+      ['squelette', 'neck', 'Un ami t’appelle derrière toi. Sur quelle vertèbre pivote l’atlas quand tu tournes la tête ?',
+        'L’axis, C2', 'La troisième, C3', 'La septième, C7', 'La première thoracique, T1',
+        'L’atlas porte ton crâne. Juste en dessous, l’axis lui sert de pivot pour une bonne partie du geste qui permet de dire non.', 'vertebres'],
+      ['poumons', 'air', 'Tu cours vers la rame. Au moment où tu inspires, comment bouge ton diaphragme ?',
+        'Il se contracte et descend', 'Il se relâche et descend', 'Il se contracte et monte', 'Il se relâche et monte',
+        'Le diaphragme s’abaisse et agrandit la cage thoracique. La pression baisse dans tes poumons, ce qui fait entrer l’air.'],
+      ['oreille', 'move', 'La rame accélère en ligne droite. Quels capteurs de ton oreille interne le détectent ?',
+        'L’utricule et le saccule', 'Les canaux semi-circulaires', 'Le marteau et l’enclume', 'Les cellules de la cochlée',
+        'Dans ces deux poches, de minuscules cristaux se décalent et font plier des cils. Les canaux semi-circulaires détectent, eux, les rotations.'],
+      ['cerveau', 'brain', 'Coup de frein. Tu attrapes la barre au vol. Quelle structure ajuste à la fois ton équilibre et ton geste ?',
+        'Le cervelet', 'L’hippocampe', 'L’hypothalamus', 'Le lobe occipital',
+        'Le cervelet combine des informations sur tes mouvements et ton équilibre. Il aide ta main à viser juste pendant que ton corps se redresse.']
+    ]],
+    ['La première bouchée', [
+      ['muscles', 'muscle', 'Tu croques dans une pizza. Quel muscle relie ta pommette à l’angle de ta mâchoire ?',
+        'Le masséter', 'Le temporal', 'Le grand zygomatique', 'Le digastrique',
+        'Le masséter tire la mandibule vers le haut. Le temporal lui prête main-forte, mais il part de la tempe, plus haut sur le crâne.', 'masseter'],
+      ['estomac', 'digest', 'Avant même d’avaler, tu digères déjà une partie de ta pizza. Laquelle ?',
+        'L’amidon de la pâte', 'Le calcium du fromage', 'L’eau de la tomate', 'Le sel des olives',
+        'Une enzyme de la salive commence à découper l’amidon en sucres plus petits. La digestion a déjà commencé quand la bouchée arrive dans ton estomac.'],
+      ['poumons', 'digest', 'Quand tu avales, quel petit volet contribue à protéger l’entrée de tes voies respiratoires ?',
+        'L’épiglotte', 'La luette', 'Le diaphragme', 'La plèvre',
+        'L’épiglotte se rabat au-dessus de l’entrée du larynx. Elle aide ainsi à protéger la trachée pendant que la bouchée se dirige vers l’œsophage.'],
+      ['estomac', 'space', 'Même en apesanteur, la bouchée arriverait dans ton estomac. Qu’est-ce qui la pousse ?',
+        'Une onde de contractions', 'L’aspiration des poumons', 'La pression du cœur', 'Le mouvement de la langue seul',
+        'L’œsophage se contracte derrière la bouchée et se relâche devant elle. Cette vague musculaire s’appelle le péristaltisme.'],
+      ['foie', 'food', 'Le glucose de la pâte traverse ton intestin. Quel vaisseau le conduit directement au foie ?',
+        'La veine porte', 'La veine cave inférieure', 'L’artère hépatique', 'Une veine hépatique',
+        'La veine porte achemine le sang chargé de nutriments depuis l’intestin. Les veines hépatiques, elles, font sortir le sang du foie.']
+    ]],
+    ['Au premier rang', [
+      ['oeil', 'eye', 'Les lumières s’éteignent. Quelles cellules te permettent de distinguer des silhouettes dans la pénombre ?',
+        'Les bâtonnets', 'Les cônes', 'Les cellules de l’iris', 'Les cellules de la cornée',
+        'Très sensibles à la lumière, les bâtonnets repèrent les formes dans la pénombre. Pour distinguer les couleurs, tu comptes surtout sur les cônes.'],
+      ['oreille', 'hear', 'La basse et la flûte jouent ensemble. Où leurs notes graves et aiguës stimulent-elles des zones différentes ?',
+        'Dans la cochlée', 'Dans le tympan', 'Dans le pavillon', 'Dans les canaux de l’équilibre',
+        'À la base de la spirale, la membrane vibre surtout pour les aigus. Les graves la font vibrer davantage vers le sommet de la cochlée.'],
+      ['nerfs', 'touch', 'La basse fait vibrer le sol. Quel trajet suit le signal qui part de la plante de tes pieds ?',
+        'Fibres sensitives → moelle', 'Moelle → fibres motrices', 'Fibres motrices → peau', 'Cerveau → fibres sensitives',
+        'Des capteurs de la peau détectent les vibrations. Les fibres sensitives transmettent leur message à la moelle épinière, puis le signal rejoint le cerveau.', 'moelle'],
+      ['cerveau', 'sound', 'Le premier couplet commence. Dans quels lobes du cerveau se trouve le cortex auditif ?',
+        'Les temporaux', 'Les occipitaux', 'Les pariétaux', 'Les frontaux',
+        'Près de tes tempes, le cortex auditif traite les sons. Il collabore avec d’autres régions du cerveau pour donner un sens aux paroles.'],
+      ['poumons', 'air', 'Tu reprends ton souffle après le refrain. Quel trajet suit le CO₂ pour quitter tes poumons ?',
+        'Capillaire → alvéole → bronche', 'Alvéole → capillaire → bronche', 'Bronche → alvéole → sang', 'Alvéole → bronche → sang',
+        'Le CO₂ passe du sang à l’air des alvéoles. Quand tu expires, il ressort par les bronchioles, les bronches puis la trachée.']
+    ]],
+    ['Cap sur le sommet', [
+      ['coeur', 'heart', 'Tu attaques la montée. Quels vaisseaux apportent de l’oxygène au muscle de ton cœur lui-même ?',
+        'Les artères coronaires', 'Les veines caves', 'Les artères pulmonaires', 'Les veines pulmonaires',
+        'Le sang qui remplit les cavités du cœur ne suffit pas à nourrir sa paroi. Les coronaires partent de l’aorte et irriguent directement le muscle cardiaque.'],
+      ['sang', 'heart', 'Un globule rouge vient de se charger en oxygène dans tes poumons. Par où regagne-t-il le cœur ?',
+        'Une veine pulmonaire', 'Une artère pulmonaire', 'Une veine cave', 'Une artère coronaire',
+        'Une veine ramène le sang au cœur, quelle que soit sa teneur en oxygène. Les veines pulmonaires arrivent dans l’oreillette gauche.'],
+      ['cerveau', 'brain', 'Tu as chaud et tu as soif. Quelle petite région du cerveau participe à ces deux réglages ?',
+        'L’hypothalamus', 'L’hippocampe', 'Le cervelet', 'Le cortex visuel',
+        'L’hypothalamus intervient dans la régulation de la température et de la soif. Il participe aussi au contrôle de ton appétit et de ton sommeil.'],
+      ['sang', 'blood', 'Une ronce t’égratigne. Quels petits fragments s’accrochent au vaisseau abîmé pour former un premier bouchon ?',
+        'Les plaquettes', 'Les globules rouges', 'Les lymphocytes', 'Les anticorps',
+        'Les plaquettes se regroupent sur la brèche. Un filet de protéines, la fibrine, vient ensuite renforcer ce bouchon.'],
+      ['rein', 'kidney', 'Après plusieurs jours en altitude, quelle hormone des reins stimule la production de globules rouges ?',
+        'L’érythropoïétine', 'L’insuline', 'La mélatonine', 'L’adrénaline',
+        'Quand l’apport en oxygène baisse, tes reins libèrent de l’érythropoïétine, aussi appelée EPO. Elle stimule la fabrication de globules rouges dans la moelle osseuse.']
+    ]]
+  ];
+  function challenge(seen = new Set()) {
+    const candidates = scenes.filter(([title]) => !seen.has(title));
+    let pool = candidates;
+    if (!pool.length) {
+      const previous = [...seen].pop();
+      seen.clear();
+      pool = scenes.filter(([title]) => title !== previous);
+    }
+    const [scene, rows] = pool[Math.floor(Math.random() * pool.length)];
+    seen.add(scene);
+    return rows.map(([key, ref, prompt, correct, a, b, c, why, view], i) => ({
+      key, scene, id: 'challenge/' + scene + '/' + i, prompt, correct, why, view,
+      choices: shuffle([correct, a, b, c]), reference: references[ref]
+    }));
+  }
+
   const pictures = {
     coeur: ['Le cœur', 46, 34, 'Je travaille sans pause, même quand tu dors.', 'Les gros vaisseaux au sommet et la pointe dirigée vers le bas permettent de reconnaître le cœur.'],
     cerveau: ['Le cerveau', 50, 37, 'Je rassemble tes souvenirs et tes sensations.', 'Les nombreux plis du cortex donnent au cerveau son relief caractéristique.'],
-    poumons: ['Les poumons', 30, 45, 'Nous changeons de volume à chaque inspiration.', 'Les bronches s’ouvrent en deux grands arbres qui se ramifient dans les poumons.'],
-    oeil: ['L’œil', 43, 40, 'Je m’adapte à la lumière qui entre en moi.', 'Le cercle coloré que tu vois ici est l’iris. La pupille forme l’ouverture en son centre.'],
+    poumons: ['Les poumons', 30, 45, 'Nous changeons de volume à chaque inspiration.', 'La trachée se divise en deux bronches, une pour chaque poumon.'],
+    oeil: ['L’œil', 43, 40, 'Je m’adapte à la lumière qui entre en moi.', 'Dans cette coupe de rétine, les cellules sensibles à la lumière sont organisées en couches.'],
     rein: ['Le rein', 48, 41, 'Je filtre ton sang et règle la quantité d’eau que ton corps conserve.', 'La forme de haricot et les petits conduits qui convergent vers le centre sont des indices.'],
-    estomac: ['L’estomac', 72, 53, 'Je brasse ce que tu viens d’avaler.', 'La forme de poche et les plis de sa paroi interne sont caractéristiques de l’estomac.'],
-    foie: ['Le foie', 51, 40, 'Je mets du glucose en réserve après les repas.', 'Sous le grand lobe du foie, la petite poche verte est la vésicule biliaire.'],
+    estomac: ['L’estomac', 72, 53, 'Je brasse ce que tu viens d’avaler.', 'Sa forme de poche incurvée est caractéristique. Au-dessus, on distingue l’arrivée de l’œsophage.'],
+    foie: ['Le foie', 51, 40, 'Je mets du glucose en réserve après les repas.', 'Ce grand organe brun rougeâtre présente un lobe droit plus volumineux que le gauche.'],
     oreille: ['L’oreille interne', 48, 44, 'Quand tu tournes la tête, je participe à ton équilibre.', 'La spirale de la cochlée et les trois boucles des canaux semi-circulaires appartiennent à l’oreille interne.']
   };
 
@@ -154,5 +258,5 @@ const AnatomiasQuiz = (() => {
   function review(errors) {
     return shuffle(errors).map(q => ({...q, choices: shuffle(q.choices)}));
   }
-  return {themes, organs, daily, dayNumber, themed, mixed, zoom, review};
+  return {themes, organs, daily, dayNumber, themed, mixed, zoom, challenge, review};
 })();

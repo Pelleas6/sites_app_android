@@ -521,3 +521,239 @@ dialog::backdrop {background:#00070dd9; backdrop-filter:blur(10px)}
   html {scroll-behavior:auto}
   *,*::before,*::after {transition:none!important; animation:none!important}
 }
+
+/* Mise en page Anatomias, version découverte. */
+:root{--ink:#05151e;--deep:#091e29;--aqua:#79ead1;--soft:#c3d5dd;--rule:#a9dadb2d}
+html{scroll-padding-top:10px}
+header{background:#04141e}
+.bar{height:72px}
+.bar nav a{font-weight:700}
+.brand{font-family:var(--sans);font-size:27px;letter-spacing:-.05em}
+.brand img{border-radius:12px;border:none}
+.button{min-height:51px;padding-inline:22px}
+.store-top{min-height:41px;padding-inline:18px}
+.hero{background:linear-gradient(110deg,#04141e 36%,#061e28);overflow:clip}
+.showcase{position:relative;isolation:isolate;grid-template-columns:49% 51%;padding:clamp(34px,3.6vw,54px) 0 23px;min-height:clamp(490px,40vw,595px)}
+h1{font-size:clamp(43px,5.86vw,84px);line-height:1.025;margin:16px 0 19px}
+h1,h2{letter-spacing:-.045em}
+h2{font-size:clamp(34px,3.36vw,50px)}
+.kicker{letter-spacing:.14em;font-size:11.5px}
+.pitch>p{font-size:clamp(16px,1.32vw,19px);line-height:1.55;max-width:26em}
+.actions{gap:11px;margin-top:23px}
+.go,.after-atlas{display:flex;align-items:center;gap:24px}
+.go{margin-top:8px}
+.go .more{font-size:14px}
+.go .read-intro{margin:0;color:var(--soft)}
+.go .read-intro:hover{color:white}
+#pricing{font-size:13px;color:var(--mist)}
+.thorax{position:absolute;z-index:-1;width:72%;right:-10%;aspect-ratio:1.5;top:50%;transform:translateY(-50%);isolation:isolate}
+.thorax img{position:absolute;inset:0;height:100%;mask-image:linear-gradient(90deg,transparent 0%,#000 29%,#000 79%,transparent),linear-gradient(180deg,transparent 0%,#000 9%,#000 76%,transparent 99%);mask-composite:intersect}
+.thorax button{position:absolute;left:52%;top:63%;transform:translate(-10px,-50%);display:flex;align-items:center;min-height:44px;color:#fff;font-size:14px;font-weight:700}
+.thorax button[data-view="poumons"]{top:39%;left:68%}
+.thorax button i{width:18px;height:18px;border-radius:50%;border:1px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #235158,0 0 0 6px #84ffe74d,0 0 25px #60ffe8}
+.thorax button::after{content:"";background:#d1f9f4;box-shadow:0 1px 3px #05242f7d;width:clamp(36px,6.6vw,96px);height:1px}
+.thorax [data-view="poumons"]::after{width:clamp(12px,1.9vw,28px)}
+.thorax button span{order:1;display:flex;align-items:center;gap:9px;padding:8px 13px;background:#061b26ed;backdrop-filter:blur(12px);border:1px solid #86dccdb5;border-radius:24px;box-shadow:0 3px 15px #00142068}
+.thorax button svg{width:14px;height:14px;color:var(--aqua)}
+.thorax button:is(:hover,:focus-visible) span{background:#145455;border-color:var(--aqua)}
+.perks{justify-content:space-around;padding:18px 0;border-bottom:0;font-weight:700;font-size:15px}
+.perks li{gap:10px}
+.perks svg{width:20px}
+.atlas{padding:38px 0 22px}
+.section-head{margin-bottom:22px;align-items:flex-end}
+.section-head .kicker{font-size:11.5px;letter-spacing:.14em;margin:0 0 9px;color:var(--aqua)}
+.discovery{width:min(33%,300px)}
+.discovery p{font-size:14px}
+.gallery{gap:16px}
+.organ{background:#06141c;aspect-ratio:1.06;border-radius:18px}
+.organ:nth-child(n+5){background:#122530}
+.organ img{object-fit:contain;inset:5% 0 auto;height:65%;width:82%;mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent 129%)}
+.organ:nth-child(n+5) img{width:88%;height:76%;top:1%}
+.organ[data-view=oeil] img{height:62%;top:7%;width:77%}
+.organ span{font:700 clamp(19px,1.63vw,25px)/1.12 var(--sans);letter-spacing:-.04em;inset:auto 0 13%;padding:0 7%;background:none}
+.organ i{width:1.4em;height:1.4em}
+.organ small{font:400 clamp(12px,1vw,15px)/1.28 var(--sans);position:absolute;inset:auto 5% 6% 7%;color:var(--mist)}
+.organ:hover{background-color:#0c252e}
+.organ:hover img{transform:scale(1.055)}
+.after-atlas{justify-content:space-between;margin-top:12px}
+.after-atlas p{color:var(--mist);font-size:13px;line-height:1.4}
+.after-atlas a{margin:0;font-size:14px}
+.quiz-layout{min-height:0;padding:36px 0;grid-template-columns:44% 53%;gap:0 3%}
+.quiz-heading,.game{padding:0}
+.quiz-heading h2{margin:9px 0 12px}
+.vessel{width:59%;left:-10%}
+.challenge-caption{font-size:15px;color:var(--soft);max-width:59ch;line-height:1.45;margin:0 0 14px}
+.modes{margin-bottom:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px}
+.modes button{font-size:14px;gap:6px;padding:5px 3px;border-radius:12px}
+.modes svg{width:16px}
+#feedback [data-quiz-source]{display:inline-block;color:var(--aqua);text-underline-offset:3px;font-size:.88em}
+#question{font-size:clamp(21px,1.82vw,27px)}
+#install-sheet{font-size:14px;align-self:start}
+#next-view{margin-top:0}
+#detail .notes{padding-block:36px}
+.anatomy{background:radial-gradient(ellipse at 74% 48%,#113a45,transparent 56%)}
+.stage{min-height:clamp(385px,32vw,452px);padding:35px 0}
+.atlas-intro{width:51%}
+.atlas-intro h2{margin:14px 0 17px;font-size:clamp(31px,3.1vw,46px)}
+.atlas-intro .atlas-copy{font-size:17px;max-width:29em}
+.portrait{width:min(47%,545px);top:47%;left:75%;font-size:13px}
+.portrait img{object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 73%,transparent),linear-gradient(0deg,transparent 2%,#000 26%,#000 94%,transparent);mask-composite:intersect}
+.stage .portrait .pin{--lead:clamp(13px,3vw,44px)}
+.stage .portrait .neck{--lead:clamp(28px,5vw,75px)}
+.layers{left:75%;bottom:5%}
+.inside{border-block:1px solid var(--rule);background:#081d28}
+.inside-grid{display:grid;grid-template-columns:48% 46%;justify-content:space-between;align-items:center;padding:42px 0}
+.inside-grid .preview{grid-area:auto;max-width:490px}
+.inside-grid h2{margin:14px 0 18px}
+.inside .features{list-style:none;padding:0;margin:16px 0;max-width:31em}
+.features li{color:var(--soft);border-top:1px solid var(--rule);padding:9px 0;line-height:1.45}
+.features strong{font-weight:700;color:var(--aqua)}
+.inside .about .button{margin:0}
+.viewer-nav{margin-top:13px}
+.spread,.app{padding:42px 0}
+.cover{max-width:375px;justify-self:center}
+.app h2{margin:13px 0 16px}
+.films{display:grid;gap:0;width:min(100%,405px)}
+.films a{display:flex;gap:12px;align-items:center;color:var(--paper);border-top:1px solid var(--rule);padding:9px 0;font-weight:700}
+.films img{width:49px;height:49px;object-fit:contain;border-radius:12px;background:#122530}
+.films svg{margin-left:auto;width:17px;color:var(--aqua)}
+.films a:hover,footer p a{color:var(--aqua)}
+footer nav{flex-wrap:wrap;justify-content:center;row-gap:2px}
+@media(max-width:1150px){
+  .hero .button{font-size:15px;padding-inline:17px}
+  .modes svg{display:none}
+  .modes button{font-size:13px}
+  .organ{aspect-ratio:.96}
+  .inside .button{font-size:15px}
+  .atlas-intro .atlas-copy{font-size:16px}
+  .stage .portrait .pin{font-size:12px;--lead:15px}
+  .stage .portrait .neck{--lead:32px}
+  .thorax button{font-size:13px}
+  .thorax button span{padding:6px 9px}
+  .gallery{gap:12px}
+}
+@media(min-width:761px) and (max-width:940px){
+  .bar .brand{font-size:22px}
+  .bar nav{gap:13px}
+  .bar .store-top{padding:0 14px}
+  .organ small{font-size:11px}
+  .organ span{font-size:17px;bottom:15%}
+  .hero .actions{gap:8px}
+  .hero .button{padding-inline:11px;font-size:14px;gap:6px}
+  .thorax{width:68%;right:-8%}
+  .thorax [data-view="poumons"]{left:65%}
+  .stills .enlarge{min-width:0}
+  .viewer-nav .enlarge{min-width:0;padding-inline:6px}
+  .showcase{min-height:415px}
+  .stage .portrait .pin{--lead:12px;font-size:11px}
+  .stage .portrait .pin span{padding:7px;gap:6px}
+  .stage .portrait .neck{--lead:27px}
+  .layers{bottom:6%}
+  .modes,.modes button{border-radius:13px}
+  .modes button{font-size:12px}
+  .inside-grid{grid-template-columns:48% 49%}
+  .inside-grid .button{white-space:normal}
+  .foot{flex-direction:column;gap:8px}
+}
+@media(max-width:760px){
+  .wrap{width:min(91%,565px)}
+  .bar{height:63px}
+  .bar .brand{font-size:22px}
+  .bar .store-top{font-size:13px;padding-inline:12px}
+  .showcase{display:flex;min-height:0;text-align:center;padding:23px 0 10px;align-items:center}
+  .intro{align-self:auto}
+  .kicker,.section-head .kicker{font-size:10px}
+  h1{font-size:clamp(39px,11.9vw,65px);margin:9px 0 0}
+  .thorax{position:relative;inset:auto;transform:none;width:min(116%,542px);margin:-2% auto -2%;flex:none;align-self:center;left:auto}
+  .thorax img{mask-image:linear-gradient(180deg,transparent 0%,#000 15%,#000 82%,transparent 100%),linear-gradient(90deg,transparent,#000 18%,#000 87%,transparent);mask-composite:intersect}
+  .thorax button{font-size:12px}
+  .thorax button i{width:16px;height:16px}
+  .thorax button span{padding:6px 9px;gap:5px}
+  .thorax button svg{width:12px}
+  .thorax [data-view="poumons"]{left:33%;flex-direction:row-reverse;transform:translate(calc(-100% + 8px),-50%)}
+  .thorax [data-view="poumons"]::after{width:clamp(7px,2.5vw,17px)}
+  .thorax button::after{width:clamp(25px,7vw,42px)}
+  .pitch{align-self:center}
+  .pitch>p{font-size:16px;margin:0 auto;text-wrap:pretty;max-width:27em}
+  .pitch .actions{gap:9px;margin-top:16px}
+  .hero .button{font-size:clamp(13px,3.45vw,16px);min-height:48px;gap:7px;padding-inline:13px}
+  #pricing{font-size:12px;margin-top:10px}
+  .go{justify-content:center;gap:19px;margin-top:2px}
+  .go .more{font-size:13px;gap:7px}
+  .perks{padding:15px 0;gap:10px 14px;font-size:13px}
+  .perks li{gap:7px}
+  .perks svg{width:17px}
+  .atlas{padding:26px 0 17px}
+  .discovery{width:100%}
+  .section-head{margin-bottom:15px;text-align:left}
+  .section-head h2{font-size:clamp(27px,7.24vw,42px)}
+  .discovery p{display:none}
+  .discovery .progress{max-width:320px;margin-top:10px}
+  .organ{aspect-ratio:.88;border-radius:15px}
+  .organ span{font-size:clamp(15px,4.25vw,22px);bottom:17%}
+  .organ small{inset:85% 4% auto 7%;font-size:clamp(11px,2.9vw,15px);line-height:1.15}
+  .gallery{gap:10px}
+  .after-atlas{flex-direction:column;gap:1px;text-align:center;margin-top:12px}
+  .after-atlas p{font-size:12px}
+  .after-atlas a{font-size:13px}
+  .quiz-layout{display:block;padding:28px 0}
+  .quiz-heading{padding:0}
+  .challenge-caption{font-size:14px}
+  .vessel{inset:auto;left:50%;width:100vw;aspect-ratio:auto;height:clamp(160px,48vw,225px)}
+  .modes{margin:12px 0;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:19px}
+  .modes button{font-size:14px;min-height:41px;padding:6px 3px}
+  .modes svg{display:block}
+  .game{padding-bottom:0}
+  .stage{padding:27px 0 22px;min-height:0;gap:0}
+  .atlas-intro{width:100%}
+  .atlas-intro h2{font-size:clamp(27px,7vw,39px);margin:9px 0 12px}
+  .atlas-intro .atlas-copy{font-size:15px}
+  .portrait{inset:auto;transform:none;position:relative;width:min(100%,395px);margin:5px auto -14px}
+  .stage .portrait .pin{--lead:clamp(8px,4vw,24px);font-size:11px}
+  .stage .portrait .neck{--lead:clamp(24px,8vw,42px)}
+  .layers{position:relative;inset:auto;transform:none}
+  .layers button{padding:0 13px}
+  .inside-grid{display:flex;flex-direction:column;gap:18px;padding:30px 0}
+  .inside-grid .preview{margin:0 auto;max-width:400px}
+  .inside-grid .about{width:100%}
+  .inside-grid .button{font-size:15px;white-space:normal;text-align:center;padding-inline:16px}
+  .inside-grid h2{font-size:clamp(30px,8.25vw,42px)}
+  .inside-grid h2 br{display:none}
+  .inside-grid h2 em::before{content:" "}
+  .inside-grid .features{margin-block:10px 14px}
+  .inside-grid .about>p:not(.kicker),.features li{font-size:15px}
+  .app,.spread{padding:30px 0;gap:22px}
+  .cover{max-width:280px}
+  .foot nav{gap:2px 15px}
+  #detail .notes{padding-block:18px}
+  .viewer-nav .enlarge{min-width:0}
+}
+@media(max-width:390px){
+  .bar .brand{font-size:20px}
+  .bar .store-top{font-size:12px;padding-inline:10px}
+  .thorax [data-view="poumons"]{left:37%}
+  .hero .button{padding-inline:10px;font-size:13px;gap:5px}
+  .hero .secondary svg{display:none}
+  .pitch>p{font-size:15px}
+  .gallery{gap:8px}
+  .organ{aspect-ratio:.82}
+  .organ span{font-size:15px}
+  .organ small{font-size:10.5px}
+  .stage .portrait .pin{--lead:10px;font-size:10.5px}
+  .stage .portrait .neck{--lead:17px}
+  .perks{font-size:12px}
+  .layers button{padding:0 11px}
+}
+@media(max-width:355px){
+  .bar .brand{font-size:18px}
+  .bar .store-top{font-size:11px;padding-inline:7px}
+  .thorax [data-view="poumons"] span{padding:5px 6px}
+  .modes button{font-size:13px}
+  .organ small{display:none}
+  .organ{aspect-ratio:.95}
+  .organ span{bottom:7%;font-size:14px}
+  .layers button{font-size:12px;padding:0 8px}
+  .after-atlas a{font-size:12px}
+  .go{gap:12px}
+  .go .more{font-size:12px}
+}

@@ -14,10 +14,10 @@ async function visit(page, opts={}) {
   const nodes = {};
   const get = k => nodes[k] ||= {textContent:'',firstChild:{textContent:''},addEventListener(type, cb){this[type] = cb}};
   const box = {querySelector:get,contains:()=>false};
-  const link = {href:'https://play.google.com/store/apps/details?id=app.gameovertime.sega',dataset:{store:'menu'},hasAttribute:()=>false,closest:()=>null};
+  const link = {href:'https://play.google.com/store/apps/details?id='+(page==='anatomias'?'fr.pelleas.anatomias':'app.gameovertime.sega'),dataset:{store:'menu'},hasAttribute:()=>false,closest:()=>null};
   const document = {querySelector:()=>({append(){}}), querySelectorAll:s=>s==='a[href]'?[link]:[],
     createElement:()=>box, addEventListener:register,visibilityState:'visible',documentElement:{lang:opts.lang || 'fr'}};
-  const location = new URL('https://pelleas6.github.io/sites_app_android/game-overtime' +
+  const location = new URL('https://pelleas6.github.io/sites_app_android/' + (page==='anatomias'?'anatomias':'game-overtime') +
     (page==='sega'?'-siga':'') + '/' + (opts.lang==='en'?'en.html':'') + (opts.query||''));
   const reads=[], posts=[];
   const fetch = async (url, init) => {
@@ -79,4 +79,32 @@ test('only previous steps are attached to a Play click and only a view carries t
   assert.deepEqual(v.posts.filter(r=>r.event==='store_click').map(r=>r.after),[['game_start'],['game_start','retro_start']]);
   assert.ok(v.posts.slice(1).every(r=>!r.visitor));
   assert.equal(v.posts[0].medium,'organic');
+});
+
+test('Anatomias isolates the browser key, quiz stages, placement and e-mail campaign',async()=>{
+  const values=new Map();
+  const game=await visit('sega',{values});
+  const v=await visit('anatomias',{values,query:'?utm_source=email&utm_medium=email&utm_campaign=ovnis-anatomias-mail-p01-c-a-midi'});
+  const second=await visit('anatomias',{values});
+  assert.ok(v.posts[0].visitor);
+  assert.equal(v.posts[0].visitor,second.posts[0].visitor);
+  assert.notEqual(v.posts[0].visitor,game.posts[0].visitor);
+  v.ctx.ovnisAudience.arcade('game_start');
+  v.ctx.ovnisAudience.quizStart();
+  v.ctx.ovnisAudience.quizResult();
+  v.link.dataset.store='quiz-result';v.fire('click');await settle();
+  assert.deepEqual(v.posts.map(x=>x.event),['view','quiz_start','quiz_result','quiz_store_click']);
+  assert.ok(v.posts.every(x=>x.page==='anatomias'&&x.source==='email'&&x.medium==='email'));
+  assert.equal(v.posts.at(-1).placement,'quiz-result');
+  assert.deepEqual(v.posts.at(-1).after,['quiz_start','quiz_result']);
+  assert.ok(v.posts.slice(1).every(x=>x.visitor===undefined));
+  assert.ok(!v.link.href.includes(v.posts[0].visitor));
+  v.get('[data-audience-toggle]').click();
+  assert.equal(values.size,1);assert.equal(values.get('ovnisAudienceOff'),'1');
+  for (const opts of [{gpc:true},{dnt:'1'},{values},{query:'?audience_test=1'}]) {
+    const v=await visit('anatomias',opts);
+    v.ctx.ovnisAudience.quizStart();v.ctx.ovnisAudience.quizResult();v.fire('click');await settle();
+    assert.equal(v.posts.length,0);assert.equal(v.reads.length,1);
+    assert.ok(!v.values.has('ovnis.reach.anatomias'));
+  }
 });

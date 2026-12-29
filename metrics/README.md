@@ -14,6 +14,7 @@ comptage séparé et de la mesure d’Anatomias.
 | `test_click` | Chaque clic sur un lien Google Play d’accès au test. |
 | `email_prepare` | Clic sur le lien de préparation du message de candidature. Ouvrir la fenêtre ou copier l’adresse ne compte pas. |
 | `contact_click` | Autre lien e-mail, par exemple l’assistance. |
+| `quiz_start` | Première réponse d’une série Anatomias. Aucune réponse ou note n’est transmise. |
 | `quiz_result` | Bilan affiché à la fin d’une série Anatomias. Restaurer un score enregistré ne déclenche aucun nouveau bilan. |
 | `quiz_store_click` | Clic depuis le bilan Anatomias, déjà inclus dans `store_click`. |
 | `google_play_click` | Ancien indicateur limité à une fois par document. Les anciens scripts y incluaient les tests. Les nouveaux y comptent la fiche seule. |
@@ -60,7 +61,7 @@ deux actions volontaires d’une retransmission de la même action. Ces marqueur
 de déduplication expirent après 24 h. Le service ne conserve aucun score, réponse,
 contenu d’e-mail, URL, recherche, adresse IP ou agent utilisateur. L’IP contribue
 uniquement à une limite en mémoire, avec une clé aléatoire renouvelée chaque minute.
-Aucun cookie de suivi. Les deux éditions de Game OverTime emploient des clés locales distinctes pour leur audience (voir ci-dessous).
+Aucun cookie de suivi. Anatomias et les deux éditions de Game OverTime emploient des clés locales distinctes pour leur audience (voir ci-dessous).
 
 La notice et le bouton de refus sont accessibles en bas de page. Le refus
 `ovnisAudienceOff`, DNT et Global Privacy Control désactivent la collecte et
@@ -105,7 +106,7 @@ entre éditions, les deux QR et les liens de défi, deux bilans successifs, les
 liens Play et la désactivation dans deux onglets. Ne transmettre aucun message
 lors du contrôle des liens e-mail.
 
-## Game OverTime · Audience et parcours vers Google Play
+## Game OverTime et Anatomias · Audience et parcours vers Google Play
 
 Nintendo et SEGA Pixel Rétro sont disponibles sur Google Play. Les boutons
 des deux éditions ouvrent la fiche boutique. Seuls les retraits d’anciennes
@@ -114,7 +115,7 @@ listes restent accessibles. Les anciennes demandes enregistrées
 Les compteurs par emplacement `cta_*` ventilent les sollicitations de boutons.
 Ne pas les ajouter aux clics vers la fiche.
 
-Les compteurs publics de ces deux vitrines affichent les navigateurs distincts
+Les compteurs publics des trois vitrines affichent les navigateurs distincts
 aujourd’hui et sur les 28 derniers jours calendaires de Paris, journée courante
 incluse. Pendant le démarrage, afficher la date réelle de début.
 Une consultation de ces totaux en lecture seule n’enregistre aucune visite,
@@ -141,7 +142,7 @@ que les agrégats. Les vues historiques et les autres vitrines restent distincte
 
 Dans `shared/web-metrics/latest.json`, utiliser `business.days` pour le suivi
 provisoire et `business.closed` pour les périodes terminées à J−2, après
-expiration des documents. Fenêtres `1`, `7`, `28` par édition (`nintendo`, `sega`).
+expiration des documents. Fenêtres `1`, `7`, `28` par édition (`nintendo`, `sega`, `anatomias`).
 Comparer `current` et `previous` à couverture complète (`full_coverage`).
 Une période antérieure à l’activation vaut null. Écarter un rapport de plus de cinq minutes.
 
@@ -162,3 +163,30 @@ Une période antérieure à l’activation vaut null. Écarter un rapport de plu
   Les parcours peuvent se recouper. Ne pas additionner ces groupes.
 - Les actions sont rattachées au jour de la vue initiale. Vérifier séparément
   les acquisitions et les ventes dans Play Console, sans liaison individuelle.
+
+
+### Suivi Anatomias
+
+La date de début du compteur de navigateurs d’Anatomias est enregistrée séparément
+dans `business.anatomias_start`. Chaque fenêtre indique `measured_from` et
+`full_coverage`. Les vues antérieures ne deviennent jamais des navigateurs uniques.
+Les anciennes éditions gardent leur date de démarrage et les valeurs stockées.
+
+Le script du quiz appelle `window.ovnisAudience?.quizStart?.()` à la première réponse
+et `window.ovnisAudience?.quizResult?.()` à l’arrivée au bilan. Aucune réponse,
+aucun score et aucun organe choisi ne figurent dans la mesure. Les clics Play
+contiennent leur emplacement public (menu, accueil, application, atlas, organes,
+quiz, quiz-result, brochure, mobile ou faq). Le serveur calcule les sous-totaux
+du même clic. Les événements `cta_*` et `quiz_store_click` sont déjà compris dans
+`store_click` et ne s’y ajoutent jamais.
+
+Les liens des campagnes e-mail utilisent la source et le support `email`. Le
+détail du groupe de test reste dans le rapport d’événements agrégé. Pour le
+comptage distinct des navigateurs, le nom de campagne devient
+`ovnis-anatomias-mail`, sans variante ni créneau. Les tests de texte des boutons
+de Game OverTime restent réservés à Nintendo et SEGA.
+
+Mettre à niveau le serveur avant le script. Vérifier les tests Python et JS
+ci-dessus ainsi que `node anatomias/tests/parcours.mjs`. Pour un contrôle sans
+collecte, consulter uniquement le compteur public en GET ou utiliser
+`?audience_test=1` sur la vitrine.

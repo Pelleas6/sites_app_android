@@ -90,8 +90,9 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(stats['google_play_click'], 1)
         self.assertEqual(stats['google_play_ctr_percent'], 100)
         self.assertEqual({row['medium'] for row in report['daily'] if row['page'] == 'anatomias'}, {'share'})
-        self.assertEqual(json.loads(self.request(path='/counter/anatomias')[1]),
-                         {'views': 1, 'since': report['split_since']})
+        counter = json.loads(self.request(path='/counter/anatomias')[1])
+        self.assertEqual((counter['views'], counter['since'], counter['unique_visitors']),
+                         (1, report['split_since'], 0))
         self.assertEqual(json.loads(self.request(path='/health')[1]), {'ok': True, 'schema': 2, 'unique_days': 28, 'report_ready': True})
 
     def test_separate_test_access_and_email_without_inventing_store_clicks(self):
@@ -175,7 +176,7 @@ class MetricsTest(unittest.TestCase):
             self.assertEqual(report['windows'][size]['pages']['nintendo']['unique_visitors'],2)
             self.assertIsNone(values['previous'])
             self.assertFalse(a['full_coverage'])
-        self.assertNotIn('unique_visitors', report['windows']['7']['pages']['anatomias'])
+        self.assertEqual(report['windows']['7']['pages']['anatomias']['unique_visitors'], 0)
         self.assertNotIn('unique_visitors', json.loads(self.request(path='/counter/sega-credits')[1]))
         self.assertIn('Business', (m.REPORT/'latest.md').read_text())
 
@@ -193,7 +194,7 @@ class MetricsTest(unittest.TestCase):
                 day = (today - m.dt.timedelta(days=offset)).isoformat()
                 m.DB.execute('INSERT INTO reach VALUES (?,?,?,?,?,?,?,?,?)',
                              ('sega',day,who,'direct','unknown','','en',1,0))
-            windows = {str(size):{'pages':{'nintendo':{},'sega':{}}} for size in (1,7,28)}
+            windows = {str(size):{'pages':{'nintendo':{},'sega':{},'anatomias':{}}} for size in (1,7,28)}
             report = m.business(now,windows)
             self.assertEqual([report['days'][s]['sega']['current']['unique_visitors'] for s in ('1','7','28')], [1,2,3])
             self.assertEqual(report['days']['7']['sega']['current']['multi_day_visitors'],1)
@@ -211,11 +212,43 @@ class MetricsTest(unittest.TestCase):
 
     def test_invalid_new_fields(self):
         for bad in [dict(visitor='id'),dict(visitor=None),dict(visitor='example@example.com'),
-                    dict(visitor=str(uuid.uuid4()), page='anatomias'),dict(lang='other'),
+                    dict(visitor=str(uuid.uuid4()), page='sega-credits'),dict(lang='other'),
+                    dict(placement='menu'),dict(event='quiz_start'),dict(event='store_click', after=['quiz_start']),
+                    dict(page='anatomias', event='store_click', after=['game_start']),
+                    dict(page='anatomias', event='store_click', placement='private'),
                     dict(after=['game_start']),dict(event='game_result', page='anatomias'),
                     dict(event='store_click',after=['secret']),dict(event='store_click',after='video_open')]:
             data = dict(page='sega', event='view', token=str(uuid.uuid4()))
             self.assertEqual(self.request({**data,**bad})[0],400)
+
+
+    def test_z_anatomias_distinct_quiz_and_placement(self):
+        m = self.module
+        self.assertEqual(m.BITS['store_click'], 1 << 7)
+        self.assertEqual(m.BITS['play_after_engaged_10s'], 1 << 14)
+        visitor = str(uuid.uuid4())
+        tag = 'ovnis-anatomias-mail-p01-c-a-midi'
+        body = dict(page='anatomias', token=str(uuid.uuid4()), campaign=tag, source='email', medium='email')
+        for _ in range(2):
+            self.assertEqual(self.request({**body,'event':'view','visitor':visitor})[0],204)
+            self.assertEqual(self.request({**body,'event':'quiz_start','seq':1})[0],204)
+            self.assertEqual(self.request({**body,'event':'quiz_result','seq':2})[0],204)
+            self.assertEqual(self.request({**body,'event':'quiz_store_click','seq':3,'placement':'quiz-result',
+                                           'after':['quiz_start','quiz_result']})[0],204)
+        self.assertEqual(self.request({**body,'event':'view','token':str(uuid.uuid4()),'visitor':visitor})[0],204)
+        report = m.snapshot()
+        row = report['business']['days']['7']['anatomias']['current']
+        self.assertEqual((row['unique_visitors'],row['eligible_views'],row['play_visitors']),(1,2,1))
+        self.assertEqual((row['quiz_start'],row['quiz_result'],row['play_after_quiz_result']),(1,1,1))
+        self.assertEqual(row['by_entry'][0]['campaign'],'ovnis-anatomias-mail')
+        self.assertEqual(row['by_entry'][0]['medium'],'email')
+        self.assertEqual(json.loads(self.request(path='/counter/anatomias')[1])['unique_visitors'],1)
+        self.assertNotIn(visitor,json.dumps(report))
+        self.assertNotIn(body['token'],json.dumps(report))
+        detail = {r['event']: r['count'] for r in report['daily'] if r['campaign']==tag}
+        self.assertEqual(detail,dict(view=2,quiz_start=1,quiz_result=1,quiz_store_click=1,
+                                     store_click=1,google_play_click=1,**{'cta_quiz-result':1}))
+        self.assertIsNone(report['business']['closed']['1']['anatomias']['current'])
 
 
 if __name__ == '__main__':

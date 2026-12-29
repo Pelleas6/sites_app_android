@@ -1,4 +1,4 @@
-/* OVNIS.APP — aggregate page metrics, separate first-party audience keys for the Game OverTime storefronts. */
+/* OVNIS.APP — aggregate page metrics, separate first-party audience keys for all storefronts. */
 (() => {
   'use strict';
   const tr = window.gameLanguage?.text ?? (fr => fr);
@@ -22,7 +22,7 @@
   try { disabled ||= localStorage.getItem(preference) === '1'; } catch { disabled = true; }
 
   // Never transmit the query string, the referring URL or an advertising click ID.
-  const channels = ['instagram','youtube','telegram','google','bing','facebook','android','ovnis-site'];
+  const channels = ['instagram','youtube','telegram','google','bing','facebook','android','ovnis-site','email'];
   const sourceTag = (params.get('utm_source') || '').toLowerCase().trim();
   let source = sourceTag;
   if (['googleads','google_ads','google-ads','adwords'].includes(source)) source = 'google';
@@ -44,7 +44,7 @@
   const paid = ad || /^(cpc|ppc|cpm|cpv|paid|display|paid[-_ ]?(search|social|video|display)|sponsored)$/.test(tag);
   const organic = /^(organic|organic[-_ ]?(search|social|video))$/.test(tag);
   const medium = paid ? 'paid' : organic ? 'organic'
-    : ['share','qr','referral','video','social'].includes(tag) ? tag : 'unknown';
+    : ['share','qr','referral','video','social','email'].includes(tag) ? tag : 'unknown';
   const mediumOut = paid && ['cpc','ppc','cpm','cpv','display'].includes(tag) ? tag : medium;
   const content = params.get('utm_content') || '';
   // The public placement or video slug can go to Play, never to the collector.
@@ -123,12 +123,15 @@
     for (const [img, plain] of qr) img.src = disabled ? plain : img.dataset.qr;
   }
 
-  const storePage = key === 'nintendo' || key === 'sega';
+  const gamePage = key === 'nintendo' || key === 'sega';
+  const anatomy = key === 'anatomias';
+  const storePage = gamePage || anatomy;
+  const anatomyPlaces = new Set(['accueil','menu','application','brochure','atlas','mobile','quiz-result','quiz','organes','faq']);
   const box = document.createElement('div');
   box.className = 'audience';
   const disclosure = storePage ?
     '<p>Un navigateur compte une fois par édition sur la période, même en changeant de langue. Plusieurs appareils ou la suppression des données peuvent faire compter une personne plusieurs fois. Les refus et les blocages réduisent le total.</p>' +
-    '<p>OVNIS.APP mesure les visites, la provenance, la lecture, les vidéos, les jeux, les quiz et les clics vers Google Play. Une clé aléatoire par édition reste valable 90 jours dans ce navigateur. Son empreinte et les étapes par jour sont conservées jusqu’à 58 jours sur le serveur, avec 7 sauvegardes quotidiennes. Les rapports agrégés sont conservés 13 mois et le total des vues sans limite.</p>' +
+    '<p>OVNIS.APP mesure les visites, la provenance, la lecture, les vidéos, les jeux, les débuts et bilans de quiz, les clics de contact et les clics vers Google Play. Une clé aléatoire par édition reste valable 90 jours dans ce navigateur. Son empreinte et les étapes par jour sont conservées jusqu’à 58 jours sur le serveur, avec 7 sauvegardes quotidiennes. Les rapports agrégés sont conservés 13 mois et le total des vues sans limite.</p>' +
     '<p>Le compteur ne conserve ni adresse IP, ni e-mail, ni score, ni réponse. Seuls des paramètres de campagne peuvent accompagner les liens vers Google Play. Le total public reste visible si tu refuses la mesure.</p>' :
     '<p>OVNIS.APP compte les pages vues, la lecture, les sources et campagnes, les clics vers Google Play et les clics de contact. Pour le quiz Anatomias, seuls l’affichage du bilan et les clics vers Play sont comptés. Ni scores, ni réponses, ni contenu des e-mails ne sont transmis au compteur. Les liens peuvent transmettre le nom de la campagne à Google Play.</p>' +
     '<p>Aucun cookie de suivi, aucune adresse IP enregistrée par le compteur, aucun profil visiteur. Les statistiques agrégées sont conservées 13 mois sur notre serveur. Seul le total des vues est conservé au-delà. Les vues ne représentent pas des visiteurs uniques.</p>';
@@ -226,7 +229,7 @@
     } catch { return undefined; } // Never invent a fresh visitor on every page if storage fails.
   }
   function forgetVisitors() {
-    for (const page of ['nintendo','sega']) {
+    for (const page of ['nintendo','sega','anatomias']) {
       try { localStorage.removeItem(visitorKey(page)); } catch {}
     }
   }
@@ -245,7 +248,7 @@
     if (t.text.data === t.alternative) t.text.data = t.original;
   }
   async function beginOffer(epoch, lang, counted) {
-    if (offerStarted || !storePage || testing || disabled || paid || source === 'internal' ||
+    if (offerStarted || !gamePage || testing || disabled || paid || source === 'internal' ||
         /^(internal|test|qa|google[-_]?ads|youtube[-_]?ads|adwords)$/i.test(sourceTag) ||
         /^(test|qa|internal)$/i.test(tag) ||
         /(^|-)(ads|test|qa|internal)(-|$)/i.test(params.get('utm_campaign') || '') ||
@@ -324,13 +327,14 @@
     }
     return false;
   };
-  function send(event, repeat = false, eventCampaign = campaign) {
+  function send(event, repeat = false, eventCampaign = campaign, placement) {
     if (!viewPromise || disabled || (!repeat && sent.has(event))) return;
     if (!repeat) sent.add(event);
     const sequence = repeat ? ++seq : undefined;
     const epoch = generation;
-    if (storePage && ['game_start','retro_start','game_result','retro_result','video_open','video_complete','engaged_10s'].includes(event)) reached.add(event);
-    const context = storePage && event === 'store_click' ? {after: [...reached]} : {};
+    if (storePage && ['game_start','retro_start','game_result','retro_result','video_open','video_complete','engaged_10s','quiz_start','quiz_result'].includes(event)) reached.add(event);
+    const context = storePage && (event === 'store_click' || event === 'quiz_store_click') ? {after: [...reached]} : {};
+    if (anatomy && anatomyPlaces.has(placement)) context.placement = placement;
     viewPromise.then(ok => ok && post(event, sequence, epoch, eventCampaign, context));
   }
   function start() {
@@ -444,7 +448,7 @@
       send(invitation ? 'email_prepare' : 'contact_click', true);
     } else if (url.origin === 'https://play.google.com') {
       if (url.pathname === '/store/apps/details') {
-        send(link.dataset.store === 'quiz-result' ? 'quiz_store_click' : 'store_click', true);
+        send(link.dataset.store === 'quiz-result' ? 'quiz_store_click' : 'store_click', true, campaign, link.dataset.store);
         if (link.dataset.store !== 'quiz-result' && offerTest) {
           if (offerTest.click) offerTest.click(link);
           else if (!offerTest.stop.signal.aborted) endOffer();
@@ -459,12 +463,14 @@
   document.addEventListener('click', record);
   document.addEventListener('auxclick', e => { if (e.button === 1) record(e); });
   window.ovnisAudience = Object.freeze({edition, challenge, arcade(stage) {
-    if (storePage && ['game_start', 'game_result', 'retro_start', 'retro_result'].includes(stage)) send(stage);
+    if (gamePage && ['game_start', 'game_result', 'retro_start', 'retro_result'].includes(stage)) send(stage);
   }, tutorial(event, clip) {
     if ((event !== 'video_open' && event !== 'video_complete') ||
         !/^[ns]-(?:fr|en)-(?:import|commandes|sauvegardes|jaquettes|guide)$/.test(clip)) return;
     if (key !== (clip.startsWith('n-') ? 'nintendo' : 'sega')) return;
     send(event, true, 'ovnis-tuto-' + clip);
+  }, quizStart() {
+    if (anatomy) send('quiz_start', true);
   }, quizResult() {
     if (key === 'anatomias') send('quiz_result', true);
   }});

@@ -1,0 +1,132 @@
+Three.js 0.180.0
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+AndroidX WebKit: Apache License 2.0. https://www.apache.org/licenses/LICENSE-2.0
+
+The anatomical model was supplied by the repository owner. No public redistribution license is inferred.
+
+
+Z-Anatomy additions (21 structures)
+
+BodyParts3D — The Database Center for Life Science — CC BY-SA 2.1 Japan.
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+Z-Anatomy — The libre 3D atlas of anatomy — CC BY-SA 4.0.
+Gauthier Kervyn and the Z-Anatomy contributors.
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+Cranial Nerves and Foramina — University of Dundee, CAHID — CC BY 4.0 (upstream credit).
+Adaptations: selected meshes evaluated with their geometric modifiers, uniformly
+registered to the existing body, French labels and educational material colours.
+The extracted and adapted Z-Anatomy data and their rendered illustrations remain
+available under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+No inner-ear model or kidney from this additional atlas is included.
+See model/z-anatomy-integration.json and docs/Z-ANATOMY.md for exact provenance.
+
+
+NervousSystem.blend — supplied by the user.
+Embedded author credit: Bruno Laurencich. Partial didactic nervous-system geometry.
+Original preserved in model/assets/nervous-original.blend.gz; fitted derivative and provenance report included in the repository.
+No additional distribution license is inferred from the file name or embedded author credit.
+Standalone 3D learning models supplied by the repository owner
+
+Original author, title, source and license metadata are retained in the derived GLB files and model/learning-models-source-notices.json. These notices are packaged with the application; they are not part of the learning interface.
+
+Deoxyribonucleic acid (DNA)
+Author: arloopa (https://sketchfab.com/arloopa)
+License as embedded: SKETCHFAB Standard (https://sketchfab.com/licenses)
+Source: https://sketchfab.com/3d-models/deoxyribonucleic-acid-dna-4d57784b0d4841d0ab3d43d526df1c3f
+Supplied file: deoxyribonucleic_acid_dna.glb
+Original SHA-256: 9f14b45fe012887b1c572eb8c88baa9bc368bcc3eabe61703ff1f6ef093ae783
+Adaptations: Audited English word/title meshes removed; universal A/T/C/G letters and inter-base connectors retained. Embedded texture dimensions reduced and resized normal maps renormalized. Remaining biological geometry, transforms and material assignments preserved.
+
+Structure of cilia
+Author: arloopa (https://sketchfab.com/arloopa)
+License as embedded: SKETCHFAB Standard (https://sketchfab.com/licenses)
+Source: https://sketchfab.com/3d-models/structure-of-cilia-3ad5c1d9510c4a8790c97e38b9b59599
+Supplied file: structure_of_cilia.glb
+Original SHA-256: daee327a6bcc25b401dd6e6de92cb20f95493204ad0118231d9425a3ad85d4b2
+Adaptations: Audited English word meshes and their eight label-leader rods removed. Microtubules, radial spokes and other biological geometry retained. Embedded textures resized, with normal-map renormalization.
+
+Blood Vessels Anatomy
+Author: arloopa (https://sketchfab.com/arloopa)
+License as embedded: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Source: https://sketchfab.com/3d-models/blood-vessels-anatomy-1f4949f628164e2391d96e102f8b5815
+Supplied file: blood_vessels_anatomy.glb
+Original SHA-256: 599ae6a87f80b3bea86a5ce32386fa39c0f0b752d435aada2674f010cea4ef71
+Adaptations: Embedded colour, surface-normal and packed material textures resized for mobile viewing. Geometry, node hierarchy, transforms, UV coordinates and material assignments preserved.
+
+Skin Cross Section Model
+Author: iqcenter (https://sketchfab.com/iqcenter)
+License as embedded: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Source: https://sketchfab.com/3d-models/skin-cross-section-model-2e28bcb97e0148eda7665c45b0131a39
+Supplied file: skin_cross_section_model.glb
+Original SHA-256: 46c9f36ea460f7a96a79c29e3ed70a0f6ca4d63e1176fa7130eac37dbf2915e0
+Adaptations: Per-component surface simplification with protected small glands and stricter limits for fine nerves, hair and vessels. Duplicate-position welding, normal recalculation and surface-based UV interpolation for simplified primitives. Six visually audited, detached construction-line nodes removed; anatomical triangle nodes retained. Uniform-colour textures replaced by equivalent single-pixel images; other textures resized.
+
+Neurology
+Author: Z-Anatomy (https://sketchfab.com/Z-Anatomy)
+License as embedded: CC-BY-SA-4.0 (http://creativecommons.org/licenses/by-sa/4.0/)
+Source: https://sketchfab.com/3d-models/neurology-3bfe9ac6efd84555a311f8ea50dd174d
+Supplied file: neurology.glb
+Original SHA-256: 06e93cca3dea7026c65aece1c0be6ca42ad7a09826b5a59faf78271bfc45aaf2
+Adaptations: Per-component surface simplification, prioritizing nerve branches over surrounding bone and other context surfaces. Original LINE primitives and node hierarchy retained. Legacy specular-glossiness materials converted through the Khronos IOR=0/specular-F0 mapping, preserving original diffuse, specular and glossiness parameters in the provenance report.
+
+CC-BY-4.0: https://creativecommons.org/licenses/by/4.0/
+CC-BY-SA-4.0: https://creativecommons.org/licenses/by-sa/4.0/
+The adapted CC-BY-SA-4.0 Neurology model remains under CC-BY-SA-4.0.
+Material-conversion reference: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_specular/README.md#specular-glossiness-materials
+
+Additional detailed teaching models
+
+Thyroid and parathyroid glands (thyroid), left lacrimal apparatus (tears)
+and left major salivary glands (salivary) are isolated sets from the adapted
+Z-Anatomy data above. BodyParts3D, © The Database Center for Life Science
+licensed under CC Attribution-Share Alike 2.1 Japan, mixed and modified by
+Z-anatomy.com. Gauthier Kervyn and the Z-Anatomy contributors.
+Adaptations for Anatomias: selected parts centred in their common frame,
+teaching colours, smooth normals, close-up views, labels and illustrations.
+The adapted data and illustrations remain CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+
+Left ossicles and aortic valve leaflets are isolated studies of the repository
+owner's previously supplied Complete Anatomy geometry. The nine cell studies
+use previously supplied, standalone GLB files in source-3d-2026-11-04.
+Their original mesh data are indexed losslessly, with educational colours
+and framing. Four cell interiors are fitted to their corresponding membrane
+for display. No independent license is inferred from filenames or materials.
+Provenance and source hashes are recorded in model/learning-models.json.
+
+Additional close-up views of the packaged atlas
+
+The lung lobes, larynx, rib cage, forearm, thymus, duodenal region, left ear,
+lumbar spine, optic pathways, brainstem, hand and foot reuse meshes from the
+atlas already supplied for Anatomias. The studies preserve relative positions,
+with new teaching colours, framing, labels and illustrations. The above
+credits and licences for each component still apply. The model manifest
+identifies the source atlas layer and checksum for every study.
+
+The breathing scene and the context views accompanying peristalsis use the
+same atlas with educational motion, colours and labels. The animated bowel
+cutaway is a schematic scene created for Anatomias in Blender.
+

@@ -125,7 +125,7 @@
     },
     oeil: {
       title: 'L’œil', group: 'Vision',
-      text: 'L’iris, la partie colorée, ajuste la taille de la pupille pour doser la lumière. Au fond de l’œil, la rétine transforme cette lumière en signaux électriques. Le nerf optique les transmet au cerveau.',
+      text: 'Tu vois ici les couches de la rétine. Au fond de ton œil, les cônes et les bâtonnets captent la lumière et la convertissent en signaux électriques. Le nerf optique les transmet au cerveau.',
       source: 'National Eye Institute', url: 'https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work'
     },
     rein: {
@@ -140,7 +140,7 @@
     },
     foie: {
       title: 'Le foie', group: 'Digestion',
-      text: 'Repère la petite poche verte sous le foie. C’est la vésicule biliaire. Elle garde en réserve la bile que le foie produit pour aider à digérer les graisses. Le foie stocke aussi du glucose sous forme de glycogène.',
+      text: 'La vésicule biliaire, logée sous le foie, garde en réserve la bile que le foie produit pour aider à digérer les graisses. Le foie stocke aussi du glucose sous forme de glycogène.',
       source: 'Johns Hopkins Medicine', url: 'https://www.hopkinsmedicine.org/health/conditions-and-diseases/liver-anatomy-and-functions'
     },
     oreille: {
@@ -198,12 +198,26 @@
   };
   const names = {muscles: 'Les muscles', squelette: 'Le squelette', nerfs: 'Les nerfs'};
   const nameOf = key => names[key] || topics[key].title;
-  const asset = key => 'assets/' + ({muscles: 'portrait-m', sang: 'circulation'}[key] || key) + '.webp';
+  const atlas = {"coeur": "atlas/coeur-detail.webp", "poumons": "atlas/respiration.webp", "cerveau": "atlas/cerveau-detail.webp", "rein": "atlas/rein-detail.webp", "oreille": "atlas/oreille-interne.png", "oeil": "atlas/retine.png", "foie": "atlas/foie.png", "estomac": "atlas/estomac.png"};
+  const asset = key => atlas[key] || 'assets/' + ({muscles: 'portrait-m', sang: 'circulation'}[key] || key) + '.webp';
   const face = $('.portrait');
   const pins = all('.pin');
   const layerButtons = all('[data-layer]');
   function setLayer(layer) {
     face.dataset.active = layer;
+    const intro = document.querySelector('.atlas-intro');
+    if (intro) {
+      const captions = {
+        muscles:['Quand tu mâches,','quel muscle se contracte ?', 'Pose deux doigts sur ta joue et serre doucement les dents. Tu sens ce relief ? Touche le repère du masséter pour comprendre ce qui se passe.'],
+        squelette:['Quand tu ouvres la bouche,','quel os bouge ?', 'Repère la mandibule et découvre comment elle se déplace. Puis descends vers les vertèbres qui te permettent de tourner la tête.'],
+        nerfs:['Un effleurement sur la joue…','qui le perçoit ?', 'Du visage au cerveau, suis le trajet des messages nerveux. Touche un repère et découvre le rôle de chaque structure.']
+      };
+      const [title,accent,description] = captions[layer];
+      const em = document.createElement('em');
+      em.textContent = accent;
+      intro.querySelector('h2').replaceChildren(title,document.createElement('br'),em);
+      intro.querySelector('.atlas-copy').textContent = description;
+    }
     layerButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.layer === layer));
     all('.portrait img').forEach(img => { img.hidden = (img.dataset.layerName || 'muscles') !== layer; });
     layers[layer].forEach((key, i) => {
@@ -226,7 +240,7 @@
   catch { persistent = false; }
   const visited = new Set(engine.organs.filter(id => Array.isArray(saved?.visited) && saved.visited.includes(id)));
   const records = {};
-  for (const id of [...engine.themes, 'zoom', 'mixed']) {
+  for (const id of [...engine.themes, 'zoom', 'mixed', 'challenge']) {
     const n = saved?.records?.[id];
     if (Number.isInteger(n) && n >= 0 && n <= 5) records[id] = n;
   }
@@ -257,7 +271,7 @@
   function openView(key, fromQuiz = false) {
     const topic = topics[key];
     const layer = Object.keys(layers).find(id => layers[id].includes(key));
-    const series = layer ? layers[layer] : engine.organs;
+    const series = layer ? layers[layer] : Object.keys(atlas);
     const nextKey = series[(series.indexOf(key) + 1) % series.length];
     $('#system').textContent = topic.group;
     $('#name').textContent = topic.title;
@@ -317,7 +331,7 @@
   const clue = $('#clue');
   const hint = $('.hint');
   const medal = $('.medal');
-  const played = new Set(), zoomed = new Set();
+  const played = new Set(), zoomed = new Set(), scenesPlayed = new Set();
   const sessions = new Map();
   let game;
 
@@ -365,6 +379,7 @@
         }
       } else if (key === 'zoom') round = engine.zoom(zoomed);
       else if (key === 'mixed') round = engine.mixed(played);
+      else if (key === 'challenge') round = engine.challenge(scenesPlayed);
       else if (key === 'review') round = engine.review(errors);
       else round = engine.themed(key);
       game = {key, round, picks, position, day, hinted: new Set()};
@@ -407,11 +422,12 @@
     $('#quiz-kicker').textContent = ({
       daily: new Date().toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'}),
       zoom: 'Jeu d’observation',
+      challenge: game.round[0]?.scene,
       mixed: 'Tous les thèmes',
       review: 'Deuxième chance'
     })[key] || 'Quiz par thème';
     const words = themed ? [name.substring(0, name.indexOf(' ') + 1), name.substring(name.indexOf(' ') + 1)] :
-      ({daily:['À toi ', 'de jouer'], zoom:['Zoom ', 'mystère'], mixed:['Série ', 'surprise'], review:['Tes ', 'révisions']})[key];
+      ({daily:['À toi ', 'de jouer'], challenge:['Défi ', 'express'], zoom:['Zoom ', 'mystère'], mixed:['Série ', 'surprise'], review:['Tes ', 'révisions']})[key];
     const emphasis = document.createElement('em');
     emphasis.textContent = words[1];
     $('#quiz-title').replaceChildren(words[0], emphasis);
@@ -438,6 +454,7 @@
     feedback.textContent = key === 'daily' ? 'Un nouveau défi t’attend demain.' :
       key === 'review' ? (perfect ? 'Tu as corrigé toutes tes erreurs.' : '') :
       'Ton record est de ' + records[key] + ' sur 5.';
+    replay.textContent = key === 'challenge' ? 'Défi suivant' : 'Rejouer';
     review.hidden = perfect;
     review.onclick = () => start('review', true, errors);
     review.textContent = count > 1 ? 'Revoir mes erreurs' : 'Revoir mon erreur';
@@ -449,7 +466,7 @@
       squelette0:'frontal', squelette1:'mandibule', squelette2:'vertebres', squelette3:'vertebres', squelette4:'frontal',
       nerfs0:'cortex', nerfs1:'fibres', nerfs2:'fibres', nerfs3:'moelle', nerfs4:'cortex'
     };
-    return landmark[item.id] || item.key;
+    return item.view || landmark[item.id] || item.key;
   }
   function render(focus) {
     const {round, position, picks} = game;
@@ -493,6 +510,18 @@
         prefix.className = ok ? 'hit' : 'miss';
         prefix.textContent = ok ? 'Bonne réponse ! ' : 'Réponse ' + 'ABCD'[item.choices.indexOf(item.correct)] + ' · ' + item.correct + '. ';
         feedback.append(prefix, item.why);
+        if (item.reference) {
+          const link = document.createElement('a');
+          link.dataset.quizSource = '';
+          link.href = item.reference[1];
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.title = 'Consulter la source dans un nouvel onglet';
+          const label = document.createElement('u');
+          label.textContent = 'Source · ' + item.reference[0];
+          link.append(label);
+          feedback.append(' ', link);
+        }
         advance.querySelector('span').textContent = position === round.length - 1 ? 'Voir mon score' : 'Question suivante';
         explain.hidden = false;
         explain.onclick = () => openView(relatedView(item), true);
@@ -511,8 +540,9 @@
   }
   function choose(item, choice) {
     if (game.round[game.position] !== item || game.picks[game.position]) return;
+    if (!game.position) window.ovnisAudience?.quizStart?.();
     game.picks.push(choice);
-    if (!item.clue) played.add(item.id);
+    if (!item.clue && !item.scene) played.add(item.id);
     rememberDay();
     render(false);
     advance.focus({preventScroll:true});
@@ -525,7 +555,7 @@
     clue.scrollIntoView({block:'nearest'});
   });
   replay.addEventListener('click', () => {
-    start(game.key === 'zoom' || engine.themes.includes(game.key) ? game.key : 'mixed');
+    start(game.key === 'zoom' || game.key === 'challenge' || engine.themes.includes(game.key) ? game.key : 'mixed');
   });
   advance.addEventListener('click', () => {
     if (!game.picks[game.position]) return;

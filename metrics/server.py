@@ -16,10 +16,11 @@ from zoneinfo import ZoneInfo
 
 PAGES = ('nintendo', 'sega', 'sega-credits', 'anatomias')
 PLACES = {'cta_' + k for k in 'accueil android console defi demo faq menu mobile'.split()}
-REPEAT = PLACES | {'video_complete', 'alert_registered', 'store_click', 'test_click', 'email_prepare', 'contact_click', 'quiz_result', 'quiz_store_click', 'video_open'}
+ANATOMIAS_PLACES = {'cta_' + k for k in 'accueil menu application brochure atlas mobile quiz-result quiz organes faq'.split()}
+REPEAT = PLACES | ANATOMIAS_PLACES | {'quiz_start'} | {'video_complete', 'alert_registered', 'store_click', 'test_click', 'email_prepare', 'contact_click', 'quiz_result', 'quiz_store_click', 'video_open'}
 EVENTS = {'view', 'google_play_click', 'engaged_10s', 'scroll_50', 'scroll_90'} | REPEAT
-SOURCES = {'instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook', 'direct', 'internal', 'other', 'android', 'ovnis-site'}
-MEDIA = ('paid', 'organic', 'share', 'qr', 'referral', 'video', 'social')
+SOURCES = {'instagram', 'youtube', 'telegram', 'google', 'bing', 'facebook', 'direct', 'internal', 'other', 'android', 'ovnis-site', 'email'}
+MEDIA = ('paid', 'organic', 'share', 'qr', 'referral', 'video', 'social', 'email')
 ORIGIN = 'https://pelleas6.github.io'
 TZ = ZoneInfo('Europe/Paris')
 DATA = pathlib.Path(os.environ.get('METRICS_DATA', '/data'))
@@ -46,15 +47,21 @@ RATE_MINUTE = 0
 RATE_SECRET = secrets.token_bytes(32)
 
 
-# The two storefronts have separate, random, first-party browser keys. No key
+# The three storefronts have separate, random, first-party browser keys. No key
 # appears in the report, in a link, or in the 395-day aggregate event series.
-APPS = {'nintendo': 'app.cartouche.player', 'sega': 'app.gameovertime.sega'}
+GAMES = {'nintendo': 'app.cartouche.player', 'sega': 'app.gameovertime.sega'}
+APPS = {**GAMES, 'anatomias': 'fr.pelleas.anatomias'}
 ARCADE = {'game_start', 'game_result', 'retro_start', 'retro_result'}
 EVENTS.update(ARCADE)
 STEPS = ('engaged_10s', 'video_open', 'video_complete', 'game_start', 'game_result',
          'retro_start', 'retro_result', 'store_click')
 VIA = ('game_start', 'retro_start', 'video_open', 'game_result', 'retro_result', 'video_complete', 'engaged_10s')
 BITS = {k: 1 << i for i, k in enumerate((*STEPS, *('play_after_' + k for k in VIA)))}
+# Keep all existing SQLite bit assignments stable across deployments.
+QUIZ_VIA = ('quiz_start', 'quiz_result')
+for stage in QUIZ_VIA:
+    BITS[stage] = 1 << len(BITS)
+    BITS['play_after_' + stage] = 1 << len(BITS)
 DB.executescript('''
 CREATE TABLE IF NOT EXISTS reach (
   page TEXT, day TEXT, visitor BLOB, source TEXT, medium TEXT, campaign TEXT,
@@ -67,6 +74,13 @@ CREATE TABLE IF NOT EXISTS reach_docs (
 DB.execute('INSERT OR IGNORE INTO meta VALUES (?,?)', ('unique_start', dt.datetime.now(TZ).isoformat()))
 DB.commit()
 START = DB.execute("SELECT value FROM meta WHERE key='unique_start'").fetchone()[0]
+DB.execute('INSERT OR IGNORE INTO meta VALUES (?,?)', ('anatomias_start', dt.datetime.now(TZ).isoformat()))
+DB.commit()
+ANATOMIAS_START = DB.execute("SELECT value FROM meta WHERE key='anatomias_start'").fetchone()[0]
+
+
+def start_for(page):
+    return ANATOMIAS_START if page == 'anatomias' else START
 
 
 def trim_visits(now):
@@ -83,6 +97,9 @@ def visit(day, now, body, page, event, token, source, medium, campaign):
         if not raw:
             return  # Legacy views cannot supply unique visitors.
         code = hashlib.blake2b((page + ':' + raw).encode(), digest_size=16).digest()
+        # Do not associate a small e-mail test cell to a stored browser digest.
+        if page == 'anatomias' and campaign.startswith('ovnis-anatomias-mail-'):
+            campaign = 'ovnis-anatomias-mail'
         DB.execute('INSERT INTO reach VALUES (?,?,?,?,?,?,?,1,0) ON CONFLICT DO UPDATE SET views=views+1',
                    (page, day, code, source, medium if medium in MEDIA else 'unknown',
                     campaign, body.get('lang', 'unknown')))
@@ -97,15 +114,16 @@ def visit(day, now, body, page, event, token, source, medium, campaign):
                    (flags, page, token, page, now))
 
 
-def period(start, end):
+def period(start, end, page):
+    first = start_for(page)[:10]
     return {'from': start.isoformat(), 'through': end.isoformat(),
-            'measured_from': max(start.isoformat(), START[:10]), 'full_coverage': start.isoformat() > START[:10]}
+            'measured_from': max(start.isoformat(), first), 'full_coverage': start.isoformat() > first}
 
 
 def funnel(page, dates):
     # First measured entrance in this window. One contribution per browser,
     # even when it came through multiple campaigns, days, languages or tabs.
-    if dates['through'] < START[:10]:
+    if dates['through'] < start_for(page)[:10]:
         return None
     data = DB.execute('''SELECT visitor,source,medium,campaign,lang,views,stages
         FROM reach WHERE page=? AND day BETWEEN ? AND ? ORDER BY day''',
@@ -135,25 +153,25 @@ def funnel(page, dates):
 
 
 def public_count(page, today):
-    first = max(START[:10], (today - dt.timedelta(days=27)).isoformat())
+    first = max(start_for(page)[:10], (today - dt.timedelta(days=27)).isoformat())
     count, current = DB.execute('''SELECT COUNT(DISTINCT visitor),
         COUNT(CASE WHEN day=? THEN 1 END) FROM reach WHERE page=? AND day BETWEEN ? AND ?''',
                                 (today.isoformat(), page, first, today.isoformat())).fetchone()
     return dict(unique_visitors=count, today=current, days=28, unique_from=first,
-                through=today.isoformat(), unique_since=START[:10])
+                through=today.isoformat(), unique_since=start_for(page)[:10])
 
 
 def business(now, windows):
-    summary = {'updated_at': now.isoformat(), 'unique_start': START, 'days': {}, 'closed': {}}
+    summary = {'updated_at': now.isoformat(), 'unique_start': START, 'anatomias_start': ANATOMIAS_START, 'days': {}, 'closed': {}}
     for size in (1, 7, 28):
         delta = dt.timedelta(days=size)
         for group, lag in (('days', 0), ('closed', 2)):
             end = now.date() - dt.timedelta(days=lag)
             begin = end - delta + dt.timedelta(days=1)
-            current = period(begin, end)
-            previous = period(begin - delta, end - delta)
             stats = summary[group][str(size)] = {}
             for page, package in APPS.items():
+                current = period(begin, end, page)
+                previous = period(begin - delta, end - delta, page)
                 row = funnel(page, current)
                 old = funnel(page, previous)
                 stats[page] = dict(app=package, current=row, previous=old)
@@ -167,8 +185,8 @@ def business(now, windows):
 
 
 def business_text(summary):
-    lines = ['','## Business · Game OverTime', '',
-             'Visiteurs uniques par navigateur et par édition depuis le ' + START[:10] + '.',
+    lines = ['','## Business · Game OverTime et Anatomias', '',
+             'Navigateurs distincts par édition. Game OverTime depuis le ' + START[:10] + ', Anatomias depuis le ' + ANATOMIAS_START[:10] + '.',
              'Taux = visiteurs ayant cliqué vers Google Play / visiteurs uniques mesurés.',
              'Une même personne sur plusieurs appareils peut être comptée plusieurs fois.',
              'Ne pas sommer les journées, les éditions ou les étapes. Aucun achat déduit.', '',
@@ -180,7 +198,7 @@ def business_text(summary):
             if r is None:
                 continue
             fields = ('measured_from','unique_visitors','eligible_views','engaged_10s','video_open',
-                      'game_start','retro_start','play_visitors')
+                      'game_start','quiz_start' if page == 'anatomias' else 'retro_start','play_visitors')
             cells = [page, size, *(str(r[k]) for k in fields),
                      str(r['play_rate_pct']) + ' %' if r['play_rate_pct'] is not None else '—']
             lines.append('| ' + ' | '.join(cells) + ' |')
@@ -241,7 +259,7 @@ def snapshot():
             'engaged_10s': 'At least 10 seconds visible.',
             'scroll': 'One event per threshold on pages over 1.2 screens.',
             'retention': '395 days for aggregates. Lifetime views. Document tokens expire after 24 hours.',
-            'privacy': 'Separate first-party browser keys for Game OverTime only, 90 days fixed. Site-specific digests and day-level flags for up to 58 calendar days. No scores, emails, IPs or cross-site IDs. DNT, GPC and opt-out respected.',
+            'privacy': 'Separate first-party browser keys for each Game OverTime storefront and Anatomias, 90 days fixed. Site-specific digests and day-level flags for up to 58 calendar days. No scores, emails, IPs or cross-site IDs. DNT, GPC and opt-out respected.',
             'unique_visitors': 'Distinct measured browsers per edition and window, FR/EN combined. Never sum periods or sites.',
             'play_rate_pct': '100 x distinct visitors clicking through to Play / distinct measured visitors, null if empty. No purchases inferred.',
             'business': 'Arrival day in Paris. First measured source/medium/campaign/language in the period. Days include today. Closed ends D-2, allowing 24 hours for actions. Only compare full_coverage periods. Missing periods are null.',
@@ -253,6 +271,7 @@ def snapshot():
             'test_click': 'Google Play test links only.',
             'email_prepare': 'Test email link clicked, not dialog opens, copies or confirmed sends.',
             'contact_click': 'Other email links.',
+            'quiz_start': 'First answer of an Anatomias quiz round. No answer value collected.',
             'quiz_result': 'Anatomias quiz summaries displayed, once per round.',
             'quiz_store_click': 'Listing clicks on quiz summaries. Included in store_click.',
             'previous_period': 'Previous calendar days. Today is incomplete.'
@@ -364,22 +383,28 @@ class Handler(BaseHTTPRequestHandler):
             source, campaign = body.get('source', 'direct'), body.get('campaign', '')
             if page not in PAGES or event not in EVENTS or not isinstance(token, str) or not re.fullmatch(r'[a-f0-9-]{36}', token):
                 return self.respond(400)
-            if event in ARCADE and page not in APPS:
+            if event in ARCADE and page not in GAMES:
                 return self.respond(400)
             if 'visitor' in body and (page not in APPS or event != 'view' or not isinstance(body['visitor'], str)
                     or not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}', body['visitor'])):
                 return self.respond(400)
             if 'lang' in body and (event != 'view' or body['lang'] not in ('fr', 'en')):
                 return self.respond(400)
-            if 'after' in body and (event != 'store_click' or page not in APPS or not isinstance(body['after'],list)
-                    or len(body['after']) > len(VIA) or any(k not in VIA for k in body['after'])):
+            via = ('engaged_10s', 'video_open', 'video_complete', *QUIZ_VIA) if page == 'anatomias' else VIA
+            if 'after' in body and (event not in ('store_click', 'quiz_store_click') or page not in APPS or not isinstance(body['after'],list)
+                    or len(body['after']) > len(via) or any(k not in via for k in body['after'])):
                 return self.respond(400)
             seq = body.get('seq')
             if seq is not None and (event not in REPEAT or type(seq) is not int or not 1 <= seq <= 100000):
                 return self.respond(400)
             if (event.startswith('quiz_') and page != 'anatomias') or (event in ('email_prepare', 'alert_registered') and page != 'sega'):
                 return self.respond(400)
-            if (event in PLACES or event == 'video_complete') and page not in ('nintendo', 'sega'):
+            if event.startswith('cta_') and not (page in GAMES and event in PLACES):
+                return self.respond(400)  # Anatomias passes placement within its click.
+            if event == 'video_complete' and page not in APPS:
+                return self.respond(400)
+            if 'placement' in body and (page != 'anatomias' or event not in ('store_click','quiz_store_click')
+                    or not isinstance(body['placement'],str) or 'cta_' + body['placement'] not in ANATOMIAS_PLACES):
                 return self.respond(400)
             if source not in SOURCES:
                 source = 'other'
@@ -408,6 +433,8 @@ class Handler(BaseHTTPRequestHandler):
             events = [event]
             if event == 'quiz_store_click':
                 events.append('store_click')
+            if 'placement' in body:
+                events.append('cta_' + body['placement'])
             if 'store_click' in events:
                 events.append('google_play_click')
             day = dt.datetime.now(TZ).date().isoformat()
@@ -421,8 +448,8 @@ class Handler(BaseHTTPRequestHandler):
                 if medium in MEDIA:
                     DB.execute('INSERT INTO daily_medium VALUES (?,?,?,?,?,?,1) ON CONFLICT DO UPDATE SET count=count+1',
                                (*args, medium))
-                if item == event:
-                    visit(day, now, body, page, event, token, source, medium, campaign)
+                if item == event or item == 'store_click':
+                    visit(day, now, body, page, item, token, source, medium, campaign)
                 if item == 'view':
                     DB.execute('INSERT INTO totals VALUES (?,1) ON CONFLICT(page) DO UPDATE SET views=views+1', (page,))
             DB.commit()
