@@ -15,7 +15,7 @@ jobs:
       - name: Check and extract the exact candidate archive
         shell: bash
         run: |
-          echo '965e7ddab04f4d623fa829823625e58b29d3c8566785eb88842a4c45176934ea  _padclair/release.zip' | sha256sum -c -
+          echo '63be900b27d7f3e27fcf25bd74e3d9955765020e76db0f1eb4e41ef952253a43  _padclair/release.zip' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/padclair-static" "$RUNNER_TEMP/padclair-qa"
           unzip -q _padclair/release.zip -d "$RUNNER_TEMP/padclair-static"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/padclair-static" > "$RUNNER_TEMP/padclair-server.log" 2>&1 &
@@ -41,6 +41,10 @@ jobs:
               for (let ri = 0; ri < routes.length; ri++) {
                 const context = await browser.newContext({viewport:{width:393,height:860}});
                 await context.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
+                if(ri===6||ri===7) {
+                  await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:base});
+                  await context.addInitScript(()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});localStorage.setItem('padclairOptOut','1');window.print=()=>{window.__padPrinted=true;};});
+                }
                 const page = await context.newPage();
                 const unexpectedEvents=[]; page.on('request', request=>{if(/\/(events|feedback)(?:\?|$)/.test(request.url())) unexpectedEvents.push(request.url());});
                 for (const width of widths) {
@@ -101,6 +105,43 @@ jobs:
                     if(txt.split(usb+' '+tip).length!==2||(await page.locator('body').innerText()).split(tip).length!==2)throw Error('USB case tip absent duplicated or out of context');
                   }
                   if(ri===6||ri===7){
+                    const hint=ri===6?'Partage une invitation sans tes résultats ni tes coordonnées. Demande ensuite au vendeur de te renvoyer sa fiche ou ses observations : aucun résultat n’est transmis automatiquement.':'Share an invitation without your results or contact details. Ask the seller to send you their checklist or observations afterwards: results are not sent automatically.';
+                    const cta=ri===6?'Partager le test avec le vendeur':'Share the test with the seller';
+                    const seller=page.locator('#shareSeller'), note=page.locator('.seller-hint'), print=page.locator('#print');
+                    if(await seller.count()!==1||await note.count()!==1||await note.innerText()!==hint||await seller.innerText()!==cta||await print.count()!==1||!(await page.locator('#copySeller').count()))throw Error('Missing or duplicate seller copy');
+                    for(const loc of [seller,note,print]){
+                      const d=await loc.evaluate(el=>({r:el.getBoundingClientRect().toJSON(),scroll:el.scrollWidth,client:el.clientWidth}));
+                      if(d.r.x<-1||d.r.right>width+1||d.r.width<=0||d.r.height<=0||d.scroll>d.client+1)throw Error('Seller note/button overflow '+routes[ri]+' '+width);
+                    }
+                    if(width===320||width===393||width===1366){
+                      await print.focus(); await page.keyboard.press('Tab');
+                      if(!await seller.evaluate(el=>document.activeElement===el))throw Error('Seller CTA not keyboard reachable');
+                      await page.locator('.sheet').screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/seller-cta-'+ri+'-'+width+'.png'});
+                      await note.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/seller-note-'+ri+'-'+width+'.png'});
+                      const message=ri===6?'Bonjour, peux-tu vérifier la manette avec PadClair et me partager les résultats avant l’achat ?':'Hi, could you check the controller with PadClair and share the results with me before purchase?';
+                      const clean='https://padclair.srv1768682.hstgr.cloud'+routes[ri];
+                      await page.bringToFront();await seller.click();await page.waitForFunction(()=>['Message copié','Message copied'].includes(document.querySelector('#shareSeller')?.textContent));
+                      const copied=await page.evaluate(()=>navigator.clipboard.readText());
+                      if(copied!==message+' '+clean)throw Error('Real clipboard differs from original clean invitation');
+                      await page.locator('.inspect').first().check();await print.click();
+                      if(!await page.evaluate(()=>window.__padPrinted===true)||!await page.locator('#completed').innerText().then(x=>x.startsWith('1 / 4')))throw Error('Checklist/print action regressed');
+                      if(width===1366){
+                        const privacy=page.locator('#privacy');if(!await privacy.evaluate(el=>el.open))await privacy.locator('summary').click();
+                        await page.locator('#toggle').click();await seller.click();
+                        await page.waitForFunction(async expected=>(await navigator.clipboard.readText())===expected,message+' '+clean+'?from=shared',{timeout:5000});
+                        const shared=await page.evaluate(()=>navigator.clipboard.readText());
+                        if(shared!==message+' '+clean+'?from=shared')throw Error('Shared-labelled clipboard mismatch');
+                        const local=new URL(base+new URL(shared.slice(message.length+1)).pathname+'?from=shared');local.searchParams.set('audience_test','1');
+                        const recipient=await browser.newContext({viewport:{width:393,height:860}});
+                        await recipient.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+                        const rp=await recipient.newPage(), requests=[];rp.on('request',req=>{if(/\/(events|feedback)(?:\?|$)/.test(req.url()))requests.push(req.url());});
+                        await rp.goto(local.href,{waitUntil:'load'});
+                        if(!await rp.locator('#shareSeller').isVisible()||!await rp.locator('#completed').innerText().then(x=>x.startsWith('0 / 4'))||requests.length)throw Error('Local recipient route/no-count/independent checklist mismatch');
+                        await recipient.close();
+                      }
+                      if(unexpectedEvents.length)throw Error('Unexpected analytics during seller interactions');
+                      console.log('Seller real clipboard, checklist, print handler, keyboard PASS '+routes[ri]+' width '+width);
+                    }
                     const lang=ri===6?'fr':'en', expected=ri===6?'b5fc05cb2623ffaedd7a2235f86d0090239ec85a14a5c095c8d8e53df35799e6':'bf725d761f9a9467897753ed8935c18f78f5a8852d7a43fc831149ca6a740772';
                     const og=await page.locator('meta[property="og:image"]').getAttribute('content');
                     if(!og.endsWith('/social/used-'+lang+'.png'))throw Error('Wrong OG image');
@@ -189,7 +230,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: padclair-steam-guide-browser-proof
+          name: padclair-seller-browser-proof
           path: ${{ runner.temp }}/padclair-qa/
           retention-days: 1
           if-no-files-found: warn
