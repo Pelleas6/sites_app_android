@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="brochure.css?v=2">
   <link rel="preload" href="atlas/planche.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="../metrics/audience.css?v=2">
-  <link rel="stylesheet" href="carnet.css?v=1">
+  <link rel="stylesheet" href="carnet.css?v=2">
   <script>
     // The quiz and the aggregate counter use different preview flags.
     // Avoid counting previews and opt-out links or changing saved quiz progress.
@@ -44,9 +44,9 @@
   </script>
   <script defer src="quiz.js?v=2"></script>
   <script defer src="../metrics/audience.js?v=20261229b"></script>
-  <script defer src="site.js?v=11"></script>
-  <script defer src="lesson.js?v=2"></script>
-  <script defer src="films.js?v=1"></script>
+  <script defer src="site.js?v=12"></script>
+  <script defer src="lesson.js?v=3"></script>
+  <script defer src="films.js?v=2"></script>
   <script defer src="brochure/pages.js?v=1"></script>
   <script defer src="brochure.js?v=2"></script>
   <script defer src="demande.js?v=1"></script>
@@ -133,17 +133,18 @@
       </div>
     </section>
 
-    <section class="lesson wrap" id="declic" aria-labelledby="lesson-question" hidden>
+    <section class="lesson wrap" id="declic" aria-labelledby="lesson-question">
       <div class="lesson-top">
         <p class="lesson-label"><svg aria-hidden="true"><use href="#heart"/></svg>Le sprint du matin</p>
-        <span class="lesson-count" id="lesson-count"></span>
+        <span class="lesson-count" id="lesson-count">Question 1 sur 3</span>
       </div>
-      <h2 class="lesson-question" id="lesson-question" aria-describedby="lesson-count" tabindex="-1"></h2>
+      <h2 class="lesson-question" id="lesson-question" aria-describedby="lesson-count" tabindex="-1">Le sang revient de tes jambes. Où le côté droit de ton cœur l’envoie-t-il ?</h2>
       <div class="lesson-options" role="group" aria-labelledby="lesson-question">
-        <button class="lesson-option" type="button"><span class="lesson-letter" aria-hidden="true">A</span><span class="lesson-text"></span></button>
-        <button class="lesson-option" type="button"><span class="lesson-letter" aria-hidden="true">B</span><span class="lesson-text"></span></button>
-        <button class="lesson-option" type="button"><span class="lesson-letter" aria-hidden="true">C</span><span class="lesson-text"></span></button>
+        <button class="lesson-option" type="button" disabled><span class="lesson-letter" aria-hidden="true">A</span><span class="lesson-text">Vers tes jambes</span></button>
+        <button class="lesson-option" type="button" disabled><span class="lesson-letter" aria-hidden="true">B</span><span class="lesson-text">Vers tes poumons</span></button>
+        <button class="lesson-option" type="button" disabled><span class="lesson-letter" aria-hidden="true">C</span><span class="lesson-text">Vers ton cerveau</span></button>
       </div>
+      <noscript><p>Le ventricule droit envoie le sang vers les poumons. Active JavaScript pour répondre à la suite de la leçon et jouer aux films interactifs.</p></noscript>
       <p class="lesson-feedback" role="status" aria-atomic="true"></p>
       <div class="lesson-actions">
         <button type="button" class="lesson-sheet" aria-haspopup="dialog" aria-controls="detail" hidden><svg aria-hidden="true"><use href="#book"/></svg><span></span></button>
@@ -159,7 +160,7 @@
       </div>
       <div class="clips">
         <article class="clip" id="film-sang" aria-labelledby="title-sang">
-          <button type="button" class="screen" aria-label="Lire le film · À bord d’un globule rouge" hidden>
+          <button type="button" class="screen" aria-label="Lire le film · À bord d’un globule rouge" disabled>
             <video muted playsinline disablepictureinpicture preload="none" aria-hidden="true" poster="films/sang/poster.webp" width="768" height="432" data-src="films/sang/film.mp4"></video>
             <span class="clip-time"><svg aria-hidden="true"><use href="#time"/></svg><span>12 s</span></span>
             <span class="clip-control"><svg aria-hidden="true"><use href="#play"/></svg></span>
@@ -177,7 +178,7 @@
           </div>
         </article>
         <article class="clip" id="film-oeil" aria-labelledby="title-oeil">
-          <button type="button" class="screen" aria-label="Lire le film · Face à la lumière" hidden>
+          <button type="button" class="screen" aria-label="Lire le film · Face à la lumière" disabled>
             <video muted playsinline disablepictureinpicture preload="none" aria-hidden="true" poster="films/oeil/poster.webp" width="768" height="432" data-src="films/oeil/film.mp4"></video>
             <span class="clip-time"><svg aria-hidden="true"><use href="#time"/></svg><span>12 s</span></span>
             <span class="clip-control"><svg aria-hidden="true"><use href="#play"/></svg></span>
@@ -196,8 +197,8 @@
         </article>
       </div>
       <aside id="film-finish" hidden>
-        <div><h3>Envie de changer d’angle ?</h3><p>Dans l’appli Android, fais pivoter les modèles en 3D et explore-les hors ligne.</p></div>
-        <a class="button secondary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="organes" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir l’appli payante</a>
+        <div><h3>Envie de changer d’angle ?</h3><p>Avec l’appli Android payante, fais pivoter les modèles en 3D et explore-les hors ligne.</p></div>
+        <a class="button secondary" href="https://play.google.com/store/apps/details?id=fr.pelleas.anatomias&amp;hl=fr" data-store="organes" aria-describedby="pricing"><svg aria-hidden="true"><use href="#play-store"/></svg>Voir sur Google Play</a>
       </aside>
     </section>
 
@@ -284,7 +285,7 @@
             </div>
             <div class="game-actions">
               <button type="button" class="button primary" id="continue" hidden><svg aria-hidden="true"><use href="#stack"/></svg><span>Question suivante</span></button>
-              <button id="review" class="button secondary" hidden><svg aria-hidden="true"><use href="#book"/></svg>Revoir mes erreurs</button>
+              <button id="review" class="button secondary" hidden><svg aria-hidden="true"><use href="#book"/></svg><span>Revoir mes erreurs</span></button>
               <button id="replay" class="button secondary" hidden><svg aria-hidden="true"><use href="#reset"/></svg><span>Rejouer</span></button>
               <button id="explain" class="more" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#book"/></svg>Voir la fiche</button>
             </div>

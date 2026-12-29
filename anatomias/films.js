@@ -117,13 +117,13 @@
         if (b.dataset.right === '1') b.dataset.state = 'correct';
         else if (b === btn) b.dataset.state = 'wrong';
       });
-      note.textContent = (ok ? 'Bien vu ! ' : 'Presque ! ') + get('.explanation').textContent;
+      note.textContent = (ok ? 'Bien vu ! ' : 'Voici ce qui se passe. ') + get('.explanation').textContent;
       if (failed) return;
       card.classList.remove('stopped');
       screen.disabled = false;
       if (e.detail === 0) screen.focus({preventScroll:true});
       start();
     }));
-    screen.hidden = false;
+    screen.disabled = screen.hidden = false;
   }
 })();

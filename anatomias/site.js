@@ -64,7 +64,7 @@
     });
   });
   enlarge.addEventListener('click', () => showCapture(active, true));
-  all('[data-step]').forEach(button => button.addEventListener('click', () => {
+  all('button[data-step]').forEach(button => button.addEventListener('click', () => {
     showCapture(active + Number(button.dataset.step));
   }));
   for (const group of [gallery, viewer]) {
@@ -441,7 +441,7 @@
     if (instruction) instruction.textContent = key === 'challenge'
       ? 'Suis l’histoire en cinq questions. Après chaque réponse, découvre ce qui se passe dans ton corps.'
       : key === 'zoom' ? 'Quel organe se cache derrière ce détail ? Demande un indice si tu hésites.'
-      : key === 'daily' ? 'Cinq questions, une explication à chaque réponse. Pour jouer dans une situation du quotidien, choisis Défi express.'
+      : key === 'daily' ? 'Cinq questions par série, avec une explication après chaque choix. Essaie le « Défi express » pour explorer une scène de la vie quotidienne.'
       : key === 'review' ? 'Une autre chance de répondre aux questions qui t’ont fait hésiter.'
       : 'Choisis ta réponse et regarde l’explication. Tu peux ouvrir une fiche sans perdre ta partie.';
   }
@@ -468,7 +468,7 @@
     (replay.querySelector('span') || replay).textContent = key === 'challenge' ? 'Défi suivant' : 'Rejouer';
     review.hidden = perfect;
     review.onclick = () => start('review', true, errors);
-    review.textContent = count > 1 ? 'Revoir mes erreurs' : 'Revoir mon erreur';
+    (review.querySelector('span') || review).textContent = count > 1 ? 'Revoir mes erreurs' : 'Revoir mon erreur';
   }
   // Match a correction to the most relevant landmark in each view.
   function relatedView(item) {

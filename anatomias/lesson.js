@@ -6,7 +6,7 @@
   const steps = [
     {
       organ: 'coeur',
-      prompt: 'Tu cours après le bus. Où le côté droit de ton cœur envoie-t-il le sang ?',
+      prompt: 'Le sang revient de tes jambes. Où le côté droit de ton cœur l’envoie-t-il ?',
       choices: ['Vers tes jambes', 'Vers tes poumons', 'Vers ton cerveau'],
       correct: 1,
       why: 'Le ventricule droit envoie le sang vers tes poumons. C’est là qu’il va se recharger en oxygène.'

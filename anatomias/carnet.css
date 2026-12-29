@@ -338,3 +338,7 @@ footer{background:#09232d}
  .clip h3{font-size:19px}
  .organ small{font-size:10.5px}
 }
+.gallery .organ:nth-child(-n+4){background:linear-gradient(#06151d 0% 62%,#0c232f 84%)}
+.gallery .organ:nth-child(-n+4) img{mix-blend-mode:lighten}
+.illustration:has(img[src*="detail.webp"]),.illustration:has(img[src*="respiration.webp"]){background:#06151d}
+@media(min-width:761px){.hero .thorax button[data-view="poumons"]{left:31%}}
