@@ -15,7 +15,7 @@ jobs:
       - name: Check and extract the exact candidate archive
         shell: bash
         run: |
-          echo 'a4484f3aac6baa0307b3e47ca012724e8214c1e5dc7ec80980e483bb6aae05d0  _padclair/release.zip' | sha256sum -c -
+          echo '5538e481c7551d5a59f2457c3728c5fafda197ca1df91ff1c92ba0efeed71f3b  _padclair/release.zip' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/padclair-static" "$RUNNER_TEMP/padclair-qa"
           unzip -q _padclair/release.zip -d "$RUNNER_TEMP/padclair-static"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/padclair-static" > "$RUNNER_TEMP/padclair-server.log" 2>&1 &
@@ -71,7 +71,14 @@ jobs:
                     }
                     continue;
                   }
-                  if(ri<2){const a=page.locator('a[href*="not-detected"],a[href*="non-detectee"]');if(await a.count()!==1||!(await a.getAttribute('href')).includes('audience_test=1'))throw Error('Missing guide link or QA flag');}
+                  if(ri<2){
+                    const a=page.locator('a[href*="not-detected"],a[href*="non-detectee"]');
+                    if(await a.count()!==1||!(await a.getAttribute('href')).includes('audience_test=1'))throw Error('Missing guide link or QA flag');
+                    const tip=ri===0?'Si une coque gêne une manette à branchement direct, retire-la sans forcer le connecteur.':'If a phone case obstructs a direct plug-in controller, remove the case without forcing the connector.';
+                    const usb=ri===0?'En USB, utilise un câble de données et un adaptateur compatible si nécessaire.':'For USB, use a data cable and a compatible adapter if needed.';
+                    const faq=page.locator('#aide details[open]').first(),txt=await faq.innerText();
+                    if(txt.split(usb+' '+tip).length!==2||(await page.locator('body').innerText()).split(tip).length!==2)throw Error('USB case tip absent duplicated or out of context');
+                  }
                   if(ri===6||ri===7){
                     const lang=ri===6?'fr':'en', expected=ri===6?'b5fc05cb2623ffaedd7a2235f86d0090239ec85a14a5c095c8d8e53df35799e6':'bf725d761f9a9467897753ed8935c18f78f5a8852d7a43fc831149ca6a740772';
                     const og=await page.locator('meta[property="og:image"]').getAttribute('content');
@@ -108,12 +115,15 @@ jobs:
                     await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/'+ri+'-'+width+'.png'});
                   }
                   if (width===393||width===1366) await page.locator('#video').screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/video-'+ri+'-'+width+'.png'});
-                  if (ri<2 && (width===393 || width===1366)) {
+                  if (ri<2 && (width===320 || width===393 || width===1366)) {
                     const path=ri===0?'/manette-bluetooth-non-detectee/':'/en/controller-not-detected/';
                     const guide=page.locator('#aide details[open]').first().locator('a[href*="'+path+'"]');
                     if(await guide.count()!==1)throw Error('Missing context link');
                     await page.locator('.hero a[href="#aide"]').click();
                     if(!page.url().endsWith('#aide')||!await guide.isVisible())throw Error('Help shortcut or contextual visibility');
+                    await page.locator('#aide details[open]').first().locator('summary').focus();
+                    await page.keyboard.press('Tab');
+                    if(!await guide.evaluate(a=>document.activeElement===a))throw Error('Guide not keyboard reachable');
                     await guide.scrollIntoViewIfNeeded();
                     const rect=await guide.boundingBox();
                     if(!rect||rect.x<0||rect.x+rect.width>width+1||rect.height<16)throw Error('Context link clipped');
@@ -158,7 +168,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: padclair-ally-guide-browser-proof
+          name: padclair-usbc-case-browser-proof
           path: ${{ runner.temp }}/padclair-qa/
           retention-days: 1
           if-no-files-found: warn
