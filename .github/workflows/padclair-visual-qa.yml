@@ -15,7 +15,7 @@ jobs:
       - name: Check and extract the exact candidate archive
         shell: bash
         run: |
-          echo '5538e481c7551d5a59f2457c3728c5fafda197ca1df91ff1c92ba0efeed71f3b  _padclair/release.zip' | sha256sum -c -
+          echo '965e7ddab04f4d623fa829823625e58b29d3c8566785eb88842a4c45176934ea  _padclair/release.zip' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/padclair-static" "$RUNNER_TEMP/padclair-qa"
           unzip -q _padclair/release.zip -d "$RUNNER_TEMP/padclair-static"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/padclair-static" > "$RUNNER_TEMP/padclair-server.log" 2>&1 &
@@ -56,16 +56,37 @@ jobs:
                         flag:internal.every(a=>new URL(a.href).searchParams.get('audience_test')==='1'),
                         counter:!!document.querySelector('script[src*="pad-"]'), sourceLinks:document.querySelectorAll('a[rel="noopener noreferrer"]').length,
                         contextText:document.querySelectorAll('.steps li')[1]?.textContent,
+                        caseText:document.querySelectorAll('.steps li')[2]?.textContent,
+                        steamText:document.querySelectorAll('.steps li')[3]?.textContent,
+                        steamLinks:[...document.querySelectorAll('a[rel="noopener noreferrer"]')].map(a=>a.href).filter(h=>h.includes('partner.steamgames.com/doc/features/steam_controller/getting_started_for_players')),
+                        stepBox:document.querySelectorAll('.steps li')[3]?.getBoundingClientRect().toJSON(),
+                        bodyText:document.body.innerText,
                         allyLinks:[...document.querySelectorAll('a[rel="noopener noreferrer"]')].map(a=>a.href).filter(h=>h.includes('rog.asus.com/')),
                         cta:document.querySelector('.help.connect').getBoundingClientRect().toJSON()};
                     });
                     const lang=ri===8?'fr':'us';
                     const expected=ri===8?'Sur une console portable Windows, si le stick déplace le pointeur mais que le test ne réagit pas, vérifie si l’appareil propose un mode Manette de jeu. Sur les ROG Ally, essaie temporairement ce mode dans le Centre de commande, reviens à l’onglet du test et appuie sur un bouton. Remets le mode Auto ensuite si tu utilisais des profils par jeu.':'On a Windows handheld, if the stick moves the pointer but the test does not respond, check whether the device has a Gamepad mode. On ROG Ally devices, try it temporarily in Command Center, return to the test tab, and press a button. Switch back to Auto afterwards if you use per-game profiles.';
                     const sourceOK=d.allyLinks.length===2&&['1050046','1050220'].every(id=>d.allyLinks.filter(a=>a==='https://rog.asus.com/'+lang+'/support/faq/'+id+'/').length===1);
-                    const textOK=d.contextText?.split(expected).length===2;
-                    const ok=d.scrollWidth<=width+1&&d.steps===5&&d.flag&&!d.counter&&d.sourceLinks===6&&sourceOK&&textOK&&d.cta.width>0&&d.cta.right<=width+1&&d.cta.x>=-1&&d.canonical.endsWith(routes[ri])&&unexpectedEvents.length===0;
+                    const steam=ri===8?'Dans Steam, vérifie d’abord que la manette apparaît dans les réglages de manette, puis consulte la configuration Steam Input du jeu concerné. Les profils peuvent être différents d’un jeu à l’autre.':'In Steam, first check whether the controller appears in its controller settings, then review the Steam Input configuration for the affected game. Profiles may differ between games.';
+                    const caseTip=ri===8?'Si une coque gêne une manette à branchement direct, retire-la sans forcer le connecteur.':'If a phone case obstructs a direct plug-in controller, remove the case without forcing the connector.';
+                    const steamURL='https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_players'+(ri===8?'?l=french':'');
+                    const limit=ri===8?'Ce résultat ne garantit ni la compatibilité avec un jeu ni le fonctionnement de toutes les fonctions de la manette.':'This is not a guarantee of game compatibility or of every controller feature.';
+                    const steamOK=d.steamText?.includes(steam+' '+limit)&&d.bodyText.split(steam).length===2&&d.steamLinks.length===1&&d.steamLinks[0]===steamURL&&d.stepBox.x>=-1&&d.stepBox.right<=width+1;
+                    const textOK=d.contextText?.split(expected).length===2&&d.caseText?.split(caseTip).length===2&&steamOK;
+                    const ok=d.scrollWidth<=width+1&&d.steps===5&&d.flag&&!d.counter&&d.sourceLinks===7&&sourceOK&&textOK&&d.cta.width>0&&d.cta.right<=width+1&&d.cta.x>=-1&&d.canonical.endsWith(routes[ri])&&unexpectedEvents.length===0;
                     rows.push({route:routes[ri],width,ok,...d});
-                    if(width===320||width===393||width===1366)await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/guide-'+ri+'-'+width+'.png',fullPage:true});
+                    if(width===320||width===393||width===1366){
+                      const source=page.locator('a[href="'+steamURL+'"]');
+                      await page.locator('a[href="https://rog.asus.com/'+lang+'/support/faq/1050220/"]').focus();
+                      await page.keyboard.press('Tab');
+                      if(await source.count()!==1||!await source.evaluate(a=>document.activeElement===a))throw Error('Steam source keyboard access');
+                      await source.scrollIntoViewIfNeeded();
+                      const box=await source.boundingBox();
+                      if(!box||box.x<0||box.x+box.width>width+1)throw Error('Steam source clipped');
+                      await page.screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/guide-'+ri+'-'+width+'.png',fullPage:true});
+                      await page.locator('.steps li').nth(3).screenshot({path:process.env.RUNNER_TEMP+'/padclair-qa/steam-'+ri+'-'+width+'.png'});
+                      console.log('Steam guide PASS '+routes[ri]+' width '+width);
+                    }
                     if(width===1366){
                       await page.locator('.help.connect').click();if(!page.url().includes('audience_test=1')||!await page.locator('.bench').count())throw Error('Guide return failed');
                     }
@@ -168,7 +189,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: padclair-usbc-case-browser-proof
+          name: padclair-steam-guide-browser-proof
           path: ${{ runner.temp }}/padclair-qa/
           retention-days: 1
           if-no-files-found: warn
