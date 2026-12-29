@@ -178,7 +178,15 @@ for i,copy in enumerate([fr,en]):
                 raise ValueError('Expected unique first open connection FAQ')
             if guide.paths[i] in page:
                 raise ValueError('Unexpected duplicate connection guide link')
-            insert_at=help_start+first_close
+            usb=t('En USB, utilise un câble de données et un adaptateur compatible si nécessaire.', 'For USB, use a data cable and a compatible adapter if needed.')
+            case_tip=t('Si une coque gêne une manette à branchement direct, retire-la sans forcer le connecteur.', 'If a phone case obstructs a direct plug-in controller, remove the case without forcing the connector.')
+            first_faq=faq[first:first_close]
+            if first_faq.count(usb)!=1 or case_tip in page:
+                raise ValueError('Expected exactly one USB advice in the first connection FAQ')
+            new_first_faq=first_faq.replace(usb,usb+' '+case_tip,1)
+            pos=help_start+first
+            page=page[:pos]+new_first_faq+page[pos+len(first_faq):]
+            insert_at=help_start+first_close+len(new_first_faq)-len(first_faq)
             page=page[:insert_at]+f'<p><a href="{guide.paths[i]}">{guide_link}</a></p>\n    '+page[insert_at:]
         # The paid app is separate from the free diagnostic; move its card after help and feedback.
         promo_start=page.index('  <section id="duo"')
