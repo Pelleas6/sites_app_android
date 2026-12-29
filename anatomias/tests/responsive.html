@@ -23,7 +23,7 @@
     const root = doc.documentElement;
     const failures = [];
     if (root.scrollWidth > root.clientWidth) failures.push('débordement horizontal');
-    for (const element of doc.querySelectorAll('h1, .actions, .pin, .perks, .organ, .answers button, .motion, nav a, .button, .layers, .modes, .more, .capture, .viewer-nav, .cover, .brand')) {
+    for (const element of doc.querySelectorAll('h1, .actions, .pin, .thorax button, .perks, .organ, .answers button, .motion, nav a, .button, .layers, .modes, .more, .capture, .viewer-nav, .cover, .brand')) {
       const r = element.getBoundingClientRect();
       if (r.width && (r.left < -1 || r.right > root.clientWidth+1)) failures.push(element.innerText || element.getAttribute('aria-label') || element.className);
     }
@@ -67,7 +67,7 @@
     const enlarge = doc.querySelector('.preview .enlarge');
     if (!next || !enlarge) throw new Error('galerie absente');
     const visited = new Set();
-    for (let i=0; i<6; i++) {
+    for (let i=0; i<4; i++) {
       const current = doc.querySelector('.capture[data-place=current]');
       visited.add(current.href);
       const thumb = current.querySelector('img');
@@ -82,7 +82,19 @@
       if (viewer.open) throw new Error('fermeture de la capture');
       next.click();
     }
-    if (visited.size !== 6) throw new Error('parcours des captures');
+    if (visited.size !== 4) throw new Error('parcours des captures');
+    const organs = [...doc.querySelectorAll('.organ')];
+    const shortcuts = [...doc.querySelectorAll('.thorax button')];
+    if (organs.length !== 8 || shortcuts.length !== 2) throw new Error('nombre de fiches');
+    for (const btn of [...organs, ...shortcuts]) {
+      btn.click();
+      const sheet = doc.getElementById('detail');
+      if (!sheet.open) throw new Error('ouverture fiche ' + btn.dataset.view);
+      const photo = sheet.querySelector('img');
+      await photo.decode();
+      if (photo.src !== organs.find(item => item.dataset.view === btn.dataset.view).querySelector('img').src) throw new Error('illustration de la fiche');
+      sheet.querySelector('.dismiss').click();
+    }
     const cover = doc.querySelector('.cover img');
     cover.loading = 'eager';
     await cover.decode();
@@ -190,7 +202,7 @@
     still.remove();
     document.querySelector('#summary').textContent = issues.size
       ? 'À vérifier · ' + Array.from(issues).join(' / ')
-      : widths.length + ' largeurs vérifiées · 3 vues · 6 captures · lecture libre des 6 pages · formulaire · ancien PDF retiré';
+      : widths.length + ' largeurs vérifiées · 3 vues · 4 captures · 8 fiches et 2 repères · lecture libre des 6 pages · formulaire · ancien PDF retiré';
   });
   // The preview should always use the current deployment, even after a cached test.
   frame.src = '../?audience_test=1&apercu=' + Date.now();
