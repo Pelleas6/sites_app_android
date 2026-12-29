@@ -15,7 +15,7 @@ fr = (
         ('3. Essaie aussi le câble USB',
          'Si ton modèle le permet, utilise un câble USB qui transmet des données, pas seulement la charge. Sur téléphone, le port ou l’adaptateur doit prendre en charge les accessoires USB. Si une coque gêne une manette à branchement direct, retire-la sans forcer le connecteur. Compare USB et Bluetooth, une liaison à la fois, puis recommence le test.'),
         ('4. PadClair réagit, mais pas ton jeu',
-         'Teste chaque direction, les boutons et les gâchettes. Si les commandes réagissent ici, le navigateur les reçoit. Vérifie alors les commandes et le profil de manette dans le jeu ou l’émulateur : certaines applications ne reconnaissent pas tous les modes. Ce résultat ne garantit ni la compatibilité avec un jeu ni le fonctionnement de toutes les fonctions de la manette.'),
+         'Teste chaque direction, les boutons et les gâchettes. Si les commandes réagissent ici, le navigateur les reçoit. Vérifie alors les commandes et le profil de manette dans le jeu ou l’émulateur : certaines applications ne reconnaissent pas tous les modes. Dans Steam, vérifie d’abord que la manette apparaît dans les réglages de manette, puis consulte la configuration Steam Input du jeu concerné. Les profils peuvent être différents d’un jeu à l’autre. Ce résultat ne garantit ni la compatibilité avec un jeu ni le fonctionnement de toutes les fonctions de la manette.'),
         ('Exemple : DualSense de PS5',
          'Pour la première association avec un appareil compatible, éteins la manette et débranche le câble USB. Maintiens Création et PS jusqu’au clignotement lumineux, puis sélectionne la manette dans les paramètres Bluetooth. Les systèmes et fonctions pris en charge varient : consulte le guide officiel PlayStation ci-dessous.')
     )
@@ -32,7 +32,7 @@ en = (
         ('3. Try USB too',
          'If the controller supports it, use a USB data cable rather than a charge-only cable. A phone port or adapter must support USB accessories. If a phone case obstructs a direct plug-in controller, remove the case without forcing the connector. Compare USB and Bluetooth separately, then repeat the test.'),
         ('4. PadClair responds but your game does not',
-         'Check each direction, button and trigger. If inputs respond here, the browser receives them. Next, check the controller profile and mappings in the game or emulator: some apps do not understand every input mode. This is not a guarantee of game compatibility or of every controller feature.'),
+         'Check each direction, button and trigger. If inputs respond here, the browser receives them. Next, check the controller profile and mappings in the game or emulator: some apps do not understand every input mode. In Steam, first check whether the controller appears in its controller settings, then review the Steam Input configuration for the affected game. Profiles may differ between games. This is not a guarantee of game compatibility or of every controller feature.'),
         ('Example: PS5 DualSense',
          'For an initial pairing with a compatible device, switch the controller off and unplug its USB cable. Hold Create and PS until the light flashes, then select the controller in Bluetooth settings. Supported systems and features vary; see the official PlayStation guide below.')
     )
@@ -45,6 +45,7 @@ sources = {
         ('MDN : accès du navigateur aux commandes', 'https://developer.mozilla.org/fr/docs/Web/API/Gamepad_API/Using_the_Gamepad_API'),
         ('ASUS : questions fréquentes ROG Ally', 'https://rog.asus.com/fr/support/faq/1050046/'),
         ('ASUS : Armoury Crate SE et modes de contrôle', 'https://rog.asus.com/fr/support/faq/1050220/'),
+        ('Steamworks : guide Steam Input pour les joueurs', 'https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_players?l=french'),
     ),
     'en': (
         ('Android Help: Bluetooth devices', 'https://support.google.com/android/answer/9417604?hl=en'),
@@ -53,6 +54,7 @@ sources = {
         ('MDN: browser access to gamepad inputs', 'https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API'),
         ('ASUS: ROG Ally frequently asked questions', 'https://rog.asus.com/us/support/faq/1050046/'),
         ('ASUS: Armoury Crate SE and control modes', 'https://rog.asus.com/us/support/faq/1050220/'),
+        ('Steamworks: Steam Input getting started for players', 'https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_players'),
     )
 }
 next_steps = {
