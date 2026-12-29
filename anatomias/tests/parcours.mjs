@@ -70,6 +70,15 @@ function check(u,hl,campaign){
   for(const name of ['utm_source','utm_medium','utm_campaign','utm_content'])assert.equal(tags.get(name),url.searchParams.get(name));
  }
 }
+const movies=await test();
+movies.c.ovnisAudience.lessonVideo('video_open');
+movies.c.ovnisAudience.lessonVideo('not_allowed');
+movies.c.ovnisAudience.lessonVideo('video_complete');
+movies.click(movies.stores.find(el=>el.dataset.store==='organes'));await tick();
+assert.deepEqual(movies.events().map(e=>e.event),['view','video_open','video_complete','store_click']);
+assert.deepEqual(movies.events().at(-1).after,['video_open','video_complete']);
+assert.equal(movies.events().at(-1).placement,'organes');
+assert.ok(movies.events().every(e=>e.page==='anatomias'));
 const direct=await test();assert.equal(direct.events().length,1);
 for(const link of direct.stores)check(link.href,'fr','ovnis-anatomias-vitrine-'+link.dataset.store);
 for(const link of direct.open())check(link.href,'fr','ovnis-anatomias-vitrine-brochure');

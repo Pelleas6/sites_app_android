@@ -23,7 +23,7 @@
     const root = doc.documentElement;
     const failures = [];
     if (root.scrollWidth > root.clientWidth) failures.push('débordement horizontal');
-    for (const element of doc.querySelectorAll('h1, .actions, .pin, .thorax button, .perks, .organ, .answers button, .motion, nav a, .button, .layers, .modes, .more, .capture, .viewer-nav, .cover, .brand')) {
+    for (const element of doc.querySelectorAll('h1, .actions, .pin, .thorax button, .perks, .organ, .answers button, .motion, nav a, .button, .layers, .modes, .more, .lesson-option, .lesson-actions > *, .clip, .screen, .prediction button, .capture, .viewer-nav, .cover, .brand')) {
       const r = element.getBoundingClientRect();
       if (r.width && (r.left < -1 || r.right > root.clientWidth+1)) failures.push(element.innerText || element.getAttribute('aria-label') || element.className);
     }
@@ -83,6 +83,9 @@
       next.click();
     }
     if (visited.size !== 4) throw new Error('parcours des captures');
+    const clips = doc.querySelectorAll('.clip');
+    if (clips.length !== 2 || [...clips].some(card=>card.querySelector('video').getAttribute('src') || card.querySelector('.screen').hidden || card.querySelectorAll('.prediction button').length!==2)) throw new Error('films ou chargement anticipé');
+    if(doc.getElementById('declic').hidden || doc.querySelectorAll('.lesson-option').length!==3) throw new Error('leçon absente');
     const organs = [...doc.querySelectorAll('.organ')];
     const shortcuts = [...doc.querySelectorAll('.thorax button')];
     if (organs.length !== 8 || shortcuts.length !== 2) throw new Error('nombre de fiches');
@@ -202,7 +205,7 @@
     still.remove();
     document.querySelector('#summary').textContent = issues.size
       ? 'À vérifier · ' + Array.from(issues).join(' / ')
-      : widths.length + ' largeurs vérifiées · 3 vues · 4 captures · 8 fiches et 2 repères · lecture libre des 6 pages · formulaire · ancien PDF retiré';
+      : widths.length + ' largeurs vérifiées · leçon · 2 films à la demande · 3 vues · 4 captures · 8 fiches et 2 repères · lecture libre des 6 pages · formulaire · ancien PDF retiré';
   });
   // The preview should always use the current deployment, even after a cached test.
   frame.src = '../?audience_test=1&apercu=' + Date.now();

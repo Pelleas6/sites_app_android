@@ -469,6 +469,8 @@
         !/^[ns]-(?:fr|en)-(?:import|commandes|sauvegardes|jaquettes|guide)$/.test(clip)) return;
     if (key !== (clip.startsWith('n-') ? 'nintendo' : 'sega')) return;
     send(event, true, 'ovnis-tuto-' + clip);
+  }, lessonVideo(stage) {
+    if (anatomy && (stage === 'video_open' || stage === 'video_complete')) send(stage, true);
   }, quizStart() {
     if (anatomy) send('quiz_start', true);
   }, quizResult() {

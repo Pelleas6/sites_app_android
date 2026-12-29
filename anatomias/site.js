@@ -208,8 +208,8 @@
     const intro = document.querySelector('.atlas-intro');
     if (intro) {
       const captions = {
-        muscles:['Quand tu mâches,','quel muscle se contracte ?', 'Pose deux doigts sur ta joue et serre doucement les dents. Tu sens ce relief ? Touche le repère du masséter pour comprendre ce qui se passe.'],
-        squelette:['Quand tu ouvres la bouche,','quel os bouge ?', 'Repère la mandibule et découvre comment elle se déplace. Puis descends vers les vertèbres qui te permettent de tourner la tête.'],
+        muscles:['Quand tu mâches,','quel muscle se contracte ?', 'Pose deux doigts sur ta joue et serre doucement les dents. Tu sens ce relief ? Sélectionne le repère qui correspond à ce relief.'],
+        squelette:['Quand tu ouvres la bouche,','quel os bouge ?', 'Ouvre puis referme la bouche. Observe quelle partie de ta mâchoire se déplace et retrouve son nom sur le dessin.'],
         nerfs:['Un effleurement sur la joue…','qui le perçoit ?', 'Du visage au cerveau, suis le trajet des messages nerveux. Touche un repère et découvre le rôle de chaque structure.']
       };
       const [title,accent,description] = captions[layer];
@@ -465,7 +465,7 @@
     feedback.textContent = key === 'daily' ? 'Un nouveau défi t’attend demain.' :
       key === 'review' ? (perfect ? 'Tu as corrigé toutes tes erreurs.' : '') :
       'Ton record est de ' + records[key] + ' sur 5.';
-    replay.textContent = key === 'challenge' ? 'Défi suivant' : 'Rejouer';
+    (replay.querySelector('span') || replay).textContent = key === 'challenge' ? 'Défi suivant' : 'Rejouer';
     review.hidden = perfect;
     review.onclick = () => start('review', true, errors);
     review.textContent = count > 1 ? 'Revoir mes erreurs' : 'Revoir mon erreur';
