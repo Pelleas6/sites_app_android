@@ -1,0 +1,22 @@
+"""Bilingual symptom-oriented library: all destinations are existing dedicated routes."""
+from content import routes
+import connection_guide as connection
+import trigger_guide as trigger
+import right_stick_guide as stick
+
+paths = ('/solutions/', '/en/solutions/')
+labels = ('Solutions manettes', 'Controller troubleshooting')
+descriptions = (
+    'Choisis le symptôme de ta manette pour trouver le test ou le guide adapté : connexion, sticks, boutons, gâchettes et achat d’occasion.',
+    'Choose your controller symptom to find the appropriate test or guide: connection, sticks, buttons, triggers and used-controller checks.'
+)
+def cards(i):
+    return [
+        (routes['home'][i], ('Tester toutes les commandes','Check all controls')[i], ('Observe les boutons, sticks et gâchettes reçus par le navigateur.','See the buttons, sticks and triggers detected by the browser.')[i]),
+        (connection.paths[i], ('Manette non détectée','Controller not detected')[i], ('Vérifie la connexion USB ou Bluetooth et le mode de la manette.','Check USB or Bluetooth connection and controller mode.')[i]),
+        (routes['drift'][i], ('Stick qui dérive','Stick drift')[i], ('Compare le retour au centre de tes sticks.','Compare how your sticks return to centre.')[i]),
+        (routes['press'][i], ('Un bouton fait deux appuis','One press gives two inputs')[i], ('Compte les pressions et vérifie les répétitions.','Count presses and check for repetitions.')[i]),
+        (trigger.paths[i], ('Gâchette inactive ou bloquée','Trigger inactive or stuck')[i], ('Observe le signal reçu et distingue les modes numériques et analogiques.','Observe the input and distinguish digital from analog modes.')[i]),
+        (routes['used'][i], ('Manette d’occasion','Buying a used controller')[i], ('Contrôle les commandes et garde une fiche à partager avec le vendeur.','Check the controls and keep a checklist to share with the seller.')[i]),
+        (stick.paths[i], ('Stick droit figé sous Windows','Right stick stuck on Windows')[i], ('Compare avec Android et vérifie le mode. Diagnostic documenté, résolution non confirmée.','Compare with Android and check the mode. Documented troubleshooting, resolution unconfirmed.')[i]),
+    ]

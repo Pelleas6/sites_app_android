@@ -1,6 +1,8 @@
 from content import routes,fr,en
 import connection_guide as guide
 import trigger_guide as trigger
+import right_stick_guide as stick
+import solutions
 from pathlib import Path
 import re,zipfile,hashlib,html,os,json,base64
 os.chdir(Path(__file__).parent)
@@ -117,7 +119,7 @@ for i,copy in enumerate([fr,en]):
             method='<section class="method" id="method"><h2>'+t('Que veux-tu vérifier ?','What do you want to check?')+'</h2><div class="more">'
             for k,a,b in labels[1:]:
                 method+=f'<a href="{routes[k][i]}"><strong>{t(a,b)} ↗</strong><span>{copy[k][2]}</span></a>'
-            method+='</div></section>'
+            method+='</div><p><a href="'+solutions.paths[i]+'">'+solutions.labels[i]+' →</a></p></section>'
         if part=='drift':
             page=page.replace('<div class="shortcuts">',f'<div class="shortcuts"><a class="help watch" href="#fortnite">{t("Zones mortes Fortnite","Fortnite deadzones")} ↓</a>')
             panels=''
@@ -203,7 +205,7 @@ for i,copy in enumerate([fr,en]):
 guide_js = """if(new URL(location.href).searchParams.get('audience_test')==='1'||navigator.webdriver){for(const a of document.querySelectorAll('a[href^="/"]')){const u=new URL(a.href);if(u.origin===location.origin){u.searchParams.set('audience_test','1');a.href=u.href;}}}"""
 guide_js_name='guide-'+hashlib.sha256(guide_js.encode()).hexdigest()[:16]+'.js'
 save(guide_js_name,guide_js)
-for editorial in (guide, trigger):
+for editorial in (guide, trigger, stick):
     for i,copy in enumerate([editorial.fr,editorial.en]):
         lang=['fr','en'][i]
         def t(a,b):return (a,b)[i]
@@ -219,8 +221,8 @@ for editorial in (guide, trigger):
         related=''.join(f'<a href="{href}"><strong>{esc(label)} ↗</strong></a>' for label,href in editorial.next_steps[lang][1:])
         if editorial is guide:
             related+=f'<a href="{trigger.paths[i]}"><strong>{esc(trigger.link_labels[i])} ↗</strong></a>'
-        nav_title=t('Guide connexion','Connection guide') if editorial is guide else trigger.labels[i]
-        section_title=t('Vérifie la connexion étape par étape','Check the connection step by step') if editorial is guide else trigger.section_titles[i]
+        nav_title=t('Guide connexion','Connection guide') if editorial is guide else editorial.labels[i]
+        section_title=t('Vérifie la connexion étape par étape','Check the connection step by step') if editorial is guide else editorial.section_titles[i]
         cta=t('Lancer le test gratuit','Start the free test')
         body=f'''<!doctype html>
 <html lang="{lang}">
@@ -253,6 +255,47 @@ for editorial in (guide, trigger):
 </main><footer class="wrap"><a href="{localized_home}">PadClair</a><a href="{localized_home}">{t('Retour au test','Back to the test')}</a></footer>
 </body></html>'''
         save(path[1:]+'index.html',body)
+
+# Symptom library uses editorial assets only: no diagnostic collector.
+for i, path in enumerate(solutions.paths):
+    lang=('fr','en')[i]
+    def t(a,b): return (a,b)[i]
+    title=solutions.labels[i]
+    desc=solutions.descriptions[i]
+    url=host+path
+    urls.append(url)
+    home=routes['home'][i]
+    esc=lambda s:html.escape(s,quote=True)
+    cards=''.join(f'<a href="{href}"><strong>{esc(label)} ↗</strong><span>{esc(summary)}</span></a>' for href,label,summary in solutions.cards(i))
+    body=f'''<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101523">
+  <title>{esc(title)} | PadClair</title>
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="fr" href="{host+solutions.paths[0]}">
+  <link rel="alternate" hreflang="en" href="{host+solutions.paths[1]}">
+  <link rel="alternate" hreflang="x-default" href="{host+solutions.paths[0]}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{esc(title)} | PadClair">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:url" content="{url}">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/{css_name}">
+  <script defer src="/{guide_js_name}"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="{home}"><img width="40" height="40" src="/icon.svg" alt="">Pad<span>Clair</span></a><div class="tools"><a id="lang" href="{solutions.paths[1-i]}" hreflang="{t('en','fr')}" lang="{t('en','fr')}">{t('EN','FR')}</a></div></nav></header>
+<main class="wrap">
+<nav class="tabs" aria-label="{t('Navigation','Navigation')}"><a href="{home}">{t('Test complet','All controls')}</a><a href="{path}" aria-current="page">{esc(title)}</a></nav>
+<div class="hero"><div><h1>{esc(title)}</h1><p class="intro">{esc(desc)}</p></div><div class="shortcuts"><a class="help connect" href="{home}">{t('Lancer le test gratuit','Start the free test')} ↗</a></div></div>
+<section class="method" aria-labelledby="symptoms"><h2 id="symptoms">{t('Quel problème observes-tu ?','What problem are you seeing?')}</h2><div class="more">{cards}</div></section>
+</main><footer class="wrap"><a href="{home}">PadClair</a><a href="{home}">{t('Retour au test','Back to the test')}</a></footer>
+</body></html>'''
+    save(path[1:]+'index.html',body)
 
 save('pad.js',js_source)
 save(js_name,js_source)
