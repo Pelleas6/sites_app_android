@@ -224,6 +224,7 @@ for editorial in (guide, trigger, stick):
         nav_title=t('Guide connexion','Connection guide') if editorial is guide else editorial.labels[i]
         section_title=t('Vérifie la connexion étape par étape','Check the connection step by step') if editorial is guide else editorial.section_titles[i]
         cta=t('Lancer le test gratuit','Start the free test')
+        edge_section = f'<section class="method" id="{trigger.edge_anchors[i]}"><h2>{esc(trigger.edge_titles[i])}</h2><p>{esc(trigger.edge_notes[i])}</p></section>\n' if editorial is trigger else ''
         body=f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -250,7 +251,7 @@ for editorial in (guide, trigger, stick):
 <nav class="tabs" aria-label="{t('Navigation','Navigation')}"><a href="{localized_home}">{t('Test complet','All controls')}</a><a href="{path}" aria-current="page">{nav_title}</a></nav>
 <div class="hero"><div><p class="eyebrow"><i></i> Android &amp; PC / Bluetooth &amp; USB</p><h1>{heading}</h1><p class="intro">{esc(desc)}</p></div><div class="shortcuts"><a class="help connect" href="{localized_home}">{cta} ↗</a></div></div>
 <section class="method"><h2>{section_title}</h2><ol class="steps">{step_html}</ol></section>
-<section class="method"><h2>{t('Sources officielles et documentation','Official sources and documentation')}</h2><ul>{source_links}</ul></section>
+{edge_section}<section class="method"><h2>{t('Sources officielles et documentation','Official sources and documentation')}</h2><ul>{source_links}</ul></section>
 <section class="method"><h2>{t('Poursuis le diagnostic','Continue checking')}</h2><p><a href="{localized_home}">{cta} ↗</a></p><div class="more">{related}</div></section>
 </main><footer class="wrap"><a href="{localized_home}">PadClair</a><a href="{localized_home}">{t('Retour au test','Back to the test')}</a></footer>
 </body></html>'''
