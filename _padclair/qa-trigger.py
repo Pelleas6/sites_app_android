@@ -38,8 +38,19 @@ with sync_playwright() as pw:
     assert page.locator('script[src]').count()==1
     assert page.evaluate("Array.from(document.querySelectorAll('a[href]')).filter(a=>new URL(a.href).origin===location.origin).every(a=>new URL(a.href).searchParams.get('audience_test')==='1')")
     if j<14: assert page.locator('ol.steps li').count()==(5 if j<10 else 4)
-    else: assert page.locator('.more > a').count()==7
+    else: assert page.locator('.more > a').count()==8
    results.append({'route':path,'width':w,**data})
+   if j in (10,11) and w in (320,350,393,780,781,1366):
+    anchor=('dualsense-edge-effet-gachette','dualsense-edge-trigger-effect')[j%2]
+    box=page.locator('#'+anchor)
+    assert box.count()==1 and box.is_visible()
+    assert box.locator('h2').inner_text()==('DualSense Edge : effet adaptatif absent','DualSense Edge: no adaptive trigger effect')[j%2]
+    assert box.locator('p').count()==1
+    assert ('course courte ou moyenne' if j==10 else 'short or medium travel') in box.inner_text()
+    assert ('Avant de quitter l’onglet' if j==10 else 'Before leaving the tab') in page.locator('ol.steps li').nth(2).inner_text()
+    assert box.evaluate('(e)=>{let r=e.getBoundingClientRect();return r.x>=0&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+1}')
+    box.screenshot(path=str(proof/f'edge-{j}-{w}.png'))
+    functional.append([path,w,'anchored Edge note and manual before/after'])
    if j in (10,11) and w in (320,393,1366):
     assert page.locator('h1').count()==1
     assert page.locator('ol.steps li').count()==4
@@ -75,6 +86,7 @@ with sync_playwright() as pw:
      assert page.locator('.method h2').first.inner_text() in ('Diagnostic documenté — résolution physique non confirmée','Documented troubleshooting — physical resolution unconfirmed')
     else:
      expected={origin+routes[k]+'?audience_test=1' for k in (j%2,2+j%2,4+j%2,6+j%2,8+j%2,10+j%2,12+j%2)}
+     expected.add(origin+routes[10+j%2]+'?audience_test=1#'+('dualsense-edge-effet-gachette','dualsense-edge-trigger-effect')[j%2])
      actual=set(page.locator('.more a').evaluate_all('(links)=>links.map(a=>a.href)'))
      assert actual==expected,(actual,expected)
      assert page.locator('.more a').evaluate_all('(links)=>links.every(a=>{let r=a.getBoundingClientRect();return r.width>0&&r.height>=42&&r.x>=0&&r.right<=innerWidth+1&&a.scrollWidth<=a.clientWidth+1})')
@@ -101,7 +113,15 @@ with sync_playwright() as pw:
    href=origin+routes[idx]+'?audience_test=1'
    page.locator('.more a[href="'+href+'"]').click();page.wait_for_load_state('domcontentloaded')
    assert page.url==href
-  functional.append([routes[j],'home -> hub -> all 7 destinations'])
+  page.goto(origin+routes[14+j]+'?audience_test=1')
+  anchor=('dualsense-edge-effet-gachette','dualsense-edge-trigger-effect')[j]
+  href=origin+routes[10+j]+'?audience_test=1#'+anchor
+  link=page.locator('.more a[href="'+href+'"]')
+  link.focus();assert link.evaluate('(e)=>document.activeElement===e')
+  link.press('Enter');page.wait_for_load_state('domcontentloaded')
+  assert page.url==href and page.locator('#'+anchor).is_visible()
+  assert page.locator('#'+anchor).evaluate('(e)=>{let r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}')
+  functional.append([routes[j],'home -> hub -> all 8 destinations; Edge anchor via keyboard'])
  for j in range(6,10):
   page.goto(origin+routes[j]+'?audience_test=1')
   link=page.locator('main a[href*="gachette-manette-ne-repond-pas"],main a[href*="controller-trigger-test-guide"]')

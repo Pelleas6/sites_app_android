@@ -1,4 +1,4 @@
-name: PadClair isolated solutions library QA
+name: PadClair isolated DualSense Edge QA
 on:
   push:
     branches: [padclair-qa-20261228]
@@ -13,7 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify exact candidate archive
-        run: echo 'c8f224ac0727117a13b7a6f98cb969c3a2ceba5699603be0562d797ab539c416  _padclair/release.zip' | sha256sum -c -
+        run: echo '64dd61e3d35d711a6d27a5da974dc3a59440c12976f2c50adfe57e92d30c3307  _padclair/release.zip' | sha256sum -c -
       - name: Install browser test library
         run: |
           python -m pip install playwright==1.56.0
@@ -24,6 +24,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: solutions-qa
+          name: edge-qa
           path: _padclair/trigger-proof/
           retention-days: 1
