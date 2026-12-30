@@ -1,4 +1,4 @@
-name: PadClair isolated trigger guide QA
+name: PadClair isolated solutions library QA
 on:
   push:
     branches: [padclair-qa-20261228]
@@ -13,7 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify exact candidate archive
-        run: echo 'cbc029e75c739a113e9d7da2f68c76750e1ac35aaa72c943f0276dfa92e4244e  _padclair/release.zip' | sha256sum -c -
+        run: echo 'c8f224ac0727117a13b7a6f98cb969c3a2ceba5699603be0562d797ab539c416  _padclair/release.zip' | sha256sum -c -
       - name: Install browser test library
         run: |
           python -m pip install playwright==1.56.0
@@ -24,6 +24,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: trigger-qa
+          name: solutions-qa
           path: _padclair/trigger-proof/
           retention-days: 1
