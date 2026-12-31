@@ -57,7 +57,7 @@
     share.searchParams.set('lang',en?'en':'fr');
     share.hash = 'aide-' + slugs[n];
     const subject = encodeURIComponent(edition+' · '+title);
-    const mailBody = encodeURIComponent(tr('Bonjour,\n\nJe bloque à cette étape : ','Hello,\n\nI am stuck at this step: ')+'\n'+share.href+tr('\n\nModèle du téléphone et version Android : ','\n\nPhone and Android version: '));
+    const mailBody = encodeURIComponent(tr('Bonjour,\n\nJe bloque à cette étape : ','Hello,\n\nI am stuck at this step: ')+'\n'+share.href+tr('\n\nAppareil et modèle (téléphone, tablette ou box TV) : \nVersion Android : \nVersion de Game OverTime : \nMessage d’erreur ou étape bloquante : ','\n\nDevice and model (phone, tablet or TV box): \nAndroid version: \nGame OverTime version: \nError message or step where you are stuck: '));
     const otherSearch = new URLSearchParams({lang: en ? 'en' : 'fr'});
     if (new URLSearchParams(location.search).get('audience_test') === '1') otherSearch.set('audience_test','1');
     const clock = s => '0:' + String(s).padStart(2,'0');
