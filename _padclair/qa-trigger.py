@@ -40,6 +40,24 @@ with sync_playwright() as pw:
     if j<14: assert page.locator('ol.steps li').count()==(5 if j<10 else 4)
     else: assert page.locator('.more > a').count()==8
    results.append({'route':path,'width':w,**data})
+   if j in (0,1,10,11,14,15) and w in (320,393,1366):
+    kind='home' if j<2 else 'trigger' if j<12 else 'solutions'
+    asset=f'/social/{kind}-{data["lang"]}.png'
+    expected={'og:image':'https://padclair.srv1768682.hstgr.cloud'+asset,'og:image:width':'1200','og:image:height':'630','og:image:type':'image/png'}
+    for prop,value in expected.items():
+     meta=page.locator(f'meta[property="{prop}"]')
+     assert meta.count()==1 and meta.get_attribute('content')==value
+    alt=page.locator('meta[property="og:image:alt"]')
+    assert alt.count()==1 and alt.get_attribute('content')
+    assert page.title()==page.locator('meta[property="og:title"]').get_attribute('content')
+    if kind=='solutions':
+     assert page.title()==('Dépannage manette : tests et solutions | PadClair' if j==14 else 'Controller troubleshooting: tests & guides | PadClair')
+     assert page.locator('h1').inner_text()==('Solutions manettes' if j==14 else 'Controller troubleshooting')
+    dims=page.evaluate("""path=>new Promise((resolve,reject)=>{let i=new Image();i.onload=()=>resolve([i.naturalWidth,i.naturalHeight]);i.onerror=reject;i.src=path})""",asset)
+    assert dims==[1200,630],dims
+    if j<2: page.screenshot(path=str(proof/f'home-{j}-{w}.png'))
+    functional.append([path,w,'localized OG metadata, native PNG decode, unchanged visible headings'])
+
    if j in (10,11) and w in (320,350,393,780,781,1366):
     anchor=('dualsense-edge-effet-gachette','dualsense-edge-trigger-effect')[j%2]
     box=page.locator('#'+anchor)
