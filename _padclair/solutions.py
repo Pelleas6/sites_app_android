@@ -6,6 +6,7 @@ import right_stick_guide as stick
 
 paths = ('/solutions/', '/en/solutions/')
 labels = ('Solutions manettes', 'Controller troubleshooting')
+seo_titles = ('Dépannage manette : tests et solutions', 'Controller troubleshooting: tests & guides')
 descriptions = (
     'Choisis le symptôme de ta manette pour trouver le test ou le guide adapté : connexion, sticks, boutons, gâchettes et achat d’occasion.',
     'Choose your controller symptom to find the appropriate test or guide: connection, sticks, buttons, triggers and used-controller checks.'

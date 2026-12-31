@@ -24,6 +24,14 @@ def save(f,s):
     if isinstance(s,bytes): p.write_bytes(s)
     else: p.write_text(s)
     written[f]=s
+def preview_meta(asset,alt):
+    save(asset,base64.b64decode(Path(asset+'.b64').read_text().strip(),validate=True))
+    return f'''  <meta property="og:image" content="{host}/{asset}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="{html.escape(alt,quote=True)}">
+'''
 def link(href,txt): return f'<a href="{href}">{txt}</a>'
 def sub(page,left,right,value):
     a=page.index(left)
@@ -60,6 +68,8 @@ for i,copy in enumerate([fr,en]):
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="{html.escape(alt,quote=True)}">
 '''
+        elif part=='home':
+            social_meta=preview_meta(f'social/home-{lang}.png',t('Test gratuit des boutons, sticks et gâchettes sur PC et Android.','Free controller buttons, sticks and triggers test on PC and Android.'))
         canonical=f'''<title>{title} | PadClair</title>
   <meta name="description" content="{meta_desc}">
   <link rel="canonical" href="{url}">
@@ -225,6 +235,7 @@ for editorial in (guide, trigger, stick):
         section_title=t('Vérifie la connexion étape par étape','Check the connection step by step') if editorial is guide else editorial.section_titles[i]
         cta=t('Lancer le test gratuit','Start the free test')
         edge_section = f'<section class="method" id="{trigger.edge_anchors[i]}"><h2>{esc(trigger.edge_titles[i])}</h2><p>{esc(trigger.edge_notes[i])}</p></section>\n' if editorial is trigger else ''
+        social_meta=preview_meta(f'social/trigger-{lang}.png',t('Guide du signal des gâchettes L2/R2 et LT/RT.','Guide to L2/R2 and LT/RT trigger input.')) if editorial is trigger else ''
         body=f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -241,7 +252,7 @@ for editorial in (guide, trigger, stick):
   <meta property="og:title" content="{esc(title)} | PadClair">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{url}">
-  <link rel="icon" href="/icon.svg">
+{social_meta}  <link rel="icon" href="/icon.svg">
   <link rel="stylesheet" href="/{css_name}">
   <script defer src="/{guide_js_name}"></script>
 </head>
@@ -262,6 +273,8 @@ for i, path in enumerate(solutions.paths):
     lang=('fr','en')[i]
     def t(a,b): return (a,b)[i]
     title=solutions.labels[i]
+    seo_title=solutions.seo_titles[i]
+    social_meta=preview_meta(f'social/solutions-{lang}.png',t('Bibliothèque de tests et guides par symptôme de manette.','Controller troubleshooting tests and guides by symptom.'))
     desc=solutions.descriptions[i]
     url=host+path
     urls.append(url)
@@ -274,17 +287,17 @@ for i, path in enumerate(solutions.paths):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101523">
-  <title>{esc(title)} | PadClair</title>
+  <title>{esc(seo_title)} | PadClair</title>
   <meta name="description" content="{esc(desc)}">
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="fr" href="{host+solutions.paths[0]}">
   <link rel="alternate" hreflang="en" href="{host+solutions.paths[1]}">
   <link rel="alternate" hreflang="x-default" href="{host+solutions.paths[0]}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{esc(title)} | PadClair">
+  <meta property="og:title" content="{esc(seo_title)} | PadClair">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{url}">
-  <link rel="icon" href="/icon.svg">
+{social_meta}  <link rel="icon" href="/icon.svg">
   <link rel="stylesheet" href="/{css_name}">
   <script defer src="/{guide_js_name}"></script>
 </head>
