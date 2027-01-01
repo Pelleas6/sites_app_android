@@ -125,7 +125,10 @@
     $('thanks').hidden=false;
   };
   const shareLink = async (seller=false) => {
-    const url=root+(optOut?'':'?from=shared');
+    const address=new URL(root);
+    if(!optOut)address.searchParams.set('from','shared');
+    if(testing)address.searchParams.set('audience_test','1');
+    const url=address.href;
     const button=$(seller?'shareSeller':'share');
     const message=seller?tr('Bonjour, peux-tu vérifier la manette avec PadClair et me partager les résultats avant l’achat ?', 'Hi, could you check the controller with PadClair and share the results with me before purchase?'):'';
     const copyText=message?message+' '+url:url;
