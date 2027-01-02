@@ -13,14 +13,16 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify exact candidate archive
-        run: echo '1f500494fd8d08c37b249080f5cdb0c92828fdea65aab2d8caa372c37b7838b3  _padclair/release.zip' | sha256sum -c -
+        run: echo '4de73c11a0d1324d68c72a795ed323babde3a8511879f95caed116f7cd7d836a  _padclair/release.zip' | sha256sum -c -
       - name: Install browser test library
         run: |
           python -m pip install playwright==1.56.0
           google-chrome --version || python -m playwright install --with-deps chrome
       - name: Real layouts and isolated functional checks
         working-directory: _padclair
-        run: python qa-trigger.py
+        run: |
+          python qa-trigger.py
+          python qa-share.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

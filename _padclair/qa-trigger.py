@@ -9,7 +9,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(site)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 origin=f'http://127.0.0.1:{server.server_port}'
-routes=['/','/en/','/test-drift-manette/','/en/stick-drift-test/','/double-appui-manette/','/en/double-input-test/','/tester-manette-occasion/','/en/used-controller-check/','/manette-bluetooth-non-detectee/','/en/controller-not-detected/','/gachette-manette-ne-repond-pas/','/en/controller-trigger-test-guide/','/stick-droit-fige-windows-android/','/en/right-stick-stuck-windows-android/','/solutions/','/en/solutions/']
+routes=['/','/en/','/test-drift-manette/','/en/stick-drift-test/','/double-appui-manette/','/en/double-input-test/','/tester-manette-occasion/','/en/used-controller-check/','/manette-bluetooth-non-detectee/','/en/controller-not-detected/','/gachette-manette-ne-repond-pas/','/en/controller-trigger-test-guide/','/stick-droit-fige-windows-android/','/en/right-stick-stuck-windows-android/','/solutions/','/en/solutions/','/ultimate-2c-switch-2-boutons-absents/','/en/ultimate-2c-switch-2-missing-buttons/','/m30-bazzite-croix-blue-revolver/','/en/m30-bazzite-blue-revolver-dpad/']
 widths=[320,350,360,375,385,392,393,414,768,780,781,981,1366]
 assert len(widths)==13
 results=[];clips=[];network=[];errors=[];functional=[]
@@ -38,7 +38,8 @@ with sync_playwright() as pw:
     assert page.locator('script[src]').count()==1
     assert page.evaluate("Array.from(document.querySelectorAll('a[href]')).filter(a=>new URL(a.href).origin===location.origin).every(a=>new URL(a.href).searchParams.get('audience_test')==='1')")
     if j<14: assert page.locator('ol.steps li').count()==(5 if j<10 else 4)
-    else: assert page.locator('.more > a').count()==8
+    elif j<16: assert page.locator('.more > a').count()==10
+    else: assert page.locator('ol.steps li').count()==4
    results.append({'route':path,'width':w,**data})
    if j in (0,1,10,11,14,15) and w in (320,393,1366):
     kind='home' if j<2 else 'trigger' if j<12 else 'solutions'
@@ -95,19 +96,32 @@ with sync_playwright() as pw:
    if j>=12 and w in (320,350,393,780,781,1366):
     assert page.locator('h1').count()==1
     assert page.locator('link[rel=canonical]').get_attribute('href').endswith(path)
-    pair=(12,13) if j<14 else (14,15)
+    pair=(j&~1,(j&~1)+1)
     for locale,idx in [('fr',pair[0]),('en',pair[1]),('x-default',pair[0])]:
      assert page.locator(f'link[rel=alternate][hreflang={locale}]').get_attribute('href')=='https://padclair.srv1768682.hstgr.cloud'+routes[idx]
     if j<14:
      assert page.locator('a[href*="outlaw_nava_manual.pdf"]').count()==1
      assert page.locator('a[href*="directinput-and-xusb-devices"]').count()==1
      assert page.locator('.method h2').first.inner_text() in ('Diagnostic documenté — résolution physique non confirmée','Documented troubleshooting — physical resolution unconfirmed')
-    else:
-     expected={origin+routes[k]+'?audience_test=1' for k in (j%2,2+j%2,4+j%2,6+j%2,8+j%2,10+j%2,12+j%2)}
+    elif j<16:
+     expected={origin+routes[k]+'?audience_test=1' for k in (j%2,2+j%2,4+j%2,6+j%2,8+j%2,10+j%2,12+j%2,16+j%2,18+j%2)}
      expected.add(origin+routes[10+j%2]+'?audience_test=1#'+('dualsense-edge-effet-gachette','dualsense-edge-trigger-effect')[j%2])
      actual=set(page.locator('.more a').evaluate_all('(links)=>links.map(a=>a.href)'))
      assert actual==expected,(actual,expected)
      assert page.locator('.more a').evaluate_all('(links)=>links.every(a=>{let r=a.getBoundingClientRect();return r.width>0&&r.height>=42&&r.x>=0&&r.right<=innerWidth+1&&a.scrollWidth<=a.clientWidth+1})')
+    else:
+     assert ('résolution physique non confirmée' if j%2==0 else 'physical resolution unconfirmed') in page.locator('.intro').inner_text()
+     assert page.locator('ol.steps li').count()==4
+     if j<18:
+      for src in ('ultimate-2c-wireless-controller','usb-wireless-adapter-2','usb-adapter-2.html','2888008.html'):
+       assert page.locator('a[href*="'+src+'"]').count()==1
+      assert 'HOME' in page.locator('ol.steps li').nth(2).inner_text()
+     else:
+      for src in ('m30-bluetooth-controller','getting_started_for_players','Using_the_Gamepad_API'):
+       assert page.locator('a[href*="'+src+'"]').count()==1
+      assert 'D-input' in page.locator('ol.steps li').first.inner_text()
+     assert page.locator('a[href*="/solutions/"]').count()==1
+
     cta=page.locator('.shortcuts a');cta.focus();assert cta.evaluate('(e)=>document.activeElement===e')
     page.screenshot(path=str(proof/f'new-{j}-{w}.png'),full_page=True)
     if w in (393,1366):
@@ -126,7 +140,7 @@ with sync_playwright() as pw:
   assert l.count()==1 and l.is_visible()
   l.click();page.wait_for_load_state('domcontentloaded')
   assert page.url==origin+routes[14+j]+'?audience_test=1'
-  for idx in (j,2+j,4+j,6+j,8+j,10+j,12+j):
+  for idx in (j,2+j,4+j,6+j,8+j,10+j,12+j,16+j,18+j):
    page.goto(origin+routes[14+j]+'?audience_test=1')
    href=origin+routes[idx]+'?audience_test=1'
    page.locator('.more a[href="'+href+'"]').click();page.wait_for_load_state('domcontentloaded')
@@ -139,7 +153,7 @@ with sync_playwright() as pw:
   link.press('Enter');page.wait_for_load_state('domcontentloaded')
   assert page.url==href and page.locator('#'+anchor).is_visible()
   assert page.locator('#'+anchor).evaluate('(e)=>{let r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}')
-  functional.append([routes[j],'home -> hub -> all 8 destinations; Edge anchor via keyboard'])
+  functional.append([routes[j],'home -> hub -> all 10 destinations; Edge anchor via keyboard'])
  for j in range(6,10):
   page.goto(origin+routes[j]+'?audience_test=1')
   link=page.locator('main a[href*="gachette-manette-ne-repond-pas"],main a[href*="controller-trigger-test-guide"]')
