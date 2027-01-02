@@ -3,6 +3,8 @@ import connection_guide as guide
 import trigger_guide as trigger
 import right_stick_guide as stick
 import solutions
+import switch2_guide as switch2
+import m30_guide as m30
 from pathlib import Path
 import re,zipfile,hashlib,html,os,json,base64
 os.chdir(Path(__file__).parent)
@@ -215,7 +217,7 @@ for i,copy in enumerate([fr,en]):
 guide_js = """if(new URL(location.href).searchParams.get('audience_test')==='1'||navigator.webdriver){for(const a of document.querySelectorAll('a[href^="/"]')){const u=new URL(a.href);if(u.origin===location.origin){u.searchParams.set('audience_test','1');a.href=u.href;}}}"""
 guide_js_name='guide-'+hashlib.sha256(guide_js.encode()).hexdigest()[:16]+'.js'
 save(guide_js_name,guide_js)
-for editorial in (guide, trigger, stick):
+for editorial in (guide, trigger, stick, switch2, m30):
     for i,copy in enumerate([editorial.fr,editorial.en]):
         lang=['fr','en'][i]
         def t(a,b):return (a,b)[i]
@@ -236,6 +238,7 @@ for editorial in (guide, trigger, stick):
         cta=t('Lancer le test gratuit','Start the free test')
         edge_section = f'<section class="method" id="{trigger.edge_anchors[i]}"><h2>{esc(trigger.edge_titles[i])}</h2><p>{esc(trigger.edge_notes[i])}</p></section>\n' if editorial is trigger else ''
         social_meta=preview_meta(f'social/trigger-{lang}.png',t('Guide du signal des gâchettes L2/R2 et LT/RT.','Guide to L2/R2 and LT/RT trigger input.')) if editorial is trigger else ''
+        context_label = 'Switch 2 / Windows' if editorial is switch2 else ('Bazzite / Linux Mint / Steam' if editorial is m30 else 'Android &amp; PC / Bluetooth &amp; USB')
         body=f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -260,7 +263,7 @@ for editorial in (guide, trigger, stick):
 <header><nav class="wrap"><a class="brand" href="{localized_home}"><img width="40" height="40" src="/icon.svg" alt="">Pad<span>Clair</span></a><div class="tools"><a id="lang" href="{other}" hreflang="{t('en','fr')}" lang="{t('en','fr')}">{t('EN','FR')}</a></div></nav></header>
 <main class="wrap">
 <nav class="tabs" aria-label="{t('Navigation','Navigation')}"><a href="{localized_home}">{t('Test complet','All controls')}</a><a href="{path}" aria-current="page">{nav_title}</a></nav>
-<div class="hero"><div><p class="eyebrow"><i></i> Android &amp; PC / Bluetooth &amp; USB</p><h1>{heading}</h1><p class="intro">{esc(desc)}</p></div><div class="shortcuts"><a class="help connect" href="{localized_home}">{cta} ↗</a></div></div>
+<div class="hero"><div><p class="eyebrow"><i></i> {context_label}</p><h1>{heading}</h1><p class="intro">{esc(desc)}</p></div><div class="shortcuts"><a class="help connect" href="{localized_home}">{cta} ↗</a></div></div>
 <section class="method"><h2>{section_title}</h2><ol class="steps">{step_html}</ol></section>
 {edge_section}<section class="method"><h2>{t('Sources officielles et documentation','Official sources and documentation')}</h2><ul>{source_links}</ul></section>
 <section class="method"><h2>{t('Poursuis le diagnostic','Continue checking')}</h2><p><a href="{localized_home}">{cta} ↗</a></p><div class="more">{related}</div></section>
